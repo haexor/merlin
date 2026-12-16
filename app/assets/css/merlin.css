@@ -1,0 +1,26 @@
+/*
+ * What Merlin adds to the tokens of haex-ui (DESIGN.md sections 2, 5 and 8): the role `star` and the
+ * widths at which a layout breaks. The values live here and nowhere else.
+ */
+
+/* `star`: gold, for stars that were reached. A fixed role, not changeable by the user, and not an
+   accent for anything else. Each value keeps at least 3:1 against the surfaces a star sits on
+   (background, card, muted) and stays apart from `warning` (measured in merlin.test.ts). */
+:root {
+  --star: oklch(0.6 0.12 85);
+}
+
+.dark {
+  --star: oklch(0.82 0.16 88);
+}
+
+@theme inline {
+  --color-star: var(--star);
+}
+
+/* The widths at which the layout `lesson` breaks. `split`: task and solution side by side.
+   `wide`: the picture beside them as well. Below `md` the compact view of haex-ui applies. */
+@theme {
+  --breakpoint-split: 56rem;
+  --breakpoint-wide: 80rem;
+}

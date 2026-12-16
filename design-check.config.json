@@ -1,6 +1,16 @@
 {
   "themeFile": "node_modules/@haex-space/ui/assets/css/theme.css",
   "migration": false,
-  "exceptions": [],
-  "include": ["app/**"]
+  "exceptions": [
+    {
+      "path": "app/assets/css/merlin.css",
+      "rules": [
+        "colour-literal"
+      ],
+      "reason": "The role `star` (gold for reached stars) is a fixed role that haex-ui has no token for. Its two values, light and dark, live only here and are checked in merlin.test.ts for contrast and distance from `warning` (DESIGN.md section 8)."
+    }
+  ],
+  "include": [
+    "app/**"
+  ]
 }

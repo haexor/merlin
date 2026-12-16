@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@haex-space/ui/assets/css/theme.css";
+@import "./merlin.css";
 
 /* Include haex-ui components in Tailwind scanning */
 @source "../../../node_modules/@haex-space/ui/components";
