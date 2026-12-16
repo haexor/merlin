@@ -10,6 +10,7 @@ import {
   modelSolutionVisible,
   next,
   nextHelpLevel,
+  previous,
   requestHelp,
   stepCount,
   submitted,
@@ -73,6 +74,17 @@ describe("the order of the phases (FR-002)", () => {
       const nextPhase = after.phase === before.phase + 1 && after.step === 0;
       expect(sameStep || nextPhase).toBe(true);
     }
+  });
+
+  it("goes one step back, also over the border of a phase, and has no step before the first", () => {
+    const seen = walk();
+    expect(previous(unit, START)).toBeNull();
+    for (let index = 1; index < seen.length; index++) expect(previous(unit, seen[index]!)).toEqual(seen[index - 1]);
+  });
+
+  it("goes back to the last step of the phase before, not to its first", () => {
+    expect(previous(unit, { phase: 1, step: 0 })).toEqual({ phase: 0, step: stepCount(unit, 0) - 1 });
+    expect(previous(unit, { phase: 3, step: 0 })).toEqual({ phase: 2, step: stepCount(unit, 2) - 1 });
   });
 
   it("maps the practice phases to the phases of an attempt, and the others to none", () => {

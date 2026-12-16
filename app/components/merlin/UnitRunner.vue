@@ -99,9 +99,12 @@ const main = computed(() => {
     </template>
 
     <template #footer>
-      <ShadcnButton as-child variant="secondary">
-        <NuxtLink to="/">{{ t("lesson.overview") }}</NuxtLink>
-      </ShadcnButton>
+      <div class="flex gap-2">
+        <ShadcnButton as-child variant="secondary">
+          <NuxtLink to="/">{{ t("lesson.overview") }}</NuxtLink>
+        </ShadcnButton>
+        <ShadcnButton v-if="run.loaded.value && run.canGoBack.value" type="button" variant="secondary" data-testid="back" @click="run.back()">{{ t("common.back") }}</ShadcnButton>
+      </div>
       <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" @click="main.act()">{{ main.label }}</ShadcnButton>
     </template>
   </NuxtLayout>

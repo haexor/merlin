@@ -155,6 +155,11 @@ describe("what each building block is made of", () => {
     expect(source("UnitRunner")).toContain("useUnitRun");
   });
 
+  it("UnitRunner offers a way back next to the way to the overview, hidden where there is no step before", () => {
+    expect(source("UnitRunner")).toContain("run.canGoBack");
+    expect(source("UnitRunner")).toContain("run.back()");
+  });
+
   it("TaskPractice joins the statement, the answer form, the help ladder and the feedback of one task", () => {
     for (const tag of ["MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "HintLadder", "FeedbackNote"]) expect(uses("TaskPractice", tag), tag).toBe(true);
   });

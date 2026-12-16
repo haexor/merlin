@@ -1,7 +1,8 @@
 /**
  * The course of a unit and the help ladder, as pure rules (FR-002, FR-010, FR-012). A unit has six
  * phases in a fixed order; inside a phase the student goes step by step (a thought of the theory, a
- * line of the worked example, a task of a practice phase). There is no way back or past a phase.
+ * line of the worked example, a task of a practice phase). The student can go one step back, also
+ * into the phase before, but never past a phase: the way forward is step by step.
  *
  * The help ladder has three rungs: a hint, a partial step and the model solution. The model solution
  * is not offered before the first own attempt, unless the student gives the task up on purpose. The
@@ -41,6 +42,13 @@ export function stepCount(unit: Unit, phase: number): number {
 export function next(unit: Unit, position: Position): Position | null {
   if (position.step + 1 < stepCount(unit, position.phase)) return { phase: position.phase, step: position.step + 1 };
   return position.phase + 1 < unit.phases.length ? { phase: position.phase + 1, step: 0 } : null;
+}
+
+/** The position before this one (the last step of the phase before at the start of a phase), or `null` at the very start. */
+export function previous(unit: Unit, position: Position): Position | null {
+  if (position.step > 0) return { phase: position.phase, step: position.step - 1 };
+  if (position.phase === 0) return null;
+  return { phase: position.phase - 1, step: stepCount(unit, position.phase - 1) - 1 };
 }
 
 /** The phase a task of this phase is written under in an attempt; the other phases have no tasks. */

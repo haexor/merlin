@@ -12,7 +12,7 @@ import { content } from "~/content";
 import type { Area, Task, TaskType, Unit } from "~/content/schema";
 import type { AttemptRow } from "~/lib/progress/validators";
 import { emptyDraft, parseDraft, seedOf, serializeDraft, taskKey, withTask, type RunDraft, type TaskDraft } from "~/lib/lesson/draft";
-import { FRESH_TASK, attemptPhaseOf, giveUp, next, requestHelp, START, type PhaseKind, type Position } from "~/lib/lesson/flow";
+import { FRESH_TASK, attemptPhaseOf, giveUp, next, previous, requestHelp, START, type PhaseKind, type Position } from "~/lib/lesson/flow";
 import { initialPathDraft, type PathDraft } from "~/lib/lesson/pathDraft";
 import { asJudgement, handIn, modelStepsOf, pathAnswerOf, practiceOf } from "~/lib/lesson/pathRun";
 import type { PathResult } from "~/lib/lesson/pathView";
@@ -252,6 +252,20 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     }
   }
 
+  /** One step back, also into the phase before. What was written stays; a task handed in stays handed in (the first answer counts). */
+  async function back(): Promise<void> {
+    const target = previous(unit, position.value);
+    if (!target) return;
+    judgement.value = null;
+    pathResult.value = null;
+    position.value = target;
+    event.value = "start";
+    await persist();
+  }
+
+  /** Is there a step before this one? Not on the first step, and not on the closing screen. */
+  const canGoBack = computed(() => !finished.value && previous(unit, position.value) !== null);
+
   const mood = computed<Mood>(() => {
     switch (event.value) {
       case "correct":
@@ -267,5 +281,5 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     }
   });
 
-  return { loaded, position, phase, kind, current, taskDraft, practice, judgement, errorLabel, finished, newStars, event, mood, setAnswer, setPath, submit, askHelp, giveUpTask, advance };
+  return { loaded, position, phase, kind, current, taskDraft, practice, judgement, errorLabel, finished, newStars, event, mood, setAnswer, setPath, submit, askHelp, giveUpTask, advance, back, canGoBack };
 }
