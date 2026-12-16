@@ -42,7 +42,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - [x] T008 [P] Sprachdateien `app/i18n/locales/de.json` und `app/i18n/locales/en.json` als Gerüst und Test `app/i18n/locales.test.ts`: beide Dateien haben dieselben Schlüssel, und in `app/components` und `app/pages` steht kein fest eingebauter sichtbarer Text.
 - [x] T009 [P] Quelltext-Test `app/lib/motionRule.test.ts` für DESIGN.md §9: meldet `animate-*`, `transition-*` und `@keyframes` in `app/**` außerhalb von `app/assets/css/motion.css` und der erlaubten Bausteine `MerlinCompanion.vue`, `Celebration.vue`, `StarRating.vue`, `LessonPhaseBar.vue`. Der Test schlägt beim Einfügen einer Probe-Datei außerhalb der Liste fehl und besteht ohne sie.
 - [x] T010 `app/stores/haexvault.ts` und `app/stores/ui/index.ts` von `haexmas` übernehmen (ohne `docStorage`, ohne `~/lib/document`), mit Bezug im Dateikopf; Nachfolgearbeit „dritte Kopie in gemeinsame Stelle herauslösen“ als Eintrag in `docs/nachfolgearbeiten.md` festhalten.
-- [ ] T011 [P] `app/app.vue` und `app/plugins/` nach dem Muster von `haexmas` (Vault-Plugin, Farbmodus); `app/assets/css/tailwind.css` mit Import des Layers.
+- [x] T011 [P] `app/app.vue` und `app/plugins/` nach dem Muster von `haexmas` (Vault-Plugin, Farbmodus); `app/assets/css/tailwind.css` mit Import des Layers.
 - [ ] T012 Graphen für Merlin aufbauen (`graphify`), sobald T003 bis T011 Code enthalten, und ab den Aufgaben der Grundlage vor jedem neuen benannten Baustein abfragen (T005 und T010 sind Kopien und entstehen davor) (Verfassung: graphify-first-authoring); Ergebnis `graphify-out/` ist in `.gitignore`, falls dort nicht schon stehend.
 
 **Checkpoint**: `pnpm check` läuft auf dem Gerüst durch; Tests T005, T008, T009 grün.
