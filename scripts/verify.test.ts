@@ -108,19 +108,6 @@ describe("verifyTaskType", () => {
     expect(verifyTaskType(wrongKey).problems.some((problem) => problem.includes("choiceErrors"))).toBe(true);
   });
 
-  it("checks a solution path: it needs lines that can be read", () => {
-    const path = good({
-      answerForm: "path",
-      typicalErrors: [],
-      solve: () => ({ correct: "x", context: { variables: ["x"] }, modelPath: ["x + 1 = 2", "x = 1"] }),
-    });
-    expect(verifyTaskType(path).problems).toEqual([]);
-    const noPath = good({ ...path, solve: () => ({ correct: "x", context: { variables: ["x"] } }) });
-    expect(verifyTaskType(noPath).problems.some((problem) => problem.includes("modelPath"))).toBe(true);
-    const unreadable = good({ ...path, solve: () => ({ correct: "x", context: { variables: ["x"] }, modelPath: ["x + = 2"] }) });
-    expect(verifyTaskType(unreadable).problems.some((problem) => problem.includes("modelPath"))).toBe(true);
-  });
-
   describe("a task of the form numbers", () => {
     /** S(d | 2): two boxes, and the typical error that makes the sign of the first box wrong. */
     const vertex = (overrides: Partial<TaskType> = {}): TaskType =>

@@ -10,7 +10,8 @@ import { compareParsed } from "~/lib/checker/equal";
 import type { Line } from "~/lib/checker/errors";
 import { checkNumbers, readNumbers } from "~/lib/checker/numbers";
 import { matchTypicalError } from "~/lib/checker/errors";
-import { parse } from "~/lib/checker/parse";
+import { checkPath, type PathTask, type PathVerdict } from "~/lib/checker/path";
+import { pathTaskOf, wrongPathLines } from "~/content/pathTask";
 import { GenerateError, generate, variantKey } from "~/lib/tasks/generate";
 import type { Solution, Task, TaskType } from "~/content/schema";
 import { crossCheck } from "~~/tests/helpers/crosscheck";
@@ -64,13 +65,53 @@ function checkChoice(type: TaskType, task: Task, correct: string, choiceErrors: 
   void type;
 }
 
-function checkPath(task: Task, modelPath: readonly string[] | undefined, variables: readonly string[], problems: string[]): void {
-  if (!modelPath || modelPath.length === 0) {
-    problems.push(`seed ${task.seed}: a task of the form path needs a modelPath`);
+/** The model path of a task of the form path, and the wrong lines of the typical errors put into it. */
+function checkPathSolution(type: TaskType, task: Task, solution: Solution, used: Set<string>, problems: string[]): void {
+  const where = `seed ${task.seed}`;
+  const spec = solution.path;
+  if (!spec || spec.model.length === 0) {
+    problems.push(`${where}: a task of the form path needs a path with a model solution`);
     return;
   }
-  for (const text of modelPath) {
-    if (parse(text, { variables }).kind === "unreadable") problems.push(`seed ${task.seed}: modelPath line "${text}" cannot be read`);
+  const gaps = spec.gaps ?? [];
+  if (gaps.some((gap) => !Number.isInteger(gap) || gap < 0 || gap >= spec.model.length) || new Set(gaps).size !== gaps.length || gaps.length >= spec.model.length) {
+    problems.push(`${where}: the gaps ${JSON.stringify(gaps)} are not different lines of the model path, or leave no line given`);
+  }
+  let pathTask: PathTask;
+  let model: PathVerdict;
+  try {
+    pathTask = pathTaskOf(type, solution);
+    model = checkPath(pathTask, spec.model, solution.correct);
+  } catch (error) {
+    problems.push(`${where}: the start or the goal of the path cannot be read (${message(error)})`);
+    return;
+  }
+  model.lines.forEach((verdict, index) => {
+    if (verdict !== "valid") problems.push(`${where}: line ${index + 1} of the model path is not valid (${verdict})`);
+  });
+  if (model.lines.every((verdict) => verdict === "valid")) {
+    if (!model.complete) problems.push(`${where}: the model path does not reach the solution ${spec.goal}`);
+    for (const part of spec.parts) {
+      if (model.parts[part] === "missing" || model.parts[part] === "faulty") problems.push(`${where}: the model path has no ${part}, which the task asks for`);
+    }
+  } else {
+    return;
+  }
+
+  for (const wrong of wrongPathLines(type, solution)) {
+    used.add(wrong.errorId);
+    const outcomes = wrong.inputs.map((input) => ({ input, verdict: checkPath(pathTask, [...spec.model.slice(0, wrong.at), input], solution.correct) }));
+    const recognised = outcomes.filter(({ verdict }) => verdict.firstInvalid === wrong.at && verdict.lines[wrong.at] === "invalid");
+    if (recognised.length === 0) {
+      const shown = outcomes.map(({ input, verdict }) => `"${input.text}": ${verdict.lines[wrong.at] ?? "none"}`).join(", ");
+      problems.push(`${where}: the wrong line of ${wrong.errorId} at line ${wrong.at + 1} is not invalid in the path (${shown})`);
+      continue;
+    }
+    for (const { input, verdict } of recognised) {
+      if (verdict.errorKind !== wrong.errorId) {
+        problems.push(`${where}: the wrong line "${input.text}" of ${wrong.errorId} is named ${verdict.errorKind ?? "nothing"}, not ${wrong.errorId}`);
+      }
+    }
   }
 }
 
@@ -122,7 +163,7 @@ function checkSolutionAndErrors(type: TaskType, task: Task, used: Set<string>, p
   if (JSON.stringify(type.solve(task)) !== JSON.stringify(solution)) problems.push(`seed ${task.seed}: solve does not give the same solution for the same task`);
 
   if (type.answerForm === "choice") return checkChoice(type, task, solution.correct, solution.choiceErrors, problems);
-  if (type.answerForm === "path") return checkPath(task, solution.modelPath, solution.context.variables, problems);
+  if (type.answerForm === "path") return checkPathSolution(type, task, solution, used, problems);
   if (type.answerForm === "numbers") return checkNumbersSolution(type, task, solution, used, problems);
 
   const answerTask: AnswerTask = {
@@ -153,7 +194,7 @@ export function verifyTaskType(type: TaskType, options: VerifyOptions = {}): Ver
       problems.push(`seed ${task.seed}: ${message(error)}`);
     }
   }
-  if (type.answerForm !== "choice" && type.answerForm !== "path" && tasks.length > 0) {
+  if (type.answerForm !== "choice" && tasks.length > 0) {
     for (const error of type.typicalErrors) {
       if (!used.has(error.id)) problems.push(`the typical error ${error.id} never produces a line, so nothing shows that the checker names it`);
     }

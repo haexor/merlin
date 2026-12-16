@@ -9,6 +9,7 @@
 import * as v from "valibot";
 import type { CheckContext } from "~/lib/checker/context";
 import type { ErrorMatch, TypicalError } from "~/lib/checker/errors";
+import type { PathLineInput, PartId } from "~/lib/checker/path";
 
 // ---------------------------------------------------------------- types a task type works with
 
@@ -26,6 +27,24 @@ export interface Task {
   readonly fields?: readonly { readonly id: string; readonly label: string }[];
 }
 
+/**
+ * For the form `path`: the task for the checker and the model solution. The equation to solve and the
+ * solution set the path has to reach are written in the students' notation; the relations a task gives
+ * (`p`, `q`, `D`) are in `Solution.context.relations`.
+ */
+export interface PathSpec {
+  /** The equation the task gives. The first line of a path is compared with it. */
+  readonly start: string;
+  /** The solutions as a set, such as `L = {2; -2}` or `L = {}`. */
+  readonly goal: string;
+  /** The parts the task asks for (FR-030). */
+  readonly parts: readonly PartId[];
+  /** The model path with the notes beside its lines; every line is valid and the path is complete. */
+  readonly model: readonly PathLineInput[];
+  /** In the guided practice these lines of the model path are left empty, to be filled in by the student (indices from 0). */
+  readonly gaps?: readonly number[];
+}
+
 /** What `solve` gives back: the correct answer and what the checker needs to judge it. */
 export interface Solution {
   /** In the students' notation; for a choice, the id of the right option. */
@@ -36,8 +55,8 @@ export interface Solution {
   readonly fields?: Readonly<Record<string, string>>;
   /** The model solution of this task in a few lines, in the students' notation; the help ladder shows it as the last step (FR-010). */
   readonly modelSteps?: readonly string[];
-  /** For a solution path: the lines of the model solution. */
-  readonly modelPath?: readonly string[];
+  /** For the form `path`. `correct` is then the answer sentence of the model solution. */
+  readonly path?: PathSpec;
 }
 
 /** A property every variant must keep, for example "no zero for a" (FR-031). */

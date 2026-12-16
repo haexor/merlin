@@ -10,6 +10,7 @@
  */
 import { readAnswer } from "~/lib/checker/answer";
 import { readNumbers } from "~/lib/checker/numbers";
+import { wrongPathLines } from "./pathTask";
 import type { Solution, Task, TaskType } from "./schema";
 
 /** The seeds the hash looks at. Changing them changes every hash. */
@@ -45,7 +46,11 @@ function stringify(value: unknown): string {
 
 /** The wrong lines each typical error makes from the correct answer of a solution. */
 function wrongLines(type: TaskType, solution: Solution): Record<string, unknown> {
-  if (type.answerForm === "choice" || type.answerForm === "path") return {};
+  if (type.answerForm === "choice") return {};
+  if (type.answerForm === "path") {
+    const lines = wrongPathLines(type, solution);
+    return Object.fromEntries(type.typicalErrors.map((error) => [error.id, lines.filter((line) => line.errorId === error.id).map((line) => [line.at, line.inputs])]));
+  }
   if (type.answerForm === "numbers") {
     const boxes = solution.fields ? readNumbers(solution.fields, solution.context) : undefined;
     if (!boxes?.ok) return { unreadable: solution.fields ?? solution.correct };
