@@ -101,7 +101,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 ### Tests
 
 - [ ] T036 [P] [US1] Test `app/lib/lesson/flow.test.ts`: Phasen laufen in der Reihenfolge Aktivierung, Theorie, gelöstes Beispiel, geführte Übung, freie Übung, Abschlussabruf (FR-002); die Musterlösung erscheint nicht vor dem ersten eigenen Versuch, außer der Schüler gibt ausdrücklich auf (FR-010); Hilfen als Leiter Hinweis, Teilschritt, Musterlösung; Abschlussabruf und Themen-Check ohne Hilfen (FR-012).
-- [ ] T037 [P] [US1] Test `app/lib/stars/rules.test.ts`: ★1 nur durch bestandenen Abschlussabruf ohne Hilfe; ★2 durch freie oder gemischte Aufgaben ohne Hilfe; sehr viele falsche, übersprungene oder nur mit Hilfen beantwortete Aufgaben erhöhen die Sternzahl nicht, kein Stern wird entzogen (SC-014, FR-033); eine verbesserte Wiederabgabe (`submission_no > 1`) belegt keinen Stern (FR-037). Test `app/lib/stars/reconcile.test.ts`: der Abgleichschritt ist idempotent und vergibt fehlende Sterne aus den Versuchen, entzieht nie.
+- [x] T037 [P] [US1] Test `app/lib/stars/rules.test.ts`: ★1 nur durch bestandenen Abschlussabruf ohne Hilfe; ★2 durch freie oder gemischte Aufgaben ohne Hilfe; sehr viele falsche, übersprungene oder nur mit Hilfen beantwortete Aufgaben erhöhen die Sternzahl nicht, kein Stern wird entzogen (SC-014, FR-033); eine verbesserte Wiederabgabe (`submission_no > 1`) belegt keinen Stern (FR-037). Test `app/lib/stars/reconcile.test.ts`: der Abgleichschritt ist idempotent und vergibt fehlende Sterne aus den Versuchen, entzieht nie.
 - [ ] T038 [P] [US1] Test `app/lib/parabola/model.test.ts`: Scheitelpunkt, Verschiebung, Faktor `a` (Strecken, Stauchen, Spiegeln), Nullstellen und Punkte der Parabel exakt aus den Parametern; Vorhersage-Abweichung.
 - [ ] T039 [P] [US1] Test `app/lib/motion/useMotion.test.ts`: Bewegung ist aus, wenn der Schalter in den Einstellungen aus ist **oder** die Systemeinstellung „Bewegung reduzieren“ gilt (FR-036, SC-016).
 
@@ -114,7 +114,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 ### Logik
 
 - [ ] T043 [P] [US1] `app/lib/lesson/flow.ts`: reiner Ablauf der Phasen, Hilfeleiter und Freigabe der Musterlösung nach den Regeln aus T036. Abhängig von T036.
-- [ ] T044 [P] [US1] `app/lib/stars/rules.ts` (Kriterien aus `Area.starCriteria`, ★1 und ★2) und `app/lib/stars/reconcile.ts` (idempotent, vergibt über `starAwards`, entzieht nie). Abhängig von T037, T030.
+- [x] T044 [P] [US1] `app/lib/stars/rules.ts` (Kriterien aus `Area.starCriteria`, ★1 und ★2) und `app/lib/stars/reconcile.ts` (idempotent, vergibt über `starAwards`, entzieht nie). Abhängig von T037, T030.
 - [ ] T045 [P] [US1] `app/lib/parabola/model.ts` (Berechnung der Darstellung und der Vorhersage-Abweichung). Abhängig von T038.
 - [ ] T046 [P] [US1] `app/composables/useMotion.ts` (Schalter und Systemeinstellung) und `app/lib/motion/useMotion.ts` für die reine Entscheidung. Abhängig von T039.
 - [ ] T047 [US1] `app/lib/progress/unitRuns.ts`: begonnenen Durchgang sichern und fortsetzen (FR-014), Test `app/lib/progress/unitRuns.test.ts` (Unterbrechen und Wiederaufnehmen mitten in der geführten Übung, `draft_json` bleibt erhalten).
