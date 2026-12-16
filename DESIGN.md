@@ -1,0 +1,144 @@
+# DESIGN.md: how Merlin looks and behaves
+
+<!--
+  Written by /speckit-design-init. Rules for this document:
+  - It names tokens, components and layouts. It repeats no value: a colour,
+    a length or a duration lives in the code and is referred to by its name,
+    so this document cannot drift from the code.
+  - Every component and layout carries the path where it lives.
+  - Delete a section that does not apply and say so in one line, so a reader
+    knows it was decided and not forgotten.
+-->
+
+**Extends**: `@haex-space/ui` (haex-ui), sein `DESIGN.md` in der Paketwurzel. Hier steht nur, was Merlin ergänzt oder anders macht. Regeln von haex-ui werden nicht wiederholt.
+
+Stand: Merlin hat noch keinen UI-Code, es gab daher keine Inventur und keine Inkonsistenzen zu entscheiden. Dieses Dokument beschreibt die Bausteine, die Feature 001 (`specs/001-quadratische-funktionen/spec.md`) baut. Alle Pfade sind **geplant** und folgen dem Muster von haex-mas (`app/components/<name>/`); der Plan bestätigt das Verzeichnis. Verhalten (was Merlin tut) steht in der Spec, hier nur Aussehen und Bedienung.
+
+## 1. Character
+
+Merlin sieht aus wie der Rest von haex-ui: ruhig, aufgeräumt, wenig auf einmal. Eine Ansicht zeigt einen Gedanken oder eine Aufgabe, nicht mehr, damit ein Kind nicht überfordert ist. Die Persönlichkeit kommt von **Merlin, dem Zauberer als dezentem Begleiter**: in Sprache, in einer kleinen Figur und in sparsamen Symbolen (Stern, Stab, Hut). Der Witz steckt in Merlins Reaktionen und in Animationen bei Erfolg und Übergängen, nie in der Erklärung der Mathematik selbst.
+
+Farbe bedeutet hier dasselbe wie in haex-ui: `primary` ist die eine Hauptaktion und die Auswahl. Merlin hat **keine eigene Identitätsfarbe** für die Oberfläche. Eigene Farben tragen nur die Illustrationen (Abschnitt 8).
+
+## 2. Colour and tokens
+
+**Values live in**: `assets/css/theme.css` von haex-ui. Merlin definiert keine eigenen Farbwerte für die Oberfläche. Bewegung bekommt eigene Tokens (siehe Abschnitt 6).
+
+| Token / role | Use |
+| ------------ | --- |
+| `primary` | Die eine Hauptaktion je Ansicht („Prüfen“, „Weiter“), die Auswahl, der Fokus. Nie als Schmuck. |
+| `success` | Eine richtig gelöste Zeile oder Aufgabe. |
+| `tertiary`, `muted-foreground` | Hinweise, Erklärungen und die Rückmeldung zu einem falschen Schritt: sie zeigen auf etwas, sie bestrafen nicht. |
+| `star` (Merlin-eigene Rolle, Gold) | Nur erreichte Sterne in `StarRating` und `Celebration`. Feste Rolle, vom Nutzer nicht änderbar, kein Akzent für etwas anderes. Der Wert steht in `app/assets/css/merlin.css` (geplant), nicht in Komponenten (Abschnitt 8). |
+| `muted`, `hover` | Ruhige Flächen, offene Sterne (Kontur), Hover in Listen. |
+| `tertiary`, `muted-foreground` für die Auswertung | Siehe Abschnitt 6 („Wrong answer“): Farbe und Symbol einer ungültigen Zeile in der Auswertung. |
+| `warning` | Nur, wenn etwas verloren geht (Verbindung zum Vault, Lernstand). Kein Hinweis auf Mathematik. |
+| `destructive` | Nur Entfernen, das bestätigt werden muss. Merlin hat bisher keine solche Aktion. |
+| `chart-1` bis `chart-5` | Linien, Punkte und Markierungen in der Darstellung der Parabel. |
+
+Keine Farbliterale und keine Palettenklassen in Komponenten und Seiten. Ausgenommen sind die Illustrationen (Abschnitt 8).
+
+Die Sterne sind **gold** (entschieden). Gold ist kein Token von haex-ui; Merlin legt dafür eine eigene feste Rolle `star` an (Abschnitt 8). Zu prüfen im Plan: Kontrast der Sterne auf hellem und dunklem Grund sowie Unterscheidbarkeit von `warning`. Eine ungültige Zeile in der Auswertung trägt `tertiary` mit Symbol und neutralem Text, nicht `error` (Abschnitt 6).
+
+## 3. Typography
+
+Wie haex-ui. Formeln und Zahlen in Aufgaben und im Lösungsweg stehen mit gleichbreiten Ziffern, damit sich Zeilen beim Eingeben nicht verschieben und untereinanderstehende Terme lesbar bleiben. Exponenten, Wurzel- und Bruchschreibweise kommen aus der Formeldarstellung der Komponente `MathText`, nicht aus Handarbeit in der Seite.
+
+## 4. Components
+
+**Shared components live in**: das Paket `@haex-space/ui` (Shadcn*/Ui*). Merlin ergänzt nur Bausteine, die es dort nicht gibt, unter `app/components/merlin/` (geplant).
+
+Aus haex-ui werden genutzt: `ShadcnButton` (`default` für die eine Hauptaktion, `secondary` für andere), `ShadcnCard`, `UiProgress`, `ShadcnBadge`, `ShadcnCollapsible`, `ShadcnAlert`, `ShadcnSlider`, `ShadcnNumberField`, `UiRadioGroupTile`, `ShadcnTabs`, `ShadcnSkeleton`, `ShadcnTooltip`, `ShadcnSonner` (Toast) und `UiDrawerModal` (Schubfach auf kleinen Bildschirmen, sonst Dialog).
+
+| Component | Use it for | Variants | States and behaviour | Path |
+| --------- | ---------- | -------- | -------------------- | ---- |
+| `StarRating` | Die Sterne (0 bis 5) je Stoffgebiet | `compact` (Kachel), `detail` (mit Erklärung, wofür welcher Stern vergeben wird) | Erreichte Sterne gefüllt in `star` (Gold), offene als ruhige Kontur in `muted`. Die Sterne 4 und 5 stehen als eigene Gruppe „Vertiefung“ und erscheinen erst, wenn ein Gebiet drei Sterne hat; fehlende Sterne sind nie als Mangel oder Rückstand dargestellt. Ein neuer Stern animiert einmal (Abschnitt 6). Ein Stern wird nie entfernt. | `app/components/merlin/StarRating.vue` |
+| `AreaCard` | Ein Stoffgebiet in der Übersicht des Themas | Standard, mit Hinweis „Auffrischen“ | Titel, `StarRating compact`, Zahl der Einheiten, eine Aktion zum Starten oder Weitermachen. „Auffrischen“ ist ein neutrales `muted`-Badge, keine Warnung. Eine Karte setzt keine Reihenfolge voraus. | `app/components/merlin/AreaCard.vue` |
+| `LessonPhaseBar` | Die Phasen einer Einheit (Aktivierung, Theorie, gelöstes Beispiel, geführte Übung, freie Übung, Abschlussabruf) | Standard | Zeigt die aktuelle Phase mit `UiProgress`-Stil; die Phasen sind benannt, nicht nur gezählt. Rein anzeigend, springt nicht. | `app/components/merlin/LessonPhaseBar.vue` |
+| `TheoryStep` | Ein Gedanke je Bildschirm in der Theorie | Text, Text mit Darstellung | Ein Gedanke, kurzer Text, höchstens eine zentrale Darstellung. Keine dekorativen Bilder (FR-004). Weiter über die Hauptaktion. | `app/components/merlin/TheoryStep.vue` |
+| `ParabolaExplorer` | Die veränderbare Darstellung der Parabel mit Vorhersage (FR-003) | Verschieben, Strecken/Stauchen/Spiegeln, Scheitelpunkt, Nullstellen | Erst die Vorhersage des Schülers, dann Regler (`ShadcnSlider`, `ShadcnNumberField`) für die Werte; danach zeigt sie die Abweichung zwischen Vorhersage und Ergebnis. Linien und Punkte in `chart-1` bis `chart-5`, nie in Markenfarben. Ohne Bewegung bedienbar. | `app/components/merlin/ParabolaExplorer.vue` |
+| `MathText` | Formeln und Terme in Texten, Aufgaben und Rückmeldungen | Zeile, Block | Zeigt Brüche, Potenzen und Wurzeln in der Schreibweise der Aufzeichnungen (zum Beispiel S(−d \| e), L = {…}). Für Hilfstechnik mit sprechbarem Text. | `app/components/merlin/MathText.vue` |
+| `NumberAnswer`, `ChoiceAnswer` | Antwort als Zahl bzw. als Auswahl | Zahl, Auswahl | `NumberAnswer` nutzt `ShadcnNumberField`; `ChoiceAnswer` nutzt `UiRadioGroupTile`. Ein nicht lesbarer Wert wird am Feld als Eingabeproblem gemeldet, nicht als falsche Antwort. | `app/components/merlin/NumberAnswer.vue`, `app/components/merlin/ChoiceAnswer.vue` |
+| `TermAnswer` | Antwort als freier Term | Zeile | Eingabe ohne Spezialtastatur: Hilfstasten für Potenz, Wurzel und Bruch neben dem Feld, die Eingabe bleibt auch mit der normalen Tastatur möglich. Vorbild und Wiederverwendungskandidat: `FormulaEditor` mit `lib/formulaNotation` und Vorschau in haex-notes (einfache Schreibweise, Vorschau, Symbolhilfe); der Plan (`speckit.reuse.plan`) entscheidet, ob Code geteilt oder neu gebaut wird. Die Eingabezeile zeigt den gelesenen Term in `MathText`, damit ein Eingabefehler sofort sichtbar ist. | `app/components/merlin/TermAnswer.vue` |
+| `TaskSolutionTabs` | Aufgabe und Lösung getrennt erreichbar (FR-038) | Zwei Tabs „Aufgabe“ und „Lösung“ | Baut auf `ShadcnTabs`. Der Schüler liest die Aufgabe im Tab „Aufgabe“, rechnet im Tab „Lösung“. Auf großen Bildschirmen kann die Aufgabe als fester Kopf (`TaskHeader`) über der Lösung stehen, statt hin- und herzuschalten. Der Wechsel verliert keine Eingabe. | `app/components/merlin/TaskSolutionTabs.vue` |
+| `TaskHeader` | Die Aufgabenstellung (gegebene Funktion oder Gleichung) auf jeder Lösungsseite (FR-038) | Kompakt | Eine feste Zeile oder Karte oben auf jeder Seite des Lösungswegs, mit `MathText`. Verhindert, dass der Schüler zwischen Tabs wechseln muss, um die Aufgabe zu sehen (Split-Attention, Forschung §5). | `app/components/merlin/TaskHeader.vue` |
+| `SolutionPages` | Der Lösungsweg als Seiten in Heft-Optik (FR-038) | Eine Seite, mehrere Seiten | Seitenliste (wie `PagesSidebar` in haex-notes) und eine aktuelle Seite mit `SolutionPath`. Neue Seite anlegen, blättern, kein Zeilenverlust. Papierart (liniert, kariert) nach dem Vorbild von `PageBackgroundMenu` in haex-notes. Unterhalb von `md` statt Seitenliste ein Blättern mit Seitenzahl. | `app/components/merlin/SolutionPages.vue` |
+| `SolutionPath` | Lösungsweg Zeile für Zeile (FR-026) | Frei, mit Lücken (geführte Übung) | Je Zeile ein Term oder eine Gleichung, rechts daneben die optionale Umformungsangabe („\| − 3“, „\| √“). Das Prüfergebnis einer Zeile (gültig, ungültig, Folgefehler, nicht lesbar) erscheint nach FR-037: in der geführten Übung sofort je Zeile, sonst erst nach „Abgeben“. **Bis dahin bleibt jede Zeile neutral**, nur Lesbarkeit wird angezeigt; der Schüler kann Zeilen frei ändern. Verzweigungen für x₁ und x₂ als zwei Äste. In der Auswertung ist die erste fehlerhafte Zeile markiert, Folgefehler sind ruhiger dargestellt; danach kann der Schüler verbessern und erneut abgeben. | `app/components/merlin/SolutionPath.vue`, `app/components/merlin/SolutionLine.vue` |
+| `HintLadder` | Hilfe in drei Stufen (Hinweis, Teilschritt, Musterlösung) | Standard | Jede Stufe ist eine eigene Aktion in `ShadcnCollapsible`; die Musterlösung ist erst nach einem Versuch oder ausdrücklichem Aufgeben anwählbar (FR-010). | `app/components/merlin/HintLadder.vue` |
+| `FeedbackNote` | Rückmeldung auf Schrittebene (FR-009) | Richtig, Hinweis, Fehlerart | Baut auf `ShadcnAlert`. Nennt die Fehlerart oder die Stelle, ist neutral formuliert, lobt Vorgehen statt Person und zeigt nie nur „falsch“. Nicht schließbar, bleibt neben der Aufgabe. | `app/components/merlin/FeedbackNote.vue` |
+| `MerlinCompanion` | Die Figur des Begleiters (FR-035) | Ruhig, freut sich, überlegt, hilft | Reagiert kurz auf Erfolg und Fehler, steht neben oder unter der Aufgabe und deckt nie Aufgabe oder Darstellung ab. Alle Bewegung folgt den Regeln aus Abschnitt 6; ohne Bewegung wechselt sie nur das Standbild. | `app/components/merlin/MerlinCompanion.vue` |
+| `Celebration` | Erfolgsmoment (Stern gewonnen, Einheit geschafft) | Stern, Einheit | Kurze Animation, die nichts blockiert und sich überspringen lässt. Ohne Bewegung erscheint nur das Ergebnis. | `app/components/merlin/Celebration.vue` |
+| `DailyGoalPicker` | Tagesziel zu Beginn der Sitzung wählen (FR-017) | Schubfach / Dialog | Auswahl „nur Wiederholung“, „eine Einheit“, „zwei Einheiten“ in `UiRadioGroupTile`, die Voreinstellung ist vorgewählt und mit einer Aktion übernehmbar. Nutzt `UiDrawerModal`. | `app/components/merlin/DailyGoalPicker.vue` |
+| `SessionEnd` | „Für heute fertig“ | Karte | Eine ruhige Karte im Fluss, kein Modal. Weitermachen bleibt über eine zweite Aktion möglich. Keine Zähler, keine Serien, kein Druck (FR-018). | `app/components/merlin/SessionEnd.vue` |
+| `AvatarEditor`, `ItemPicker` | Avatar mit Items gestalten | folgt mit Feature 003 | **Reserviert, in Feature 001 nicht gebaut.** Items sind rein kosmetisch, nicht kaufbar und nur durch nachgewiesenes Verstehen erhältlich. `ShadcnAvatar` aus haex-ui ist die Grundlage der Anzeige. | `app/components/merlin/` (später) |
+
+Rohelemente, die außerhalb der geteilten Komponenten nicht vorkommen dürfen: `<button>`, `<input>`, `<select>`, `<textarea>`, weil die Shadcn*/Ui*-Komponenten existieren.
+
+**Ein fehlender Baustein wird zuerst in den geteilten Komponenten und in dieser Tabelle ergänzt, dann benutzt.** Er wird nicht lokal in einer Seite gebaut. Bausteine, die nur Merlin braucht (Sterne, Lösungsweg, Begleiter), gehören in `app/components/merlin/`; was auch andere Extensions brauchen würden, gehört nach haex-ui.
+
+## 5. Layouts
+
+| Layout | Use it for | Regions | Path |
+| ------ | ---------- | ------- | ---- |
+| Standard | Übersicht des Themas (Stoffgebiete mit Sternen, Tagesziel, fällige Wiederholung) und Einstellungen | Eine Spalte, die im Fenster scrollt; Inhalt mit der Höchstbreite von haex-ui | `app/layouts/default.vue` |
+| Einheit | Eine Einheit, die Wiederholung und der Themen-Check | Kopf (Phasenleiste, Merlin), Hauptbereich (Gedanke oder Aufgabe), Darstellungsbereich, Fuß (Hilfe, Prüfen, Weiter). In Rechenaufgaben teilt sich der Hauptbereich in die Tabs „Aufgabe“ und „Lösung“ (`TaskSolutionTabs`); die Lösung besteht aus Seiten (`SolutionPages`) unter einem festen `TaskHeader`. | `app/layouts/lesson.vue` |
+
+- **Aufgabe | Lösung**: Die Aufgabe ist ein Tab, die Lösung ein zweiter Tab mit mehreren Seiten (FR-038), nach dem Vorbild des Heftes in haex-notes (`pages/notebook/[id].vue`, `PagesSidebar`, `PageBackgroundMenu`). Die Aufgabenstellung bleibt als `TaskHeader` auf jeder Lösungsseite sichtbar. Zu prüfen im ersten Entwurf: ob Schüler dennoch ständig wechseln; dann steht die Aufgabe auf großen Bildschirmen neben statt hinter der Lösung.
+- **Breiten und Eingabegerät**: Die Aufteilung folgt Merlins eigenen Umbruchbreiten (`split` für Aufgabe und Lösung nebeneinander, `wide` für Darstellung zusätzlich daneben; als benannte Tokens in `app/assets/css/merlin.css`, geplant, nicht als Zahlen in Komponenten). Die Größe der Bedienflächen folgt zusätzlich dem Eingabegerät (`pointer: coarse`), nicht nur der Breite, weil ein Tablet breit ist und mit dem Finger bedient wird. Unterhalb von `md` gilt die kompakte Darstellung von haex-ui (größere Schrift und Bedienflächen), das ist der Weg auf das Smartphone, mit Tabs statt nebeneinander.
+- Ein Gedanke oder eine Aufgabe je Bildschirm; was nicht zur Aufgabe gehört, steht nicht daneben.
+- Abstände und Radien nur über die Stufen von haex-ui.
+
+Eine Seite benutzt eines dieser Layouts und definiert keine eigene äußere Struktur.
+
+## 6. Interaction and feedback
+
+- **Success**: Die richtige Antwort ist der Beleg: die Zeile wird `success`-markiert. Kein Toast je Antwort. Ein neuer Stern oder eine geschaffte Einheit zeigt eine `Celebration`.
+- **Wrong answer**: Eine falsche Antwort ist kein Systemfehler. `FeedbackNote` nennt die Stelle und die Fehlerart (FR-009), mit neutralem Text. Eine ungültige Zeile in der Auswertung trägt `tertiary` mit einem Symbol (nicht `error`, nicht nur Farbe), Folgefehler die ruhigere Rolle `muted-foreground`. Die Rückmeldung bestraft nicht (kein rotes Kreuz als einzige Aussage).
+- **Wann die Rückmeldung kommt** (FR-037): Ein Schritt wird **nicht sofort rot**. Der Schüler geht seinen Weg selbst, kann einen Fehler bemerken und korrigieren. Was falsch war, zeigt Merlin nach „Abgeben“ in der Auswertung, dann kann er verbessern und erneut abgeben. Ausnahme ist die **geführte Übung** mit Lücken und Hinweisen: dort sofort je Zeile, weil sich Fehler sonst einüben. In der freien Übung, im Abschlussabruf und im Themen-Check bleibt die Zeile bis „Abgeben“ neutral; nur nicht lesbare Eingaben werden sofort am Feld gemeldet.
+- **Error of an action**: Technische Fehler (Speichern im Vault, Abgleich) als Toast mit dem Grund; der Nutzer kann es wiederholen.
+- **Wrong input**: Eine nicht lesbare Eingabe wird am Feld sofort beim Verlassen als Eingabeproblem gemeldet, getrennt von „falsch“ (FR-008). Der Wert springt nicht zurück.
+- **Loading and empty**: Skeleton in Listen. Ein leeres Thema (noch nichts bearbeitet) erklärt in einem Satz, wie man startet; der Themen-Check ohne bearbeitete Gebiete sagt, dass er dann als Standortbestimmung dient.
+- **Destructive action**: Merlin hat im ersten Release keine. Das Löschen des Lernstands geschieht im Vault.
+- **Animation und Bewegung** (FR-036):
+  - Erlaubt: Erfolgsmomente (`Celebration`, `StarRating`), Übergänge zwischen Phasen und der Begleiter Merlin.
+  - Nicht erlaubt: dekorative Bewegung, während der Schüler liest, rechnet oder die Rückmeldung zu einem Rechenschritt bekommt.
+  - Immer abschaltbar in den Einstellungen, und die Systemeinstellung „Bewegung reduzieren“ wird beachtet. Ohne Bewegung erscheint das Ergebnis sofort.
+  - Dauer und Easing stehen als benannte Tokens in `app/assets/css/motion.css` (geplant), nicht als Zahl in einer Komponente.
+- **Sitzung**: Zu Beginn wählt der Schüler das Tagesziel (`DailyGoalPicker`). Ist es erreicht, erscheint `SessionEnd` als ruhige Karte. Merlin schickt von sich aus keine Benachrichtigungen (FR-018).
+- **Keyboard and focus**: Fokusring von haex-ui. Enter prüft die aktuelle Zeile oder Antwort. Die Tab-Reihenfolge im Lösungsweg folgt den Zeilen von oben nach unten, innerhalb einer Zeile erst Term, dann Umformungsangabe. Alles per Touch bedienbar; die Bildschirmtastatur verdeckt die aktive Zeile nicht.
+
+## 7. Do and don't
+
+- Do: ein Gedanke oder eine Aufgabe je Bildschirm; die Darstellung zeigt die Struktur des Konzepts und hat eine Funktion (FR-003, FR-004).
+- Do: Merlin spricht in kurzen Sätzen. Der Ton darf witzig sein, die Mathematik bleibt neutral und genau.
+- Do: Sterne zeigen nachgewiesenes Verstehen (FR-033).
+- Don't: dekorative Bilder, Figuren oder Animationen in Theorie und Aufgaben ohne mathematische Funktion.
+- Don't: Serien (Streaks), Leben oder Herzen, Ranglisten, Vergleiche mit anderen, kaufbare Vorteile, Belohnung allein für Teilnahme, Benachrichtigungen von sich aus (FR-018).
+- Don't: Sterne abziehen oder fehlende Sterne als Rückstand zeigen; die Sterne 4 und 5 sind freiwillig (FR-034).
+- Don't: `primary` oder `success` als Schmuck, und keine Markenfarbe für die Oberfläche von Merlin.
+- Don't: Merlin darf Aufgabe oder Darstellung nie verdecken oder eine Antwort vorwegnehmen.
+
+## 8. Exceptions
+
+| Place | What it may do differently | Why |
+| ----- | -------------------------- | --- |
+| `app/components/merlin/MerlinCompanion.vue`, `app/components/merlin/Celebration.vue` und die Grafiken der Figur unter `app/assets/merlin/` (geplant) | Eigene Farben der Illustration der Zauberer-Figur und der Erfolgsgrafiken, außerhalb der Tokens von haex-ui | Eine Figur mit eigenem Charakter lässt sich nicht auf Tokens abbilden; haex-ui erlaubt dafür eine deklarierte Ausnahme für Orte mit eigener Palette. Die Ausnahme gilt nur für Illustrationen, nie für Oberfläche, Texte oder Knöpfe, und steht in `design-check.config.json` mit Pfad, Regeln und Grund. |
+| Items und Grafiken des Avatars (Feature 003) | Eigene Farben der Item-Illustrationen | Wie oben. Wird mit Feature 003 eingetragen. |
+| `app/assets/css/merlin.css` (geplant) | Die Rolle `star` (Gold) und Merlins Umbruchbreiten (`split`, `wide`) als Tokens | haex-ui hat weder ein Gold noch diese Breiten. Gold ist eine feste Rolle für erreichte Sterne, keine Identitätsfarbe der Oberfläche und nicht änderbar. Gehört nach haex-ui, sobald eine zweite Extension sie braucht. |
+| `app/assets/css/motion.css` (geplant) | Bewegungswerte (Dauer, Easing) als Tokens | haex-ui kennt keine Bewegungs-Tokens. Sie gehören nach haex-ui, sobald eine zweite Extension sie braucht. |
+
+## 9. Checks
+
+`pnpm check:design` aus haex-ui mit einer eigenen `design-check.config.json` für Merlin (geplant, wie bei haex-mas). Sie deckt Farbliterale, Palettenklassen und Rohelemente ab und trägt die Ausnahmen aus Abschnitt 8 mit Pfad und Grund ein.
+
+Keine mechanische Prüfung gibt es bisher für die Regel, die am meisten eine bräuchte: **keine dekorative Animation beim Lesen und Rechnen, und Bewegung nur über die Tokens aus `motion.css`**. Naheliegend ist eine Lint- oder Testregel, die `animate-*`, `transition-*` und `@keyframes` außerhalb der erlaubten Komponenten meldet. Dazu kommen Tests für „Sterne werden nie abgezogen“ und „Sterne nur durch Verstehen“ (SC-014).
+
+## Offen
+
+Entschieden seit dem ersten Entwurf: Sterne sind gold (Rolle `star`); eine ungültige Zeile in der Auswertung trägt `tertiary` mit Symbol und neutralem Text, nicht `error` (Nutzer: Farbe ist nicht entscheidend, Vorschlag übernommen); die Rückmeldung zu Zeilen kommt nicht sofort, sondern nach „Abgeben“, in der geführten Übung sofort (FR-037); Merlin bekommt eigene Umbruchbreiten und folgt dem Eingabegerät; Aufgabe und Lösung sind getrennte Tabs, die Lösung hat mehrere Seiten (FR-038).
+
+- [OPEN: Stil und Format der Merlin-Figur. Sie soll lebendig und sympathisch wirken. Werkzeuge: Blender (über Nix verfügbar, nicht installiert) für 3D-Entwurf und Standbilder; Higgsfield (Zugang noch nicht eingerichtet, nicht Voraussetzung) als Option für erzeugte Bilder und Animationen. Zu klären im Plan: Ausgabeformat (Vektor, Standbilder, Sprite), Rechte an erzeugten Grafiken, Einbindung im Bundle (offline), Prüfung durch den Nutzer vor der Freigabe.]
+- [OPEN: Konkrete Umbruchbreiten (`split`, `wide`) und die Höchstbreite im Layout `lesson`. Entscheidung mit dem ersten gebauten Layout auf Tablet und Computer; braucht das Layout mehr als die Höchstbreite von haex-ui, steht es als Ausnahme in Abschnitt 8.]
+- [OPEN: Wiederverwendung aus haex-notes (`FormulaEditor`, `formulaNotation`, `lib/math`, Seitenliste, Papierarten) für `TermAnswer`, `MathText` und `SolutionPages`. Der Plan (`speckit.reuse.plan`) entscheidet, ob Code geteilt oder neu gebaut wird; handschriftliche Eingabe gehört nicht zu Feature 001.]
+- [OPEN: Ob das Wechseln zwischen Aufgabe und Lösung in der Praxis stört. `TaskHeader` mildert es; zu prüfen am ersten Entwurf.]
+- [OPEN: Verzeichnis der Bausteine (`app/components/merlin/`, `app/layouts/`). Der Plan bestätigt oder ändert die Struktur und mit ihr alle Pfade in diesem Dokument.]
