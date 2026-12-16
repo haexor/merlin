@@ -5,3 +5,8 @@
 signal-*.jpg
 *_entpackt/
 material/
+
+# Schlüssel der Erweiterung: privater Schlüssel nie einchecken, öffentlicher gehört ins Repository
+private.key
+*.key
+!public.key
