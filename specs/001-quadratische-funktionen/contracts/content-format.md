@@ -32,7 +32,7 @@ Pflicht: `id`, `goalId`, `estimatedMinutes`, `released`, genau sechs Phasen in d
 - `freePractice`: gemischte Aufgaben ohne Lücken, Rückmeldung nach „Abgeben“.
 - `finalRecall`: Aufgaben ohne Hilfen, Grundlage für ★1.
 
-`released: false` (Standard) hält die Einheit aus der Oberfläche heraus, außer im Entwicklungsmodus. Ein Mensch setzt `released: true` nach Durchsicht der Erklärungen.
+`released: false` (Standard) hält die Einheit aus der Oberfläche heraus, außer im Entwicklungsmodus (dort nur, wenn ihre Aufgabentypen einen gültigen Hash haben). Ein Mensch setzt `released: true` nach Durchsicht der Erklärungen.
 
 ## 3. Aufgabentyp
 
@@ -68,7 +68,7 @@ Regeln:
 3. prüft für jeden `typicalError`, dass seine erzeugte Fehlzeile **nicht** gleichwertig zur richtigen Zeile ist und dass der Prüfer sie mit der richtigen `errorKind` erkennt;
 4. schreibt bei Erfolg den Hash der Typdefinition nach `verified.json`.
 
-Die Anwendung bietet einen Aufgabentyp nur an, wenn sein aktueller Hash in `verified.json` steht. Ein Test schlägt fehl, wenn eine freigegebene Einheit einen Aufgabentyp ohne gültigen Eintrag verwendet (SC-002).
+Die Anwendung bietet einen Aufgabentyp nur an, wenn sein aktueller Hash in `verified.json` steht. Das gilt auch im Entwicklungsmodus; dort werden zusätzlich nur die nicht freigegebenen **Einheiten** angeboten. Ein Test schlägt fehl, wenn eine freigegebene Einheit einen Aufgabentyp ohne gültigen Eintrag verwendet (SC-002).
 
 ## 5. Was Inhalte nie enthalten
 

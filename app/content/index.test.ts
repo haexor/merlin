@@ -98,12 +98,22 @@ describe("loadContent", () => {
     }
   });
 
-  it("offers an unverified task type in development", () => {
-    const result = loadContent(modules([unitData("u", true, ["a"])], [a]), { verified: {}, devMode: true });
-    expect(result.taskTypes.map((type) => type.id)).toEqual(["a"]);
-    expect(result.units.map((unit) => unit.id)).toEqual(["u"]);
-    expect(result.allUnits).toHaveLength(1);
-    expect(result.allTaskTypes).toHaveLength(1);
+  it("never offers a task type without a valid hash, not even in development", () => {
+    const given = modules([unitData("u", true, ["a"])], [a]);
+    for (const stale of [{}, { a: "c1-00000000000000" }] as Verified[]) {
+      const result = loadContent(given, { verified: stale, devMode: true });
+      expect(result.taskTypes).toEqual([]);
+      expect(result.units).toEqual([]);
+      expect(result.problems.some((problem) => problem.includes("a"))).toBe(true);
+      expect(result.allUnits).toHaveLength(1);
+      expect(result.allTaskTypes).toHaveLength(1);
+    }
+  });
+
+  it("offers in development an unreleased unit only if its task types are verified", () => {
+    const given = modules([unitData("u", false, ["a"])], [a]);
+    expect(loadContent(given, { verified: {}, devMode: true }).units).toEqual([]);
+    expect(loadContent(given, { verified: verifiedA, devMode: true }).units.map((unit) => unit.id)).toEqual(["u"]);
   });
 
   it("throws a ContentError for content that does not keep the format, naming the file", () => {

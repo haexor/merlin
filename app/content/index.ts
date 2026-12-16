@@ -5,7 +5,9 @@
  * Content files are found by their name: `topic.ts` exports `topic`, `unit.ts` exports `unit` and
  * `tasks.ts` exports `taskTypes`. Everything is checked with the schema at load time, and a file that
  * does not keep the format stops the load with the name of the file. The app offers only task types
- * whose hash is in `verified.json` and only released units (in development also the others).
+ * whose hash is in `verified.json`, in development as well: a task type without a valid hash is never
+ * offered (SC-002). Only released units are offered; in development the units that are not released are
+ * offered in addition, so that they can be tried before a person releases them.
  */
 import { ContentError, parseTaskType, parseTopic, parseUnit, type TaskType, type Topic, type Unit } from "./schema";
 import { isVerified, taskTypeIdsOf, type Verified } from "./gate";
@@ -20,7 +22,7 @@ export interface ContentModules {
 
 export interface LoadOptions {
   readonly verified: Verified;
-  /** In development, units that are not released and task types without a hash are offered too. */
+  /** In development, the units that are not released are offered too. Task types without a valid hash never are. */
   readonly devMode: boolean;
 }
 
@@ -81,7 +83,7 @@ export function loadContent(modules: ContentModules, options: LoadOptions): Cont
 
   const problems: string[] = [];
   const taskTypes = allTaskTypes.filter((type) => {
-    if (options.devMode || isVerified(type, options.verified)) return true;
+    if (isVerified(type, options.verified)) return true;
     problems.push(`task type ${type.id} is not offered: it has no valid entry in verified.json`);
     return false;
   });
