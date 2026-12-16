@@ -17,7 +17,8 @@ export const useHaexVaultStore = defineStore("haexvault", () => {
   const orm = shallowRef<SqliteRemoteDatabase<typeof schema> | null>(null);
 
   const { currentThemeName, context } = storeToRefs(useUiStore());
-  const { defaultLocale, locales, setLocale } = useI18n();
+  // The plugin starts this store outside any component, where `useI18n()` throws.
+  const { defaultLocale, locales, setLocale } = nuxtApp.$i18n;
 
   const getHaexVault = () => {
     const haexVault = nuxtApp.$haexVault;
