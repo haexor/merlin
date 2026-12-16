@@ -55,27 +55,49 @@ function predecessorOf(read: readonly Read[], index: number): number | undefined
 
 /**
  * For every line of the model path that is about the unknown, the wrong lines each typical error
- * makes from the line it follows from. The checker compares a wrong line with exactly that line.
+ * makes. A wrong line about the unknown is made from the line the replaced line follows from (the
+ * last line of its branch, else of the main path), which is the line the checker compares it with. A
+ * wrong line of numbers only is not a step of the chain: the checker names it by the last line about
+ * the unknown before it, so it is made from that.
  */
 export function wrongPathLines(type: Pick<TaskType, "typicalErrors">, solution: Solution): WrongPathLine[] {
   const path = solution.path;
   if (!path) return [];
-  const read = path.model.map((input) => readLine(input, prepareContext(solution.context)));
+  const context = prepareContext(solution.context);
+  const read = path.model.map((input) => readLine(input, context));
   const wrong: WrongPathLine[] = [];
   read.forEach((item, index) => {
     if (!item.ok || item.role !== "chain") return;
     const before = predecessorOf(read, index);
-    const origin = before === undefined ? undefined : read[before];
-    if (!origin?.ok) return;
+    let previous: number | undefined;
+    let lastTrunk: number | undefined;
+    for (let earlier = 0; earlier < index; earlier += 1) {
+      const candidate = read[earlier];
+      if (!candidate?.ok || candidate.role !== "chain") continue;
+      previous = earlier;
+      if (candidate.branch === undefined) lastTrunk = earlier;
+    }
     const own = path.model[index]!;
     const name = indexedName(own);
+    const seen = new Set<string>();
     for (const error of type.typicalErrors) {
-      for (const line of error.produce(origin.line)) {
-        const text = printLine(line);
-        const inputs: PathLineInput[] = [{ text }];
-        if (own.branch !== undefined) inputs.unshift({ text, branch: own.branch });
-        else if (name !== undefined && line.kind === "equation" && line.left.kind === "var" && line.left.name === "x") inputs.unshift({ text: text.replace(/^x\b/, name) });
-        wrong.push({ errorId: error.id, at: index, inputs });
+      for (const origin of [before, previous]) {
+        const source = origin === undefined ? undefined : read[origin];
+        if (!source?.ok) continue;
+        for (const line of error.produce(source.line)) {
+          const text = printLine(line);
+          const role = readLine({ text }, context);
+          const aboutUnknown = role.ok && role.role === "chain";
+          if (aboutUnknown ? origin !== before : origin !== previous) continue;
+          if (seen.has(`${error.id}|${text}`)) continue;
+          seen.add(`${error.id}|${text}`);
+          const inputs: PathLineInput[] = [];
+          if (aboutUnknown && own.branch !== undefined) inputs.push({ text, branch: own.branch });
+          else if (aboutUnknown && name !== undefined && line.kind === "equation" && line.left.kind === "var" && line.left.name === "x") inputs.push({ text: text.replace(/^x\b/, name) });
+          // A line on the main path goes where the last line of the main path is the line it was made from.
+          if (!aboutUnknown || item.branch === undefined || before === lastTrunk) inputs.push({ text });
+          if (inputs.length > 0) wrong.push({ errorId: error.id, at: index, inputs });
+        }
       }
     }
   });

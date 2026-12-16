@@ -89,6 +89,9 @@ function checkPathSolution(type: TaskType, task: Task, solution: Solution, used:
   model.lines.forEach((verdict, index) => {
     if (verdict !== "valid") problems.push(`${where}: line ${index + 1} of the model path is not valid (${verdict})`);
   });
+  model.notes.forEach((note, index) => {
+    if (note === "mismatch" || note === "unreadable") problems.push(`${where}: the note of line ${index + 1} of the model path is ${note === "mismatch" ? "not what the next line does" : "not readable"}`);
+  });
   if (model.lines.every((verdict) => verdict === "valid")) {
     if (!model.complete) problems.push(`${where}: the model path does not reach the solution ${spec.goal}`);
     for (const part of spec.parts) {

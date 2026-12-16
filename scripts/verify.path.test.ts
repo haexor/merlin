@@ -66,6 +66,17 @@ describe("verifyTaskType for the form path", () => {
     expect(problems.some((problem) => problem.includes("line 2 of the model path") && problem.includes("not valid"))).toBe(true);
   });
 
+  it("reports a note in the model path that does not say what the next line does, or that cannot be read", () => {
+    const withNote = (note: string) => (task: { values: Readonly<Record<string, number>> }) => {
+      const c = task.values.c ?? 3;
+      return pathSolution(c, { model: modelOf(c).map((entry, index) => (index === 0 ? { ...entry, note } : entry)) });
+    };
+    expect(problemsOf(good({ solve: withNote(`+ ${9}`) })).some((problem) => problem.includes("note"))).toBe(true);
+    expect(problemsOf(good({ solve: withNote("ausklammern") })).some((problem) => problem.includes("note"))).toBe(true);
+    const right = (task: { values: Readonly<Record<string, number>> }) => withNote(`+ ${(task.values.c ?? 3) ** 2}`)(task);
+    expect(problemsOf(good({ solve: right }))).toEqual([]);
+  });
+
   it("reports a model path that stops before the solution", () => {
     const short = (task: { values: Readonly<Record<string, number>> }) => {
       const c = task.values.c ?? 3;
