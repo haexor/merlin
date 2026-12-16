@@ -3,6 +3,7 @@ import { createRandom, type Random } from "../tasks/random";
 import { crossCheck } from "~~/tests/helpers/crosscheck";
 import { compareParsed, compareTerms, equalTerms, normalForm } from "./equal";
 import { Unverifiable } from "./number";
+import { readNumbers } from "./numbers";
 import { parse, type Expr, type Parsed } from "./parse";
 import { polyToText } from "./polynomial";
 
@@ -181,5 +182,26 @@ describe("exact check and cross-check", () => {
     // The property is only worth something if both outcomes occur often.
     expect(equal).toBeGreaterThan(150);
     expect(different).toBeGreaterThan(150);
+  });
+});
+
+describe("compareParsed: fields of numbers", () => {
+  const read = (xs: string, ys: string) => {
+    const result = readNumbers({ xs, ys }, { variables: [] });
+    if (!result.ok) throw new Error("not readable");
+    return result.line;
+  };
+
+  it("compares field by field, with the names mattering", () => {
+    expect(compareParsed(read("-3", "2"), read("-6/2", "2,0"))).toBe("equal");
+    expect(compareParsed(read("-3", "2"), read("2", "-3"))).toBe("different");
+    expect(compareParsed(read("-3", "2"), read("-3", "5"))).toBe("different");
+  });
+
+  it("is different from a line of another kind and from fields with other names", () => {
+    expect(compareParsed(read("1", "2"), { kind: "expression", expr: { kind: "var", name: "x" } })).toBe("different");
+    const other = readNumbers({ a: "1", b: "2" }, { variables: [] });
+    if (!other.ok) throw new Error("not readable");
+    expect(compareParsed(read("1", "2"), other.line)).toBe("different");
   });
 });

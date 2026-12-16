@@ -7,10 +7,12 @@
  */
 import { checkAnswer, readAnswer, type AnswerTask } from "~/lib/checker/answer";
 import { compareParsed } from "~/lib/checker/equal";
+import type { Line } from "~/lib/checker/errors";
+import { checkNumbers, readNumbers } from "~/lib/checker/numbers";
 import { matchTypicalError } from "~/lib/checker/errors";
 import { parse } from "~/lib/checker/parse";
 import { GenerateError, generate, variantKey } from "~/lib/tasks/generate";
-import type { Task, TaskType } from "~/content/schema";
+import type { Solution, Task, TaskType } from "~/content/schema";
 import { crossCheck } from "~~/tests/helpers/crosscheck";
 
 export interface VerifyReport {
@@ -72,6 +74,48 @@ function checkPath(task: Task, modelPath: readonly string[] | undefined, variabl
   }
 }
 
+/** The wrong lines of every typical error: not equal to the correct line, not equal at any point of the cross-check, and named as the error itself. */
+function checkErrors(type: TaskType, task: Task, correct: Line, used: Set<string>, problems: string[]): void {
+  for (const error of type.typicalErrors) {
+    for (const wrong of error.produce(correct)) {
+      used.add(error.id);
+      if (compareParsed(wrong, correct) === "equal") {
+        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is equal to the correct line`);
+        continue;
+      }
+      if (wrong.kind === "expression" && correct.kind === "expression" && crossCheck(wrong.expr, correct.expr, { seed: CROSS_CHECK_SEED }) === "equal") {
+        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is equal to the correct line at every point of the cross-check`);
+        continue;
+      }
+      const named = matchTypicalError(wrong, correct, type.typicalErrors);
+      if (named?.id !== error.id) {
+        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is named ${named ? named.id : "nothing"}, not ${error.id}`);
+      }
+    }
+  }
+}
+
+/** The boxes of a `numbers` task: the solution names every box of the task, the checker calls it correct, then the errors. */
+function checkNumbersSolution(type: TaskType, task: Task, solution: Solution, used: Set<string>, problems: string[]): void {
+  const boxes = (task.fields ?? []).map((field) => field.id).sort().join(",");
+  const given = Object.keys(solution.fields ?? {}).sort().join(",");
+  if (!solution.fields || boxes === "" || boxes !== given) {
+    problems.push(`seed ${task.seed}: the solution needs fields for exactly the boxes of the task (task: ${boxes || "none"}, solution: ${given || "none"})`);
+    return;
+  }
+  const correct = readNumbers(solution.fields, solution.context);
+  if (!correct.ok) {
+    problems.push(`seed ${task.seed}: the checker cannot read the correct numbers ${JSON.stringify(solution.fields)}`);
+    return;
+  }
+  const verdict = checkNumbers({ correct: solution.fields, context: solution.context, typicalErrors: type.typicalErrors }, solution.fields);
+  if (verdict.status !== "correct") {
+    problems.push(`seed ${task.seed}: the checker does not call the correct answer ${JSON.stringify(solution.fields)} correct (${verdict.status})`);
+    return;
+  }
+  checkErrors(type, task, correct.line, used, problems);
+}
+
 /** The solution through the checker, and the wrong lines of every typical error. */
 function checkSolutionAndErrors(type: TaskType, task: Task, used: Set<string>, problems: string[]): void {
   const solution = type.solve(task);
@@ -79,6 +123,7 @@ function checkSolutionAndErrors(type: TaskType, task: Task, used: Set<string>, p
 
   if (type.answerForm === "choice") return checkChoice(type, task, solution.correct, solution.choiceErrors, problems);
   if (type.answerForm === "path") return checkPath(task, solution.modelPath, solution.context.variables, problems);
+  if (type.answerForm === "numbers") return checkNumbersSolution(type, task, solution, used, problems);
 
   const answerTask: AnswerTask = {
     answerForm: type.answerForm,
@@ -92,25 +137,7 @@ function checkSolutionAndErrors(type: TaskType, task: Task, used: Set<string>, p
     return;
   }
   const correct = readAnswer(type.answerForm, solution.correct, solution.context);
-  if (!correct.ok) return;
-
-  for (const error of type.typicalErrors) {
-    for (const wrong of error.produce(correct.line)) {
-      used.add(error.id);
-      if (compareParsed(wrong, correct.line) === "equal") {
-        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is equal to the correct line`);
-        continue;
-      }
-      if (wrong.kind === "expression" && correct.line.kind === "expression" && crossCheck(wrong.expr, correct.line.expr, { seed: CROSS_CHECK_SEED }) === "equal") {
-        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is equal to the correct line at every point of the cross-check`);
-        continue;
-      }
-      const named = matchTypicalError(wrong, correct.line, type.typicalErrors);
-      if (named?.id !== error.id) {
-        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is named ${named ? named.id : "nothing"}, not ${error.id}`);
-      }
-    }
-  }
+  if (correct.ok) checkErrors(type, task, correct.line, used, problems);
 }
 
 /** Run the gate's checks for one task type. */

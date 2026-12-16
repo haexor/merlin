@@ -195,7 +195,7 @@ describe("parseTaskType", () => {
     expect(issuesOf(() => parseTaskType({ ...goodTaskType(), kind }))).toEqual([]);
   });
 
-  it.each(["number", "choice", "term", "solutionSet", "path"])("accepts the answer form %s", (answerForm) => {
+  it.each(["number", "numbers", "choice", "term", "solutionSet", "path"])("accepts the answer form %s", (answerForm) => {
     expect(issuesOf(() => parseTaskType({ ...goodTaskType(), answerForm }))).toEqual([]);
   });
 

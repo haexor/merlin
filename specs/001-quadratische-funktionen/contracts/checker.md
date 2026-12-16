@@ -30,6 +30,7 @@ equalTerms(a, b)             -> boolean                 // exakte Normalform
 equivalentEquations(a, b, context) -> boolean           // Lösungsmengen gleich (eine Unbekannte)
 solve(equation)              -> SolutionSet             // exakt, siehe 3
 checkAnswer(task, answer)    -> AnswerVerdict           // Zahl, Auswahl, Term, Lösungsmenge
+checkNumbers(task, boxes)    -> NumbersVerdict          // benannte Zahlenfelder (Antwortform numbers)
 checkPath(task, lines)       -> PathVerdict             // Lösungsweg, Zeile für Zeile
 ```
 
@@ -53,6 +54,17 @@ AnswerVerdict = { status: "correct" | "wrong" | "unreadable",
 - `correct`: mathematisch gleichwertig zur Lösung der Aufgabe (Bruch gegen Dezimalzahl gegen Wurzelform, vertauschte Reihenfolge der Lösungen, gleichwertige Termform).
 - `wrong`: sonst. Gibt es eine hinterlegte typische Fehlvorstellung, deren erzeugte Fehlantwort der Eingabe entspricht, steht ihr `errorKind` und `hint` im Urteil (FR-009). Es gibt keinen Text ohne belegte Ursache.
 - `unreadable`: nicht lesbar, mit der Stelle.
+
+**Benannte Zahlenfelder** (`numbers`, FR-025, zum Beispiel Scheitelpunkt `S(x | y)` oder `x₁` und `x₂`): Jedes Feld wird wie eine einzelne Zahl gelesen (Bruch, Dezimalzahl und Wurzelform gelten gleich). Die Felder sind benannt, eine richtige Zahl im falschen Feld ist falsch.
+
+```text
+NumbersVerdict = { status: "correct" }
+               | { status: "wrong", fields: name -> "correct" | "wrong" | "unverifiable", errorKind?, hint? }
+               | { status: "unreadable", fields: name -> { reason, where } }   // nur die nicht lesbaren Felder
+               | { status: "unverifiable", reason }
+```
+
+Regeln: Ein Feld, das sich nicht lesen lässt (auch ein leeres oder fehlendes), macht die Antwort `unreadable`, nie falsch; die übrigen Felder werden weiter gelesen. Sonst entscheidet ein sicher falsches Feld (`wrong`, mit dem Urteil je Feld, damit die Oberfläche zeigen kann, welches Feld stimmt). Gibt es kein sicher falsches, aber ein nicht entscheidbares Feld, ist die Antwort `unverifiable`. Eine typische Fehlvorstellung wird nur genannt, wenn die **ganze** Antwort einer Fehlantwort entspricht, die der Fehler erzeugt (`produce` bekommt die richtigen Felder als Zeile der Art `numbers`, mit Termen je Feldname).
 
 ## 5. Urteil über einen Lösungsweg
 

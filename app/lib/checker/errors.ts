@@ -5,10 +5,10 @@
  * none matches there is no name. The checker never guesses a cause.
  */
 import { compareParsed } from "./equal";
-import type { Parsed } from "./parse";
+import type { AnyLine } from "./parse";
 
-/** What a student writes on one line, as read by the parser. */
-export type Line = Parsed;
+/** What a student writes on one line, as read by the parser; for the form `numbers`, the boxes of the answer. */
+export type Line = AnyLine;
 
 export interface TypicalError {
   readonly id: string;

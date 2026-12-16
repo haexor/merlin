@@ -5,7 +5,7 @@
  * `unverifiable`, which the callers never turn into "wrong".
  */
 import { Unverifiable, fromFraction, sqrtOf } from "./number";
-import type { Expr, Parsed } from "./parse";
+import type { AnyLine, Expr } from "./parse";
 import {
   constant,
   constantValue,
@@ -93,9 +93,9 @@ const difference = (left: Expr, right: Expr): Expr => ({ kind: "sub", left, righ
 /**
  * Compare two lines of the same kind exactly: terms by normal form, equations up to a non-zero
  * factor (so `x² = 4` and `4 = x²` agree), points by their coordinates (the name is ignored),
- * solution sets as sets. Lines of different kinds are different.
+ * solution sets as sets, numbers field by field (the names count). Lines of different kinds are different.
  */
-export function compareParsed(a: Parsed, b: Parsed): TermComparison {
+export function compareParsed(a: AnyLine, b: AnyLine): TermComparison {
   try {
     if (a.kind === "expression" && b.kind === "expression") return compareTerms(a.expr, b.expr);
     if (a.kind === "equation" && b.kind === "equation") {
@@ -104,6 +104,11 @@ export function compareParsed(a: Parsed, b: Parsed): TermComparison {
     if (a.kind === "point" && b.kind === "point") return allOf([compareTerms(a.x, b.x), compareTerms(a.y, b.y)]);
     if (a.kind === "solutionSet" && b.kind === "solutionSet") {
       return allOf([covers(a.elements, b.elements), covers(b.elements, a.elements)]);
+    }
+    if (a.kind === "numbers" && b.kind === "numbers") {
+      const names = Object.keys(a.fields);
+      if (names.length !== Object.keys(b.fields).length || names.some((name) => b.fields[name] === undefined)) return "different";
+      return allOf(names.map((name) => compareTerms(a.fields[name]!, b.fields[name]!)));
     }
     return "different";
   } catch (error) {

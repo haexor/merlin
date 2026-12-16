@@ -16,7 +16,7 @@ Geprüft beim Laden und im Test. Format und Regeln: [contracts/content-format.md
 | `Context` (Kontext) | `id`, `scenario`, `values` | trägt ein Konzept; ein zweiter Kontext und die abstrakte Fassung folgen (FR-004) |
 | `TaskType` (Aufgabentyp) | `id`, `goalId`, `answerForm`, `parameters`, `generate(seed)`, `solve(task)`, `hints[3]`, `typicalErrors[]`, `kind`, `aids` | `kind` ∈ Abruf, Verfahren, Vertiefung (Sterne 4 und 5); `aids` ∈ `none`, `calculator` (ob die Aufgabe ohne Rechenhilfsmittel lösbar ist, für den Themen-Check, FR-013) |
 | `TypicalError` (Typischer Fehler) | `id`, `label`, `hint`, `produce(prevLine) → Line[]` | an ein Ergebnis oder an einen Schritt gebunden |
-| `Task` (Aufgabe) | `typeId`, `seed`, konkrete Werte | wird aus Typ und Startwert erzeugt, nie gespeichert, nur als `(typeId, seed)` |
+| `Task` (Aufgabe) | `typeId`, `seed`, konkrete Werte, bei `numbers` die benannten Felder | wird aus Typ und Startwert erzeugt, nie gespeichert, nur als `(typeId, seed)` |
 
 Eine `Area` hat die Felder für die Sternkriterien als Daten, nicht im Code (FR-033: Startwerte, anpassbar).
 
@@ -39,7 +39,7 @@ Ein Versuch ist eine Abgabe des Lernenden zu einer Aufgabe (Ergebnis oder Lösun
 | `phase` | text | `guided`, `free`, `final`, `check`, `repetition`, `deepening` |
 | `help_level` | integer 0 bis 3 | höchste genutzte Stufe der Hilfeleiter (0 = ohne Hilfe) |
 | `outcome` | text | `solved`, `wrong`, `skipped`, `gave_up` |
-| `answer_json` | text | Antwort oder Lösungsweg (Zeilen, Umformungsangaben) als JSON, einmal geschrieben |
+| `answer_json` | text | Antwort oder Lösungsweg (Zeilen, Umformungsangaben) als JSON, einmal geschrieben; bei benannten Zahlenfeldern (`numbers`) ein Objekt Feld-ID → eingegebener Text |
 | `first_error_line` | integer, null | erste fehlerhafte Zeile, soweit es einen Weg gab |
 | `error_kind` | text, null | benannte Fehlerart (`TypicalError.id`) |
 | `submission_no` | integer ab 1 | 1 = erste Abgabe der Aufgabe, höher = verbesserte Wiederabgabe nach der Auswertung; nur Abgabe 1 belegt Sterne (FR-037) |

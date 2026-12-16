@@ -55,6 +55,24 @@ describe("contentHash", () => {
     expect(contentHash(broken)).not.toBe(contentHash(type()));
   });
 
+  it("covers the wrong answers of a type of the form numbers, so a change of an error changes the hash", () => {
+    const sign = (id: string, factor: boolean): TaskType["typicalErrors"][number] => ({
+      id,
+      label: id,
+      hint: "Prüfe das Vorzeichen.",
+      produce: (correct) => (correct.kind === "numbers" ? [{ kind: "numbers", fields: { ...correct.fields, xs: factor ? { kind: "neg", arg: correct.fields.xs! } : correct.fields.xs! } }] : []),
+    });
+    const numbers = (error: TaskType["typicalErrors"][number]) =>
+      type({
+        answerForm: "numbers",
+        typicalErrors: [error],
+        generate: (seed) => ({ typeId: "t", seed, values: { d: (seed % 3) + 1 }, statement: "S?", fields: [{ id: "xs", label: "x" }, { id: "ys", label: "y" }] }),
+        solve: (task) => ({ correct: "S", fields: { xs: `-${task.values.d}`, ys: "2" }, context: { variables: [] } }),
+      });
+    expect(contentHash(numbers(sign("sign", true)))).toBe(contentHash(numbers(sign("sign", true))));
+    expect(contentHash(numbers(sign("sign", true)))).not.toBe(contentHash(numbers(sign("sign", false))));
+  });
+
   it("looks at several seeds", () => {
     expect(HASH_SEEDS.length).toBeGreaterThanOrEqual(5);
   });

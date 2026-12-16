@@ -25,7 +25,7 @@ Pflicht: `id`, `goalId`, `estimatedMinutes`, `released`, genau sechs Phasen in d
 
 `activation` → `theory` → `workedExample` → `guidedPractice` → `freePractice` → `finalRecall`
 
-- `activation`: ein Vorwissensimpuls oder eine Frage zum tragenden Kontext.
+- `activation`: ein Vorwissensimpuls oder eine Frage zum tragenden Kontext; optional `reveal`, womit der Schüler seinen Gedanken nach dem Überlegen vergleicht.
 - `theory`: Folge von `TheoryStep` mit je einem Gedanken (FR-003). Genau ein Schritt trägt die veränderbare Darstellung mit Vorhersage. Mindestens zwei Kontexte und eine abstrakte Fassung (FR-004).
 - `workedExample`: Zeilen eines gelösten Beispiels mit Begründung je Zeile, die Oberfläche deckt sie einzeln auf.
 - `guidedPractice`: Aufgaben mit Lücken und Hilfeleiter, sofortige Rückmeldung je Zeile (FR-037).
@@ -40,15 +40,17 @@ Pflicht: `id`, `goalId`, `estimatedMinutes`, `released`, genau sechs Phasen in d
 TaskType {
   id, goalId, kind: "recall" | "procedure" | "deepening",
   aids: "none" | "calculator",       // "none": ohne Rechenhilfsmittel lösbar (Themen-Check, FR-013)
-  answerForm: "number" | "choice" | "term" | "solutionSet" | "path",
+  answerForm: "number" | "numbers" | "choice" | "term" | "solutionSet" | "path",
   parameters: { name: { range, step?, constraints }[] },
   generate(seed): Task                // reiner Ablauf: gleicher Startwert, gleiche Aufgabe
-  solve(task): Solution               // deterministisch, über den Prüfer
+  solve(task): Solution               // deterministisch, über den Prüfer; Zeilen des Musterwegs in `modelSteps`
   hints: [hint, partialStep, modelSolution]   // genau drei Stufen (FR-010)
   typicalErrors: TypicalError[]
   properties: Property[]              // vorgesehene Eigenschaften der Varianten (FR-031)
 }
 ```
+
+Antwortformen: `number` (eine Zahl), `numbers` (benannte Zahlenfelder, zum Beispiel die beiden Koordinaten eines Scheitelpunkts oder `x₁` und `x₂`), `choice` (Auswahl), `term`, `solutionSet`, `path` (Lösungsweg). Bei `numbers` nennt die Aufgabe ihre Felder in `Task.fields` (`id`, `label`, in der Reihenfolge der Anzeige) und die Lösung liefert in `Solution.fields` die richtige Zahl je Feld; `Solution.correct` ist dann die Antwort als Satz für die Musterlösung. Das Freigabe-Tor verlangt, dass die Felder der Lösung genau die Felder der Aufgabe sind.
 
 Regeln:
 1. `generate` benutzt nur den Startwert, nie `Math.random()` oder die Uhr.

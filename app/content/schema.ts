@@ -22,6 +22,8 @@ export interface Task {
   readonly statement: string;
   /** For a choice: the options to pick from. */
   readonly options?: readonly { readonly id: string; readonly text: string }[];
+  /** For the form `numbers`: the named boxes, in the order they are shown. */
+  readonly fields?: readonly { readonly id: string; readonly label: string }[];
 }
 
 /** What `solve` gives back: the correct answer and what the checker needs to judge it. */
@@ -30,6 +32,10 @@ export interface Solution {
   readonly correct: string;
   readonly context: CheckContext;
   readonly choiceErrors?: Readonly<Record<string, ErrorMatch>>;
+  /** For the form `numbers`: the correct number of every box, by box id (the ids of `Task.fields`). `correct` is then the answer as a sentence for the model solution. */
+  readonly fields?: Readonly<Record<string, string>>;
+  /** The model solution of this task in a few lines, in the students' notation; the help ladder shows it as the last step (FR-010). */
+  readonly modelSteps?: readonly string[];
   /** For a solution path: the lines of the model solution. */
   readonly modelPath?: readonly string[];
 }
@@ -103,7 +109,7 @@ const finalRecallPhaseSchema = v.pipe(
 
 /** Exactly six phases, in this order (FR-002). A tuple holds both: the length and the order. */
 const phasesSchema = v.strictTuple([
-  v.object({ kind: v.literal("activation"), prompt: text }),
+  v.object({ kind: v.literal("activation"), prompt: text, /** What the student checks their thought against after thinking. */ reveal: v.optional(text) }),
   theoryPhaseSchema,
   v.object({ kind: v.literal("workedExample"), lines: v.pipe(v.array(v.object({ text, reason: text })), v.minLength(1)) }),
   v.object({ kind: v.literal("guidedPractice"), taskTypeIds }),
@@ -205,7 +211,7 @@ const taskTypeSchema = v.pipe(
     kind: v.picklist(["recall", "procedure", "deepening"]),
     /** "none": solvable without a calculator (the check of a topic, FR-013). */
     aids: v.picklist(["none", "calculator"]),
-    answerForm: v.picklist(["number", "choice", "term", "solutionSet", "path"]),
+    answerForm: v.picklist(["number", "numbers", "choice", "term", "solutionSet", "path"]),
     parameters: v.record(v.string(), parameterSchema),
     hints: hintsSchema,
     typicalErrors: v.array(typicalErrorSchema),

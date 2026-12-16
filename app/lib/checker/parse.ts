@@ -57,6 +57,15 @@ export type Parsed =
   | { readonly kind: "point"; readonly label: string; readonly x: Expr; readonly y: Expr }
   | { readonly kind: "solutionSet"; readonly elements: readonly Expr[] };
 
+/**
+ * The fields of an answer of the form `numbers` (named number boxes, such as the two coordinates of a
+ * vertex). `parse` never returns it: `numbers.ts` makes it from the boxes, one `number` read per field.
+ */
+export type NumbersLine = { readonly kind: "numbers"; readonly fields: Readonly<Record<string, Expr>> };
+
+/** What the checker compares and a typical error produces: a line the parser read, or the boxes of a `numbers` answer. */
+export type AnyLine = Parsed | NumbersLine;
+
 export type ParseResult = Parsed | Unreadable;
 
 const MAX_LENGTH = 400;

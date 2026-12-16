@@ -121,6 +121,53 @@ describe("verifyTaskType", () => {
     expect(verifyTaskType(unreadable).problems.some((problem) => problem.includes("modelPath"))).toBe(true);
   });
 
+  describe("a task of the form numbers", () => {
+    /** S(d | 2): two boxes, and the typical error that makes the sign of the first box wrong. */
+    const vertex = (overrides: Partial<TaskType> = {}): TaskType =>
+      good({
+        answerForm: "numbers",
+        parameters: { d: { min: 1, max: 30 } },
+        typicalErrors: [
+          {
+            id: "sign-of-x",
+            label: "Vorzeichen",
+            hint: "Prüfe das Vorzeichen.",
+            produce: (correct) => (correct.kind === "numbers" ? [{ kind: "numbers", fields: { ...correct.fields, xs: { kind: "neg", arg: correct.fields.xs! } } }] : []),
+          },
+        ],
+        generate: (seed) => {
+          const d = createRandom(seed).int(1, 30);
+          return { typeId: "shift", seed, values: { d }, statement: `Scheitelpunkt von y = (x + ${d})² + 2`, fields: [{ id: "xs", label: "x" }, { id: "ys", label: "y" }] };
+        },
+        solve: (task) => ({ correct: `S(-${task.values.d} | 2)`, fields: { xs: `-${task.values.d}`, ys: "2" }, context: { variables: [] } }),
+        ...overrides,
+      });
+
+    it("passes a type whose boxes the checker reads and whose errors are named", () => {
+      expect(verifyTaskType(vertex()).problems).toEqual([]);
+    });
+
+    it("needs the correct number of every box", () => {
+      const missing = vertex({ solve: (task) => ({ correct: `S(-${task.values.d} | 2)`, context: { variables: [] } }) });
+      expect(verifyTaskType(missing).problems.some((problem) => problem.includes("fields"))).toBe(true);
+      const wrongBoxes = vertex({ solve: (task) => ({ correct: "S", fields: { a: `-${task.values.d}`, b: "2" }, context: { variables: [] } }) });
+      expect(verifyTaskType(wrongBoxes).problems.some((problem) => problem.includes("fields"))).toBe(true);
+    });
+
+    it("reports a box the checker cannot read", () => {
+      const unreadable = vertex({ solve: (task) => ({ correct: "S", fields: { xs: `-${task.values.d}`, ys: "zwei" }, context: { variables: [] } }) });
+      expect(verifyTaskType(unreadable).problems.length).toBeGreaterThan(0);
+    });
+
+    it("reports an error whose wrong answer equals the correct one, and one that never applies", () => {
+      const first = vertex().typicalErrors[0]!;
+      const same = vertex({ typicalErrors: [{ ...first, produce: (correct) => [correct] }] });
+      expect(verifyTaskType(same).problems.some((problem) => problem.includes("sign-of-x") && problem.includes("equal"))).toBe(true);
+      const silent = vertex({ typicalErrors: [{ ...first, id: "silent", produce: () => [] }] });
+      expect(verifyTaskType(silent).problems.some((problem) => problem.includes("silent") && problem.includes("never"))).toBe(true);
+    });
+  });
+
   it("uses the same seeds on every run", () => {
     expect(verifyTaskType(good())).toEqual(verifyTaskType(good()));
   });
