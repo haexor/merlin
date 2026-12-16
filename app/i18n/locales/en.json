@@ -1,1 +1,10 @@
-{}
+{
+  "app": {
+    "name": "Merlin"
+  },
+  "common": {
+    "back": "Back",
+    "continue": "Continue",
+    "loading": "Loading …"
+  }
+}
