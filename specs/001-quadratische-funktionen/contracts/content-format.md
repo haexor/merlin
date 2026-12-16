@@ -21,10 +21,11 @@ Der Pfad `mathematik/sachsen/klasse-9/` ist nur Ordnung; die Zuordnung steht in 
 
 ## 2. Einheit
 
-Pflicht: `id`, `goalId`, `estimatedMinutes`, `released`, genau sechs Phasen in dieser Reihenfolge (FR-002):
+Pflicht: `id`, `goalId`, `title`, `estimatedMinutes`, `intro`, `released`, genau sechs Phasen in dieser Reihenfolge (FR-002):
 
 `activation` → `theory` → `workedExample` → `guidedPractice` → `freePractice` → `finalRecall`
 
+- `intro` (vor der ersten Frage, der erste Schritt der Aktivierung): `hook` (ein oder zwei Sätze, warum das Thema sich lohnt, ohne Formeln), `goals` (mindestens ein „Du kannst …“-Satz) und optional `prior` (was man schon kennen sollte). **Der Einstieg benutzt Worte und Zahlenbeispiele. Ein Zeichen oder Name, den die Einheit erst später erklärt (zum Beispiel `D`, `p`, `q`, `d`, `e`), kommt darin nicht vor**: Wer das Thema noch nicht kennt, kann es nicht lesen.
 - `activation`: ein Vorwissensimpuls oder eine Frage zum tragenden Kontext; optional `reveal`, womit der Schüler seinen Gedanken nach dem Überlegen vergleicht.
 - `theory`: Folge von `TheoryStep` mit je einem Gedanken (FR-003). Genau ein Schritt trägt die veränderbare Darstellung mit Vorhersage. Mindestens zwei Kontexte und eine abstrakte Fassung (FR-004).
 - `workedExample`: Zeilen eines gelösten Beispiels mit Begründung je Zeile, die Oberfläche deckt sie einzeln auf.

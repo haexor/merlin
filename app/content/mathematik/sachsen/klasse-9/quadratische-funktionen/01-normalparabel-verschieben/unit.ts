@@ -15,8 +15,8 @@ export const unit: Unit = {
   intro: {
     hook: "Im Skatepark liegt eine Mulde. Wo ihr tiefster Punkt liegt, siehst du auf einen Blick. Hier lernst du, wie du diesen Punkt auch aus einer Formel ablesen kannst, ganz ohne Zeichnung.",
     goals: [
-      "Du liest aus dem Term $y = (x + d)^2 + e$ den Scheitelpunkt $S(-d | e)$ ab.",
-      "Du schreibst zu einer Verschiebung der Normalparabel den passenden Term.",
+      "Du liest an einem Term wie $y = (x - 3)^2 + 1$ ab, wo der tiefste Punkt der Parabel liegt.",
+      "Du schreibst zu einer verschobenen Parabel den passenden Term.",
     ],
     prior: "Du kennst die Normalparabel $y = x^2$ und Punkte im Koordinatensystem.",
   },
