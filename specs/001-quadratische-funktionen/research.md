@@ -52,6 +52,7 @@ Phase 0 des Plans. Jede Entscheidung nennt Begründung und verworfene Alternativ
 - **Freigabe-Tor**: `pnpm content:verify` erzeugt je Aufgabentyp mindestens 25 Varianten, prüft Eigenschaften (ganzzahlig, D > 0, a ≠ 0 …), die Musterlösung und die hinterlegten Fehler und schreibt bei Erfolg einen Inhalts-Hash nach `app/content/verified.json`. Die Anwendung bietet nur Aufgabentypen an, deren aktueller Hash dort steht. Ein Test schlägt fehl, wenn ein Aufgabentyp ohne gültigen Eintrag als „freigegeben“ markiert ist (SC-002).
 - Die Freigabe der **Erklärungen** (Erwachsener schaut) ist ein Feld `released` in der Einheit, das ein Mensch per Commit setzt. Ohne `released` ist die Einheit nur in der Entwicklung sichtbar.
 - Texte und Aufgaben sind **eigene Formulierungen**; die privaten Aufzeichnungen bleiben außerhalb des Repositories (FR-021, `.gitignore`).
+- **Prüfbibliothek für das Schema: valibot** (Entscheidung beim Aufgabentyp-Schema). Gemessen mit esbuild minifiziert an einem Schema dieser Größe: valibot ≈ 5 KB (1,8 KB gzip), `zod/mini` ≈ 19 KB (6,6 KB gzip), Zod vollständig ≈ 454 KB (93 KB gzip); valibot ist die schlankste, hat keinen Netzzugriff im Code (nichts mit `fetch`, `XMLHttpRequest`, `WebSocket`) und `schema.test.ts` belegt das Arbeiten bei gesperrter Netzschnittstelle.
 
 **Rationale**: Daten im Repository sind offline, versionierbar und prüfbar. Ein Autorenwerkzeug ist ausdrücklich nicht Teil dieser Spec.
 

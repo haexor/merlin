@@ -1,0 +1,251 @@
+/**
+ * The format of the content (contracts/content-format.md) and the check that a content file keeps
+ * it. Content is typed data in the repository. `parseUnit`, `parseTopic` and `parseTaskType` check
+ * a value at load time and in tests, and say for every problem where it is (`path: message`).
+ *
+ * The library is valibot: it needs no network, has no side effects at import and adds a few
+ * kilobytes to the build (research.md R3).
+ */
+import * as v from "valibot";
+import type { CheckContext } from "~/lib/checker/context";
+import type { ErrorMatch, TypicalError } from "~/lib/checker/errors";
+
+// ---------------------------------------------------------------- types a task type works with
+
+/** One concrete task, made from a type and a seed. It is never stored, only `(typeId, seed)`. */
+export interface Task {
+  readonly typeId: string;
+  readonly seed: number;
+  /** The numbers this variant was made of, for `solve` and for the content gate. */
+  readonly values: Readonly<Record<string, number>>;
+  /** The text the student reads. */
+  readonly statement: string;
+  /** For a choice: the options to pick from. */
+  readonly options?: readonly { readonly id: string; readonly text: string }[];
+}
+
+/** What `solve` gives back: the correct answer and what the checker needs to judge it. */
+export interface Solution {
+  /** In the students' notation; for a choice, the id of the right option. */
+  readonly correct: string;
+  readonly context: CheckContext;
+  readonly choiceErrors?: Readonly<Record<string, ErrorMatch>>;
+  /** For a solution path: the lines of the model solution. */
+  readonly modelPath?: readonly string[];
+}
+
+/** A property every variant must keep, for example "no zero for a" (FR-031). */
+export interface TaskProperty {
+  readonly id: string;
+  readonly description: string;
+  holds(task: Task): boolean;
+}
+
+// ---------------------------------------------------------------- building blocks
+
+const blank = (value: string): boolean => value.trim() === "";
+const text = v.pipe(v.string(), v.check((value) => !blank(value), "must not be blank"));
+const id = text;
+const wholeNumber = v.pipe(v.number(), v.integer());
+const positiveWhole = v.pipe(wholeNumber, v.minValue(1));
+
+function fn<F extends (...args: never[]) => unknown>() {
+  return v.custom<F>((value) => typeof value === "function", "must be a function");
+}
+
+// ---------------------------------------------------------------- unit
+
+const contextSchema = v.object({
+  id,
+  scenario: text,
+  values: v.optional(v.record(v.string(), v.number()), {}),
+});
+
+const explorationSchema = v.object({
+  /** Which changeable representation, for example "parabola". */
+  kind: text,
+  variant: text,
+  initial: v.optional(v.record(v.string(), v.number()), {}),
+  predictionPrompt: text,
+});
+
+const theoryStepSchema = v.object({
+  id,
+  text,
+  contextId: v.optional(id),
+  exploration: v.optional(explorationSchema),
+  abstract: v.optional(v.boolean()),
+});
+
+const theoryPhaseSchema = v.pipe(
+  v.object({ kind: v.literal("theory"), steps: v.pipe(v.array(theoryStepSchema), v.minLength(1)) }),
+  v.rawCheck(({ dataset, addIssue }) => {
+    if (!dataset.typed) return;
+    const steps = dataset.value.steps;
+    const explorations = steps.filter((step) => step.exploration !== undefined).length;
+    if (explorations !== 1) addIssue({ message: `needs exactly one step with a changeable representation, has ${explorations}` });
+    if (!steps.some((step) => step.abstract === true)) addIssue({ message: "needs a step with the abstract statement" });
+    const ids = steps.map((step) => step.id);
+    if (new Set(ids).size !== ids.length) addIssue({ message: "step ids must be different" });
+  }),
+);
+
+const taskTypeIds = v.pipe(v.array(id), v.minLength(1));
+
+const finalRecallPhaseSchema = v.pipe(
+  v.object({ kind: v.literal("finalRecall"), taskTypeIds, requiredCorrect: positiveWhole }),
+  v.rawCheck(({ dataset, addIssue }) => {
+    if (dataset.typed && dataset.value.requiredCorrect > dataset.value.taskTypeIds.length) {
+      addIssue({ message: "requiredCorrect is higher than the number of task types" });
+    }
+  }),
+);
+
+/** Exactly six phases, in this order (FR-002). A tuple holds both: the length and the order. */
+const phasesSchema = v.strictTuple([
+  v.object({ kind: v.literal("activation"), prompt: text }),
+  theoryPhaseSchema,
+  v.object({ kind: v.literal("workedExample"), lines: v.pipe(v.array(v.object({ text, reason: text })), v.minLength(1)) }),
+  v.object({ kind: v.literal("guidedPractice"), taskTypeIds }),
+  v.object({ kind: v.literal("freePractice"), taskTypeIds }),
+  finalRecallPhaseSchema,
+]);
+
+const unitSchema = v.pipe(
+  v.object({
+    id,
+    goalId: id,
+    title: text,
+    /** A unit takes five to twenty minutes (FR-001). */
+    estimatedMinutes: v.pipe(wholeNumber, v.minValue(5), v.maxValue(20)),
+    /** A person sets this after reading the explanations; without it the unit is for development only. */
+    released: v.optional(v.boolean(), false),
+    /** At least two contexts, so the idea does not stick to one (FR-004). */
+    contexts: v.pipe(v.array(contextSchema), v.minLength(2)),
+    phases: phasesSchema,
+  }),
+  v.rawCheck(({ dataset, addIssue }) => {
+    if (!dataset.typed) return;
+    const { contexts, phases } = dataset.value;
+    const known = new Set(contexts.map((context) => context.id));
+    if (known.size !== contexts.length) addIssue({ message: "context ids must be different" });
+    for (const step of phases[1].steps) {
+      if (step.contextId !== undefined && !known.has(step.contextId)) {
+        addIssue({ message: `step ${step.id} points to the context ${step.contextId}, which does not exist` });
+      }
+    }
+  }),
+);
+
+export type Unit = v.InferOutput<typeof unitSchema>;
+export type TheoryStep = Unit["phases"][1]["steps"][number];
+export type Phase = Unit["phases"][number];
+
+// ---------------------------------------------------------------- topic
+
+const starCriteriaSchema = v.object({
+  recallUnits: positiveWhole,
+  freeTasks: positiveWhole,
+  repetitionAfterDays: positiveWhole,
+  deepeningTasks: v.object({ star4: positiveWhole, star5: positiveWhole }),
+});
+
+const areaSchema = v.object({
+  id,
+  title: text,
+  order: positiveWhole,
+  starCriteria: starCriteriaSchema,
+  goals: v.pipe(v.array(v.object({ id, title: text })), v.minLength(1)),
+});
+
+const topicSchema = v.pipe(
+  v.object({
+    id,
+    title: text,
+    subject: id,
+    region: id,
+    grade: positiveWhole,
+    areas: v.pipe(v.array(areaSchema), v.minLength(1)),
+  }),
+  v.rawCheck(({ dataset, addIssue }) => {
+    if (!dataset.typed) return;
+    const areaIds = dataset.value.areas.map((area) => area.id);
+    if (new Set(areaIds).size !== areaIds.length) addIssue({ message: "area ids must be different" });
+    const goalIds = dataset.value.areas.flatMap((area) => area.goals.map((goal) => goal.id));
+    if (new Set(goalIds).size !== goalIds.length) addIssue({ message: "goal ids must be different" });
+  }),
+);
+
+export type Topic = v.InferOutput<typeof topicSchema>;
+export type Area = Topic["areas"][number];
+
+// ---------------------------------------------------------------- task type
+
+const parameterSchema = v.pipe(
+  v.object({ min: v.number(), max: v.number(), step: v.optional(v.pipe(v.number(), v.minValue(Number.MIN_VALUE))) }),
+  v.check((range) => range.min <= range.max, "min must not be higher than max"),
+);
+
+const typicalErrorSchema = v.object({
+  id,
+  label: text,
+  hint: text,
+  produce: fn<TypicalError["produce"]>(),
+});
+
+const propertySchema = v.object({ id, description: text, holds: fn<TaskProperty["holds"]>() });
+
+/** Exactly three steps of help: a hint, a partial step and the model solution (FR-010). */
+const hintsSchema = v.strictTuple([text, text, text]);
+
+const taskTypeSchema = v.pipe(
+  v.object({
+    id,
+    goalId: id,
+    kind: v.picklist(["recall", "procedure", "deepening"]),
+    /** "none": solvable without a calculator (the check of a topic, FR-013). */
+    aids: v.picklist(["none", "calculator"]),
+    answerForm: v.picklist(["number", "choice", "term", "solutionSet", "path"]),
+    parameters: v.record(v.string(), parameterSchema),
+    hints: hintsSchema,
+    typicalErrors: v.array(typicalErrorSchema),
+    properties: v.array(propertySchema),
+    generate: fn<(seed: number) => Task>(),
+    solve: fn<(task: Task) => Solution>(),
+  }),
+  v.rawCheck(({ dataset, addIssue }) => {
+    if (!dataset.typed) return;
+    const errorIds = dataset.value.typicalErrors.map((error) => error.id);
+    if (new Set(errorIds).size !== errorIds.length) addIssue({ message: "typical error ids must be different" });
+    const propertyIds = dataset.value.properties.map((property) => property.id);
+    if (new Set(propertyIds).size !== propertyIds.length) addIssue({ message: "property ids must be different" });
+  }),
+);
+
+export type TaskType = v.InferOutput<typeof taskTypeSchema>;
+
+// ---------------------------------------------------------------- the check
+
+/** Content that does not keep the format. `issues` lists every problem as `path: message`. */
+export class ContentError extends Error {
+  readonly issues: readonly string[];
+
+  constructor(what: string, issues: readonly string[]) {
+    super(`${what} does not keep the content format:\n${issues.join("\n")}`);
+    this.name = "ContentError";
+    this.issues = issues;
+  }
+}
+
+function check<S extends v.GenericSchema>(schema: S, what: string, value: unknown): v.InferOutput<S> {
+  const result = v.safeParse(schema, value);
+  if (result.success) return result.output;
+  throw new ContentError(
+    what,
+    result.issues.map((issue) => `${v.getDotPath(issue) ?? "(root)"}: ${issue.message}`),
+  );
+}
+
+export const parseUnit = (value: unknown): Unit => check(unitSchema, "unit", value);
+export const parseTopic = (value: unknown): Topic => check(topicSchema, "topic", value);
+export const parseTaskType = (value: unknown): TaskType => check(taskTypeSchema, "task type", value);
