@@ -36,6 +36,7 @@
     "clsx": "^2.1.1",
     "drizzle-orm": "0.45.1",
     "embla-carousel-vue": "^8.6.0",
+    "mathjax-full": "3.2.2",
     "nuxt": "^4.7.1",
     "pinia": "^4.1.0",
     "reka-ui": "^2.12.0",
