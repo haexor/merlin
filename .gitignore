@@ -1,0 +1,7 @@
+.envrc.local
+
+# Privates Unterrichtsmaterial (Urheberrecht/personenbezogen), nicht versionieren
+*.zip
+signal-*.jpg
+*_entpackt/
+material/
