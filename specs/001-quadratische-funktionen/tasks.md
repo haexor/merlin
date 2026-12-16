@@ -146,14 +146,14 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 ### Tests
 
 - [x] T059 [P] [US2] Test `app/lib/checker/equation.test.ts`: lineare, quadratische und biquadratische Gleichungen werden exakt gelöst; Sonderfälle `D < 0` ergibt die leere Menge, `D = 0` eine Lösung, `p = 0`, `q = 0`, Faktor `a ≠ 1`, biquadratisch mit negativer innerer Lösung.
-- [ ] T060 [P] [US2] Test `app/lib/checker/path.test.ts` für die acht Regeln aus contracts/checker.md §5: Anfang gegen die Aufgabenstellung, Schritt aus Vorzeile, erste ungültige Zeile, Folgefehler, Fehlerart nur bei Treffer, Umformungsangabe, Bestandteile, `complete`; Verzweigung für `x₁` und `x₂`; ein `unverifiable`-Fall wird nie als `invalid` ausgegeben (Eigenschaftstest).
+- [x] T060 [P] [US2] Test `app/lib/checker/path.test.ts` für die acht Regeln aus contracts/checker.md §5: Anfang gegen die Aufgabenstellung, Schritt aus Vorzeile, erste ungültige Zeile, Folgefehler, Fehlerart nur bei Treffer, Umformungsangabe, Bestandteile, `complete`; Verzweigung für `x₁` und `x₂`; ein `unverifiable`-Fall wird nie als `invalid` ausgegeben (Eigenschaftstest).
 - [ ] T061 [P] [US2] Fixtures `tests/fixtures/paths/` (gültige Wege, Wege mit je einem eingebauten Fehler, gültige abweichende Wege mit anderem Verfahren und zusammengefassten Schritten) und die Messtests `app/lib/checker/path.sc010.test.ts` (mindestens 90 % richtige erste fehlerhafte Zeile, SC-010) und `app/lib/checker/path.sc011.test.ts` (mindestens 95 % gültige abweichende Wege nicht als falsch gewertet, SC-011). Fehler entstehen durch Mutationen der richtigen Wege mit festem Startwert. Eigene Wege, nichts aus den privaten Fotos.
 - [ ] T062 [P] [US2] Test `app/lib/lesson/submission.test.ts`: Rückmeldungszeitpunkt nach Phase (FR-037): in `guided` sofort je Zeile; in `free`, `final`, `check`, `repetition`, `deepening` erst nach „Abgeben“, davor nur Lesbarkeit; nach der Auswertung kann verbessert und erneut abgegeben werden, jede Abgabe ist ein eigener Versuch mit `submission_no`, `help_level` und Phase, die Musterlösung kommt danach (FR-010).
 
 ### Logik
 
 - [x] T063 [US2] `app/lib/checker/equation.ts`: Lösen linearer, quadratischer und biquadratischer Gleichungen exakt (Substitution), `SolutionSet`; Gleichwertigkeit einer Gleichung mit einer Unbekannten über gleiche Lösungsmengen. Abhängig von T013, T014, T059.
-- [ ] T064 [US2] `app/lib/checker/line.ts`: Zeilen und Umformungsangaben lesen (`| − 3`, `| : 2`, `| √`, `| ·(−1)`, Verzweigung); `app/lib/checker/path.ts` mit `checkPath` nach den Regeln aus contracts/checker.md §5; Gleichungen mit mehreren Unbekannten nur bis auf einen Faktor ungleich null und mit den Beziehungen aus `context` (contracts/checker.md §3). Abhängig von T015, T017, T063, T060.
+- [x] T064 [US2] `app/lib/checker/line.ts`: Zeilen und Umformungsangaben lesen (`| − 3`, `| : 2`, `| √`, `| ·(−1)`, Verzweigung); `app/lib/checker/path.ts` mit `checkPath` nach den Regeln aus contracts/checker.md §5; Gleichungen mit mehreren Unbekannten nur bis auf einen Faktor ungleich null und mit den Beziehungen aus `context` (contracts/checker.md §3). Abhängig von T015, T017, T063, T060.
 - [ ] T065 [P] [US2] `app/lib/lesson/submission.ts`: Zeitpunkt der Rückmeldung nach Phase, Abgabe, Auswertung, erneute Abgabe. Abhängig von T062.
 
 ### Inhalte

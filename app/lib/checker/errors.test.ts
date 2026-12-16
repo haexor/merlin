@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { matchTypicalError, type Line, type TypicalError } from "./errors";
 import { parse } from "./parse";
+import { sameLine } from "./relate";
 
 const context = { variables: ["x", "y", "a", "b", "d", "e"] };
 
@@ -84,5 +85,16 @@ describe("matchTypicalError", () => {
     const spy: TypicalError = { id: "spy", label: "", hint: "", produce: (correct) => ((seen = correct), []) };
     matchTypicalError(line("1"), line("(x-3)^2"), [spy]);
     expect(seen).toEqual(line("(x-3)^2"));
+  });
+});
+
+describe("matchTypicalError with another way to compare lines", () => {
+  it("uses the comparison it is given, so an error can be matched by the solutions of an equation", () => {
+    const bySolutions: TypicalError = { id: "lost-solution", label: "eine Lösung verloren", hint: "Prüfe beide Vorzeichen.", produce: () => lines("x = 2") };
+    const input = line("L = {2}");
+    // As lines of different kinds they are not equal; by their solutions they are.
+    expect(matchTypicalError(input, line("x^2 = 4"), [bySolutions])).toBeUndefined();
+    expect(matchTypicalError(input, line("x^2 = 4"), [bySolutions], sameLine)?.id).toBe("lost-solution");
+    expect(matchTypicalError(input, line("x^2 = 4"), [bySolutions], () => "different")).toBeUndefined();
   });
 });

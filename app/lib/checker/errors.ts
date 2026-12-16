@@ -4,7 +4,7 @@
  * student wrote with those lines: when one matches, the error is named and its hint is shown. When
  * none matches there is no name. The checker never guesses a cause.
  */
-import { compareParsed } from "./equal";
+import { compareParsed, type TermComparison } from "./equal";
 import type { AnyLine } from "./parse";
 
 /** What a student writes on one line, as read by the parser; for the form `numbers`, the boxes of the answer. */
@@ -28,11 +28,17 @@ export interface ErrorMatch {
 
 /**
  * The first error in the list, in list order, that produces a line equal to `input`. Input outside
- * the exact domain matches nothing: an unverifiable line is not evidence for a cause.
+ * the exact domain matches nothing: an unverifiable line is not evidence for a cause. `compare` says
+ * when two lines are the same; by default the exact comparison of `compareParsed`.
  */
-export function matchTypicalError(input: Line, correct: Line, errors: readonly TypicalError[]): ErrorMatch | undefined {
+export function matchTypicalError(
+  input: Line,
+  correct: Line,
+  errors: readonly TypicalError[],
+  compare: (first: Line, second: Line) => TermComparison = compareParsed,
+): ErrorMatch | undefined {
   for (const error of errors) {
-    if (error.produce(correct).some((wrong) => compareParsed(input, wrong) === "equal")) {
+    if (error.produce(correct).some((wrong) => compare(input, wrong) === "equal")) {
       return { id: error.id, label: error.label, hint: error.hint };
     }
   }
