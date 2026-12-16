@@ -75,7 +75,8 @@
     },
     "task": {
       "number": "Aufgabe {n} von {total}",
-      "check": "Prüfen"
+      "check": "Prüfen",
+      "handIn": "Abgeben"
     },
     "activation": {
       "thought": "Ich habe überlegt"
@@ -179,5 +180,78 @@
     "minutes": "etwa {minutes} Minuten",
     "preview": "Vorschau",
     "open": "Öffnen"
+  },
+  "path": {
+    "tab": {
+      "label": "Aufgabe und Lösung",
+      "task": "Aufgabe",
+      "solution": "Lösung",
+      "toSolution": "Zeige deinen Weg im Tab „Lösung“. Deine Eingaben bleiben erhalten, wenn du hin und her wechselst."
+    },
+    "header": {
+      "label": "Aufgabenstellung"
+    },
+    "pages": {
+      "label": "Seiten des Lösungswegs",
+      "list": "Seiten",
+      "page": "Seite {n}",
+      "of": "Seite {n} von {total}",
+      "new": "Neue Seite",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "paper": "Papier",
+      "grid": "Kariert",
+      "ruled": "Liniert",
+      "lines": "{n} Zeilen"
+    },
+    "line": {
+      "label": "Zeile {n}",
+      "note": "Umformung, z. B. | − 3",
+      "given": "Vorgegeben",
+      "gap": "Hier fehlt die Zeile",
+      "branch": {
+        "main": "Hauptweg",
+        "change": "Zweig dieser Zeile ändern, jetzt: {branch}",
+        "name": "Zweig {name}"
+      },
+      "add": "Zeile hinzufügen",
+      "remove": "Zeile entfernen"
+    },
+    "state": {
+      "valid": "Passt",
+      "firstFault": "Hier passt der Schritt nicht zur Zeile davor.",
+      "fault": "Auch hier passt der Schritt nicht zur Zeile davor.",
+      "followUp": "Folgt aus der Zeile davor, die nicht gestimmt hat.",
+      "unverifiable": "Diese Zeile kann ich nicht sicher prüfen.",
+      "noteMismatch": "Die Umformung passt nicht zur nächsten Zeile.",
+      "kind": "Das sieht nach diesem Fall aus: {label}."
+    },
+    "sentence": {
+      "label": "Antwortsatz"
+    },
+    "evaluation": {
+      "title": "Auswertung deines Wegs",
+      "outdated": "Das ist die Auswertung deiner letzten Abgabe. Seitdem hast du etwas geändert; gib den Weg erneut ab.",
+      "complete": "Der Weg ist vollständig und stimmt.",
+      "parts": "Bestandteile",
+      "part": {
+        "approach": "Ansatz",
+        "transformations": "Umformungen",
+        "result": "Ergebnis",
+        "solutionSet": "Lösungsmenge",
+        "check": "Probe",
+        "answerSentence": "Antwortsatz"
+      },
+      "status": {
+        "ok": "stimmt",
+        "faulty": "ein Schritt passt nicht",
+        "missing": "fehlt noch",
+        "unchecked": "nicht geprüft"
+      }
+    },
+    "feedback": {
+      "firstFault": "Die erste Zeile, die nicht passt, ist Zeile {n}. Sie ist markiert.",
+      "unfinished": "Bis hierhin gibt es keinen falschen Schritt, aber der Weg ist noch nicht bei der Lösungsmenge angekommen."
+    }
   }
 }

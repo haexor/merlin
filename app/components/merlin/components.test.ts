@@ -19,6 +19,7 @@ const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
 const COMPONENTS = [
   "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonPhaseBar", "TheoryStep",
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "Celebration", "TaskPractice", "UnitRunner",
+  "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages",
 ] as const;
 
 const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
@@ -156,6 +157,59 @@ describe("what each building block is made of", () => {
 
   it("TaskPractice joins the statement, the answer form, the help ladder and the feedback of one task", () => {
     for (const tag of ["MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "HintLadder", "FeedbackNote"]) expect(uses("TaskPractice", tag), tag).toBe(true);
+  });
+
+  it("TaskPractice shows a task with a solution path as two tabs with the pages of the path, and keeps the draft outside", () => {
+    for (const tag of ["TaskSolutionTabs", "TaskHeader", "SolutionPages"]) expect(uses("TaskPractice", tag), tag).toBe(true);
+    expect(source("TaskPractice")).toContain("update:path");
+  });
+
+  it("TaskSolutionTabs is made of ShadcnTabs and keeps both panels mounted, so switching loses no input (FR-038)", () => {
+    for (const tag of ["ShadcnTabs", "ShadcnTabsList", "ShadcnTabsTrigger", "ShadcnTabsContent"]) expect(uses("TaskSolutionTabs", tag), tag).toBe(true);
+    const { descriptor } = parse(source("TaskSolutionTabs"));
+    expect(descriptor.template?.content.match(/force-mount/g)).toHaveLength(2);
+  });
+
+  it("TaskHeader shows the statement as a formula text in a card", () => {
+    expect(uses("TaskHeader", "MathText")).toBe(true);
+    expect(uses("TaskHeader", "ShadcnCard")).toBe(true);
+  });
+
+  it("SolutionLine types through TermAnswer in the form line, has a note field, and marks with symbol and role, never with colour alone and never in red", () => {
+    const text = source("SolutionLine");
+    expect(uses("SolutionLine", "TermAnswer")).toBe(true);
+    expect(uses("SolutionLine", "UiInput")).toBe(true);
+    expect(text).toContain('form="line"');
+    expect(text).toMatch(/bg-tertiary/);
+    expect(text).toMatch(/bg-success/);
+    expect(text).toMatch(/Signpost/);
+    expect(text).not.toMatch(/destructive|error/);
+  });
+
+  it("SolutionPath shows the lines through SolutionLine, the two solutions as branches, and names the parts of the evaluation apart", () => {
+    const text = source("SolutionPath");
+    expect(uses("SolutionPath", "SolutionLine")).toBe(true);
+    expect(text).toContain("segments");
+    expect(text).toContain("evaluation.parts");
+    expect(text).not.toMatch(/destructive/);
+  });
+
+  it("SolutionPages has the page list from md and paging with the page number below md, and takes nothing from haex-notes", () => {
+    const text = source("SolutionPages");
+    for (const tag of ["TaskHeader", "SolutionPath", "ShadcnToggleGroup"]) expect(uses("SolutionPages", tag), tag).toBe(true);
+    expect(text).toMatch(/hidden[^"]*md:flex/);
+    expect(text).toMatch(/md:hidden/);
+    expect(text).toContain("path.pages.of");
+    expect(text).not.toMatch(/PageBackground|PagesSidebar|useNotebookStore/);
+  });
+
+  it("the paper of the pages is CSS only: gradients in the colour of the border, no picture", () => {
+    const css = readFileSync(join(app, "assets", "css", "merlin.css"), "utf8");
+    expect(css).toMatch(/\.paper-grid[^{]*\{[^}]*linear-gradient/s);
+    expect(css).toMatch(/\.paper-ruled\s*\{[^}]*linear-gradient/s);
+    expect(css).not.toMatch(/url\(/);
+    expect(source("SolutionPages")).toMatch(/paper-grid/);
+    expect(source("SolutionPages")).toMatch(/paper-ruled/);
   });
 });
 

@@ -75,7 +75,8 @@
     },
     "task": {
       "number": "Task {n} of {total}",
-      "check": "Check"
+      "check": "Check",
+      "handIn": "Hand in"
     },
     "activation": {
       "thought": "I have thought about it"
@@ -179,5 +180,78 @@
     "minutes": "about {minutes} minutes",
     "preview": "Preview",
     "open": "Open"
+  },
+  "path": {
+    "tab": {
+      "label": "Task and solution",
+      "task": "Task",
+      "solution": "Solution",
+      "toSolution": "Write your path in the tab “Solution”. What you typed stays when you switch back and forth."
+    },
+    "header": {
+      "label": "The task"
+    },
+    "pages": {
+      "label": "Pages of the solution",
+      "list": "Pages",
+      "page": "Page {n}",
+      "of": "Page {n} of {total}",
+      "new": "New page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "paper": "Paper",
+      "grid": "Squared",
+      "ruled": "Ruled",
+      "lines": "{n} lines"
+    },
+    "line": {
+      "label": "Line {n}",
+      "note": "Step, e.g. | − 3",
+      "given": "Given",
+      "gap": "This line is missing",
+      "branch": {
+        "main": "Main path",
+        "change": "Change the branch of this line, now: {branch}",
+        "name": "Branch {name}"
+      },
+      "add": "Add a line",
+      "remove": "Remove the line"
+    },
+    "state": {
+      "valid": "Fits",
+      "firstFault": "This step does not fit the line before.",
+      "fault": "This step does not fit the line before either.",
+      "followUp": "Follows from the line before, which was not right.",
+      "unverifiable": "I cannot check this line for sure.",
+      "noteMismatch": "The step does not fit the next line.",
+      "kind": "This looks like this case: {label}."
+    },
+    "sentence": {
+      "label": "Answer sentence"
+    },
+    "evaluation": {
+      "title": "Your path, evaluated",
+      "outdated": "This is the evaluation of your last submission. You have changed something since; hand the path in again.",
+      "complete": "The path is complete and right.",
+      "parts": "Parts",
+      "part": {
+        "approach": "Setup",
+        "transformations": "Steps",
+        "result": "Result",
+        "solutionSet": "Solution set",
+        "check": "Check",
+        "answerSentence": "Answer sentence"
+      },
+      "status": {
+        "ok": "right",
+        "faulty": "a step does not fit",
+        "missing": "still missing",
+        "unchecked": "not checked"
+      }
+    },
+    "feedback": {
+      "firstFault": "The first line that does not fit is line {n}. It is marked.",
+      "unfinished": "There is no wrong step so far, but the path has not reached the solution set yet."
+    }
   }
 }

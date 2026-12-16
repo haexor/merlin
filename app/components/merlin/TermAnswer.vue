@@ -4,6 +4,9 @@
   division. What is typed goes through the parser of the checker, so a problem is found at once
   (FR-008) and what the preview shows is read the way the checker reads it. A term the parser cannot
   read has no preview, only the reason.
+
+  The form `line` is a line of a solution path (`SolutionLine`): an equation or a set is read as well, the
+  field carries the label of the line, and the keys show only while the line is being written (`compact`).
 -->
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue";
@@ -17,6 +20,12 @@ const props = defineProps<{
   disabled?: boolean;
   /** The reason a handed-in answer could not be read. */
   problem?: InputProblem;
+  /** What is typed: a term (the default) or a line of a solution path. */
+  form?: "term" | "line";
+  /** The label of the field, if it is not the one of a term. */
+  label?: string;
+  /** For a field among many: the keys show only while the student writes in it or in its keys. */
+  compact?: boolean;
 }>();
 const emit = defineEmits<{ "update:modelValue": [value: string]; submit: [] }>();
 const { t } = useI18n();
@@ -32,6 +41,23 @@ const KEYS: readonly { symbol: FormulaSymbol; name: string }[] = [
 const field = ref<HTMLInputElement | null>(null);
 const selection = ref({ from: 0, to: 0 });
 const left = ref<InputProblem | null>(null);
+const inside = ref(false);
+const form = computed(() => props.form ?? "term");
+const keysShown = computed(() => !props.compact || inside.value);
+
+/**
+ * The keys stay while focus moves between the field and its keys, and while it goes nowhere in particular
+ * (some browsers give a button no focus when it is pressed, and the keys must not vanish under the finger).
+ * They go when focus lands on something else.
+ */
+const focusMoved = (event: FocusEvent): void => {
+  if (event.type === "focusin") {
+    inside.value = true;
+    return;
+  }
+  const root = event.currentTarget instanceof Node ? event.currentTarget : null;
+  if (event.relatedTarget instanceof Node && !root?.contains(event.relatedTarget)) inside.value = false;
+};
 
 const remember = (event: Event): void => {
   const input = event.target as HTMLInputElement;
@@ -44,7 +70,7 @@ const update = (value: string): void => {
 };
 const onLeave = (event: Event): void => {
   remember(event);
-  left.value = problemOf("term", props.modelValue, props.variables);
+  left.value = problemOf(form.value, props.modelValue, props.variables);
 };
 
 async function press(symbol: FormulaSymbol): Promise<void> {
@@ -61,14 +87,14 @@ async function press(symbol: FormulaSymbol): Promise<void> {
 const reason = computed(() => props.problem ?? left.value);
 const error = computed(() => (reason.value ? t(`input.problem.${reason.value}`) : undefined));
 /** The preview: what was typed, once the parser of the checker has read it. */
-const preview = computed(() => (props.modelValue.trim() !== "" && problemOf("term", props.modelValue, props.variables) === null ? `$${props.modelValue.replaceAll("$", "")}$` : ""));
+const preview = computed(() => (props.modelValue.trim() !== "" && problemOf(form.value, props.modelValue, props.variables) === null ? `$${props.modelValue.replaceAll("$", "")}$` : ""));
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-3" @focusin="focusMoved" @focusout="focusMoved">
     <UiInput
       :model-value="modelValue"
-      :label="t('answer.term.label')"
+      :label="label ?? t('answer.term.label')"
       :error="error"
       :disabled="disabled"
       autocomplete="off"
@@ -78,7 +104,7 @@ const preview = computed(() => (props.modelValue.trim() !== "" && problemOf("ter
       @blur="onLeave"
       @keydown.enter="emit('submit')"
     />
-    <div class="flex flex-wrap gap-2" role="group" :aria-label="t('answer.term.keys')">
+    <div v-show="keysShown" class="flex flex-wrap gap-2" role="group" :aria-label="t('answer.term.keys')">
       <ShadcnButton v-for="key in KEYS" :key="key.name" type="button" variant="secondary" size="sm" :disabled="disabled" :aria-label="t(`answer.term.key.${key.name}`)" @click="press(key.symbol)">
         {{ key.symbol.label }}
       </ShadcnButton>
