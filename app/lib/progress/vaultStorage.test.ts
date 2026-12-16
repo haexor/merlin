@@ -19,8 +19,10 @@ function database() {
   for (const file of readdirSync(dir).filter((name) => name.endsWith(".sql")).sort()) {
     for (const statement of readFileSync(join(dir, file), "utf8").split("--> statement-breakpoint")) sqlite.exec(statement);
   }
+  const statements: string[] = [];
   const orm = drizzle<typeof schema>(
     async (sql, params, method) => {
+      statements.push(sql);
       const statement = sqlite.prepare(sql);
       const values = params as (string | number | null)[];
       if (method === "run") {
@@ -32,7 +34,7 @@ function database() {
     },
     { schema },
   );
-  return { orm, sqlite };
+  return { orm, sqlite, statements };
 }
 
 const attempt = (overrides: Partial<AttemptRow> = {}): AttemptRow => ({
@@ -101,5 +103,13 @@ describe("storage over the vault database", () => {
     await finishRun(storage, "u", 3000);
     expect(await resumeRun(storage, "u")).toBeUndefined();
     expect(await resumeRun(storage, "other")).toBeUndefined();
+  });
+
+  it("names the conflict column plainly: the vault's SQL check refuses a table-qualified one", async () => {
+    const { orm, statements } = database();
+    await saveRun(vaultUnitRuns(orm), { unitId: "u", phaseIndex: 1, stepIndex: 0, draftJson: "{}", updatedAt: 1 });
+    const upsert = statements.find((sql) => sql.includes("on conflict"));
+    expect(upsert).toBeDefined();
+    expect(upsert).toMatch(/on conflict \("unit_id"\)/);
   });
 });

@@ -4,7 +4,7 @@
  * star that is written twice stays as the first write made it. The one exception is the run of a
  * unit (`vaultUnitRuns`), which is state of work and is written over.
  */
-import { desc, eq, and, isNull } from "drizzle-orm";
+import { desc, eq, and, isNull, sql } from "drizzle-orm";
 import type { SqliteRemoteDatabase } from "drizzle-orm/sqlite-proxy";
 import * as schema from "~/database/schemas";
 import type { AttemptStorage } from "./attempts";
@@ -60,7 +60,11 @@ export function vaultUnitRuns(orm: VaultDatabase): UnitRunStorage {
       await orm
         .insert(schema.unitRuns)
         .values(row)
-        .onConflictDoUpdate({ target: schema.unitRuns.unitId, set: { phaseIndex: row.phaseIndex, stepIndex: row.stepIndex, draftJson: row.draftJson, updatedAt: row.updatedAt } });
+        .onConflictDoUpdate({
+          // The vault's SQL check accepts only a plain column name as conflict target; a column object renders table-qualified.
+          target: sql`${sql.identifier(schema.unitRuns.unitId.name)}`,
+          set: { phaseIndex: row.phaseIndex, stepIndex: row.stepIndex, draftJson: row.draftJson, updatedAt: row.updatedAt },
+        });
     },
   };
 }
