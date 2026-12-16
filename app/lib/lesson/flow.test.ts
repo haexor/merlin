@@ -142,3 +142,17 @@ describe("the help ladder (FR-010, FR-012)", () => {
     expect(submitted(used).helpLevel).toBe(2);
   });
 });
+
+describe("phaseStates: what the phase bar shows", () => {
+  it("marks the phases before the current one done, the current one, and the rest upcoming", async () => {
+    const { phaseStates } = await import("./flow");
+    expect(phaseStates(0)).toEqual(["current", "upcoming", "upcoming", "upcoming", "upcoming", "upcoming"]);
+    expect(phaseStates(3)).toEqual(["done", "done", "done", "current", "upcoming", "upcoming"]);
+    expect(phaseStates(5)).toEqual(["done", "done", "done", "done", "done", "current"]);
+  });
+
+  it("marks every phase done when the unit is finished", async () => {
+    const { phaseStates } = await import("./flow");
+    expect(phaseStates(6)).toEqual(["done", "done", "done", "done", "done", "done"]);
+  });
+});

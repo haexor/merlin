@@ -25,3 +25,22 @@ describe("starDisplay", () => {
     expect(starDisplay([award("area", 1), award("area", 1)], "area").earned).toEqual([1]);
   });
 });
+
+describe("starSlots: the stars a display shows", () => {
+  it("shows three stars, reached or open, and no group Vertiefung before the third star", async () => {
+    const { starSlots } = await import("./stars");
+    expect(starSlots({ earned: [1], deepeningVisible: false })).toEqual([
+      { star: 1, reached: true, group: "basis" },
+      { star: 2, reached: false, group: "basis" },
+      { star: 3, reached: false, group: "basis" },
+    ]);
+  });
+
+  it("adds the stars 4 and 5 as their own group from the third star on", async () => {
+    const { starSlots } = await import("./stars");
+    const slots = starSlots({ earned: [1, 2, 3, 4], deepeningVisible: true });
+    expect(slots.map((slot) => slot.star)).toEqual([1, 2, 3, 4, 5]);
+    expect(slots.filter((slot) => slot.group === "vertiefung").map((slot) => slot.star)).toEqual([4, 5]);
+    expect(slots.filter((slot) => slot.reached).map((slot) => slot.star)).toEqual([1, 2, 3, 4]);
+  });
+});

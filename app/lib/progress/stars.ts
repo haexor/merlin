@@ -20,3 +20,16 @@ export function starDisplay(awards: readonly StarAwardRow[], areaId: string): St
     .sort((left, right) => left - right);
   return { earned: [...new Set(earned)], deepeningVisible: earned.includes(3) };
 }
+
+export interface StarSlot {
+  readonly star: Star;
+  readonly reached: boolean;
+  /** The stars 4 and 5 are a group of their own, "Vertiefung". */
+  readonly group: "basis" | "vertiefung";
+}
+
+/** The stars a display shows, in order: three always, the group "Vertiefung" only from the third star. A missing star is an open one, never a lack. */
+export function starSlots(display: StarDisplay): StarSlot[] {
+  const stars: readonly Star[] = display.deepeningVisible ? [1, 2, 3, 4, 5] : [1, 2, 3];
+  return stars.map((star) => ({ star, reached: display.earned.includes(star), group: star > 3 ? "vertiefung" : "basis" }));
+}

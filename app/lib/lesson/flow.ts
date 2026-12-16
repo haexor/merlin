@@ -101,3 +101,9 @@ export function modelSolutionVisible(progress: TaskProgress, kind: PhaseKind): b
   if (progress.gaveUp) return true;
   return helpAllowed(kind) ? progress.helpLevel >= 3 : progress.submissions > 0;
 }
+
+export type PhaseState = "done" | "current" | "upcoming";
+
+/** What the phase bar shows for each of the six phases when the student is in phase `current` (6 or more: the unit is finished). */
+export const phaseStates = (current: number): PhaseState[] =>
+  PHASE_KINDS.map((_kind, index): PhaseState => (index < current ? "done" : index === current ? "current" : "upcoming"));
