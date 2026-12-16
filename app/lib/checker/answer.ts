@@ -101,3 +101,7 @@ export function checkAnswer(task: AnswerTask, answer: string): AnswerVerdict {
   const error = matchTypicalError(given.line, correct.line, task.typicalErrors);
   return error ? { status: "wrong", errorKind: error.id, hint: error.hint } : { status: "wrong" };
 }
+
+/** Read an answer of a form that is a line, as `checkAnswer` does; the content gate uses it to get the lines a task's errors start from. */
+export { read as readAnswer };
+export type { Read as ReadAnswer };

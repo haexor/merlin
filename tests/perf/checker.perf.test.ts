@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkAnswer, type AnswerTask } from "~/lib/checker/answer";
 import { compareParsed } from "~/lib/checker/equal";
-import { parse, type Parsed } from "~/lib/checker/parse";
+import { parse } from "~/lib/checker/parse";
 
 /**
  * "Without a noticeable wait" (plan.md, performance goals) as a number that is measured.
@@ -40,11 +40,12 @@ function slowest(work: () => void): number {
 }
 
 const variables = ["x", "y", "a", "b"];
-const read = (text: string): Parsed => parse(text, { variables });
 
-/** One line check: read both lines and compare them, which is what `checkPath` does for every line. */
+/** One line check: read both lines and compare them, which is what `checkPath` does for every line. A line that cannot be read is not compared. */
 const lineCheck = (previous: string, next: string) => () => {
-  compareParsed(read(previous), read(next));
+  const before = parse(previous, { variables });
+  const after = parse(next, { variables });
+  if (before.kind !== "unreadable" && after.kind !== "unreadable") compareParsed(before, after);
 };
 
 describe("time limit of a line check", () => {

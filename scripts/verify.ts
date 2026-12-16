@@ -1,0 +1,135 @@
+/**
+ * The checks of the content gate for one task type (contracts/content-format.md section 4):
+ * variants from fixed seeds, the properties, the solution through the checker, the cross-check of
+ * the typical errors' wrong lines, and that each error is named as itself. `content-verify.ts` runs
+ * this for every type and writes the hashes. Only here and in tests do cross-checks run; the app
+ * does not.
+ */
+import { checkAnswer, readAnswer, type AnswerTask } from "~/lib/checker/answer";
+import { compareParsed } from "~/lib/checker/equal";
+import { matchTypicalError } from "~/lib/checker/errors";
+import { parse } from "~/lib/checker/parse";
+import { GenerateError, generate, variantKey } from "~/lib/tasks/generate";
+import type { Task, TaskType } from "~/content/schema";
+import { crossCheck } from "~~/tests/helpers/crosscheck";
+
+export interface VerifyReport {
+  readonly typeId: string;
+  /** How many variants were made and looked at. */
+  readonly variants: number;
+  /** How many of them differ for the student (SC-012). */
+  readonly distinct: number;
+  /** Every problem, one sentence each; empty when the type passes. */
+  readonly problems: readonly string[];
+}
+
+export interface VerifyOptions {
+  readonly variants?: number;
+  readonly firstSeed?: number;
+}
+
+const MIN_VARIANTS = 25;
+const MIN_DISTINCT = 10;
+const CROSS_CHECK_SEED = 1;
+
+const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
+/** Variants, properties and determinism of `generate`. Returns the tasks that could be made. */
+function makeVariants(type: TaskType, firstSeed: number, count: number, problems: string[]): Task[] {
+  const tasks: Task[] = [];
+  for (let seed = firstSeed; seed < firstSeed + count; seed++) {
+    try {
+      const task = generate(type, seed);
+      if (JSON.stringify(type.generate(seed)) !== JSON.stringify(task)) problems.push(`seed ${seed}: generate does not give the same task for the same seed`);
+      tasks.push(task);
+    } catch (error) {
+      problems.push(error instanceof GenerateError ? error.message : `seed ${seed}: generate failed: ${message(error)}`);
+    }
+  }
+  const distinct = new Set(tasks.map(variantKey)).size;
+  if (count >= MIN_DISTINCT && tasks.length > 0 && distinct < MIN_DISTINCT) {
+    problems.push(`only ${distinct} different variants in ${tasks.length}, at least ${MIN_DISTINCT} are needed`);
+  }
+  return tasks;
+}
+
+function checkChoice(type: TaskType, task: Task, correct: string, choiceErrors: Readonly<Record<string, unknown>> | undefined, problems: string[]): void {
+  const ids = task.options?.map((option) => option.id) ?? [];
+  if (!ids.includes(correct)) problems.push(`seed ${task.seed}: the right answer ${correct} is not among the options`);
+  for (const key of Object.keys(choiceErrors ?? {})) {
+    if (!ids.includes(key) || key === correct) problems.push(`seed ${task.seed}: choiceErrors names ${key}, which is not a wrong option`);
+  }
+  void type;
+}
+
+function checkPath(task: Task, modelPath: readonly string[] | undefined, variables: readonly string[], problems: string[]): void {
+  if (!modelPath || modelPath.length === 0) {
+    problems.push(`seed ${task.seed}: a task of the form path needs a modelPath`);
+    return;
+  }
+  for (const text of modelPath) {
+    if (parse(text, { variables }).kind === "unreadable") problems.push(`seed ${task.seed}: modelPath line "${text}" cannot be read`);
+  }
+}
+
+/** The solution through the checker, and the wrong lines of every typical error. */
+function checkSolutionAndErrors(type: TaskType, task: Task, used: Set<string>, problems: string[]): void {
+  const solution = type.solve(task);
+  if (JSON.stringify(type.solve(task)) !== JSON.stringify(solution)) problems.push(`seed ${task.seed}: solve does not give the same solution for the same task`);
+
+  if (type.answerForm === "choice") return checkChoice(type, task, solution.correct, solution.choiceErrors, problems);
+  if (type.answerForm === "path") return checkPath(task, solution.modelPath, solution.context.variables, problems);
+
+  const answerTask: AnswerTask = {
+    answerForm: type.answerForm,
+    correct: solution.correct,
+    context: solution.context,
+    typicalErrors: type.typicalErrors,
+  };
+  const verdict = checkAnswer(answerTask, solution.correct);
+  if (verdict.status !== "correct") {
+    problems.push(`seed ${task.seed}: the checker does not call the correct answer "${solution.correct}" correct (${verdict.status})`);
+    return;
+  }
+  const correct = readAnswer(type.answerForm, solution.correct, solution.context);
+  if (!correct.ok) return;
+
+  for (const error of type.typicalErrors) {
+    for (const wrong of error.produce(correct.line)) {
+      used.add(error.id);
+      if (compareParsed(wrong, correct.line) === "equal") {
+        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is equal to the correct line`);
+        continue;
+      }
+      if (wrong.kind === "expression" && correct.line.kind === "expression" && crossCheck(wrong.expr, correct.line.expr, { seed: CROSS_CHECK_SEED }) === "equal") {
+        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is equal to the correct line at every point of the cross-check`);
+        continue;
+      }
+      const named = matchTypicalError(wrong, correct.line, type.typicalErrors);
+      if (named?.id !== error.id) {
+        problems.push(`seed ${task.seed}: the wrong line of ${error.id} is named ${named ? named.id : "nothing"}, not ${error.id}`);
+      }
+    }
+  }
+}
+
+/** Run the gate's checks for one task type. */
+export function verifyTaskType(type: TaskType, options: VerifyOptions = {}): VerifyReport {
+  const count = options.variants ?? MIN_VARIANTS;
+  const problems: string[] = [];
+  const tasks = makeVariants(type, options.firstSeed ?? 1, count, problems);
+  const used = new Set<string>();
+  for (const task of tasks) {
+    try {
+      checkSolutionAndErrors(type, task, used, problems);
+    } catch (error) {
+      problems.push(`seed ${task.seed}: ${message(error)}`);
+    }
+  }
+  if (type.answerForm !== "choice" && type.answerForm !== "path" && tasks.length > 0) {
+    for (const error of type.typicalErrors) {
+      if (!used.has(error.id)) problems.push(`the typical error ${error.id} never produces a line, so nothing shows that the checker names it`);
+    }
+  }
+  return { typeId: type.id, variants: tasks.length, distinct: new Set(tasks.map(variantKey)).size, problems };
+}
