@@ -19,8 +19,8 @@ export interface Poly {
 }
 
 /** What a term of school mathematics never needs; beyond it a product is unverifiable instead of slow. */
-const MAX_PRODUCTS = 250_000;
-const MAX_TERMS = 2_000;
+const MAX_PRODUCTS = 10_000;
+const MAX_TERMS = 1_000;
 
 const keyOf = (powers: PolyTerm["powers"]) => powers.map(([name, exponent]) => `${name}^${exponent}`).join("*");
 
