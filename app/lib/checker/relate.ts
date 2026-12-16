@@ -8,6 +8,7 @@ import { compareEquations, compareSets, solve, type EquationRelation, type Solut
 import { compareParsed, compareTerms, normalForm, type TermComparison } from "./equal";
 import { Unverifiable, type Num } from "./number";
 import type { AnyLine, Expr, Parsed } from "./parse";
+import { mentionsVariable } from "./line";
 import { constantValue } from "./polynomial";
 
 export type LineRelation = EquationRelation | "unrelated";
@@ -62,8 +63,27 @@ export function followsFrom(previous: AnyLine, line: AnyLine, branch: boolean): 
   return found === "unverifiable" ? "unverifiable" : "differs";
 }
 
-/** Are the two lines the same, in the sense of `relation`? */
+const statementOf = (line: AnyLine): { left: Expr; right: Expr } | undefined =>
+  line.kind === "equation" && !mentionsVariable(line.left) && !mentionsVariable(line.right) ? { left: line.left, right: line.right } : undefined;
+
+/**
+ * Are the two lines the same, in the sense of `relation`? A statement of numbers (`4 = 14`) has no
+ * solutions when it is false, as `L = {}` has none, but it is not the same line as another false
+ * statement: two such lines are the same only when their sides are, in either order.
+ */
 export const sameLine = (first: AnyLine, second: AnyLine): TermComparison => {
+  const [one, other] = [statementOf(first), statementOf(second)];
+  if (one || other) {
+    if (!one || !other) return "different";
+    try {
+      const straight = compareTerms(one.left, other.left) === "equal" && compareTerms(one.right, other.right) === "equal";
+      const swapped = compareTerms(one.left, other.right) === "equal" && compareTerms(one.right, other.left) === "equal";
+      return straight || swapped ? "equal" : "different";
+    } catch (error) {
+      if (error instanceof Unverifiable) return "unverifiable";
+      throw error;
+    }
+  }
   const found = relation(first, second);
   return found === "equal" ? "equal" : found === "unverifiable" ? "unverifiable" : "different";
 };

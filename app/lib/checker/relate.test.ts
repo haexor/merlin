@@ -45,6 +45,15 @@ describe("does a line follow from the line before", () => {
     expect(sameLine(line("x^2 = 4"), line("L = {2; -2}"))).toBe("equal");
     expect(sameLine(line("x^3 = 4"), line("x^3 = 5"))).toBe("unverifiable");
   });
+
+  it("compares two statements of numbers side by side: every false one has no solutions, but they are not the same line", () => {
+    expect(sameLine(line("4 = 14"), line("4 = 31"))).toBe("different");
+    expect(sameLine(line("4 = 14"), line("L = {}"))).toBe("different");
+    expect(sameLine(line("4 = 14"), line("2^2 = 10 + 4"))).toBe("equal");
+    expect(sameLine(line("4 = 14"), line("14 = 4"))).toBe("equal");
+    expect(sameLine(line("4 = 4"), line("2 = 2"))).toBe("different");
+    expect(sameLine(line("x = 4"), line("4 = 4"))).toBe("different");
+  });
 });
 
 describe("is an equation of numbers true", () => {
