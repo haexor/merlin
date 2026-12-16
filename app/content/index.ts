@@ -1,0 +1,106 @@
+/**
+ * Loads and checks all content (contracts/content-format.md). The app reads topics, units and task
+ * types only from here and knows no content itself (FR-022).
+ *
+ * Content files are found by their name: `topic.ts` exports `topic`, `unit.ts` exports `unit` and
+ * `tasks.ts` exports `taskTypes`. Everything is checked with the schema at load time, and a file that
+ * does not keep the format stops the load with the name of the file. The app offers only task types
+ * whose hash is in `verified.json` and only released units (in development also the others).
+ */
+import { ContentError, parseTaskType, parseTopic, parseUnit, type TaskType, type Topic, type Unit } from "./schema";
+import { isVerified, taskTypeIdsOf, type Verified } from "./gate";
+import verifiedJson from "./verified.json";
+
+/** The files found, by path. Shaped like the result of `import.meta.glob` with `eager`. */
+export interface ContentModules {
+  readonly topics: Readonly<Record<string, { readonly topic: unknown }>>;
+  readonly units: Readonly<Record<string, { readonly unit: unknown }>>;
+  readonly taskTypes: Readonly<Record<string, { readonly taskTypes: readonly unknown[] }>>;
+}
+
+export interface LoadOptions {
+  readonly verified: Verified;
+  /** In development, units that are not released and task types without a hash are offered too. */
+  readonly devMode: boolean;
+}
+
+export interface Content {
+  readonly topics: readonly Topic[];
+  /** What the app offers. */
+  readonly units: readonly Unit[];
+  readonly taskTypes: readonly TaskType[];
+  /** Everything that was loaded, offered or not; the release gate's test looks at these. */
+  readonly allUnits: readonly Unit[];
+  readonly allTaskTypes: readonly TaskType[];
+  /** What kept content from being offered, one sentence each. */
+  readonly problems: readonly string[];
+}
+
+/** A file's own check, with the file named. */
+function parseFile<T>(file: string, parse: (value: unknown) => T, value: unknown): T {
+  try {
+    return parse(value);
+  } catch (error) {
+    if (error instanceof ContentError) throw new ContentError(file, error.issues);
+    throw error;
+  }
+}
+
+function assertDifferent(what: string, ids: readonly string[]): void {
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (seen.has(id)) throw new ContentError(what, [`ids must be different, ${id} is there twice`]);
+    seen.add(id);
+  }
+}
+
+export function loadContent(modules: ContentModules, options: LoadOptions): Content {
+  const topics = Object.entries(modules.topics).map(([file, module]) => parseFile(file, parseTopic, module.topic));
+  const allUnits = Object.entries(modules.units).map(([file, module]) => parseFile(file, parseUnit, module.unit));
+  const allTaskTypes = Object.entries(modules.taskTypes).flatMap(([file, module]) =>
+    module.taskTypes.map((type) => parseFile(file, parseTaskType, type)),
+  );
+
+  assertDifferent("topics", topics.map((topic) => topic.id));
+  assertDifferent("units", allUnits.map((unit) => unit.id));
+  assertDifferent("task types", allTaskTypes.map((type) => type.id));
+
+  const goalIds = new Set(topics.flatMap((topic) => topic.areas.flatMap((area) => area.goals.map((goal) => goal.id))));
+  const typeIds = new Set(allTaskTypes.map((type) => type.id));
+  const references: string[] = [];
+  for (const unit of allUnits) {
+    if (!goalIds.has(unit.goalId)) references.push(`unit ${unit.id} has the goal ${unit.goalId}, which no topic has`);
+    for (const typeId of taskTypeIdsOf(unit)) {
+      if (!typeIds.has(typeId)) references.push(`unit ${unit.id} uses the task type ${typeId}, which does not exist`);
+    }
+  }
+  for (const type of allTaskTypes) {
+    if (!goalIds.has(type.goalId)) references.push(`task type ${type.id} has the goal ${type.goalId}, which no topic has`);
+  }
+  if (references.length > 0) throw new ContentError("content", references);
+
+  const problems: string[] = [];
+  const taskTypes = allTaskTypes.filter((type) => {
+    if (options.devMode || isVerified(type, options.verified)) return true;
+    problems.push(`task type ${type.id} is not offered: it has no valid entry in verified.json`);
+    return false;
+  });
+  const offered = new Set(taskTypes.map((type) => type.id));
+  const units = allUnits.filter((unit) => {
+    if (!unit.released && !options.devMode) return false;
+    if (taskTypeIdsOf(unit).every((typeId) => offered.has(typeId))) return true;
+    problems.push(`unit ${unit.id} is not offered: a task type it uses is not offered`);
+    return false;
+  });
+  return { topics, units, taskTypes, allUnits, allTaskTypes, problems };
+}
+
+/** The content of this repository, loaded when the app starts. */
+export const content: Content = loadContent(
+  {
+    topics: import.meta.glob("./**/topic.ts", { eager: true }),
+    units: import.meta.glob("./**/unit.ts", { eager: true }),
+    taskTypes: import.meta.glob("./**/tasks.ts", { eager: true }),
+  },
+  { verified: verifiedJson as Verified, devMode: import.meta.dev === true },
+);
