@@ -5,13 +5,19 @@
  * its own. Time and chance enter here, and only here, as the base seed of the tasks and the time of an
  * attempt.
  */
+import { useDebounceFn } from "@vueuse/core";
 import { toast } from "vue-sonner";
 import { computed, ref, watch } from "vue";
 import { content } from "~/content";
 import type { Area, Task, TaskType, Unit } from "~/content/schema";
+import type { AttemptRow } from "~/lib/progress/validators";
 import { emptyDraft, parseDraft, seedOf, serializeDraft, taskKey, withTask, type RunDraft, type TaskDraft } from "~/lib/lesson/draft";
 import { FRESH_TASK, attemptPhaseOf, giveUp, next, requestHelp, START, type PhaseKind, type Position } from "~/lib/lesson/flow";
-import { attemptRow, errorLabelOf, judge, settle, solutionOf, type Answer, type Judgement } from "~/lib/lesson/submit";
+import { initialPathDraft, type PathDraft } from "~/lib/lesson/pathDraft";
+import { asJudgement, handIn, modelStepsOf, pathAnswerOf, practiceOf } from "~/lib/lesson/pathRun";
+import type { PathResult } from "~/lib/lesson/pathView";
+import { pathAttemptRow, settlePath } from "~/lib/lesson/submission";
+import { attemptRow, errorLabelOf, judge, settle, solutionOf, type Answer, type AttemptContext, type Judgement } from "~/lib/lesson/submit";
 import { FINISHED_PHASE, finishRun, resumeRun, saveRun } from "~/lib/progress/unitRuns";
 import { vaultStarAwards, vaultUnitRuns } from "~/lib/progress/vaultStorage";
 import { generate } from "~/lib/tasks/generate";
@@ -40,6 +46,8 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
   const finished = ref(false);
   const newStars = ref<Star[]>([]);
   const judgement = ref<Judgement | null>(null);
+  /** What was handed in for a task with a path, and what the checker said; kept until the next handing in. */
+  const pathResult = ref<PathResult | null>(null);
   const event = ref<RunEvent>("start");
 
   const fail = (error: unknown): void => {
@@ -84,6 +92,9 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     }
   }
 
+  /** A path is written for minutes: what is typed is saved a moment after the last change, not at every key. */
+  const persistSoon = useDebounceFn(persist, 800);
+
   // ---------------------------------------------------------------- where the student is
 
   const phase = computed(() => unit.phases[position.value.phase]);
@@ -97,15 +108,27 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     if (!type) return null;
     const task = generate(type, seedOf(draft.value.baseSeed, position.value.phase, position.value.step));
     const solution = solutionOf(type, task);
-    return { type, task, solution, kind: here.kind, total: here.taskTypeIds.length };
+    return { type, task, solution, kind: here.kind, total: here.taskTypeIds.length, modelSteps: modelStepsOf(solution) };
   });
 
   const key = computed(() => taskKey(position.value.phase, position.value.step));
   const taskDraft = computed<TaskDraft>(() => {
     const saved = draft.value.tasks[key.value];
-    if (saved) return saved;
     const here = current.value;
-    return { answer: here ? initialAnswer(here.type, here.task) : "", progress: FRESH_TASK, finished: false };
+    const spec = here?.solution.path;
+    const path = saved?.path ?? (here && spec ? initialPathDraft(spec, here.kind === "guidedPractice") : undefined);
+    if (saved) return path && !saved.path ? { ...saved, path } : saved;
+    return { answer: here ? initialAnswer(here.type, here.task) : "", ...(path ? { path } : {}), progress: FRESH_TASK, finished: false };
+  });
+  const errorWords = (errorKind: string | undefined): string | null => {
+    const here = current.value;
+    return here ? errorLabelOf(here.type, here.task, errorKind) : null;
+  };
+  /** For a task with a path: the pages, and what may be shown of them. */
+  const practice = computed(() => {
+    const here = current.value;
+    const path = taskDraft.value.path;
+    return here && path ? practiceOf(here.type, here.solution, here.kind, path, pathResult.value, errorWords) : undefined;
   });
   const errorLabel = computed(() => {
     const here = current.value;
@@ -124,19 +147,26 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     store({ answer });
   }
 
-  async function writeAttempt(answer: Answer, result: Judgement | undefined, taskProgress: TaskDraft["progress"]): Promise<void> {
-    const here = current.value;
+  /** The student changes the path: a line, a page, the answer sentence. A verdict stays until the next handing in, and says so when it is out of date. */
+  function setPath(path: PathDraft): void {
+    if (judgement.value && judgement.value.status !== "wrong") judgement.value = null;
+    store({ path });
+    void persistSoon();
+  }
+
+  /** Write the row of an attempt; `make` builds it from the facts only this place knows. A given-up task is written as submission after the last one. */
+  async function writeAttempt(taskProgress: TaskDraft["progress"], gaveUp: boolean, make: (context: AttemptContext) => AttemptRow): Promise<void> {
     const attemptPhase = attemptPhaseOf(kind.value as PhaseKind);
-    if (!here || !attemptPhase) return;
+    if (!current.value || !attemptPhase) return;
     try {
       await progress.record(
-        attemptRow(here.task, answer, result, {
+        make({
           id: crypto.randomUUID(),
           unitId: unit.id,
           areaId: area.id,
           phase: attemptPhase,
           helpLevel: taskProgress.helpLevel,
-          submissionNo: result === undefined ? taskProgress.submissions + 1 : taskProgress.submissions,
+          submissionNo: gaveUp ? taskProgress.submissions + 1 : taskProgress.submissions,
           attemptedAt: Date.now(),
         }),
       );
@@ -145,15 +175,33 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     }
   }
 
+  /** Hand in the path: all lines are judged at once, a path that cannot be read or decided is not an attempt (FR-037). */
+  async function submitPathTask(here: NonNullable<typeof current.value>, path: PathDraft): Promise<void> {
+    const result = handIn(here.type, here.solution, path);
+    const handedIn = result.judgement;
+    if (handedIn.status !== "empty") pathResult.value = result;
+    judgement.value = asJudgement(handedIn);
+    const settled = settlePath(here.kind, taskDraft.value.progress, handedIn);
+    store({ progress: settled.progress, finished: settled.finished });
+    event.value = handedIn.status === "correct" ? "correct" : handedIn.status === "wrong" ? "wrong" : "input";
+    if (handedIn.status === "correct" || handedIn.status === "wrong") {
+      await writeAttempt(settled.progress, false, (context) => pathAttemptRow(here.task, result.answer, handedIn, context));
+    }
+    await persist();
+  }
+
   async function submit(): Promise<void> {
     const here = current.value;
     if (!here || taskDraft.value.finished) return;
+    const path = taskDraft.value.path;
+    if (here.type.answerForm === "path" && path) return submitPathTask(here, path);
     const result = judge(here.type, here.task, taskDraft.value.answer);
     judgement.value = result;
     const settled = settle(here.kind, taskDraft.value.progress, result);
     store({ progress: settled.progress, finished: settled.finished });
     event.value = result.status === "correct" ? "correct" : result.status === "wrong" ? "wrong" : "input";
-    if (result.status === "correct" || result.status === "wrong") await writeAttempt(taskDraft.value.answer, result, settled.progress);
+    const answer = taskDraft.value.answer;
+    if (result.status === "correct" || result.status === "wrong") await writeAttempt(settled.progress, false, (context) => attemptRow(here.task, answer, result, context));
     await persist();
   }
 
@@ -171,7 +219,8 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     const progressNow = giveUp(taskDraft.value.progress, here.kind);
     store({ progress: progressNow, finished: true });
     event.value = "gaveUp";
-    await writeAttempt(taskDraft.value.answer, undefined, taskDraft.value.progress);
+    const answer = taskDraft.value.path ? pathAnswerOf(taskDraft.value.path) : taskDraft.value.answer;
+    await writeAttempt(taskDraft.value.progress, true, (context) => attemptRow(here.task, answer, undefined, context));
     await persist();
   }
 
@@ -192,6 +241,7 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
 
   async function advance(): Promise<void> {
     judgement.value = null;
+    pathResult.value = null;
     const target = next(unit, position.value);
     if (target) {
       position.value = target;
@@ -217,5 +267,5 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     }
   });
 
-  return { loaded, position, phase, kind, current, taskDraft, judgement, errorLabel, finished, newStars, event, mood, setAnswer, submit, askHelp, giveUpTask, advance };
+  return { loaded, position, phase, kind, current, taskDraft, practice, judgement, errorLabel, finished, newStars, event, mood, setAnswer, setPath, submit, askHelp, giveUpTask, advance };
 }

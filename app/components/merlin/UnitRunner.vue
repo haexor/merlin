@@ -2,7 +2,8 @@
   A unit from the first phase to the last, in the layout `lesson` (DESIGN.md sections 4 and 5,
   `UnitRunner`). The header holds the phase bar and Merlin, the main area the thought or the task, the
   footer the one main action. All rules are in app/lib/lesson and in the composable `useUnitRun`; this
-  only shows the current place. The guided practice gives feedback to each answer at once (FR-037).
+  only shows the current place. The guided practice gives feedback to each answer at once (FR-037). A
+  task with a solution path shows the task and the solution as two tabs, with the path on pages.
 -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
@@ -38,7 +39,7 @@ const main = computed(() => {
   if (run.kind.value === "activation") return thought.value ? { label: t("common.continue"), act: run.advance } : { label: t("lesson.activation.thought"), act: () => (thought.value = true) };
   if (run.kind.value === "workedExample") return { label: lastLine.value ? t("common.continue") : t("lesson.example.next"), act: run.advance };
   if (run.current.value) {
-    if (!run.taskDraft.value.finished) return { label: t("lesson.task.check"), act: run.submit };
+    if (!run.taskDraft.value.finished) return { label: run.current.value.type.answerForm === "path" ? t("lesson.task.handIn") : t("lesson.task.check"), act: run.submit };
     return { label: lastTask.value ? t("lesson.finish") : t("common.continue"), act: run.advance };
   }
   return { label: t("common.continue"), act: run.advance };
@@ -72,7 +73,8 @@ const main = computed(() => {
       :answer-form="run.current.value.type.answerForm"
       :variables="run.current.value.solution.context.variables"
       :hints="run.current.value.type.hints"
-      :model-steps="run.current.value.solution.modelSteps ?? []"
+      :model-steps="run.current.value.modelSteps"
+      :path="run.practice.value"
       :kind="run.current.value.kind"
       :answer="run.taskDraft.value.answer"
       :progress="run.taskDraft.value.progress"
@@ -82,6 +84,7 @@ const main = computed(() => {
       :index="step + 1"
       :total="run.current.value.total"
       @update:answer="run.setAnswer"
+      @update:path="run.setPath"
       @submit="run.taskDraft.value.finished ? undefined : run.submit()"
       @help="run.askHelp"
       @give-up="run.giveUpTask"

@@ -3,12 +3,18 @@
   the task, the feedback to the last answer, and the help ladder. It holds no state of its own; the page
   gives it the task, the answer, the progress and the judgement, and gets back what the student does.
   Handing in and going on are the actions in the footer of the layout.
+
+  A task with a solution path (`path`, FR-026) has no card of answer fields: the statement and the
+  solution are two tabs (`TaskSolutionTabs`), and the solution is a notebook of pages (`SolutionPages`)
+  under the fixed statement. The draft of the path is the page's, so switching tabs loses nothing.
 -->
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import type { Task, TaskType } from "~/content/schema";
 import type { InputProblem } from "~/lib/lesson/inputProblem";
 import { helpAllowed, modelSolutionVisible, nextHelpLevel, type PhaseKind, type TaskProgress } from "~/lib/lesson/flow";
+import type { PathDraft } from "~/lib/lesson/pathDraft";
+import type { PathPractice } from "~/lib/lesson/pathRun";
 import { SINGLE_ANSWER, type Answer, type Judgement } from "~/lib/lesson/submit";
 import type { HelpLevel } from "~/lib/progress/vocabulary";
 
@@ -22,6 +28,8 @@ const props = defineProps<{
   kind: PhaseKind;
   answer: Answer;
   progress: TaskProgress;
+  /** For a task with a solution path: what is written and what may be shown of it. */
+  path?: PathPractice;
   /** The judgement of the last answer handed in, if there is one. */
   judgement: Judgement | null;
   /** The name of the typical error the checker found, in words. */
@@ -31,8 +39,20 @@ const props = defineProps<{
   index: number;
   total: number;
 }>();
-const emit = defineEmits<{ "update:answer": [value: Answer]; submit: []; help: [level: HelpLevel]; giveUp: [] }>();
+const emit = defineEmits<{ "update:answer": [value: Answer]; "update:path": [value: PathDraft]; submit: []; help: [level: HelpLevel]; giveUp: [] }>();
 const { t } = useI18n();
+
+const tab = ref<"task" | "solution">("task");
+const page = ref(0);
+const paper = ref<"grid" | "ruled">("grid");
+/** What is judged is shown in the solution, wherever the student handed in from. */
+watch(
+  () => props.judgement,
+  (now) => {
+    if (props.path && now) tab.value = "solution";
+  },
+);
+const caption = computed(() => t("lesson.task.number", { n: props.index, total: props.total }));
 
 const fields = computed(() => props.task.fields ?? []);
 const boxes = computed<Record<string, string>>(() => (typeof props.answer === "string" ? {} : { ...props.answer }));
@@ -50,10 +70,20 @@ const feedback = computed(() => {
   if (judgement.status === "correct") return { kind: "correct" as const, title: t("feedback.correct.title"), lines: [t("feedback.correct.text")] };
   if (judgement.status === "wrong") {
     const lines: string[] = [];
-    const wrongBoxes = fields.value.filter((field) => judgement.boxes?.[field.id] === "wrong").map((field) => field.label);
-    if (wrongBoxes.length > 0) lines.push(t("feedback.wrong.boxes", { boxes: wrongBoxes.join(", ") }));
-    if (props.errorLabel) lines.push(t("feedback.wrong.kind", { label: props.errorLabel }));
-    lines.push(judgement.hint ?? t("feedback.wrong.generic"));
+    const evaluation = props.path?.shown.evaluation;
+    if (props.path) {
+      // The kind of error stands at the line itself; here is where to look, and the hint.
+      if (evaluation?.outdated) lines.push(t("path.evaluation.outdated"));
+      else {
+        lines.push(evaluation?.firstFault !== undefined ? t("path.feedback.firstFault", { n: evaluation.firstFault + 1 }) : t("path.feedback.unfinished"));
+        if (judgement.hint) lines.push(judgement.hint);
+      }
+    } else {
+      const wrongBoxes = fields.value.filter((field) => judgement.boxes?.[field.id] === "wrong").map((field) => field.label);
+      if (wrongBoxes.length > 0) lines.push(t("feedback.wrong.boxes", { boxes: wrongBoxes.join(", ") }));
+      if (props.errorLabel) lines.push(t("feedback.wrong.kind", { label: props.errorLabel }));
+      lines.push(judgement.hint ?? t("feedback.wrong.generic"));
+    }
     if (props.kind === "finalRecall") lines.push(t("feedback.final.wrong"));
     return { kind: "hint" as const, title: t("feedback.wrong.title"), lines };
   }
@@ -72,7 +102,33 @@ const wrongChoice = computed(() => (props.judgement?.status === "wrong" ? text.v
 
 <template>
   <div class="flex flex-col gap-4">
-    <ShadcnCard>
+    <TaskSolutionTabs v-if="path" v-model="tab">
+      <template #task>
+        <div class="flex flex-col gap-3">
+          <TaskHeader :statement="task.statement" :caption="caption" />
+          <p class="text-sm text-muted-foreground">{{ t("path.tab.toSolution") }}</p>
+        </div>
+      </template>
+      <template #solution>
+        <SolutionPages
+          v-model:page="page"
+          v-model:paper="paper"
+          :draft="path.draft"
+          :statement="task.statement"
+          :caption="caption"
+          :variables="path.variables"
+          :branches="path.branches"
+          :guided="path.guided"
+          :locked="path.locked"
+          :shown="path.shown"
+          :ask-sentence="path.askSentence"
+          :disabled="finished"
+          @update:draft="emit('update:path', $event)"
+        />
+      </template>
+    </TaskSolutionTabs>
+
+    <ShadcnCard v-else>
       <ShadcnCardHeader>
         <ShadcnCardDescription>{{ t("lesson.task.number", { n: index, total }) }}</ShadcnCardDescription>
         <ShadcnCardTitle class="text-base font-normal"><MathText :text="task.statement" /></ShadcnCardTitle>
