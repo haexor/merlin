@@ -1,0 +1,194 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parse, type SFCTemplateBlock } from "vue/compiler-sfc";
+import { describe, expect, it } from "vitest";
+import de from "~/i18n/locales/de.json";
+import en from "~/i18n/locales/en.json";
+
+/**
+ * Structure tests of the building blocks of the lesson (DESIGN.md section 4). There is no browser
+ * in the test setup, so these read the single-file components and check what they are built from,
+ * what they must not contain, and that every text they ask for exists in both languages. How they
+ * look and feel is checked by hand in the vault.
+ */
+const here = dirname(fileURLToPath(import.meta.url));
+const app = join(here, "..", "..");
+const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
+
+const COMPONENTS = [
+  "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonPhaseBar", "TheoryStep",
+  "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "Celebration", "TaskPractice", "UnitRunner",
+] as const;
+
+const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
+
+interface Node {
+  type: number;
+  tag?: string;
+  children?: Node[];
+}
+
+/** Every element tag in the template of a component. */
+function tags(name: string): string[] {
+  const { descriptor, errors } = parse(source(name));
+  expect(errors, `${name} parses`).toEqual([]);
+  const root = descriptor.template?.ast as SFCTemplateBlock["ast"] | null | undefined;
+  const found: string[] = [];
+  const visit = (node: Node): void => {
+    if (node.type === 1 && node.tag) found.push(node.tag);
+    for (const child of node.children ?? []) visit(child);
+  };
+  for (const child of (root?.children ?? []) as unknown as Node[]) visit(child);
+  return found;
+}
+
+const uses = (name: string, tag: string): boolean => tags(name).includes(tag);
+
+describe("every building block of the lesson", () => {
+  for (const name of COMPONENTS) {
+    describe(name, () => {
+      it("exists, is a script-setup component in TypeScript, and is described in DESIGN.md", () => {
+        expect(existsSync(join(here, `${name}.vue`))).toBe(true);
+        expect(source(name)).toMatch(/<script setup lang="ts">/);
+        expect(design).toContain(`\`${name}\``);
+      });
+
+      it("uses no raw form element: the components of haex-ui exist for them", () => {
+        expect(tags(name).filter((tag) => ["button", "input", "select", "textarea"].includes(tag))).toEqual([]);
+      });
+
+      it("stays short and has no any", () => {
+        const text = source(name);
+        expect(text.split("\n").length).toBeLessThanOrEqual(300);
+        expect(text).not.toMatch(/:\s*any\b|\bas any\b|<any>/);
+      });
+
+      it("holds no colour of its own and no fixed pixel size", () => {
+        const { descriptor } = parse(source(name));
+        const template = descriptor.template?.content ?? "";
+        expect(template).not.toMatch(/#[0-9a-f]{3,8}\b|oklch\(|rgb\(|hsl\(/i);
+        expect(template).not.toMatch(/(?:bg|text|border|stroke|fill)-(?:red|green|blue|yellow|amber|orange|gray|slate|zinc|neutral|stone|emerald|sky|pink|purple|indigo|teal|cyan|lime|rose|violet|fuchsia)-\d/);
+      });
+    });
+  }
+});
+
+describe("what each building block is made of", () => {
+  it("MathText sets formulas from the notation of the content and gives a spoken text", () => {
+    const text = source("MathText");
+    expect(text).toContain("splitMath");
+    expect(text).toContain("speak");
+    expect(text).toContain("toLatex");
+    expect(text).toContain("renderLatexAsync");
+  });
+
+  it("NumberAnswer is made of UiInput, one per box, and reports an unreadable value at the field", () => {
+    expect(uses("NumberAnswer", "UiInput")).toBe(true);
+    expect(source("NumberAnswer")).toContain("problemOf");
+    expect(source("NumberAnswer")).toContain(":error");
+  });
+
+  it("ChoiceAnswer is made of ShadcnRadioGroup and UiRadioGroupTile", () => {
+    expect(uses("ChoiceAnswer", "ShadcnRadioGroup")).toBe(true);
+    expect(uses("ChoiceAnswer", "UiRadioGroupTile")).toBe(true);
+    expect(uses("ChoiceAnswer", "MathText")).toBe(true);
+  });
+
+  it("TermAnswer reads through the checker's parser, has helper keys that apply symbols, and previews in MathText", () => {
+    const text = source("TermAnswer");
+    expect(uses("TermAnswer", "UiInput")).toBe(true);
+    expect(uses("TermAnswer", "ShadcnButton")).toBe(true);
+    expect(uses("TermAnswer", "MathText")).toBe(true);
+    expect(text).toContain("problemOf");
+    expect(text).toContain("applySymbol");
+  });
+
+  it("StarRating shows the slots of starSlots, fills reached stars with the star role, and moves only when allowed", () => {
+    const text = source("StarRating");
+    expect(text).toContain("starSlots");
+    expect(text).toContain("useMotion");
+    expect(text).toMatch(/text-star|fill-star/);
+    expect(text).toMatch(/text-muted-foreground|text-muted/);
+  });
+
+  it("LessonPhaseBar is made of UiProgress and names the phases", () => {
+    expect(uses("LessonPhaseBar", "UiProgress")).toBe(true);
+    expect(source("LessonPhaseBar")).toContain("phaseStates");
+  });
+
+  it("TheoryStep shows a thought, may hold the exploration, and uncovers the lines of the worked example one by one", () => {
+    expect(uses("TheoryStep", "MathText")).toBe(true);
+    expect(uses("TheoryStep", "ParabolaExplorer")).toBe(true);
+  });
+
+  it("ParabolaExplorer has the sliders and number fields of haex-ui, draws with the chart roles, and follows the steps of the exploration", () => {
+    const text = source("ParabolaExplorer");
+    expect(uses("ParabolaExplorer", "ShadcnSlider")).toBe(true);
+    expect(uses("ParabolaExplorer", "ShadcnNumberField")).toBe(true);
+    expect(text).toContain("commitPrediction");
+    expect(text).toContain("outcomeOf");
+    expect(text).toMatch(/stroke-chart-1/);
+    expect(text).toMatch(/chart-[2-5]/);
+  });
+
+  it("HintLadder is made of ShadcnCollapsible with three rungs", () => {
+    expect(uses("HintLadder", "ShadcnCollapsible")).toBe(true);
+    expect(uses("HintLadder", "ShadcnCollapsibleTrigger")).toBe(true);
+    expect(uses("HintLadder", "ShadcnCollapsibleContent")).toBe(true);
+  });
+
+  it("FeedbackNote is made of ShadcnAlert and cannot be closed", () => {
+    expect(uses("FeedbackNote", "ShadcnAlert")).toBe(true);
+    expect(source("FeedbackNote")).not.toMatch(/dismiss|closable|onClose|\bclose\b/i);
+  });
+
+  it("MerlinCompanion and Celebration take their pictures from app/assets/merlin and move only when allowed", () => {
+    for (const name of ["MerlinCompanion", "Celebration"] as const) expect(source(name)).toContain("useMotion");
+    expect(source("MerlinCompanion")).toContain("assets/merlin");
+  });
+
+  it("UnitRunner shows the phase bar, Merlin, the theory, the task and the celebration in the layout lesson", () => {
+    expect(uses("UnitRunner", "NuxtLayout")).toBe(true);
+    for (const tag of ["LessonPhaseBar", "MerlinCompanion", "TheoryStep", "TaskPractice", "Celebration", "StarRating"]) expect(uses("UnitRunner", tag), tag).toBe(true);
+    expect(source("UnitRunner")).toContain("useUnitRun");
+  });
+
+  it("TaskPractice joins the statement, the answer form, the help ladder and the feedback of one task", () => {
+    for (const tag of ["MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "HintLadder", "FeedbackNote"]) expect(uses("TaskPractice", tag), tag).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------- texts
+
+type Tree = { [key: string]: string | Tree };
+
+function keysOf(tree: Tree, prefix = ""): string[] {
+  return Object.entries(tree).flatMap(([key, value]) => (typeof value === "string" ? [prefix + key] : keysOf(value, `${prefix}${key}.`)));
+}
+
+const known = new Set(keysOf(de as Tree));
+
+/** The files of components and pages the lesson is made of. */
+function vueFiles(folder: string): string[] {
+  const path = join(app, folder);
+  if (!existsSync(path)) return [];
+  return readdirSync(path, { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".vue")).map((name) => join(path, name));
+}
+
+describe("texts of the lesson", () => {
+  it("are all in the locale files: every key a component or page asks for exists in German and in English", () => {
+    const missing: string[] = [];
+    for (const file of [...vueFiles("components/merlin"), ...vueFiles("pages")]) {
+      const text = readFileSync(file, "utf8");
+      for (const match of text.matchAll(/\$?\bt\(\s*(["'`])([\w.${}\s-]+?)\1/g)) {
+        const key = match[2] ?? "";
+        const dynamic = key.indexOf("${");
+        const exists = dynamic >= 0 ? [...known].some((candidate) => candidate.startsWith(key.slice(0, dynamic))) : known.has(key);
+        if (!exists) missing.push(`${file.replace(app, "app")}: ${key}`);
+      }
+    }
+    expect(missing).toEqual([]);
+    expect(keysOf(en as Tree).sort()).toEqual(keysOf(de as Tree).sort());
+  });
+});

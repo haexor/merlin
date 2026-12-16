@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <title>Merlin (Platzhalterfigur)</title>
+  <path d="M34 122 C34 86 44 72 64 72 C84 72 94 86 94 122 Z" fill="#5b4bb7"/>
+  <path d="M56 72 L64 92 L72 72 Z" fill="#e8e3ff"/>
+  <path d="M44 62 C44 92 56 100 64 100 C72 100 84 92 84 62 Z" fill="#f4f1ea"/>
+  <circle cx="64" cy="58" r="17" fill="#f2c9a5"/>
+  <circle cx="57" cy="56" r="2.2" fill="#2b2540"/>
+  <circle cx="71" cy="56" r="2.2" fill="#2b2540"/>
+  <path d="M52 50 l9-2" stroke="#2b2540" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M60 68 h8" stroke="#2b2540" stroke-width="2" stroke-linecap="round"/>
+  <path d="M49 66 C52 80 58 86 64 86 C70 86 76 80 79 66 C74 70 54 70 49 66 Z" fill="#f4f1ea"/>
+  <path d="M40 50 L64 6 L88 50 Z" fill="#5b4bb7"/>
+  <ellipse cx="64" cy="50" rx="30" ry="7" fill="#4a3c9c"/>
+  <path d="M64 20 l2.6 5.4 5.9.8 -4.3 4.1 1 5.9 -5.2-2.8 -5.2 2.8 1-5.9 -4.3-4.1 5.9-.8 z" fill="#f2c230"/>
+  <circle cx="98" cy="44" r="2.4" fill="#8a85a8"/>
+  <circle cx="106" cy="34" r="3.4" fill="#8a85a8"/>
+  <circle cx="112" cy="20" r="5" fill="#8a85a8"/>
+</svg>

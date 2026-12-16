@@ -8,6 +8,176 @@
     "loading": "Loading …"
   },
   "errors": {
-    "vaultStart": "Merlin could not connect to the vault."
+    "vaultStart": "Merlin could not connect to the vault.",
+    "save": "This could not be saved."
+  },
+  "input": {
+    "problem": {
+      "empty": "An input is still missing here.",
+      "too-long": "The input is too long.",
+      "unexpected-character": "I cannot read one of the characters.",
+      "unbalanced-parenthesis": "A bracket is not opened or not closed.",
+      "missing-operand": "A number or a term is missing here.",
+      "missing-operator": "A sign is missing between two numbers.",
+      "unknown-variable": "This variable does not appear in the task.",
+      "bad-exponent": "The exponent cannot be read.",
+      "bad-index": "The index cannot be read.",
+      "multiple-equals": "There is more than one equals sign.",
+      "bad-set": "The set notation cannot be read.",
+      "bad-point": "The point notation cannot be read.",
+      "wrong-form": "This is not the kind of answer that was asked for."
+    }
+  },
+  "answer": {
+    "choice": {
+      "label": "Choose an answer"
+    },
+    "term": {
+      "label": "Your term or equation",
+      "keys": "Helper keys",
+      "preview": "This is how I read your input:",
+      "key": {
+        "power": "Power",
+        "root": "Root",
+        "divide": "Divide",
+        "times": "Times"
+      }
+    }
+  },
+  "stars": {
+    "summary": "{count} stars reached",
+    "deepening": "Deepening",
+    "meaning": {
+      "1": "Star 1: recalled the unit without help",
+      "2": "Star 2: solved free tasks without help",
+      "3": "Star 3: still known after a few days",
+      "4": "Star 4: solved deepening tasks",
+      "5": "Star 5: solved more deepening tasks"
+    }
+  },
+  "lesson": {
+    "phase": {
+      "activation": "Activation",
+      "theory": "Theory",
+      "workedExample": "Worked example",
+      "guidedPractice": "Guided practice",
+      "freePractice": "Free practice",
+      "finalRecall": "Final recall",
+      "finished": "Finished"
+    },
+    "phaseBar": {
+      "label": "Phase: {phase}"
+    },
+    "example": {
+      "label": "Worked example, line by line",
+      "because": "Why:",
+      "next": "Next line"
+    },
+    "task": {
+      "number": "Task {n} of {total}",
+      "check": "Check"
+    },
+    "activation": {
+      "thought": "I have thought about it"
+    },
+    "finish": "Finish",
+    "connecting": "Merlin is connecting to the vault …",
+    "overview": "Back to the overview",
+    "done": {
+      "title": "What you have shown"
+    },
+    "notFound": {
+      "title": "This unit does not exist",
+      "text": "It is not released yet, or the address is wrong."
+    }
+  },
+  "help": {
+    "title": "Help",
+    "rung": {
+      "1": "Hint",
+      "2": "Partial step",
+      "3": "Model solution"
+    },
+    "modelLocked": "The model solution comes after an attempt.",
+    "giveUp": "Give up the task and see the model solution"
+  },
+  "feedback": {
+    "correct": {
+      "title": "Correct",
+      "text": "The answer fits."
+    },
+    "wrong": {
+      "title": "Not quite yet",
+      "boxes": "Check again: {boxes}.",
+      "kind": "This looks like this case: {label}.",
+      "generic": "Check the answer again, step by step."
+    },
+    "final": {
+      "wrong": "The final recall has only one try. The model solution is below."
+    },
+    "input": {
+      "title": "I cannot read this yet",
+      "unreadable": "Check the input in the marked fields. It does not count as an answer yet.",
+      "unverifiable": "I cannot check this input with certainty. Please write it another way."
+    }
+  },
+  "explore": {
+    "chart": "Parabola with the vertex {vertex}",
+    "predict": {
+      "x": "x coordinate of the vertex",
+      "y": "y coordinate of the vertex",
+      "commit": "Keep the prediction"
+    },
+    "shift": {
+      "d": "d (the number in the bracket)",
+      "e": "e (the number at the end)"
+    },
+    "reveal": "Show the result",
+    "outcome": {
+      "hit": "Your prediction matches the result.",
+      "mirrored": "You had {prediction}, the result is {vertex}. The number is right, but a sign is reversed. Remember: the number in the bracket works with the opposite sign.",
+      "off": "You had {prediction}, the result is {vertex}. Compare how far the vertex moved sideways and up or down."
+    }
+  },
+  "merlin": {
+    "alt": {
+      "calm": "Merlin, calm",
+      "happy": "Merlin is happy",
+      "thinking": "Merlin is thinking",
+      "helping": "Merlin is helping"
+    },
+    "say": {
+      "activation": "First, a small spell of thinking.",
+      "theory": "One thought after another.",
+      "workedExample": "Watch how the spell works, line by line.",
+      "guidedPractice": "Now you try, and I watch along.",
+      "freePractice": "Now on your own. I will hold back.",
+      "finalRecall": "Last round, without help.",
+      "finished": "The unit is through.",
+      "correct": "Abracadabra, that fits!",
+      "wrong": "Not quite yet. Have a look at the hint.",
+      "help": "Help comes rung by rung.",
+      "input": "I cannot read that yet. Look at the fields.",
+      "gaveUp": "That is part of it too. Look at the solution in peace.",
+      "done": "Done. Magical work."
+    }
+  },
+  "celebration": {
+    "star": {
+      "title": "Star {star} is here",
+      "text": "The star shows what was shown without help."
+    },
+    "unit": {
+      "title": "Unit done",
+      "text": "All six phases are through."
+    },
+    "skip": "Continue"
+  },
+  "index": {
+    "title": "Units",
+    "none": "No unit is released yet.",
+    "minutes": "about {minutes} minutes",
+    "preview": "Preview",
+    "open": "Open"
   }
 }

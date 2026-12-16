@@ -8,6 +8,176 @@
     "loading": "Lädt …"
   },
   "errors": {
-    "vaultStart": "Merlin konnte keine Verbindung zum Vault herstellen."
+    "vaultStart": "Merlin konnte keine Verbindung zum Vault herstellen.",
+    "save": "Das konnte nicht gespeichert werden."
+  },
+  "input": {
+    "problem": {
+      "empty": "Hier fehlt noch eine Eingabe.",
+      "too-long": "Die Eingabe ist zu lang.",
+      "unexpected-character": "Ein Zeichen kann ich nicht lesen.",
+      "unbalanced-parenthesis": "Eine Klammer wird nicht geöffnet oder nicht geschlossen.",
+      "missing-operand": "Hier fehlt eine Zahl oder ein Term.",
+      "missing-operator": "Zwischen zwei Zahlen fehlt ein Rechenzeichen.",
+      "unknown-variable": "Diese Variable kommt in der Aufgabe nicht vor.",
+      "bad-exponent": "Der Exponent ist nicht lesbar.",
+      "bad-index": "Der Index ist nicht lesbar.",
+      "multiple-equals": "Es steht mehr als ein Gleichheitszeichen da.",
+      "bad-set": "Die Mengenschreibweise ist nicht lesbar.",
+      "bad-point": "Die Punktschreibweise ist nicht lesbar.",
+      "wrong-form": "Das ist nicht die Art Antwort, nach der gefragt ist."
+    }
+  },
+  "answer": {
+    "choice": {
+      "label": "Wähle eine Antwort"
+    },
+    "term": {
+      "label": "Dein Term oder deine Gleichung",
+      "keys": "Hilfstasten",
+      "preview": "So lese ich deine Eingabe:",
+      "key": {
+        "power": "Potenz",
+        "root": "Wurzel",
+        "divide": "Geteilt",
+        "times": "Mal"
+      }
+    }
+  },
+  "stars": {
+    "summary": "{count} Sterne erreicht",
+    "deepening": "Vertiefung",
+    "meaning": {
+      "1": "Stern 1: die Einheit ohne Hilfe abgerufen",
+      "2": "Stern 2: freie Aufgaben ohne Hilfe gelöst",
+      "3": "Stern 3: nach einigen Tagen noch gewusst",
+      "4": "Stern 4: vertiefende Aufgaben gelöst",
+      "5": "Stern 5: weitere vertiefende Aufgaben gelöst"
+    }
+  },
+  "lesson": {
+    "phase": {
+      "activation": "Aktivierung",
+      "theory": "Theorie",
+      "workedExample": "Gelöstes Beispiel",
+      "guidedPractice": "Geführte Übung",
+      "freePractice": "Freie Übung",
+      "finalRecall": "Abschlussabruf",
+      "finished": "Fertig"
+    },
+    "phaseBar": {
+      "label": "Phase: {phase}"
+    },
+    "example": {
+      "label": "Gelöstes Beispiel, Zeile für Zeile",
+      "because": "Warum:",
+      "next": "Nächste Zeile"
+    },
+    "task": {
+      "number": "Aufgabe {n} von {total}",
+      "check": "Prüfen"
+    },
+    "activation": {
+      "thought": "Ich habe überlegt"
+    },
+    "finish": "Abschließen",
+    "connecting": "Merlin verbindet sich mit dem Vault …",
+    "overview": "Zur Übersicht",
+    "done": {
+      "title": "Das hast du gezeigt"
+    },
+    "notFound": {
+      "title": "Diese Einheit gibt es nicht",
+      "text": "Sie ist noch nicht freigegeben, oder die Adresse stimmt nicht."
+    }
+  },
+  "help": {
+    "title": "Hilfe",
+    "rung": {
+      "1": "Hinweis",
+      "2": "Teilschritt",
+      "3": "Musterlösung"
+    },
+    "modelLocked": "Die Musterlösung gibt es nach einem Versuch.",
+    "giveUp": "Aufgabe aufgeben und Musterlösung ansehen"
+  },
+  "feedback": {
+    "correct": {
+      "title": "Stimmt",
+      "text": "Die Antwort passt."
+    },
+    "wrong": {
+      "title": "Noch nicht ganz",
+      "boxes": "Prüfe noch einmal: {boxes}.",
+      "kind": "Das sieht nach diesem Fall aus: {label}.",
+      "generic": "Prüfe die Antwort Schritt für Schritt noch einmal."
+    },
+    "final": {
+      "wrong": "Im Abschluss gibt es nur einen Versuch. Die Musterlösung steht unten."
+    },
+    "input": {
+      "title": "Das kann ich so noch nicht lesen",
+      "unreadable": "Prüfe die Eingabe an den markierten Feldern. Das zählt noch nicht als Antwort.",
+      "unverifiable": "Diese Eingabe kann ich nicht sicher prüfen. Schreib sie bitte anders auf."
+    }
+  },
+  "explore": {
+    "chart": "Parabel mit dem Scheitelpunkt {vertex}",
+    "predict": {
+      "x": "x-Koordinate des Scheitelpunkts",
+      "y": "y-Koordinate des Scheitelpunkts",
+      "commit": "Vorhersage festhalten"
+    },
+    "shift": {
+      "d": "d (die Zahl in der Klammer)",
+      "e": "e (die Zahl am Ende)"
+    },
+    "reveal": "Ergebnis zeigen",
+    "outcome": {
+      "hit": "Deine Vorhersage stimmt mit dem Ergebnis überein.",
+      "mirrored": "Du hattest {prediction}, das Ergebnis ist {vertex}. Die Zahl stimmt, aber ein Vorzeichen ist umgekehrt. Merke: Die Zahl in der Klammer wirkt mit umgekehrtem Vorzeichen.",
+      "off": "Du hattest {prediction}, das Ergebnis ist {vertex}. Vergleiche, wie weit der Scheitelpunkt zur Seite und nach oben oder unten gewandert ist."
+    }
+  },
+  "merlin": {
+    "alt": {
+      "calm": "Merlin, ruhig",
+      "happy": "Merlin freut sich",
+      "thinking": "Merlin überlegt",
+      "helping": "Merlin hilft"
+    },
+    "say": {
+      "activation": "Zuerst ein kleiner Zauber des Denkens.",
+      "theory": "Ein Gedanke nach dem anderen.",
+      "workedExample": "Schau, wie der Zauber Zeile für Zeile gelingt.",
+      "guidedPractice": "Jetzt probierst du es, ich schaue mit.",
+      "freePractice": "Jetzt allein. Ich halte mich zurück.",
+      "finalRecall": "Letzte Runde, ohne Hilfe.",
+      "finished": "Die Einheit ist durch.",
+      "correct": "Abrakadabra, das passt!",
+      "wrong": "Noch nicht ganz. Schau dir den Hinweis an.",
+      "help": "Hilfe kommt Stufe für Stufe.",
+      "input": "Das kann ich noch nicht lesen. Schau an den Feldern nach.",
+      "gaveUp": "Auch das gehört dazu. Schau dir die Lösung in Ruhe an.",
+      "done": "Geschafft. Zauberhaft gearbeitet."
+    }
+  },
+  "celebration": {
+    "star": {
+      "title": "Stern {star} ist da",
+      "text": "Der Stern zeigt, was ohne Hilfe gezeigt wurde."
+    },
+    "unit": {
+      "title": "Einheit geschafft",
+      "text": "Alle sechs Phasen sind durch."
+    },
+    "skip": "Weiter"
+  },
+  "index": {
+    "title": "Einheiten",
+    "none": "Noch keine Einheit freigegeben.",
+    "minutes": "etwa {minutes} Minuten",
+    "preview": "Vorschau",
+    "open": "Öffnen"
   }
 }

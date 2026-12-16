@@ -1,0 +1,105 @@
+<!--
+  A unit from the first phase to the last, in the layout `lesson` (DESIGN.md sections 4 and 5,
+  `UnitRunner`). The header holds the phase bar and Merlin, the main area the thought or the task, the
+  footer the one main action. All rules are in app/lib/lesson and in the composable `useUnitRun`; this
+  only shows the current place. The guided practice gives feedback to each answer at once (FR-037).
+-->
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import type { Area, Unit } from "~/content/schema";
+import type { RecallRequirement } from "~/lib/stars/rules";
+import type { Star } from "~/lib/progress/vocabulary";
+import { useProgressStore } from "~/stores/progress";
+
+const props = defineProps<{ unit: Unit; area: Area; recalls: readonly RecallRequirement[] }>();
+const { t } = useI18n();
+const run = useUnitRun(props.unit, props.area, props.recalls);
+const progress = useProgressStore();
+
+const thought = ref(false);
+const seen = ref<Set<string>>(new Set());
+
+const phase = computed(() => run.phase.value);
+const step = computed(() => run.position.value.step);
+const stars = computed(() => progress.display(props.area.id));
+const say = computed(() => (["correct", "wrong", "help", "input", "gaveUp", "done"].includes(run.event.value) ? t(`merlin.say.${run.event.value}`) : t(`merlin.say.${run.kind.value}`)));
+
+const theoryStep = computed(() => (phase.value?.kind === "theory" ? phase.value.steps[step.value] : undefined));
+const scenario = computed(() => props.unit.contexts.find((context) => context.id === theoryStep.value?.contextId)?.scenario);
+const lastLine = computed(() => phase.value?.kind === "workedExample" && step.value + 1 >= phase.value.lines.length);
+const lastTask = computed(() => run.kind.value === "finalRecall" && run.current.value !== null && step.value + 1 >= run.current.value.total);
+const celebrations = computed<("unit" | Star)[]>(() => [...run.newStars.value, "unit" as const].filter((item) => !seen.value.has(String(item))));
+const dismiss = (item: "unit" | Star): void => {
+  seen.value = new Set([...seen.value, String(item)]);
+};
+
+/** The label and action of the main button, by place. */
+const main = computed(() => {
+  if (run.kind.value === "activation") return thought.value ? { label: t("common.continue"), act: run.advance } : { label: t("lesson.activation.thought"), act: () => (thought.value = true) };
+  if (run.kind.value === "workedExample") return { label: lastLine.value ? t("common.continue") : t("lesson.example.next"), act: run.advance };
+  if (run.current.value) {
+    if (!run.taskDraft.value.finished) return { label: t("lesson.task.check"), act: run.submit };
+    return { label: lastTask.value ? t("lesson.finish") : t("common.continue"), act: run.advance };
+  }
+  return { label: t("common.continue"), act: run.advance };
+});
+</script>
+
+<template>
+  <NuxtLayout name="lesson">
+    <template #header>
+      <LessonPhaseBar :current="run.position.value.phase" />
+      <MerlinCompanion :state="run.mood.value" :say="say" class="max-w-xs" />
+    </template>
+
+    <div v-if="!run.loaded.value" class="flex flex-col gap-3" data-testid="connecting">
+      <p class="text-sm text-muted-foreground">{{ t("lesson.connecting") }}</p>
+      <ShadcnSkeleton class="h-24 w-full" />
+    </div>
+
+    <template v-else-if="phase?.kind === 'activation'">
+      <p class="text-base"><MathText :text="phase.prompt" /></p>
+      <p v-if="thought && phase.reveal" class="rounded-md bg-muted p-3 text-sm"><MathText :text="phase.reveal" /></p>
+    </template>
+
+    <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" />
+    <TheoryStep v-else-if="phase?.kind === 'workedExample'" :lines="phase.lines" :revealed="step + 1" />
+
+    <TaskPractice
+      v-else-if="run.current.value"
+      :key="`${run.position.value.phase}:${step}`"
+      :task="run.current.value.task"
+      :answer-form="run.current.value.type.answerForm"
+      :variables="run.current.value.solution.context.variables"
+      :hints="run.current.value.type.hints"
+      :model-steps="run.current.value.solution.modelSteps ?? []"
+      :kind="run.current.value.kind"
+      :answer="run.taskDraft.value.answer"
+      :progress="run.taskDraft.value.progress"
+      :judgement="run.judgement.value"
+      :error-label="run.errorLabel.value"
+      :finished="run.taskDraft.value.finished"
+      :index="step + 1"
+      :total="run.current.value.total"
+      @update:answer="run.setAnswer"
+      @submit="run.taskDraft.value.finished ? undefined : run.submit()"
+      @help="run.askHelp"
+      @give-up="run.giveUpTask"
+    />
+
+    <template v-else>
+      <Celebration v-for="item in celebrations" :key="String(item)" :kind="item === 'unit' ? 'unit' : 'star'" :star="item === 'unit' ? undefined : item" @done="dismiss(item)" />
+      <ShadcnCard>
+        <ShadcnCardHeader><ShadcnCardTitle>{{ t("lesson.done.title") }}</ShadcnCardTitle></ShadcnCardHeader>
+        <ShadcnCardContent><StarRating :display="stars" variant="detail" :new-star="run.newStars.value[0]" /></ShadcnCardContent>
+      </ShadcnCard>
+    </template>
+
+    <template #footer>
+      <ShadcnButton as-child variant="secondary">
+        <NuxtLink to="/">{{ t("lesson.overview") }}</NuxtLink>
+      </ShadcnButton>
+      <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" @click="main.act()">{{ main.label }}</ShadcnButton>
+    </template>
+  </NuxtLayout>
+</template>
