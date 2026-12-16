@@ -197,7 +197,7 @@ S1, S2 und S3 sind reine Logik und laufen ohne Vault. Die Oberfläche (S4 bis S6
 | Inhaltsaufwand für sieben Gebiete und für ★4/★5 | Verzögerung | Stufenweise Lieferung (S2, S7, S8); ein erstes Release darf nur ★1 bis ★3 liefern (Spec). |
 | Zusammenführen im Vault verhält sich anders als angenommen | Lernstand uneinheitlich | Nur anhängende Daten und deterministische Schlüssel (R2); Test im Vault mit zwei Geräten (Szenario 8). |
 | Manifest-Schlüssel wird nachträglich geändert | Tabellennamen ändern sich, Daten gehen verloren | Schlüsselpaar ist erzeugt (R7); der öffentliche Schlüssel bleibt, wie er ist. |
-| Schreibfehler in den privaten Aufzeichnungen (Spec Assumptions) | falsche Inhalte | Der Autor klärt die drei Stellen vor der Freigabe der betroffenen Einheiten. |
+| Schreibfehler in den privaten Aufzeichnungen (Spec Assumptions) | falsche Inhalte | Stelle (1) ist entschieden (D < 0); der Autor klärt (2) und (3) vor der Freigabe der betroffenen Einheiten. |
 | Aufgabe und Lösung als Tabs verleiten zum Hin- und Herspringen | Überlastung (Forschung §5) | `TaskHeader` auf jeder Lösungsseite; Entscheidung am ersten Entwurf (DESIGN.md Offen). |
 | Rechte an KI-erzeugten Figurgrafiken unklar | Rechtsrisiko | Entscheidung des Nutzers vor der Freigabe (S9); Platzhalterfigur bis dahin. |
 

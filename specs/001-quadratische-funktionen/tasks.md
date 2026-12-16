@@ -158,7 +158,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Inhalte
 
-- [x] T066 [US2] Aufgabentypen für Verfahren `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/05-quadratische-gleichungen/tasks.ts` (Sonderfälle, p-q-Formel mit Diskriminante `D = (p/2)² − q`) mit Lösungswegen als Zeilen, Bestandteilen laut FR-030, typischen Fehlern je Schritt (Vorzeichen beim Auflösen einer Klammer, `D < 0` gegen `D ≤ 0`, fehlendes `±`) und drei Hilfestufen. **Vor der Freigabe klärt der Autor Stelle (1) der Annahmen** („Ist D ≤ 0 …“ vermutlich D < 0); die Einheit verwendet die mathematisch korrekte Fassung.
+- [x] T066 [US2] Aufgabentypen für Verfahren `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/05-quadratische-gleichungen/tasks.ts` (Sonderfälle, p-q-Formel mit Diskriminante `D = (p/2)² − q`) mit Lösungswegen als Zeilen, Bestandteilen laut FR-030, typischen Fehlern je Schritt (Vorzeichen beim Auflösen einer Klammer, `D < 0` gegen `D ≤ 0`, fehlendes `±`) und drei Hilfestufen. Stelle (1) der Annahmen („Ist D ≤ 0 …“) ist entschieden: Die Einheit verwendet die mathematisch korrekte Fassung D < 0, ohne Rückfrage am Heft.
 - [x] T067 [US2] Einheit `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/05-quadratische-gleichungen/unit.ts` mit sechs Phasen nach contracts/content-format.md §2, einem tragenden Realitätskontext (zum Beispiel Wurfbahn), geführter Übung mit Lücken; `released` bleibt `false`. Freigabe-Tor ausführen und `verified.json` aktualisieren (T042 gilt entsprechend). Abhängig von T064, T066.
 
 ### Bausteine und Oberfläche
@@ -170,7 +170,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - [ ] T072 [US2] Einbindung in `app/pages/unit/[id].vue`: Rechenaufgaben der freien Übung, des Abschlussabrufs und der geführten Übung mit Lösungsweg zeigen `TaskSolutionTabs` mit `SolutionPages`; Aufgaben mit Zahlen- und Auswahlfeldern bleiben wie in US1. Sterne: ★2 bei Verfahrensaufgaben nur mit fehlerfreiem Lösungsweg in der **ersten** Abgabe (`app/lib/stars/rules.ts` ergänzen, Test in `rules.test.ts` ergänzen, FR-033).
 - [ ] T073 [US2] Am ersten Bild beobachten, ob der Wechsel zwischen Aufgabe und Lösung in der Praxis stört (dann steht die Aufgabe auf großen Bildschirmen neben der Lösung) und das Ergebnis in DESIGN.md eintragen. Die ungültige Zeile in der Auswertung ist entschieden (`tertiary` mit Symbol, DESIGN.md §6) und wird hier nur umgesetzt und angesehen.
 - [ ] T074 [US2] Quickstart-Szenario B2 im Vault durchgehen (bis „Abgeben“ keine Bewertung der Zeilen, danach erste fehlerhafte Zeile mit Fehlerart, verbessern und erneut abgeben, danach Musterlösung, Aufgabenstellung auf jeder Seite sichtbar).
-- [ ] T075 [US2] **Freigabe Einheit Quadratische Gleichungen:** Ein Erwachsener sieht die Erklärungen durch (nach Klärung von Stelle (1), T066) und setzt `released: true` per Commit.
+- [ ] T075 [US2] **Freigabe Einheit Quadratische Gleichungen:** Ein Erwachsener sieht die Erklärungen durch (Stelle (1) ist entschieden: D < 0) und setzt `released: true` per Commit.
 
 **Checkpoint**: Ein Lösungsweg lässt sich Zeile für Zeile schreiben und deterministisch auswerten; SC-010 und SC-011 sind belegt.
 
