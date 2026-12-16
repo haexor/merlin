@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { createRandom, type Random } from "../tasks/random";
 import { crossCheck } from "~~/tests/helpers/crosscheck";
-import { compareTerms, equalTerms, normalForm } from "./equal";
+import { compareParsed, compareTerms, equalTerms, normalForm } from "./equal";
 import { Unverifiable } from "./number";
-import { parse, type Expr } from "./parse";
+import { parse, type Expr, type Parsed } from "./parse";
 import { polyToText } from "./polynomial";
 
 const context = { variables: ["x", "y", "a", "b", "c"] };
@@ -82,6 +82,50 @@ describe("compareTerms: terms outside the exact domain are unverifiable, never d
     const start = performance.now();
     expect(compareTerms(term("(((x+y+1)^64)^64)^64"), term("x"))).toBe("unverifiable");
     expect(performance.now() - start).toBeLessThan(2000);
+  });
+});
+
+// ---------------------------------------------------------------- whole lines
+
+/** A line from text: a term, an equation, a point or a solution set. */
+function line(text: string): Parsed {
+  const parsed = parse(text, context);
+  if (parsed.kind === "unreadable") throw new Error(`not a line: ${text}`);
+  return parsed;
+}
+
+describe("compareParsed: lines of every kind", () => {
+  it.each([
+    ["terms by normal form", "(x-3)^2", "x^2 - 6x + 9"],
+    ["equations up to a factor and sides", "x^2 = 4", "4 = x^2"],
+    ["equations with a factor on both sides", "2x + 2 = 0", "x + 1 = 0"],
+    ["points by their coordinates", "S(2|3)", "S(4/2 | 3,0)"],
+    ["points ignoring the name", "S(2|3)", "P(2|3)"],
+    ["solution sets in any order", "L = {2; -2}", "{-2; 2}"],
+    ["solution sets as sets", "L = {2; 2}", "L = {2}"],
+    ["solution sets with roots", "L = {√8; -√8}", "L = {-2√2; 2√2}"],
+    ["empty solution sets", "L = {}", "{ }"],
+  ])("%s are the same", (_name, left, right) => {
+    expect(compareParsed(line(left), line(right))).toBe("equal");
+  });
+
+  it.each([
+    ["terms", "x^2 + 9", "(x-3)^2"],
+    ["equations", "x = 2", "x = -2"],
+    ["equations that differ by a sign on one side", "x^2 = 4", "x^2 = -4"],
+    ["points", "S(2|3)", "S(-2|3)"],
+    ["solution sets of different size", "L = {2; -2}", "L = {2}"],
+    ["a set and an empty set", "L = {0}", "L = {}"],
+    ["a term and an equation", "x + 1", "x + 1 = 0"],
+    ["a term and a point", "2", "S(2|2)"],
+  ])("%s differ", (_name, left, right) => {
+    expect(compareParsed(line(left), line(right))).toBe("different");
+  });
+
+  it("is unverifiable where a part is outside the exact domain", () => {
+    expect(compareParsed(line("x/x"), line("1"))).toBe("unverifiable");
+    expect(compareParsed(line("L = {√x}"), line("L = {1}"))).toBe("unverifiable");
+    expect(compareParsed(line("S(1/(2-2) | 1)"), line("S(1|1)"))).toBe("unverifiable");
   });
 });
 

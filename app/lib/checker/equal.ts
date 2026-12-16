@@ -5,7 +5,7 @@
  * `unverifiable`, which the callers never turn into "wrong".
  */
 import { Unverifiable, fromFraction, sqrtOf } from "./number";
-import type { Expr } from "./parse";
+import type { Expr, Parsed } from "./parse";
 import {
   constant,
   constantValue,
@@ -15,6 +15,7 @@ import {
   polyMul,
   polyNeg,
   polyPow,
+  polyProportional,
   polySub,
   variable,
   type Poly,
@@ -61,6 +62,50 @@ export type TermComparison = "equal" | "different" | "unverifiable";
 export function compareTerms(a: Expr, b: Expr): TermComparison {
   try {
     return equalTerms(a, b) ? "equal" : "different";
+  } catch (error) {
+    if (error instanceof Unverifiable) return "unverifiable";
+    throw error;
+  }
+}
+
+// ---------------------------------------------------------------- whole lines
+
+/** Any "different" decides; otherwise any "unverifiable" does; otherwise the parts are all equal. */
+function allOf(results: readonly TermComparison[]): TermComparison {
+  if (results.includes("different")) return "different";
+  return results.includes("unverifiable") ? "unverifiable" : "equal";
+}
+
+/** Every element of `from` has an equal element in `into`; the empty set is covered by anything. */
+function covers(from: readonly Expr[], into: readonly Expr[]): TermComparison {
+  return allOf(
+    from.map((element) => {
+      const results = into.map((other) => compareTerms(element, other));
+      if (results.includes("equal")) return "equal";
+      return results.includes("unverifiable") ? "unverifiable" : "different";
+    }),
+  );
+}
+
+/** An equation as the term "left minus right", which is zero where the equation holds. */
+const difference = (left: Expr, right: Expr): Expr => ({ kind: "sub", left, right });
+
+/**
+ * Compare two lines of the same kind exactly: terms by normal form, equations up to a non-zero
+ * factor (so `x² = 4` and `4 = x²` agree), points by their coordinates (the name is ignored),
+ * solution sets as sets. Lines of different kinds are different.
+ */
+export function compareParsed(a: Parsed, b: Parsed): TermComparison {
+  try {
+    if (a.kind === "expression" && b.kind === "expression") return compareTerms(a.expr, b.expr);
+    if (a.kind === "equation" && b.kind === "equation") {
+      return polyProportional(normalForm(difference(a.left, a.right)), normalForm(difference(b.left, b.right))) ? "equal" : "different";
+    }
+    if (a.kind === "point" && b.kind === "point") return allOf([compareTerms(a.x, b.x), compareTerms(a.y, b.y)]);
+    if (a.kind === "solutionSet" && b.kind === "solutionSet") {
+      return allOf([covers(a.elements, b.elements), covers(b.elements, a.elements)]);
+    }
+    return "different";
   } catch (error) {
     if (error instanceof Unverifiable) return "unverifiable";
     throw error;

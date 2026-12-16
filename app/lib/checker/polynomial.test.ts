@@ -10,6 +10,7 @@ import {
   polyIsZero,
   polyMul,
   polyNeg,
+  polyProportional,
   polyPow,
   polySub,
   polyToText,
@@ -86,6 +87,23 @@ describe("polynomials: collecting terms and equality", () => {
     expect(polyToText(polyPow(polySub(x, int(3)), 2))).toBe("x^2 - 6x + 9");
     expect(polyToText(int(0))).toBe("0");
     expect(polyToText(times(a, b))).toBe("ab");
+  });
+});
+
+describe("polynomials: equal up to a factor", () => {
+  it("accepts a non-zero number as factor, also negative and fractional", () => {
+    const p = polySub(polyPow(x, 2), int(4));
+    expect(polyProportional(p, polyMul(int(-3), p))).toBe(true);
+    expect(polyProportional(polyDivNum(p, num(2)), p)).toBe(true);
+    expect(polyProportional(sum(times(int(2), x), int(2)), polyAdd(x, int(1)))).toBe(true);
+  });
+
+  it("rejects different shapes, and zero against non-zero", () => {
+    expect(polyProportional(polyAdd(x, int(1)), polyAdd(x, int(2)))).toBe(false);
+    expect(polyProportional(polyPow(x, 2), x)).toBe(false);
+    expect(polyProportional(int(0), x)).toBe(false);
+    expect(polyProportional(x, int(0))).toBe(false);
+    expect(polyProportional(int(0), int(0))).toBe(true);
   });
 });
 

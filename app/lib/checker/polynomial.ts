@@ -85,6 +85,15 @@ export function polyEquals(p: Poly, q: Poly): boolean {
   return p.terms.length === q.terms.length && p.terms.every((t, i) => t.key === q.terms[i]!.key && numEquals(t.coeff, q.terms[i]!.coeff));
 }
 
+/** Equal up to a factor that is a number other than zero; the zero polynomial only equals itself. */
+export function polyProportional(p: Poly, q: Poly): boolean {
+  if (polyIsZero(p) || polyIsZero(q)) return polyIsZero(p) && polyIsZero(q);
+  const lead = p.terms[0]!;
+  const counterpart = q.terms.find((t) => t.key === lead.key);
+  if (!counterpart) return false;
+  return polyEquals(p, polyMul(q, constant(div(lead.coeff, counterpart.coeff))));
+}
+
 /** The degree in one variable, or in all variables together; `-Infinity` for the zero polynomial. */
 export function polyDegree(p: Poly, name?: string): number {
   const degrees = p.terms.map((t) =>
