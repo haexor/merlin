@@ -60,3 +60,6 @@ export function parseDraft(json: string, fallbackSeed = 0): RunDraft {
   }
   return emptyDraft(fallbackSeed);
 }
+
+/** The seed of the task at a place of a run: the run's base seed, moved by the place, so every task of a run differs and a resumed run has the same tasks. */
+export const seedOf = (baseSeed: number, phase: number, step: number): number => baseSeed + phase * 10 + step;

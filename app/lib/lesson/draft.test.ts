@@ -42,3 +42,17 @@ describe("the draft of a run (FR-014)", () => {
     expect(parseDraft("{}", 5)).toEqual(emptyDraft(5));
   });
 });
+
+describe("seedOf: the seed of the task at a place of a run", () => {
+  it("is different for every task of a run and the same when the run is resumed", async () => {
+    const { seedOf } = await import("./draft");
+    const seeds = [0, 1, 2].flatMap((step) => [3, 4, 5].map((phase) => seedOf(1000, phase, step)));
+    expect(new Set(seeds).size).toBe(seeds.length);
+    expect(seedOf(1000, 3, 1)).toBe(seedOf(1000, 3, 1));
+  });
+
+  it("is a whole number a task type can use", async () => {
+    const { seedOf } = await import("./draft");
+    expect(Number.isSafeInteger(seedOf(123456, 5, 2))).toBe(true);
+  });
+});
