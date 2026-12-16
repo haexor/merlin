@@ -44,3 +44,14 @@ describe("the exploration: first a prediction, then the sliders, then the deviat
     expect(outcomeOf(reveal(commitPrediction(begin(), { x: 0, y: 5 })), target)).toMatchObject({ kind: "off", dx: -3, dy: -4 });
   });
 });
+
+describe("termOfShift: the term of the parabola the sliders show", () => {
+  it("writes y = (x + d)^2 + e in the notation of the notes, without terms that are zero", async () => {
+    const { termOfShift } = await import("./explore");
+    expect(termOfShift({ d: 3, e: 1 })).toBe("(x + 3)^2 + 1");
+    expect(termOfShift({ d: -4, e: -2 })).toBe("(x - 4)^2 - 2");
+    expect(termOfShift({ d: 0, e: 5 })).toBe("x^2 + 5");
+    expect(termOfShift({ d: 2, e: 0 })).toBe("(x + 2)^2");
+    expect(termOfShift({ d: 0, e: 0 })).toBe("x^2");
+  });
+});

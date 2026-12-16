@@ -55,3 +55,9 @@ export function outcomeOf(state: ExploreState, target: Shift): Outcome | null {
   if ((gap.mirroredX || gap.mirroredY) && restOk) return { kind: "mirrored", vertex, prediction, mirroredX: gap.mirroredX, mirroredY: gap.mirroredY };
   return { kind: "off", vertex, prediction, dx: gap.dx, dy: gap.dy };
 }
+
+/** The term of `y = (x + d)² + e` as the notes write it: `(x + 3)^2 + 1`, with no bracket number for d = 0 and nothing at the end for e = 0. */
+export function termOfShift({ d, e }: Shift): string {
+  const square = d === 0 ? "x^2" : `(x ${d < 0 ? "-" : "+"} ${Math.abs(d)})^2`;
+  return e === 0 ? square : `${square} ${e < 0 ? "-" : "+"} ${Math.abs(e)}`;
+}

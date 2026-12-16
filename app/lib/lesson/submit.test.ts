@@ -126,3 +126,20 @@ describe("solutionOf", () => {
     expect(giveUp(FRESH_TASK, "freePractice").helpLevel).toBe(3);
   });
 });
+
+describe("errorLabelOf: the words for a named error", () => {
+  it("finds the label of a typical error, and of the error behind a wrong option", async () => {
+    const { errorLabelOf } = await import("./submit");
+    const task = generate(vertexType, 1);
+    expect(errorLabelOf(vertexType, task, "vorzeichen-klammer")).toMatch(/Klammer/);
+    const choiceTask = generate(choiceType, 1);
+    expect(errorLabelOf(choiceType, choiceTask, "vorzeichen-e")).toMatch(/Ende/);
+  });
+
+  it("gives nothing for no name or an unknown one", async () => {
+    const { errorLabelOf } = await import("./submit");
+    const task = generate(vertexType, 1);
+    expect(errorLabelOf(vertexType, task, undefined)).toBeNull();
+    expect(errorLabelOf(vertexType, task, "gibt-es-nicht")).toBeNull();
+  });
+});

@@ -53,17 +53,17 @@ describe("svg helpers", () => {
   });
 
   it("paints the ink colour and a size in pixels, and keeps the rest", () => {
-    const painted = paint(svg, "#1f2937", 40, 20);
+    const painted = paint(svg, "var(--foreground)", 40, 20);
     expect(painted).toContain('width="40"');
     expect(painted).toContain('height="20"');
     expect(painted).not.toContain("ex\"");
     expect(painted).not.toContain("currentColor");
-    expect(painted).toContain('fill="#1f2937"');
+    expect(painted).toContain('fill="var(--foreground)"');
     expect(painted).toContain('viewBox="0 -883.9 2000 1000"');
   });
 
   it("makes a data url that an image can load", () => {
-    const url = svgDataUrl(paint(svg, "#000", 10, 10));
+    const url = svgDataUrl(paint(svg, "var(--foreground)", 10, 10));
     expect(url.startsWith("data:image/svg+xml;charset=utf-8,")).toBe(true);
     expect(decodeURIComponent(url.split(",")[1]!)).toContain("<svg");
   });

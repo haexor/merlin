@@ -95,3 +95,12 @@ export function attemptRow(task: Task, answer: Answer, judgement: Judgement | un
     attemptedAt: context.attemptedAt,
   };
 }
+
+/** The words for the error the checker named, from the type's typical errors or from the errors behind the wrong options of a choice; `null` if there is no name. */
+export function errorLabelOf(type: TaskType, task: Task, errorKind: string | undefined): string | null {
+  if (errorKind === undefined) return null;
+  const typical = type.typicalErrors.find((error) => error.id === errorKind);
+  if (typical) return typical.label;
+  const behindOption = Object.values(solutionOf(type, task).choiceErrors ?? {}).find((error) => error.id === errorKind);
+  return behindOption?.label ?? null;
+}
