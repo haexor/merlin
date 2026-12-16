@@ -23,6 +23,7 @@ const unit: Unit = parseUnit({
   goalId: "g",
   title: "Einheit",
   estimatedMinutes: 12,
+  intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
   contexts: [{ id: "a", scenario: "A" }, { id: "b", scenario: "B" }],
   phases: [
     { kind: "activation", prompt: "Frage" },
@@ -54,13 +55,13 @@ describe("the order of the phases (FR-002)", () => {
     expect(unit.phases.map((phase) => phase.kind)).toEqual([...PHASE_KINDS]);
   });
 
-  it("counts the steps of each phase: one for the activation, the steps, the lines, the tasks", () => {
-    expect(PHASE_KINDS.map((_, phase) => stepCount(unit, phase))).toEqual([1, 3, 2, 2, 2, 3]);
+  it("counts the steps of each phase: two for the activation (the intro, the warm-up), the steps, the lines, the tasks", () => {
+    expect(PHASE_KINDS.map((_, phase) => stepCount(unit, phase))).toEqual([2, 3, 2, 2, 2, 3]);
   });
 
   it("goes through every step of every phase, phase after phase, and then ends", () => {
     const seen = walk();
-    expect(seen).toHaveLength(1 + 3 + 2 + 2 + 2 + 3);
+    expect(seen).toHaveLength(2 + 3 + 2 + 2 + 2 + 3);
     expect(seen.map((position) => position.phase)).toEqual([...seen.map((position) => position.phase)].sort((a, b) => a - b));
     expect(new Set(seen.map((position) => position.phase)).size).toBe(6);
     expect(next(unit, seen.at(-1)!)).toBeNull();

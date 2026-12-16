@@ -8,6 +8,7 @@ const goodUnit = () => ({
   goalId: "normalparabel-verschieben",
   title: "Normalparabel verschieben",
   estimatedMinutes: 12,
+  intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
   contexts: [
     { id: "bruecke", scenario: "Der Bogen einer Brücke wird als Parabel beschrieben.", values: { spannweite: 20 } },
     { id: "wasserstrahl", scenario: "Ein Wasserstrahl steigt auf und fällt.", values: {} },
@@ -89,6 +90,13 @@ describe("parseUnit", () => {
 
   it("keeps released true when a person set it", () => {
     expect(parseUnit({ ...goodUnit(), released: true }).released).toBe(true);
+  });
+
+  it("needs an intro with a reason and at least one goal, and takes a note on what to know before", () => {
+    const { intro: _intro, ...withoutIntro } = goodUnit();
+    expect(issuesOf(() => parseUnit(withoutIntro)).some((issue) => issue.startsWith("intro"))).toBe(true);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { hook: "Warum?", goals: [] } })).some((issue) => issue.startsWith("intro.goals"))).toBe(true);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { hook: "Warum?", goals: ["Ziel"], prior: "Vorwissen" } }))).toEqual([]);
   });
 
   it("rejects fewer than six phases (FR-002)", () => {

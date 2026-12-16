@@ -43,6 +43,7 @@ const unitData = (id: string, released: boolean, typeIds: string[], goalId = "g1
   goalId,
   title: "Einheit",
   estimatedMinutes: 10,
+  intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
   released,
   contexts: [{ id: "a", scenario: "A" }, { id: "b", scenario: "B" }],
   phases: [

@@ -22,13 +22,13 @@ export interface Position {
 
 export const START: Position = { phase: 0, step: 0 };
 
-/** How many steps a phase has: the activation one, the theory its thoughts, the example its lines, a practice phase its tasks. */
+/** How many steps a phase has: the activation two (the intro of the unit, then the warm-up question), the theory its thoughts, the example its lines, a practice phase its tasks. */
 export function stepCount(unit: Unit, phase: number): number {
   const content = unit.phases[phase];
   if (!content) throw new RangeError(`a unit has no phase ${phase}`);
   switch (content.kind) {
     case "activation":
-      return 1;
+      return 2;
     case "theory":
       return content.steps.length;
     case "workedExample":

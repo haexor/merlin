@@ -136,6 +136,19 @@ const phasesSchema = v.strictTuple([
   finalRecallPhaseSchema,
 ]);
 
+/**
+ * How a unit starts, before the first question: why the topic is worth the time, what the student
+ * can do afterwards, and what they should know already. It is the advance organizer of the unit.
+ */
+const introSchema = v.object({
+  /** One or two sentences that tie the topic to something the student knows; no formulas needed. */
+  hook: text,
+  /** What the student can do after the unit, each as a "Du kannst …" sentence. */
+  goals: v.pipe(v.array(text), v.minLength(1)),
+  /** What the student should know before, if anything. */
+  prior: v.optional(text),
+});
+
 const unitSchema = v.pipe(
   v.object({
     id,
@@ -145,6 +158,7 @@ const unitSchema = v.pipe(
     estimatedMinutes: v.pipe(wholeNumber, v.minValue(5), v.maxValue(20)),
     /** A person sets this after reading the explanations; without it the unit is for development only. */
     released: v.optional(v.boolean(), false),
+    intro: introSchema,
     /** At least two contexts, so the idea does not stick to one (FR-004). */
     contexts: v.pipe(v.array(contextSchema), v.minLength(2)),
     phases: phasesSchema,

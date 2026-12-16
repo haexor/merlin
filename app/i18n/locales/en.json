@@ -84,6 +84,15 @@
     "finish": "Finish",
     "connecting": "Merlin is connecting to the vault …",
     "overview": "Back to the overview",
+    "minutes": "about {n} minutes",
+    "intro": {
+      "goals": "What you can do afterwards",
+      "prior": "What you should know already",
+      "course": "How it goes",
+      "courseText": "First a short thought to get started, then the explanation step by step and a worked example. After that you practise, first with help and in the end on your own. You can go back one step at any time.",
+      "start": "Let’s start",
+      "warmup": "To get started"
+    },
     "done": {
       "title": "What you have shown"
     },
@@ -148,6 +157,7 @@
       "helping": "Merlin is helping"
     },
     "say": {
+      "intro": "Hello! I am Merlin. Take a quiet look at what this is about.",
       "activation": "First, a small spell of thinking.",
       "theory": "One thought after another.",
       "workedExample": "Watch how the spell works, line by line.",

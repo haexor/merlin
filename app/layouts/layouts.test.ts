@@ -32,6 +32,17 @@ describe("layout lesson (DESIGN.md section 5)", () => {
     for (const element of ["<header", "<main", "<aside", "<footer"]) expect(html).toContain(element);
   });
 
+  it("has a toolbar above the phase bar, for the way out of the unit", () => {
+    expect(html).toContain('<slot name="toolbar"');
+    expect(html.indexOf('<slot name="toolbar"')).toBeLessThan(html.indexOf('<slot name="header"'));
+    expect(html).toMatch(/v-if="\$slots\.toolbar"/);
+  });
+
+  it("keeps the text in a column of its own width, with room above it, when there is no visual", () => {
+    expect(html).toMatch(/mx-auto[^"']*max-w-4xl|max-w-4xl[^"']*mx-auto/);
+    expect(html).toMatch(/\bpy-\d+/);
+  });
+
   it("puts main and visual side by side from split, and the visual first below it", () => {
     expect(html).toMatch(/split:grid-cols-2/);
     expect(html).toMatch(/\border-1\b/);

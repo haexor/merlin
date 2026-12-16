@@ -84,6 +84,15 @@
     "finish": "Abschließen",
     "connecting": "Merlin verbindet sich mit dem Vault …",
     "overview": "Zur Übersicht",
+    "minutes": "etwa {n} Minuten",
+    "intro": {
+      "goals": "Das kannst du danach",
+      "prior": "Das solltest du schon kennen",
+      "course": "So läuft es ab",
+      "courseText": "Erst ein kurzer Gedanke zum Einstimmen, dann die Erklärung Schritt für Schritt und ein gelöstes Beispiel. Danach übst du, zuerst mit Hilfe und zuletzt allein. Du kannst jederzeit einen Schritt zurückgehen.",
+      "start": "Los geht’s",
+      "warmup": "Zum Einstimmen"
+    },
     "done": {
       "title": "Das hast du gezeigt"
     },
@@ -148,6 +157,7 @@
       "helping": "Merlin hilft"
     },
     "say": {
+      "intro": "Hallo! Ich bin Merlin. Schau dir in Ruhe an, worum es geht.",
       "activation": "Zuerst ein kleiner Zauber des Denkens.",
       "theory": "Ein Gedanke nach dem anderen.",
       "workedExample": "Schau, wie der Zauber Zeile für Zeile gelingt.",

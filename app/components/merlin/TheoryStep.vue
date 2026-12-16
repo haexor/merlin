@@ -19,10 +19,10 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
     <template v-if="step">
       <p v-if="scenario" class="rounded-md bg-muted p-3 text-sm text-muted-foreground"><MathText :text="scenario" /></p>
-      <p class="text-base"><MathText :text="step.text" /></p>
+      <p class="text-lg leading-relaxed"><MathText :text="step.text" /></p>
       <ParabolaExplorer
         v-if="step.exploration && step.exploration.kind === 'parabola'"
         :target="{ d: step.exploration.initial.d ?? 0, e: step.exploration.initial.e ?? 0 }"

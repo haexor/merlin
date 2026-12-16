@@ -18,6 +18,15 @@ export const unit: Unit = {
   goalId: GOAL,
   title: "Quadratische Gleichungen lösen",
   estimatedMinutes: 18,
+  intro: {
+    hook: "Wirfst du einen Ball, fliegt er in einem Bogen. Wo er wieder auf dem Boden landet, kannst du ausrechnen. Dafür brauchst du quadratische Gleichungen.",
+    goals: [
+      "Du löst Gleichungen wie $x^2 = 25$ und $x^2 + 6x = 0$.",
+      "Du löst $x^2 + px + q = 0$ mit der p-q-Formel.",
+      "Du erkennst an $D$, wie viele Lösungen es gibt.",
+    ],
+    prior: "Du kannst einfache Gleichungen umformen, zum Beispiel $x + 3 = 5$, und du kennst die Normalparabel $y = x^2$.",
+  },
   released: false,
   contexts: [
     {

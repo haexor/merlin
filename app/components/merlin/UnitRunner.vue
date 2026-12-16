@@ -6,6 +6,7 @@
   task with a solution path shows the task and the solution as two tabs, with the path on pages.
 -->
 <script setup lang="ts">
+import { ArrowLeft } from "@lucide/vue";
 import { computed, ref } from "vue";
 import type { Area, Unit } from "~/content/schema";
 import type { RecallRequirement } from "~/lib/stars/rules";
@@ -23,7 +24,11 @@ const seen = ref<Set<string>>(new Set());
 const phase = computed(() => run.phase.value);
 const step = computed(() => run.position.value.step);
 const stars = computed(() => progress.display(props.area.id));
-const say = computed(() => (["correct", "wrong", "help", "input", "gaveUp", "done"].includes(run.event.value) ? t(`merlin.say.${run.event.value}`) : t(`merlin.say.${run.kind.value}`)));
+const atIntro = computed(() => run.kind.value === "activation" && step.value === 0);
+const say = computed(() => {
+  if (["correct", "wrong", "help", "input", "gaveUp", "done"].includes(run.event.value)) return t(`merlin.say.${run.event.value}`);
+  return t(`merlin.say.${atIntro.value ? "intro" : run.kind.value}`);
+});
 
 const theoryStep = computed(() => (phase.value?.kind === "theory" ? phase.value.steps[step.value] : undefined));
 const scenario = computed(() => props.unit.contexts.find((context) => context.id === theoryStep.value?.contextId)?.scenario);
@@ -36,6 +41,7 @@ const dismiss = (item: "unit" | Star): void => {
 
 /** The label and action of the main button, by place. */
 const main = computed(() => {
+  if (atIntro.value) return { label: t("lesson.intro.start"), act: run.advance };
   if (run.kind.value === "activation") return thought.value ? { label: t("common.continue"), act: run.advance } : { label: t("lesson.activation.thought"), act: () => (thought.value = true) };
   if (run.kind.value === "workedExample") return { label: lastLine.value ? t("common.continue") : t("lesson.example.next"), act: run.advance };
   if (run.current.value) {
@@ -48,6 +54,13 @@ const main = computed(() => {
 
 <template>
   <NuxtLayout name="lesson">
+    <template #toolbar>
+      <ShadcnButton as-child variant="ghost" size="sm">
+        <NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("lesson.overview") }}</NuxtLink>
+      </ShadcnButton>
+      <p class="min-w-0 truncate text-sm text-muted-foreground">{{ unit.title }} · {{ t("lesson.minutes", { n: unit.estimatedMinutes }) }}</p>
+    </template>
+
     <template #header>
       <LessonPhaseBar :current="run.position.value.phase" />
       <MerlinCompanion :state="run.mood.value" :say="say" class="max-w-xs" />
@@ -58,10 +71,12 @@ const main = computed(() => {
       <ShadcnSkeleton class="h-24 w-full" />
     </div>
 
-    <template v-else-if="phase?.kind === 'activation'">
-      <p class="text-base"><MathText :text="phase.prompt" /></p>
-      <p v-if="thought && phase.reveal" class="rounded-md bg-muted p-3 text-sm"><MathText :text="phase.reveal" /></p>
-    </template>
+    <UnitIntro v-else-if="atIntro" :unit="unit" />
+    <section v-else-if="phase?.kind === 'activation'" class="mx-auto flex w-full max-w-2xl flex-col gap-4">
+      <p class="text-sm text-muted-foreground">{{ t("lesson.intro.warmup") }}</p>
+      <p class="text-lg leading-relaxed"><MathText :text="phase.prompt" /></p>
+      <p v-if="thought && phase.reveal" class="rounded-md bg-muted p-4 text-base leading-relaxed"><MathText :text="phase.reveal" /></p>
+    </section>
 
     <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" />
     <TheoryStep v-else-if="phase?.kind === 'workedExample'" :lines="phase.lines" :revealed="step + 1" />
@@ -100,9 +115,6 @@ const main = computed(() => {
 
     <template #footer>
       <div class="flex gap-2">
-        <ShadcnButton as-child variant="secondary">
-          <NuxtLink to="/">{{ t("lesson.overview") }}</NuxtLink>
-        </ShadcnButton>
         <ShadcnButton v-if="run.loaded.value && run.canGoBack.value" type="button" variant="secondary" data-testid="back" @click="run.back()">{{ t("common.back") }}</ShadcnButton>
       </div>
       <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" @click="main.act()">{{ main.label }}</ShadcnButton>

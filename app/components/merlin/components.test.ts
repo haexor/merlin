@@ -19,7 +19,7 @@ const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
 const COMPONENTS = [
   "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonPhaseBar", "TheoryStep",
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "Celebration", "TaskPractice", "UnitRunner",
-  "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages",
+  "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro",
 ] as const;
 
 const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
@@ -155,7 +155,24 @@ describe("what each building block is made of", () => {
     expect(source("UnitRunner")).toContain("useUnitRun");
   });
 
-  it("UnitRunner offers a way back next to the way to the overview, hidden where there is no step before", () => {
+  it("UnitIntro greets the student with the reason, the goals, what to know before and the course", () => {
+    for (const field of ["unit.title", "unit.intro.hook", "unit.intro.goals", "unit.intro.prior", "unit.estimatedMinutes"]) expect(source("UnitIntro"), field).toContain(field);
+    expect(uses("UnitIntro", "MathText")).toBe(true);
+    for (const key of ["lesson.intro.goals", "lesson.intro.prior", "lesson.intro.course", "lesson.intro.start"]) {
+      const lookup = (messages: unknown): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
+      expect(lookup(de), `de ${key}`).toEqual(expect.any(String));
+      expect(lookup(en), `en ${key}`).toEqual(expect.any(String));
+    }
+  });
+
+  it("UnitRunner starts a unit with the intro, and puts the way out in the toolbar, not in the footer", () => {
+    expect(uses("UnitRunner", "UnitIntro")).toBe(true);
+    const text = source("UnitRunner");
+    expect(text).toContain("#toolbar");
+    expect(text.indexOf("lesson.overview")).toBeLessThan(text.indexOf("#footer"));
+  });
+
+  it("UnitRunner offers a way back in the footer, hidden where there is no step before", () => {
     expect(source("UnitRunner")).toContain("run.canGoBack");
     expect(source("UnitRunner")).toContain("run.back()");
   });
