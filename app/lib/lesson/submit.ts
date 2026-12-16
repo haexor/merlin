@@ -7,6 +7,7 @@
 import type { Solution, Task, TaskType } from "~/content/schema";
 import { checkAnswer, type AnswerUnreadableReason } from "~/lib/checker/answer";
 import { checkNumbers, type BoxVerdict } from "~/lib/checker/numbers";
+import type { PathLineInput } from "~/lib/checker/line";
 import type { Span } from "~/lib/checker/parse";
 import type { AttemptRow } from "~/lib/progress/validators";
 import type { AttemptPhase, HelpLevel } from "~/lib/progress/vocabulary";
@@ -14,6 +15,12 @@ import { submitted, type PhaseKind, type TaskProgress } from "./flow";
 
 /** What the student typed: one text, or the text of each named box. */
 export type Answer = string | Readonly<Record<string, string>>;
+
+/** What the student wrote for a solution path: the lines with their notes and branches, and the answer sentence. */
+export interface PathAnswer {
+  readonly lines: readonly PathLineInput[];
+  readonly sentence: string;
+}
 
 /** The key of the problem of a single answer; boxes are named by their id. */
 export const SINGLE_ANSWER = "answer";
@@ -77,7 +84,7 @@ export interface AttemptContext {
 }
 
 /** The row for a handed-in answer, or, with no judgement, for giving the task up. */
-export function attemptRow(task: Task, answer: Answer, judgement: Judgement | undefined, context: AttemptContext): AttemptRow {
+export function attemptRow(task: Task, answer: Answer | PathAnswer, judgement: Judgement | undefined, context: AttemptContext): AttemptRow {
   if (judgement && judgement.status !== "correct" && judgement.status !== "wrong") throw new Error("an input problem is no answer and is not written to the record");
   return {
     id: context.id,

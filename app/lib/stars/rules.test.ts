@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { attempt, manyAttempts } from "~~/tests/helpers/attempts";
+import { pathAttemptRow, submitPath } from "~/lib/lesson/submission";
 import { starsEarned, type StarInput } from "./rules";
 
 const criteria = { recallUnits: 1, freeTasks: 2, repetitionAfterDays: 1, deepeningTasks: { star4: 3, star5: 3 } };
@@ -121,5 +122,44 @@ describe("what earns no star here", () => {
   it("does not depend on the order the attempts come in", () => {
     const attempts = [...passedRecall(), ...freeSolved(2)];
     expect(starsEarned(input([...attempts].reverse()))).toEqual(starsEarned(input(attempts)));
+  });
+});
+
+describe("star 2 with procedure tasks (solution paths, FR-033, FR-037)", () => {
+  const taskOf = (seed: number) => ({ typeId: "type-a", seed, values: {}, statement: "Löse x² = 16." });
+  const path = { start: "x^2 - 16 = 0", goal: { kind: "solutionSet", set: "L = {4; -4}" }, parts: [], context: { variables: ["x"] }, typicalErrors: [] } as const;
+  const right = [{ text: "x^2 - 16 = 0" }, { text: "x₁ = 4" }, { text: "x₂ = -4" }, { text: "L = {4; -4}" }];
+  const faulty = [{ text: "x^2 - 16 = 0" }, { text: "x = 4" }, { text: "L = {4}" }];
+  /** The attempt a handed-in path becomes, as the page writes it. */
+  const handedIn = (seed: number, lines: readonly { text: string }[], submissionNo: number) => {
+    const judgement = submitPath(path, lines, "");
+    if (judgement.status !== "correct" && judgement.status !== "wrong") throw new Error(judgement.status);
+    return pathAttemptRow(taskOf(seed), { lines, sentence: "" }, judgement, {
+      id: `path-${seed}-${submissionNo}`,
+      unitId: "unit-1",
+      areaId: "area-1",
+      phase: "free",
+      helpLevel: 0,
+      submissionNo,
+      attemptedAt: 50_000 + seed * 10 + submissionNo,
+    });
+  };
+
+  it("counts a path without a faulty line in the first submission", () => {
+    expect(stars([...passedRecall(), handedIn(1, right, 1), handedIn(2, right, 1)])).toEqual([1, 2]);
+  });
+
+  it("does not count a path with a faulty line, even when the improved path is right", () => {
+    const first = handedIn(1, faulty, 1);
+    expect(first).toMatchObject({ outcome: "wrong", firstErrorLine: 2 });
+    const improved = handedIn(1, right, 2);
+    expect(improved).toMatchObject({ outcome: "solved", firstErrorLine: null, submissionNo: 2 });
+    expect(stars([...passedRecall(), first, improved, handedIn(2, right, 1)])).toEqual([1]);
+    expect(stars([...passedRecall(), first, improved, handedIn(2, right, 1), handedIn(3, right, 1)])).toEqual([1, 2]);
+  });
+
+  it("never counts a path that was handed in with a faulty line as evidence, whatever the outcome says", () => {
+    const spoiled = { ...handedIn(1, right, 1), firstErrorLine: 2 };
+    expect(stars([...passedRecall(), spoiled, handedIn(2, right, 1)])).toEqual([1]);
   });
 });
