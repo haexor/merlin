@@ -1,0 +1,75 @@
+# Contract: Format der Inhalte
+
+Vertrag für `app/content/` (geplant). Die Bedienoberfläche liest Inhalte nur über dieses Format; ein weiteres Thema, Fach oder Bundesland kommt als Daten hinzu, nicht als Änderung der Oberfläche (FR-022). Entitäten: [data-model.md](../data-model.md) Abschnitt 1.
+
+## 1. Verzeichnis
+
+```text
+app/content/
+├── schema.ts                       # Typen und Laufzeitprüfung (Zod oder gleichwertig, Entscheidung im Aufgaben-Schritt)
+├── index.ts                        # lädt und prüft alle Themen
+├── verified.json                   # Inhalts-Hash je Aufgabentyp, geschrieben von pnpm content:verify
+└── mathematik/sachsen/klasse-9/quadratische-funktionen/
+    ├── topic.ts                    # Thema und Stoffgebiete (Sternkriterien als Daten)
+    ├── 01-normalparabel-verschieben/
+    │   ├── unit.ts                 # Einheit: Phasen, Theorieschritte, Kontexte
+    │   └── tasks.ts                # Aufgabentypen: Parameter, generate, solve, Hilfen, typische Fehler
+    └── …                           # eine Einheit je Lernziel
+```
+
+Der Pfad `mathematik/sachsen/klasse-9/` ist nur Ordnung; die Zuordnung steht in `Topic` (`subject`, `region`, `grade`). Eine Datei überschreitet 500 Zeilen nicht (Verfassung: general-coding); große Einheiten werden in mehrere Dateien geteilt.
+
+## 2. Einheit
+
+Pflicht: `id`, `goalId`, `estimatedMinutes`, `released`, genau sechs Phasen in dieser Reihenfolge (FR-002):
+
+`activation` → `theory` → `workedExample` → `guidedPractice` → `freePractice` → `finalRecall`
+
+- `activation`: ein Vorwissensimpuls oder eine Frage zum tragenden Kontext.
+- `theory`: Folge von `TheoryStep` mit je einem Gedanken (FR-003). Genau ein Schritt trägt die veränderbare Darstellung mit Vorhersage. Mindestens zwei Kontexte und eine abstrakte Fassung (FR-004).
+- `workedExample`: Zeilen eines gelösten Beispiels mit Begründung je Zeile, die Oberfläche deckt sie einzeln auf.
+- `guidedPractice`: Aufgaben mit Lücken und Hilfeleiter, sofortige Rückmeldung je Zeile (FR-037).
+- `freePractice`: gemischte Aufgaben ohne Lücken, Rückmeldung nach „Abgeben“.
+- `finalRecall`: Aufgaben ohne Hilfen, Grundlage für ★1.
+
+`released: false` (Standard) hält die Einheit aus der Oberfläche heraus, außer im Entwicklungsmodus. Ein Mensch setzt `released: true` nach Durchsicht der Erklärungen.
+
+## 3. Aufgabentyp
+
+```text
+TaskType {
+  id, goalId, kind: "recall" | "procedure" | "deepening",
+  aids: "none" | "calculator",       // "none": ohne Rechenhilfsmittel lösbar (Themen-Check, FR-013)
+  answerForm: "number" | "choice" | "term" | "solutionSet" | "path",
+  parameters: { name: { range, step?, constraints }[] },
+  generate(seed): Task                // reiner Ablauf: gleicher Startwert, gleiche Aufgabe
+  solve(task): Solution               // deterministisch, über den Prüfer
+  hints: [hint, partialStep, modelSolution]   // genau drei Stufen (FR-010)
+  typicalErrors: TypicalError[]
+  properties: Property[]              // vorgesehene Eigenschaften der Varianten (FR-031)
+}
+```
+
+Regeln:
+1. `generate` benutzt nur den Startwert, nie `Math.random()` oder die Uhr.
+2. `properties` benennen, was jede Variante einhalten muss (ganzzahlige Lösungen bei Einstiegsaufgaben, `D < 0` bei diesem Typ, kein `a = 0`, kein unbeabsichtigtes `D = 0`). Eine Variante, die sie verletzt, wird von `generate` nie geliefert.
+3. `solve` und die Prüfung der Antwort laufen über [checker.md](checker.md). Eine Aufgabe ohne `solve` wird nicht geladen.
+4. Texte sind eigene Formulierungen; Hilfen und Fehlerhinweise sind neutral (FR-011).
+5. Typen mit `kind: "deepening"` sind deterministisch nachrechenbar, ohne Freitext (FR-034).
+
+## 4. Freigabe-Tor
+
+`pnpm content:verify`:
+
+1. lädt jeden Aufgabentyp und erzeugt mindestens 25 Varianten (SC-012 verlangt mindestens 10 verschiedene);
+2. prüft jede Variante gegen die `properties`, löst sie mit `solve` und prüft das Ergebnis mit der Kreuzprobe des Prüfers (checker.md Abschnitt 7);
+3. prüft für jeden `typicalError`, dass seine erzeugte Fehlzeile **nicht** gleichwertig zur richtigen Zeile ist und dass der Prüfer sie mit der richtigen `errorKind` erkennt;
+4. schreibt bei Erfolg den Hash der Typdefinition nach `verified.json`.
+
+Die Anwendung bietet einen Aufgabentyp nur an, wenn sein aktueller Hash in `verified.json` steht. Ein Test schlägt fehl, wenn eine freigegebene Einheit einen Aufgabentyp ohne gültigen Eintrag verwendet (SC-002).
+
+## 5. Was Inhalte nie enthalten
+
+- Fotos, Scans oder Texte der privaten Aufzeichnungen (FR-021); `.gitignore` hält `material/`, `signal-*.jpg` und `*_entpackt/` heraus.
+- Termine, Klassenarbeiten oder eine Reihenfolgepflicht (Annahmen der Spec).
+- Personenbezogene Angaben.

@@ -1,0 +1,318 @@
+---
+
+description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Quadratische Funktionen“"
+---
+
+# Tasks: Merlin, Fundament und Thema „Quadratische Funktionen“
+
+**Input**: Entwurfsdokumente aus `specs/001-quadratische-funktionen/`
+
+**Voraussetzungen**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/checker.md](contracts/checker.md), [contracts/content-format.md](contracts/content-format.md), [quickstart.md](quickstart.md), [DESIGN.md](../../DESIGN.md)
+
+**Tests**: Enthalten. Die Verfassung verlangt Tests zu Verhaltensänderungen (general-coding), und SC-002, SC-008, SC-010 bis SC-014 sind ohne Tests nicht belegbar. Tests liegen in eigenen `*.test.ts`-Dateien neben dem Code, nie in Produktionsdateien. Zeit und Zufall kommen nur als Parameter in die Logik (`now`, `seed`).
+
+**Organisation**: Nach Nutzergeschichten (US1 bis US5), jede für sich prüfbar. Die Zuordnung zur Spec: US1 = Einheit durcharbeiten (P1), US2 = Lösungswege (P2), US3 = ganzes Thema (P3), US4 = Themen-Check (P4), US5 = zeitversetzte Wiederholung und Tagesziel (P5).
+
+## Format: `[ID] [P?] [Story] Beschreibung mit Dateipfad`
+
+- **[P]**: kann parallel laufen (andere Dateien, keine Abhängigkeit von unfertigen Aufgaben)
+- **[Story]**: US1 bis US5; Setup, Grundlage und Abschluss tragen keine Marke
+- Pfade sind relativ zur Wurzel dieses Repositories, außer wo „Repository haextension“ steht
+
+## Regeln für alle Aufgaben
+
+- Dateien bleiben unter etwa 500 Zeilen; größere Module werden geteilt (Verfassung: general-coding).
+- Jede Aufgabe, die einen neuen benannten Baustein anlegt, befragt vorher den Graphen von Merlin (T012, graphify-first-authoring).
+- Commits: Conventional Commits, keine Mitautor-Zeile, im Worktree, lokal ohne Squash.
+- Keine Fotos, Scans oder Texte der privaten Aufzeichnungen im Repository (FR-021).
+
+---
+
+## Phase 1: Setup
+
+**Zweck**: Gerüst nach dem Muster von `haexmas`; Voraussetzungen außerhalb dieses Repositories.
+
+- [ ] T001 **Repository haextension (nicht dieses Repository):** Formelcode aus `apps/haex-notes/app/lib/math.ts` und `apps/haex-notes/app/lib/formulaNotation.ts` samt `math.test.ts` und `formulaNotation.test.ts` in ein gemeinsames Paket unter `packages/` herauslösen; `mhchem` optional machen (Mathe ohne Chemie nutzbar); `apps/haex-notes/app/components/notes/FormulaEditor.vue` und `apps/haex-notes/app/lib/latexElement.ts` auf das Paket umstellen; Tests von `haex-notes` laufen unverändert grün; Paket veröffentlichen. **Blockiert** T048 und T050. **Rückfall, falls das Paket sich verzögert:** T048 und T050 werden zunächst mit einer lokalen Kopie der beiden Dateien gebaut (Herkunft im Dateikopf) und später auf das Paket umgestellt; der Nutzer hat das Paket gewählt, der Rückfall ändert nur die Reihenfolge. Paketname und Veröffentlichung entscheidet der Nutzer dort.
+- [x] T002 Schlüsselpaar der Erweiterung ist erzeugt (mit `haex keygen`) unter `haextension/`: `public.key` gehört ins Repository, `private.key` liegt dort lokal und ist über `.gitignore` ausgeschlossen (`private.key`, `*.key`, `!public.key`), nie einchecken. **Nutzer:** den privaten Schlüssel in den Passwortmanager des Vaults ablegen und, wenn das geschehen ist, die lokale Datei löschen oder dort lassen, wie es ihm passt. Der öffentliche Schlüssel legt die Tabellennamen fest und ändert sich nicht mehr (research.md R7);.
+- [ ] T003 Nuxt-Anwendung anlegen nach dem Muster von `haexmas`: `package.json` (Skripte `dev`, `build` mit statischem Preset, `check` = Lint + `nuxt typecheck` + `check:design` + `vitest run`, `content:verify`, `package`), `nuxt.config.ts` (`extends: ["@haex-space/ui"]`, `ssr: false`, Module wie in `haexmas`, Komponentenpfad `~/components/merlin` mit `pathPrefix: false`, Kopfskript `installMemoryStorage`), `tsconfig.json` (`strict`), `eslint.config.mjs`, `commitlint.config.mjs`, `vitest.config.ts`, Paketname `merlin` (er fließt über `getTableName(publicKey, packageJson.name, …)` in alle Tabellennamen und ändert sich später nicht mehr; vor T025 vom Nutzer zu bestätigen), `drizzle.config.ts` (Schema `./app/database/schemas/index.ts`, Ausgabe `./app/database/migrations`, `strict: true`), `haextension.config.json` (eigener freier Port).
+- [ ] T004 `pnpm install` in der Nix-Umgebung (`nix develop`), Sperrdatei einchecken; belegen, dass `pnpm check` auf dem leeren Gerüst durchläuft (Ergebnis im Commit-Text, nicht beschönigen, wenn etwas nicht läuft).
+- [ ] T005 [P] `app/lib/sandbox/memoryStorage.ts` aus `haexmas/app/lib/sandbox/memoryStorage.ts` übernehmen (Herkunft im Dateikopf) und Test `app/lib/sandbox/memoryStorage.test.ts`: wo das Lesen von `localStorage` wirft, steht ein Speicher im Arbeitsspeicher an seiner Stelle.
+- [ ] T006 [P] `haextension/manifest.json` mit **leeren** Berechtigungen (`database`, `filesystem`, `shell`, `http` je `[]`), `publicKey` aus `haextension/public.key` (T002), `signature` leer, Name und Beschreibung auf Deutsch und Englisch (FR-020: Merlin berührt nur seine eigene Datenbank). Kein privater Schlüssel, keine absoluten Pfade (repo-safety).
+- [ ] T007 [P] `design-check.config.json` (`themeFile` auf das Theme von `@haex-space/ui`, `include: ["app/**"]`) mit den Ausnahmen aus DESIGN.md §8, je Eintrag Pfad, Regeln und Grund: `app/assets/merlin/**` (Illustrationen), `app/assets/css/merlin.css` (Rolle `star`, Umbruchbreiten), `app/assets/css/motion.css` (Bewegungs-Tokens), `app/**/*.test.ts` (Testdaten).
+- [ ] T008 [P] Sprachdateien `app/i18n/locales/de.json` und `app/i18n/locales/en.json` als Gerüst und Test `app/i18n/locales.test.ts`: beide Dateien haben dieselben Schlüssel, und in `app/components` und `app/pages` steht kein fest eingebauter sichtbarer Text.
+- [ ] T009 [P] Quelltext-Test `app/lib/motionRule.test.ts` für DESIGN.md §9: meldet `animate-*`, `transition-*` und `@keyframes` in `app/**` außerhalb von `app/assets/css/motion.css` und der erlaubten Bausteine `MerlinCompanion.vue`, `Celebration.vue`, `StarRating.vue`, `LessonPhaseBar.vue`. Der Test schlägt beim Einfügen einer Probe-Datei außerhalb der Liste fehl und besteht ohne sie.
+- [ ] T010 `app/stores/haexvault.ts` und `app/stores/ui/index.ts` von `haexmas` übernehmen (ohne `docStorage`, ohne `~/lib/document`), mit Bezug im Dateikopf; Nachfolgearbeit „dritte Kopie in gemeinsame Stelle herauslösen“ als Eintrag in `docs/nachfolgearbeiten.md` festhalten.
+- [ ] T011 [P] `app/app.vue` und `app/plugins/` nach dem Muster von `haexmas` (Vault-Plugin, Farbmodus); `app/assets/css/tailwind.css` mit Import des Layers.
+- [ ] T012 Graphen für Merlin aufbauen (`graphify`), sobald T003 bis T011 Code enthalten, und ab den Aufgaben der Grundlage vor jedem neuen benannten Baustein abfragen (T005 und T010 sind Kopien und entstehen davor) (Verfassung: graphify-first-authoring); Ergebnis `graphify-out/` ist in `.gitignore`, falls dort nicht schon stehend.
+
+**Checkpoint**: `pnpm check` läuft auf dem Gerüst durch; Tests T005, T008, T009 grün.
+
+---
+
+## Phase 2: Grundlage (blockiert alle Nutzergeschichten)
+
+**Zweck**: Der Prüfer-Kern für Antworten, das Inhaltsschema, das Freigabe-Tor, die Datenbank des Lernstands, die Bausteine und Layouts.
+
+### Prüfer-Kern (contracts/checker.md §1, §3, §4)
+
+- [ ] T013 [P] Zahlbereich `app/lib/checker/number.ts`: Brüche aus `bigint`, Summen `p + q·√r` mit rationalem `p`, `q` und quadratfreiem ganzem `r`; Addition, Multiplikation, Division durch Zahlen mit höchstens einer Wurzel (sonst `unverifiable`), Dezimalzahl als Bruch (`1,5 = 3/2`); Test `app/lib/checker/number.test.ts` mit Tabellenfällen (Wurzel aus 8 gleich 2√2, Gleichheit exakt, Nenner mit zwei Wurzeln ergibt `unverifiable`).
+- [ ] T014 Polynome und Normalform `app/lib/checker/polynomial.ts` über dem Zahlbereich in benannten Variablen (höchstens die der Aufgabe); Test `app/lib/checker/polynomial.test.ts` (Ausmultiplizieren, binomische Formeln, Zusammenfassen, Gleichheit zweier Normalformen). Abhängig von T013.
+- [ ] T015 [P] Parser `app/lib/checker/parse.ts` nach der Grammatik in contracts/checker.md §1 (Dezimalkomma und -punkt, `·`/`*`/Nebeneinanderstellen, `x^2`/`x²`, `√`/`sqrt`, Indizes `x₁`/`x_1`/`x1`, `S(−d | e)`, `L = {…}`); nicht lesbare Eingabe ergibt `unreadable` mit Stelle und Grund und **nie** „falsch“ (FR-008); Test `app/lib/checker/parse.test.ts`, darunter jede Schreibweise der Tabelle und mehrere nicht lesbare Eingaben.
+- [ ] T016 Gleichheit `app/lib/checker/equal.ts` (`equalTerms` über die Normalform) und Test `app/lib/checker/equal.test.ts`; Hilfe für die Kreuzprobe `tests/helpers/crosscheck.ts` (Auswertung an mindestens 50 zufälligen rationalen Stellen mit festem Startwert, nur für Tests); Eigenschaftstest: exakte Prüfung und Kreuzprobe liefern denselben Wahrheitswert. Abhängig von T014, T015.
+- [ ] T017 Typische Fehler als Schnittstelle `app/lib/checker/errors.ts`: `TypicalError { id, label, hint, produce(prevLine) → Line[] }` und Funktion, die die Eingabe mit den erzeugten Fehlzeilen vergleicht und `errorKind` liefert; kein Raten ohne Treffer (contracts/checker.md §5 Regel 5); Test `app/lib/checker/errors.test.ts`.
+- [ ] T018 Antwortprüfung `app/lib/checker/answer.ts` (`checkAnswer` für `number`, `choice`, `term`, `solutionSet`): äquivalente Eingaben gelten als richtig (Bruch/Dezimalzahl/Wurzel, vertauschte Lösungsreihenfolge, gleichwertige Termform); Rundungsregel vergleicht den **exakten** Wert gerundet mit der Eingabe; Urteil `correct`/`wrong`/`unreadable` mit `errorKind` und `hint`; Test `app/lib/checker/answer.test.ts`. Abhängig von T016, T017.
+- [ ] T019 [P] Zeitgrenze `tests/perf/checker.perf.test.ts`: Prüfung einer Zeile und einer Antwort bleibt unter einer im Test festgelegten Grenze (Wert im Test begründen; Messung, keine Schätzung): Wert und Messbasis stehen im Test, damit „ohne spürbare Wartezeit“ nachprüfbar ist. Abhängig von T018.
+- [ ] T020 [P] Messtest `app/lib/checker/answer.sc004.test.ts` für SC-004: ein Satz typischer Fehleingaben je Aufgabentyp (aus `typicalErrors` und eigenen Fehleingaben), mindestens 90 % bekommen einen Hinweis, der den Fehler benennt (FR-009). Abhängig von T018.
+
+### Inhalte und Freigabe-Tor (contracts/content-format.md)
+
+- [ ] T021 [P] Schema `app/content/schema.ts` mit Typen für `Topic`, `Area`, `LearningGoal`, `Unit`, `TheoryStep`, `Context`, `TaskType`, `TypicalError`, `Task` nach data-model.md §1, mit Laufzeitprüfung beim Laden (Bibliothek für die Prüfung wählen, offline und ohne Netz nachweisen, Wahl in research.md R3 ergänzen); `Unit.phases` genau sechs in der Reihenfolge `activation`, `theory`, `workedExample`, `guidedPractice`, `freePractice`, `finalRecall` (FR-002); `TaskType.hints` genau drei Stufen (FR-010); `TaskType.aids` ∈ `none`, `calculator`; Test `app/content/schema.test.ts` (gültige und ungültige Beispiele, auch weniger als sechs Phasen).
+- [ ] T022 [P] Erzeugung aus Startwert `app/lib/tasks/random.ts` (kleiner Zufallsgenerator mit festem Startwert, kein `Math.random()`) und `app/lib/tasks/generate.ts` (`generate(type, seed)`, Prüfung der `properties` je Variante, entartete Werte wie unbeabsichtigtes `D = 0` oder `a = 0` werden nie geliefert, FR-031); Tests `app/lib/tasks/random.test.ts` und `app/lib/tasks/generate.test.ts` (gleicher Startwert gleiche Aufgabe; verschiedene Startwerte mindestens 10 verschiedene Varianten, SC-012).
+- [ ] T023 Freigabe-Tor `scripts/content-verify.ts` (Skript `pnpm content:verify`): erzeugt je Aufgabentyp mindestens 25 Varianten, prüft `properties`, löst mit `solve`, kreuzt mit der Kreuzprobe, prüft für jeden `typicalError`, dass seine Fehlzeile **nicht** gleichwertig zur richtigen ist und der Prüfer sie mit der richtigen `errorKind` erkennt; schreibt bei Erfolg den Hash der Typdefinition nach `app/content/verified.json`. Test `app/content/gate.test.ts`: eine freigegebene Einheit mit einem Aufgabentyp ohne gültigen Hash schlägt fehl (SC-002). Abhängig von T018, T021, T022.
+- [ ] T024 `app/content/index.ts`: lädt und prüft alle Themen, bietet nur Aufgabentypen mit gültigem Hash und nur Einheiten mit `released: true` an (im Entwicklungsmodus auch ohne); Test `app/content/index.test.ts`.
+
+### Datenbank des Lernstands (data-model.md §2)
+
+- [ ] T025 Tabelle `attempts` in `app/database/schemas/index.ts` nach dem Muster von `haexmas` (`getTableName(manifest.publicKey, packageJson.name, …)`), Spalten nach data-model.md: `id` text Primärschlüssel; `task_type_id` text; `task_seed` integer; `unit_id`, `area_id` text; `phase` text mit den Werten `guided`, `free`, `final`, `check`, `repetition`, `deepening`; `help_level` integer „0 bis 3“ (0 = ohne Hilfe); `outcome` text mit den Werten `solved`, `wrong`, `skipped`, `gave_up`; `answer_json` text, einmal geschrieben; `first_error_line` integer, null; `error_kind` text, null; `submission_no` integer ab 1 (1 = erste Abgabe der Aufgabe, höher = verbesserte Wiederabgabe nach der Auswertung; nur Abgabe 1 belegt Sterne, FR-037); `attempted_at` integer (ms). Ein Versuch ist eine Abgabe je Aufgabe, in der geführten Übung wird er beim Abschluss der Aufgabe geschrieben, nicht je Zeile. **Keine SQL-Einschränkungen (Fremdschlüssel, CHECK) außer dem Primärschlüssel**. Abhängig von T002.
+- [ ] T026 [P] Tabelle `star_awards` in derselben Datei: `id` text Primärschlüssel mit dem Format `<area_id>:<stern>`; `area_id` text; `star` integer „1 bis 5“; `earned_at` integer (ms); `evidence_attempt_id` text. Keine Löschfunktion und kein Leeren von `earned_at` im Code.
+- [ ] T027 [P] Tabellen `sessions` (`id` text Primärschlüssel; `day` text `YYYY-MM-DD`; `goal` text mit den Werten `repetition_only`, `one_unit`, `two_units`; `started_at` integer (ms); `goal_reached_at` integer (ms), null), `unit_runs` (`unit_id` text Primärschlüssel, „höchstens ein laufender Durchgang je Einheit“; `phase_index`, `step_index` integer; `draft_json` text; `updated_at` integer (ms)) und `settings` (`id` text Primärschlüssel, fest `me`; `animations_enabled` boolean; `default_daily_goal` text; `repetition_intervals_json` text, null). Keine Spalte für Name, E-Mail oder Alter (FR-020).
+- [ ] T028 Test `app/database/schemas/schema.test.ts`: keine Tabelle hat Fremdschlüssel oder CHECK; jedes einzeln änderbare Feld hat eine eigene Spalte; keine Spalte mit personenbezogenem Inhalt. Migration erzeugen (`pnpm drizzle-kit generate`) nach `app/database/migrations/` und Test `app/database/migrations/migration.test.ts` (Migration entspricht dem Schema). Abhängig von T025 bis T027.
+- [ ] T029 [P] Validatoren `app/lib/progress/validators.ts` für Versuche, Stern-Vergaben und Sitzungen (`help_level` nur 0 bis 3, `phase` und `outcome` nur aus den Listen, `star` nur 1 bis 5, Stern 4 oder 5 nur, wenn `<area>:3` vorhanden, Versuch in `phase = repetition` nur mit einem `task_seed`, der für den Typ noch nicht vorkam); Test `app/lib/progress/validators.test.ts`. Die Regeln stehen hier, nicht im SQL.
+- [ ] T030 Versuche und Vergaben `app/lib/progress/attempts.ts` und `app/lib/progress/starAwards.ts`: anhängendes Schreiben, Lesen, Speicher als Parameter (kein Vault im Test); `starAwards` hat **keinen** Pfad zum Löschen; Tests `app/lib/progress/attempts.test.ts`, `app/lib/progress/starAwards.test.ts` (Löschen nicht möglich, doppeltes Vergeben desselben Schlüssels fällt zusammen). Abhängig von T029.
+
+### Gestaltung, Layouts, Bausteine der Grundlage
+
+- [ ] T031 `DESIGN.md` §4 und §5 ergänzen, **bevor** Seiten sie benutzen: neue Zeilen in der Tabelle für `TodayCard` und `SettingsPanel` (`TaskSolutionTabs`, `TaskHeader`, `SolutionPages` stehen schon), dazu die Liste der genutzten haex-ui-Bausteine um `ShadcnSwitch`, `ShadcnSeparator`, `ShadcnScrollArea`, `ShadcnToggleGroup`, `ShadcnLabel`, `UiEntityTile`; Variante „gelöstes Beispiel“ bei `TheoryStep`; Zustand „Auswertung“ bei `SolutionPath`; Variante „Ergebnis“ bei `AreaCard`; Pfade bleiben wie geplant. Keine Zahlenwerte im Dokument.
+- [ ] T032 [P] `app/assets/css/merlin.css`: Rolle `star` (Gold, feste Rolle, vom Nutzer nicht änderbar; Kontrast auf hellem und dunklem Grund messen und das Ergebnis im Commit nennen; Unterscheidbarkeit von `warning` prüfen) und Umbruchbreiten `split` und `wide` als benannte Tokens; Einbindung in `app/assets/css/tailwind.css`. Hier steht der Wert, nirgends sonst (DESIGN.md §2, §8).
+- [ ] T033 [P] `app/assets/css/motion.css`: benannte Tokens für Dauer und Easing; keine Zahl in Komponenten (DESIGN.md §6, §8).
+- [ ] T034 Layouts `app/layouts/default.vue` (eine Spalte, Höchstbreite von haex-ui) und `app/layouts/lesson.vue` (Kopf mit Phasenleiste und Merlin, Hauptbereich, Darstellungsbereich, Fuß; ab `split` nebeneinander, darunter übereinander mit der Darstellung zuerst; unterhalb von `md` kompakt) nach DESIGN.md §5. Bedienflächengröße folgt zusätzlich dem Eingabegerät `pointer: coarse` (DESIGN.md §5). Konkrete Breiten am ersten Bild mit Tablet und Computer festlegen und die zugehörigen `[OPEN]`-Punkte in DESIGN.md schließen.
+- [ ] T035 [P] Pinia-Stores `app/stores/progress.ts` (lädt Versuche und Vergaben, Sternanzeige) und `app/stores/session.ts` (aktuelle Sitzung); Tests der reinen Teile in `app/stores/progress.test.ts`.
+
+**Checkpoint**: Prüfer-Kern, Schema, Freigabe-Tor, Datenbank und Layouts stehen; `pnpm check` grün. Die Nutzergeschichten können beginnen.
+
+---
+
+## Phase 3: Nutzergeschichte 1 — Eine Einheit durcharbeiten (Priorität: P1) 🎯 MVP
+
+**Ziel**: Der Schüler arbeitet die Referenz-Einheit „Normalparabel verschieben“ mit allen sechs Phasen durch und erreicht ★1 und, soweit ohne Lösungsweg möglich, ★2.
+
+**Prüfbar (mit den genannten Abhängigkeiten)**: Quickstart B1 und B7; automatisiert durch die Tests dieser Phase und `pnpm content:verify`.
+
+### Tests
+
+- [ ] T036 [P] [US1] Test `app/lib/lesson/flow.test.ts`: Phasen laufen in der Reihenfolge Aktivierung, Theorie, gelöstes Beispiel, geführte Übung, freie Übung, Abschlussabruf (FR-002); die Musterlösung erscheint nicht vor dem ersten eigenen Versuch, außer der Schüler gibt ausdrücklich auf (FR-010); Hilfen als Leiter Hinweis, Teilschritt, Musterlösung; Abschlussabruf und Themen-Check ohne Hilfen (FR-012).
+- [ ] T037 [P] [US1] Test `app/lib/stars/rules.test.ts`: ★1 nur durch bestandenen Abschlussabruf ohne Hilfe; ★2 durch freie oder gemischte Aufgaben ohne Hilfe; sehr viele falsche, übersprungene oder nur mit Hilfen beantwortete Aufgaben erhöhen die Sternzahl nicht, kein Stern wird entzogen (SC-014, FR-033); eine verbesserte Wiederabgabe (`submission_no > 1`) belegt keinen Stern (FR-037). Test `app/lib/stars/reconcile.test.ts`: der Abgleichschritt ist idempotent und vergibt fehlende Sterne aus den Versuchen, entzieht nie.
+- [ ] T038 [P] [US1] Test `app/lib/parabola/model.test.ts`: Scheitelpunkt, Verschiebung, Faktor `a` (Strecken, Stauchen, Spiegeln), Nullstellen und Punkte der Parabel exakt aus den Parametern; Vorhersage-Abweichung.
+- [ ] T039 [P] [US1] Test `app/lib/motion/useMotion.test.ts`: Bewegung ist aus, wenn der Schalter in den Einstellungen aus ist **oder** die Systemeinstellung „Bewegung reduzieren“ gilt (FR-036, SC-016).
+
+### Inhalte
+
+- [ ] T040 [US1] Aufgabentypen `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/01-normalparabel-verschieben/tasks.ts`: Typen für Scheitelpunkt aus `y = (x − d)² + e` ablesen (Zahlenfelder), Richtung der Verschiebung (Auswahl), Funktionsterm aus Verschiebung (Termeingabe), je mit Parametern und `properties` (ganzzahlige Werte bei Einstiegsaufgaben, kein unbeabsichtigtes Entarten), `aids`, drei Hilfestufen in neutraler Sprache (FR-011) und typischen Fehlern, darunter die Vorzeichenverwechslung `−d` gegen `+d` (FR-009). Eigene Formulierungen, nichts aus den Fotos (FR-021). Abhängig von T021, T022.
+- [ ] T041 [US1] Einheit `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/01-normalparabel-verschieben/unit.ts`: ein Lernziel, geschätzt 10 bis 15 Minuten (FR-001), sechs Phasen, ein tragender Realitätskontext für die Altersgruppe, derselbe Gedanke in einem zweiten Kontext und abstrakt, keine dekorativen Details (FR-004); Theorieschritte mit je einem Gedanken und genau einem Schritt mit der veränderbaren Darstellung samt Vorhersage (FR-003); gelöstes Beispiel; Notation wie in den Aufzeichnungen, abweichende Namen benannt (FR-006). `topic.ts` für das Thema mit dem Stoffgebiet und seinen Sternkriterien als Daten (data-model.md §1). `released` bleibt `false`, bis ein Erwachsener die Erklärungen gesehen hat.
+- [ ] T042 [US1] Freigabe-Tor für diese Einheit ausführen (`pnpm content:verify`), `app/content/verified.json` einchecken; Fehler sind Fehler des Inhalts und werden dort behoben, nicht im Prüfer umgangen (SC-002, SC-012).
+
+### Logik
+
+- [ ] T043 [P] [US1] `app/lib/lesson/flow.ts`: reiner Ablauf der Phasen, Hilfeleiter und Freigabe der Musterlösung nach den Regeln aus T036. Abhängig von T036.
+- [ ] T044 [P] [US1] `app/lib/stars/rules.ts` (Kriterien aus `Area.starCriteria`, ★1 und ★2) und `app/lib/stars/reconcile.ts` (idempotent, vergibt über `starAwards`, entzieht nie). Abhängig von T037, T030.
+- [ ] T045 [P] [US1] `app/lib/parabola/model.ts` (Berechnung der Darstellung und der Vorhersage-Abweichung). Abhängig von T038.
+- [ ] T046 [P] [US1] `app/composables/useMotion.ts` (Schalter und Systemeinstellung) und `app/lib/motion/useMotion.ts` für die reine Entscheidung. Abhängig von T039.
+- [ ] T047 [US1] `app/lib/progress/unitRuns.ts`: begonnenen Durchgang sichern und fortsetzen (FR-014), Test `app/lib/progress/unitRuns.test.ts` (Unterbrechen und Wiederaufnehmen mitten in der geführten Übung, `draft_json` bleibt erhalten).
+
+### Bausteine und Oberfläche
+
+- [ ] T048 [P] [US1] `app/components/merlin/MathText.vue`: Zeile und Block, nutzt das gemeinsame Formelpaket aus T001; sprechbarer Text für Hilfstechnik (DESIGN.md §4). **Abhängig von T001** (oder dem Rückfall dort: lokale Kopie).
+- [ ] T049 [P] [US1] `app/components/merlin/NumberAnswer.vue` (`ShadcnNumberField`; nicht lesbarer Wert als Eingabeproblem am Feld, nicht als falsche Antwort, DESIGN.md §6) und `app/components/merlin/ChoiceAnswer.vue` (`UiRadioGroupTile`).
+- [ ] T050 [P] [US1] `app/components/merlin/TermAnswer.vue`: freie Termeingabe mit Hilfstasten für Potenz, Wurzel und Bruch neben dem Feld, auch mit normaler Tastatur bedienbar (FR-024), Vorschau des **gelesenen** Terms in `MathText`; die Eingabe geht durch denselben Parser wie der Prüfer (`app/lib/checker/parse.ts`). **Abhängig von T048** und damit von T001 (oder dem Rückfall dort).
+- [ ] T051 [P] [US1] `app/components/merlin/StarRating.vue`: Varianten `compact` und `detail`; erreichte Sterne in der Rolle `star`, offene als Kontur in `muted`; Sterne 4 und 5 als Gruppe „Vertiefung“ erst ab drei Sternen; fehlende Sterne nie als Rückstand; ein neuer Stern animiert einmal über die Tokens aus `motion.css` und nur, wenn Bewegung erlaubt ist (FR-033, FR-034, DESIGN.md §4).
+- [ ] T052 [P] [US1] `app/components/merlin/LessonPhaseBar.vue` (benannte Phasen im Stil von `UiProgress`, rein anzeigend), `app/components/merlin/TheoryStep.vue` (Text, Text mit Darstellung, Variante „gelöstes Beispiel“ deckt Zeilen einzeln auf).
+- [ ] T053 [P] [US1] `app/components/merlin/ParabolaExplorer.vue`: erst Vorhersage, dann Regler (`ShadcnSlider`, `ShadcnNumberField`), danach Abweichung; Linien und Punkte in `chart-1` bis `chart-5`; ohne Bewegung bedienbar. Abhängig von T045.
+- [ ] T054 [P] [US1] `app/components/merlin/HintLadder.vue` (drei Stufen als `ShadcnCollapsible`, Musterlösung erst nach einem Versuch oder ausdrücklichem Aufgeben, FR-010) und `app/components/merlin/FeedbackNote.vue` (auf `ShadcnAlert`, nennt Stelle und Fehlerart, neutral, lobt Vorgehen statt Person, nicht schließbar, FR-009, FR-011).
+- [ ] T055 [US1] Platzhalterfigur `app/assets/merlin/` (einfache Vektorfigur, Zustände ruhig, freut sich, überlegt, hilft; eigene Farben nur dort, Ausnahme aus T007) und `app/components/merlin/MerlinCompanion.vue` (reagiert kurz, verdeckt nie Aufgabe oder Darstellung; ohne Bewegung wechselt nur das Standbild) sowie `app/components/merlin/Celebration.vue` (kurz, überspringbar, ohne Bewegung nur das Ergebnis). Merlins Texte in `app/i18n/locales/` in Merlins Stimme, Mathematik bleibt neutral (FR-035).
+- [ ] T056 [US1] Seite `app/pages/unit/[id].vue` im Layout `lesson`: führt durch die sechs Phasen über `app/lib/lesson/flow.ts`, schreibt Versuche über `app/lib/progress/attempts.ts` und Vergaben über `reconcile`, zeigt `Celebration` bei neuem Stern oder geschaffter Einheit. Geführte Übung: sofortige Rückmeldung je Antwort (FR-037). Abhängig von T034, T043 bis T055.
+- [ ] T057 [US1] Quickstart-Szenarien B1 und B7 im Vault mit dem Schüler durchgehen: Einheit in höchstens 15 Minuten ohne Hilfe eines Erwachsenen abschließbar (SC-001), kurze Rückfrage (SC-009), mit abgeschalteten Animationen und mit „Bewegung reduzieren“ keine dekorative Animation (SC-016). Beobachtungen im Checklisten-Eintrag festhalten.
+- [ ] T058 [US1] **Freigabe Einheit 1:** Ein Erwachsener sieht die Erklärungen der Einheit „Normalparabel verschieben“ durch und setzt `released: true` per Commit, damit der Schüler sie außerhalb des Entwicklungsmodus nutzen kann.
+
+**Checkpoint**: Die Referenz-Einheit ist von Anfang bis Ende nutzbar; ★1 wird nur durch Verstehen vergeben.
+
+---
+
+## Phase 4: Nutzergeschichte 2 — Lösungswege Zeile für Zeile (Priorität: P2)
+
+**Ziel**: Der Schüler schreibt Lösungswege als Zeilen; Merlin prüft jede Zeile deterministisch, nennt die erste fehlerhafte Zeile und die Fehlerart.
+
+**Prüfbar (mit den genannten Abhängigkeiten)**: Quickstart B2; automatisiert durch SC-010- und SC-011-Tests.
+
+### Tests
+
+- [ ] T059 [P] [US2] Test `app/lib/checker/equation.test.ts`: lineare, quadratische und biquadratische Gleichungen werden exakt gelöst; Sonderfälle `D < 0` ergibt die leere Menge, `D = 0` eine Lösung, `p = 0`, `q = 0`, Faktor `a ≠ 1`, biquadratisch mit negativer innerer Lösung.
+- [ ] T060 [P] [US2] Test `app/lib/checker/path.test.ts` für die acht Regeln aus contracts/checker.md §5: Anfang gegen die Aufgabenstellung, Schritt aus Vorzeile, erste ungültige Zeile, Folgefehler, Fehlerart nur bei Treffer, Umformungsangabe, Bestandteile, `complete`; Verzweigung für `x₁` und `x₂`; ein `unverifiable`-Fall wird nie als `invalid` ausgegeben (Eigenschaftstest).
+- [ ] T061 [P] [US2] Fixtures `tests/fixtures/paths/` (gültige Wege, Wege mit je einem eingebauten Fehler, gültige abweichende Wege mit anderem Verfahren und zusammengefassten Schritten) und die Messtests `app/lib/checker/path.sc010.test.ts` (mindestens 90 % richtige erste fehlerhafte Zeile, SC-010) und `app/lib/checker/path.sc011.test.ts` (mindestens 95 % gültige abweichende Wege nicht als falsch gewertet, SC-011). Fehler entstehen durch Mutationen der richtigen Wege mit festem Startwert. Eigene Wege, nichts aus den privaten Fotos.
+- [ ] T062 [P] [US2] Test `app/lib/lesson/submission.test.ts`: Rückmeldungszeitpunkt nach Phase (FR-037): in `guided` sofort je Zeile; in `free`, `final`, `check`, `repetition`, `deepening` erst nach „Abgeben“, davor nur Lesbarkeit; nach der Auswertung kann verbessert und erneut abgegeben werden, jede Abgabe ist ein eigener Versuch mit `submission_no`, `help_level` und Phase, die Musterlösung kommt danach (FR-010).
+
+### Logik
+
+- [ ] T063 [US2] `app/lib/checker/equation.ts`: Lösen linearer, quadratischer und biquadratischer Gleichungen exakt (Substitution), `SolutionSet`; Gleichwertigkeit einer Gleichung mit einer Unbekannten über gleiche Lösungsmengen. Abhängig von T013, T014, T059.
+- [ ] T064 [US2] `app/lib/checker/line.ts`: Zeilen und Umformungsangaben lesen (`| − 3`, `| : 2`, `| √`, `| ·(−1)`, Verzweigung); `app/lib/checker/path.ts` mit `checkPath` nach den Regeln aus contracts/checker.md §5; Gleichungen mit mehreren Unbekannten nur bis auf einen Faktor ungleich null und mit den Beziehungen aus `context` (contracts/checker.md §3). Abhängig von T015, T017, T063, T060.
+- [ ] T065 [P] [US2] `app/lib/lesson/submission.ts`: Zeitpunkt der Rückmeldung nach Phase, Abgabe, Auswertung, erneute Abgabe. Abhängig von T062.
+
+### Inhalte
+
+- [ ] T066 [US2] Aufgabentypen für Verfahren `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/05-quadratische-gleichungen/tasks.ts` (Sonderfälle, p-q-Formel mit Diskriminante `D = (p/2)² − q`) mit Lösungswegen als Zeilen, Bestandteilen laut FR-030, typischen Fehlern je Schritt (Vorzeichen beim Auflösen einer Klammer, `D < 0` gegen `D ≤ 0`, fehlendes `±`) und drei Hilfestufen. **Vor der Freigabe klärt der Autor Stelle (1) der Annahmen** („Ist D ≤ 0 …“ vermutlich D < 0); die Einheit verwendet die mathematisch korrekte Fassung.
+- [ ] T067 [US2] Einheit `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/05-quadratische-gleichungen/unit.ts` mit sechs Phasen nach contracts/content-format.md §2, einem tragenden Realitätskontext (zum Beispiel Wurfbahn), geführter Übung mit Lücken; `released` bleibt `false`. Freigabe-Tor ausführen und `verified.json` aktualisieren (T042 gilt entsprechend). Abhängig von T064, T066.
+
+### Bausteine und Oberfläche
+
+- [ ] T068 [P] [US2] `app/components/merlin/SolutionLine.vue`: eine Zeile mit Term oder Gleichung (Eingabe über `TermAnswer`), optionaler Umformungsangabe rechts, Prüfergebnis nach FR-037; Verzweigungen für `x₁` und `x₂` als zwei Äste. **Abhängig von T050.**
+- [ ] T069 [US2] `app/components/merlin/SolutionPath.vue`: Modi „geführt“ (Lücken, sofortige Zeilenbewertung) und „frei“ (bis „Abgeben“ neutral, nur Lesbarkeit) und Zustand „Auswertung“ (erste fehlerhafte Zeile markiert, Folgefehler ruhiger, Bestandteile Ansatz, Umformungen, Ergebnis, Lösungsmenge, Probe, Antwortsatz getrennt ausgewiesen, FR-030). Abhängig von T065, T068.
+- [ ] T070 [P] [US2] `app/components/merlin/TaskHeader.vue` (feste Aufgabenstellung mit `MathText` auf jeder Lösungsseite) und `app/components/merlin/TaskSolutionTabs.vue` (auf `ShadcnTabs`, Wechsel verliert keine Eingabe, FR-038).
+- [ ] T071 [P] [US2] `app/components/merlin/SolutionPages.vue`: Lösungsweg als Seiten in Heft-Optik mit Seitenliste (Computer) bzw. Blättern mit Seitenzahl (unter `md`), neue Seite anlegen, keine Zeile geht beim Blättern verloren; Hintergrundmuster kariert oder liniert als reines CSS (kein `PageBackground` aus `haex-notes`). Abhängig von T070.
+- [ ] T072 [US2] Einbindung in `app/pages/unit/[id].vue`: Rechenaufgaben der freien Übung, des Abschlussabrufs und der geführten Übung mit Lösungsweg zeigen `TaskSolutionTabs` mit `SolutionPages`; Aufgaben mit Zahlen- und Auswahlfeldern bleiben wie in US1. Sterne: ★2 bei Verfahrensaufgaben nur mit fehlerfreiem Lösungsweg in der **ersten** Abgabe (`app/lib/stars/rules.ts` ergänzen, Test in `rules.test.ts` ergänzen, FR-033).
+- [ ] T073 [US2] Am ersten Bild beobachten, ob der Wechsel zwischen Aufgabe und Lösung in der Praxis stört (dann steht die Aufgabe auf großen Bildschirmen neben der Lösung) und das Ergebnis in DESIGN.md eintragen. Die ungültige Zeile in der Auswertung ist entschieden (`tertiary` mit Symbol, DESIGN.md §6) und wird hier nur umgesetzt und angesehen.
+- [ ] T074 [US2] Quickstart-Szenario B2 im Vault durchgehen (bis „Abgeben“ keine Bewertung der Zeilen, danach erste fehlerhafte Zeile mit Fehlerart, verbessern und erneut abgeben, danach Musterlösung, Aufgabenstellung auf jeder Seite sichtbar).
+- [ ] T075 [US2] **Freigabe Einheit Quadratische Gleichungen:** Ein Erwachsener sieht die Erklärungen durch (nach Klärung von Stelle (1), T066) und setzt `released: true` per Commit.
+
+**Checkpoint**: Ein Lösungsweg lässt sich Zeile für Zeile schreiben und deterministisch auswerten; SC-010 und SC-011 sind belegt.
+
+---
+
+## Phase 5: Nutzergeschichte 3 — Das ganze Thema lernen (Priorität: P3)
+
+**Ziel**: Übersicht über alle sieben Stoffgebiete mit Sternen, freie Reihenfolge, mindestens eine Einheit je Gebiet mit sechs Phasen; Vertiefung für ★4 und ★5 darf ins zweite Release.
+
+**Prüfbar (mit den genannten Abhängigkeiten)**: Quickstart B3; Test `app/content/coverage.test.ts`.
+
+### Tests
+
+- [ ] T076 [P] [US3] Test `app/content/coverage.test.ts`: jedes der sieben Stoffgebiete aus FR-005 hat mindestens eine Einheit mit allen sechs Phasen, jede freigegebene Einheit besteht das Freigabe-Tor (SC-003, SC-002), keine Einheit setzt eine Reihenfolge voraus.
+- [ ] T077 [P] [US3] Test `app/lib/schedule/suggest.test.ts`: Vorschlag der nächsten Einheit (schwächstes Gebiet oder fällige Wiederholung, FR-016); der Vorschlag ist nur ein Vorschlag, jede Einheit bleibt wählbar.
+
+### Inhalte (je Einheit eine Aufgabe, parallel möglich)
+
+- [ ] T078 [P] [US3] Einheit „Strecken, Stauchen und Spiegeln mit dem Faktor a“ unter `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/02-strecken-stauchen-spiegeln/` (`unit.ts`, `tasks.ts`) mit Aufgabentypen, typischen Fehlern, drei Hilfestufen und Sternkriterien; Freigabe-Tor.
+- [ ] T079 [P] [US3] Einheit „Scheitelpunktform und allgemeine Form“ unter `.../03-scheitelpunktform-allgemeine-form/`; **Autor klärt vor der Freigabe Stelle (2)** (a(x − d)² + e gegen a(x + d)² + e mit S(−d | e)); eine Notation wird einheitlich verwendet; Freigabe-Tor.
+- [ ] T080 [P] [US3] Einheit „Quadratische Ergänzung“ unter `.../04-quadratische-ergaenzung/` mit Lösungswegen; **Autor klärt vor der Freigabe Stelle (3)** (Vorzeichen der y-Koordinate `−(p/2)² + q`); Freigabe-Tor.
+- [ ] T081 [P] [US3] Einheit „Linearfaktorform und Satz von Vieta“ unter `.../06-linearfaktorform-vieta/`; Freigabe-Tor.
+- [ ] T082 [P] [US3] Einheit „Extremwertaufgaben“ unter `.../07-extremwertaufgaben/`: Strategie in sechs Schritten; Hauptbedingung und Nebenbedingung als strukturierte Eingabefelder, Schritte ab der Zielfunktion über `checkPath` mit den Beziehungen der Aufgabe (Annahmen der Spec); Freigabe-Tor.
+- [ ] T083 [US3] Ergänzung der Stoffgebiete in `topic.ts` (Titel, `order` nur zur Anzeige, `starCriteria` als Daten) und der Notationen (FR-006); fehlendes Grundlagenwissen zur Seite „a) Normalparabel“ als „vom Autor ergänzt“ kennzeichnen, nichts erfinden.
+
+### Logik und Oberfläche
+
+- [ ] T084 [P] [US3] `app/lib/schedule/suggest.ts` (Vorschlag der nächsten Einheit; keine Reihenfolgepflicht, keine Termine). Abhängig von T077.
+- [ ] T085 [P] [US3] `app/components/merlin/AreaCard.vue`: Titel, `StarRating compact`, Zahl der Einheiten, eine Aktion zum Starten oder Weitermachen; „Auffrischen“ als neutrales `muted`-Badge; Variante „Ergebnis“ für den Themen-Check (Anteil ohne Hilfe, Verweis auf die passende Einheit, SC-007); Liste der Einheiten eines Gebiets mit `UiEntityTile`.
+- [ ] T086 [US3] Seite `app/pages/index.vue` (Layout `default`, Übersicht aller Stoffgebiete mit Sternen, leer-Zustand mit einem Satz, Skeleton beim Laden) und `app/pages/area/[id].vue` (Einheiten eines Gebiets). Abhängig von T084, T085.
+- [ ] T087 [US3] Quickstart-Szenario B3 durchgehen: eine Einheit außer der ersten wählen und abschließen, die Übersicht zeigt danach den Stand des Gebiets als Sterne, nicht als Prozent.
+- [ ] T088 [US3] **Vertiefung ★4 und ★5 (darf in das zweite Release):** Aufgabentypen mit `kind: "deepening"` je Gebiet (Transfer in neuen Kontext, Fehlersuche in einem fremden Lösungsweg, Rückwärtsaufgaben, Verknüpfung von Gebieten), deterministisch nachrechenbar, ohne Freitext (FR-034); Sternregeln ★4 und ★5 in `app/lib/stars/rules.ts` mit Test; Gruppe „Vertiefung“ in `StarRating` freigeschaltet erst ab drei Sternen. Entfällt für das erste Release, wenn die Inhalte nicht fertig sind; dann zeigt die Oberfläche die Gruppe nicht an (Spec Assumptions).
+- [ ] T089 [US3] **Inhaltsfreigabe:** Ein Erwachsener sieht die Erklärungen der **übrigen** Einheiten (Gebiete 2, 3, 4, 6, 7) durch und setzt `released: true` je Einheit per Commit (Spec Assumptions: Inhaltsfreigabe). Die Einheiten für Gebiet 1 und 5 geben die eigenen Freigabeaufgaben am Ende von US1 und US2 frei.
+
+**Checkpoint**: Alle sieben Gebiete sind bearbeitbar; die Übersicht zeigt je Gebiet bis zu fünf Sterne.
+
+---
+
+## Phase 6: Nutzergeschichte 4 — Themen-Check (Priorität: P4)
+
+**Ziel**: Gemischte Aufgabenrunde über mehrere Stoffgebiete ohne Hilfen, danach Auswertung je Gebiet mit Verweis auf passende Einheiten.
+
+**Prüfbar (mit den genannten Abhängigkeiten)**: Quickstart B4.
+
+### Tests
+
+- [ ] T090 [P] [US4] Test `app/lib/check/compose.test.ts`: die Runde mischt Aufgaben aus mehreren Stoffgebieten, ein Teil ist ohne Rechenhilfsmittel lösbar (`aids: "none"`, FR-013), der Schüler kann Gebiete wählen, nicht bearbeitete Gebiete sind zulässig (Standortbestimmung), gleicher Startwert gleiche Runde.
+- [ ] T091 [P] [US4] Test `app/lib/check/evaluate.test.ts`: Anteil der ohne Hilfe gelösten Aufgaben je Gebiet, die zwei bis drei schwächsten Gebiete, Verweis auf eine passende Einheit (SC-007).
+
+### Umsetzung
+
+- [ ] T092 [P] [US4] `app/lib/check/compose.ts` (Auswahl und Mischung über `generate`, Ablauf ohne Hilfen, FR-012) und `app/lib/check/evaluate.ts` (Auswertung). Abhängig von T090, T091.
+- [ ] T093 [US4] Seite `app/pages/check.vue` im Layout `lesson`: Gebietsauswahl, Leerzustand „dient dann als Standortbestimmung“, Runde mit denselben Bausteinen wie die Einheiten (Lösungswege mit `TaskSolutionTabs`, Rückmeldung erst nach „Abgeben“), Auswertung mit `AreaCard` Variante „Ergebnis“; die Versuche tragen `phase = check`. Abhängig von T092, T069, T085.
+- [ ] T094 [US4] Quickstart-Szenario B4 durchgehen: ein bis drei schwächste Gebiete in unter einer Minute erkennbar, von dort startet eine passende Einheit (SC-007).
+
+---
+
+## Phase 7: Nutzergeschichte 5 — Zeitversetzte Wiederholung und Tagesziel (Priorität: P5)
+
+**Ziel**: Sitzungen beginnen mit drei bis fünf fälligen Aufgaben als **neue Varianten**; der Schüler wählt ein Tagesziel; bei Erreichen „Für heute fertig“, ohne Druck.
+
+**Prüfbar (mit den genannten Abhängigkeiten)**: Quickstart B5 und B6.
+
+### Tests
+
+- [ ] T095 [P] [US5] Test `app/lib/schedule/repetition.test.ts` mit fester Uhr: am Folgetag (anderes Kalenderdatum in Ortszeit, nicht 24 Stunden) ist der Aufgabentyp einer abgeschlossenen Einheit fällig (SC-008); Fehler führen zu früherer, sichere Lösungen zu späterer Wiederholung; die Abstände kommen aus einer Datei und aus `settings`, nicht aus dem Code der Logik (FR-015, research.md R9).
+- [ ] T096 [P] [US5] Test `app/lib/schedule/variants.test.ts`: die Wiederholung wählt einen Startwert, der für den Typ noch nicht vorkam, und liefert nie die schon gesehene Aufgabe (FR-015).
+- [ ] T097 [P] [US5] Test `app/lib/schedule/session.test.ts`: Tagesziel `repetition_only`, `one_unit`, `two_units`; Voreinstellung Wiederholung (falls fällig) plus eine Einheit; bei erreichtem Ziel erscheint „Für heute fertig“ und nichts wird blockiert (FR-017, SC-015); Standardwert in `settings`: `one_unit`; sind weniger als drei Aufgaben fällig, besteht die Wiederholung aus den fälligen (auch null), ohne mit alten Aufgaben aufzufüllen; keine Benachrichtigung von Merlin aus (FR-018).
+- [ ] T098 [P] [US5] Test `app/lib/stars/rules.test.ts` ergänzen: ★3 durch eine zeitversetzte Wiederholung nach mindestens einem Tag ohne Hilfe bestanden (FR-033).
+
+### Umsetzung
+
+- [ ] T099 [P] [US5] `app/lib/schedule/intervals.ts` (Startwerte: Folgetag, 3 bis 4 Tage, 1 bis 2 Wochen, etwa 4 Wochen als Parameter-Datei) und `app/lib/schedule/repetition.ts` (reine Funktion `(Versuche, heute) → fällige Aufgabentypen`). Abhängig von T095.
+- [ ] T100 [P] [US5] `app/lib/schedule/variants.ts` (noch nicht gesehene Startwerte) und `app/lib/schedule/session.ts` (Tagesziel, erreicht oder nicht). Abhängig von T096, T097.
+- [ ] T101 [P] [US5] Sternregel ★3 in `app/lib/stars/rules.ts` ergänzen. Abhängig von T098.
+- [ ] T102 [US5] `app/lib/progress/sessions.ts` (Sitzungen schreiben, `goal_reached_at` einmal) mit Test `app/lib/progress/sessions.test.ts`; `app/lib/progress/settings.ts` (eine Zeile `me`) mit Test.
+- [ ] T103 [P] [US5] `app/components/merlin/DailyGoalPicker.vue` (`UiDrawerModal`, drei Auswahlen in `UiRadioGroupTile`, Voreinstellung vorgewählt und mit einer Aktion übernehmbar), `app/components/merlin/SessionEnd.vue` (ruhige Karte im Fluss, kein Modal, Weitermachen bleibt möglich, keine Zähler, Serien oder Druck), `app/components/merlin/TodayCard.vue` (Tagesziel und fällige Wiederholung auf der Übersicht).
+- [ ] T104 [P] [US5] `app/components/merlin/SettingsPanel.vue` (Animationen ein/aus über `ShadcnSwitch`, Voreinstellung des Tagesziels, Wiederholungsabstände anpassbar, FR-015, FR-036) und Seite `app/pages/settings.vue`.
+- [ ] T105 [US5] Einbindung: `app/pages/index.vue` zeigt `TodayCard`; eine Sitzung beginnt mit drei bis fünf fälligen Aufgaben (`phase = repetition`); `app/stores/session.ts` hält das Tagesziel; `SessionEnd` erscheint beim Erreichen. Abhängig von T099 bis T104.
+- [ ] T106 [US5] Quickstart-Szenarien B5 und B6 durchgehen (Einheit abschließen, am nächsten Tag beginnt die Sitzung mit fälligen Aufgaben als neue Varianten; „Für heute fertig“ als ruhige Karte, ohne Zusatzschritt weiterarbeiten).
+
+---
+
+## Phase 8: Abschluss und übergreifende Prüfungen
+
+- [ ] T107 [P] Test `app/lib/progress/merge.test.ts`: zwei unabhängig entstandene Versuchsmengen (je mindestens fünf Versuche) werden vereinigt, kein Versuch fehlt, `reconcile` vergibt dieselben Sterne auf beiden Seiten, ein Stern wird nie entzogen (SC-013, SC-014, FR-032).
+- [ ] T108 Quickstart-Szenario B8 mit zwei Geräten im Vault (Abgleich) durchgehen und die Annahme aus research.md R2 bestätigen oder korrigieren (Zusammenführen pro Spalte); das Ergebnis in research.md R2 festhalten.
+- [ ] T109 [P] Durchsicht gegen FR-018 (Quickstart B11, SC-006): keine Serien, Leben, Herzen, Ranglisten, Vergleiche, kaufbaren Vorteile, Belohnung für bloße Teilnahme, keine Benachrichtigung von Merlin; Ergebnis als Eintrag in `specs/001-quadratische-funktionen/checklists/requirements.md`.
+- [ ] T110 [P] Offline-Prüfung (Quickstart B9, SC-005): Netz trennen, alle Szenarien wiederholen; im Quelltext keine Netzwerkaufrufe von Merlin (Suche nach `fetch`, `XMLHttpRequest`, `WebSocket`, Fremd-URLs in `app/**`), Manifest ohne Berechtigungen.
+- [ ] T111 [P] Geräteprüfung (Quickstart B10): Computer, Tablet mit Touch, Smartphone; Bedienflächen, Bildschirmtastatur verdeckt die aktive Zeile nicht, Aufgabe und Lösung auf dem Smartphone als Tabs; die offenen Punkte zu Umbruchbreiten in DESIGN.md schließen.
+- [ ] T112 [P] Figur (Endfassung) mit Blender und, falls der Nutzer sie anbindet, Higgsfield; Ausgabeformat, Rechte an erzeugten Grafiken und Einbindung offline im Bundle entscheidet der Nutzer vorher; die Figur wirkt lebendig und sympathisch (DESIGN.md Offen); Freigabe durch den Nutzer; Platzhalter in `app/assets/merlin/` ersetzen.
+- [ ] T113 [P] Dateigrößen prüfen: keine handgepflegte Quelldatei über etwa 500 Zeilen; Test oder Skript `scripts/check-file-size.ts` in `pnpm check` einbinden; Ausnahmen mit Begründung.
+- [ ] T114 [P] Repository-Sicherheit: Suche nach `/home/`, `~/` und Schlüsselmaterial in allen eingecheckten Dateien (repo-safety), `git ls-files` enthält keine Fotos, Scans oder Kopien des privaten Materials (FR-021, Quickstart B12).
+- [ ] T115 [P] `README.md` für Merlin nach dem Muster von `haexmas` (Start in der Nix-Umgebung, `pnpm check`, Entwicklung im Vault, Aufbau), `docs/nachfolgearbeiten.md` (Feature 002 gezieltes Üben für einen Anlass, Feature 003 Avatar-Items, gemeinsame Vault-Anbindung); keine absoluten Pfade.
+- [ ] T116 Gesamtlauf: `pnpm check`, `pnpm content:verify`, Graph von Merlin aktualisieren (T012); Ergebnis und alles, was nicht lief (zum Beispiel Oberflächentests im Browser), im Übergabetext nennen, nichts verschweigen.
+- [ ] T117 Entscheidungen und Annahmen aktualisieren: `DESIGN.md` („Offen“ leeren, was entschieden ist), research.md (R2 nach T108, R3 nach T021), `specs/001-quadratische-funktionen/checklists/requirements.md` (Abschlussvermerk).
+
+---
+
+## Abhängigkeiten und Reihenfolge
+
+### Phasen
+
+- **Setup (Phase 1)**: keine Abhängigkeit; T001 und T002 laufen außerhalb dieses Repositories bzw. beim Nutzer und können früh beginnen.
+- **Grundlage (Phase 2)**: nach T003 bis T011; **blockiert** alle Nutzergeschichten.
+- **US1 (Phase 3)**: nach Phase 2; ist das MVP. Abhängig von T001 nur für `MathText` (T048) und `TermAnswer` (T050); mit dem Rückfall in T001 (lokale Kopie) blockiert das Paket das MVP nicht.
+- **US2 (Phase 4)**: nach Phase 2; nutzt die Bausteine aus US1 (`TermAnswer`, `FeedbackNote`, die Seite `unit/[id].vue`). Die Logik (T059 bis T065) ist unabhängig von US1 und kann parallel entstehen.
+- **US3 (Phase 5)**: nach Phase 2; Inhalte (T078 bis T082) hängen von der Logik der Gebiete ab: T079, T080 und T082 brauchen `checkPath` (T064).
+- **US4 (Phase 6)**: nach US1 und US3 (Aufgaben aus mehreren Gebieten); nutzt `SolutionPath` aus US2 für Verfahrensaufgaben.
+- **US5 (Phase 7)**: nach US1; ★3 braucht den Abschluss einer Einheit.
+- **Abschluss (Phase 8)**: nach den gewünschten Geschichten.
+
+### Innerhalb einer Geschichte
+
+Tests zuerst und rot, dann die Umsetzung; Logik vor Bausteinen, Bausteine vor Seiten; `DESIGN.md` (T031) vor jedem Baustein, der dort fehlt.
+
+### Parallele Möglichkeiten
+
+```text
+Setup:      T005, T006, T007, T008, T009, T011 gleichzeitig (andere Dateien)
+Grundlage:  T013 | T015 | T021 | T022 | T026 | T027 | T029 | T032 | T033 | T035 gleichzeitig; T014, T016 bis T018 folgen auf T013 und T015
+US1:        T036 bis T039 gleichzeitig; T043 bis T046 gleichzeitig; T048 bis T054 gleichzeitig
+US2:        T059 bis T062 gleichzeitig; T070 und T071 gleichzeitig
+US3:        T078 bis T082 gleichzeitig (je eine Einheit), T084 und T085 gleichzeitig
+US5:        T095 bis T098 gleichzeitig; T099 bis T101 gleichzeitig; T103 und T104 gleichzeitig
+```
+
+---
+
+## Umsetzungsstrategie
+
+### MVP zuerst (US1)
+
+1. Phase 1 und 2 abschließen (Prüfer-Kern, Schema, Freigabe-Tor, Datenbank, Layouts).
+2. Phase 3: Referenz-Einheit „Normalparabel verschieben“ mit sechs Phasen und ★1/★2.
+3. **Anhalten und prüfen**: Quickstart B1 mit dem Schüler (SC-001, SC-009), `pnpm check` und `pnpm content:verify` grün.
+4. Danach US2, weil Lösungswege laut Nutzer das Entscheidende sind; US3 bis US5 in der Reihenfolge der Spec.
+
+### Schrittweise Lieferung
+
+Jede Nutzergeschichte ist ein eigener Merge mit Tests und `DESIGN.md`-Änderung; kein Merge enthält ungeprüfte Inhalte. ★4 und ★5 (T088) und die Endfassung der Figur (T112) dürfen in ein zweites Release.
+
+### Was nur von Menschen kommt
+
+T001 (Paket in `haextension`), T002 (privaten Schlüssel im Passwortmanager ablegen), T057, T074, T087, T094, T106, T108, T111 (Prüfung im Vault), T112 (Entscheidung zur Figur), T079, T080, T066 (Klärung der drei Stellen in den Aufzeichnungen), T058, T075 und T089 (Freigabe der Erklärungen je Einheit).
