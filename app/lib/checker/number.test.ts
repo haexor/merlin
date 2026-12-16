@@ -13,6 +13,7 @@ import {
   numEquals,
   pow,
   roundToDecimals,
+  signOf,
   sqrtOf,
   sub,
   toFraction,
@@ -143,5 +144,29 @@ describe("text form", () => {
     [add(int(1), mul(frac(-1, 2), root(5))), "1 - 1/2√5"],
   ])("writes %#", (value: Num, text: string) => {
     expect(toText(value)).toBe(text);
+  });
+});
+
+describe("the sign of an exact number", () => {
+  it.each([
+    ["zero", int(0), 0],
+    ["a positive integer", int(3), 1],
+    ["a negative fraction", frac(-1, 7), -1],
+    ["sqrt 2", root(2), 1],
+    ["-sqrt 2", neg(root(2)), -1],
+    ["3 - 2 sqrt 2 (0.17)", sub(int(3), mul(int(2), root(2))), 1],
+    ["2 - sqrt 3 (0.27)", sub(int(2), root(3)), 1],
+    ["sqrt 2 - sqrt 3", sub(root(2), root(3)), -1],
+    ["sqrt 2 + sqrt 3 - sqrt 5 - 0.9102 (-0.000003)", sub(sub(add(root(2), root(3)), root(5)), frac(9102, 10000)), -1],
+    ["a gap of 10^-12: 1000000 - sqrt(10^12 - 1) is about 5e-7", sub(int(1000000), root(999999999999)), 1],
+  ])("is decided exactly for %s", (_name, value: Num, sign) => {
+    expect(signOf(value)).toBe(sign);
+  });
+
+  it("tells -1 from 1 for the difference of two nearly equal roots, where a rounded value would not be safe", () => {
+    // sqrt(n^2 + 1) - n is about 1/(2n); with n = 10^9 the gap is 5e-10.
+    const n = 1_000_000_000n;
+    expect(signOf(sub(sqrtOf(fromInt(n * n + 1n)), fromInt(n)))).toBe(1);
+    expect(signOf(sub(fromInt(n), sqrtOf(fromInt(n * n + 1n))))).toBe(-1);
   });
 });

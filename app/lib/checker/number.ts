@@ -157,6 +157,40 @@ export function div(a: Num, b: Num): Num {
   return mul(mul(a, conjugate), fromFraction(reduce(denominator.d, denominator.n)));
 }
 
+// ---------------------------------------------------------------- sign
+
+/** The digits the roots of `signOf` start with; the number doubles until the sign is decided. */
+const SIGN_DIGITS = 16n;
+const SIGN_DIGITS_LIMIT = 512n;
+
+/**
+ * The sign of an exact number, decided and not guessed: each root is enclosed between two fractions
+ * that differ by 10^-digits, and the digits grow until the enclosure of the whole sum excludes 0. A
+ * number in canonical form is zero only if it has no terms (the roots of square-free integers are
+ * linearly independent), so the loop ends for every number of school size. If it does not end within
+ * the limit the sign is unverifiable, not a guess.
+ */
+export function signOf(a: Num): -1 | 0 | 1 {
+  if (isZero(a)) return 0;
+  for (let digits = SIGN_DIGITS; digits <= SIGN_DIGITS_LIMIT; digits *= 2n) {
+    const scale = 10n ** digits;
+    let low: Fraction = { n: 0n, d: 1n };
+    let high: Fraction = { n: 0n, d: 1n };
+    for (const { radicand, coeff } of a.terms) {
+      const floor = isqrt(radicand * scale * scale);
+      const exact = floor * floor === radicand * scale * scale;
+      const below = reduce(floor, scale);
+      const above = exact ? below : reduce(floor + 1n, scale);
+      const [first, second] = coeff.n >= 0n ? [below, above] : [above, below];
+      low = fracAdd(low, fracMul(coeff, first));
+      high = fracAdd(high, fracMul(coeff, second));
+    }
+    if (low.n > 0n) return 1;
+    if (high.n < 0n) return -1;
+  }
+  throw new Unverifiable("the sign is too close to zero to decide");
+}
+
 // ---------------------------------------------------------------- square roots
 
 /** Beyond this, a remainder with more than two prime factors cannot be ruled out by trial division. */

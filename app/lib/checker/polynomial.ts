@@ -102,6 +102,22 @@ export function polyDegree(p: Poly, name?: string): number {
   return degrees.length ? Math.max(...degrees) : -Infinity;
 }
 
+/**
+ * The coefficients of a polynomial in one variable by degree: index 0 is the number without the
+ * variable. The zero polynomial has none. `undefined` if another variable occurs, because then a
+ * coefficient is no number.
+ */
+export function coefficientsIn(p: Poly, name: string): Num[] | undefined {
+  const degree = polyDegree(p, name);
+  if (degree === -Infinity) return [];
+  const coefficients: Num[] = Array.from({ length: degree + 1 }, () => fromInt(0n));
+  for (const term of p.terms) {
+    if (term.powers.some(([other]) => other !== name)) return undefined;
+    coefficients[term.powers[0]?.[1] ?? 0] = term.coeff;
+  }
+  return coefficients;
+}
+
 /** The variables that occur, sorted. */
 export function variablesOf(p: Poly): string[] {
   return [...new Set(p.terms.flatMap((t) => t.powers.map(([name]) => name)))].sort();

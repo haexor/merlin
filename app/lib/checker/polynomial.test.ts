@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Unverifiable, fromFraction, fromInt, sqrtOf, type Num } from "./number";
 import {
   constant,
+  coefficientsIn,
   constantValue,
   polyAdd,
   polyDegree,
@@ -128,5 +129,23 @@ describe("polynomials: inspecting", () => {
     expect(constantValue(x)).toBeUndefined();
     expect(constantValue(int(0))).toEqual(num(0));
     expect(polyDegree(int(0))).toBe(-Infinity);
+  });
+});
+
+describe("polynomials: the coefficients in one variable", () => {
+  it("lists the coefficients by degree, with zeros for the missing powers", () => {
+    // 2x^3 - 5
+    const p = polySub(times(int(2), polyPow(x, 3)), int(5));
+    expect(coefficientsIn(p, "x")).toEqual([num(-5), num(0), num(0), num(2)]);
+  });
+
+  it("gives one coefficient for a constant and none for the zero polynomial", () => {
+    expect(coefficientsIn(int(7), "x")).toEqual([num(7)]);
+    expect(coefficientsIn(int(0), "x")).toEqual([]);
+  });
+
+  it("is undefined when another variable occurs, because the coefficients are then no numbers", () => {
+    expect(coefficientsIn(times(a, x), "x")).toBeUndefined();
+    expect(coefficientsIn(polyAdd(x, a), "x")).toBeUndefined();
   });
 });
