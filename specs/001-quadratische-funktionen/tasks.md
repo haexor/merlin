@@ -86,7 +86,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - [x] T032 [P] `app/assets/css/merlin.css`: Rolle `star` (Gold, feste Rolle, vom Nutzer nicht änderbar; Kontrast auf hellem und dunklem Grund messen und das Ergebnis im Commit nennen; Unterscheidbarkeit von `warning` prüfen) und Umbruchbreiten `split` und `wide` als benannte Tokens; Einbindung in `app/assets/css/tailwind.css`. Hier steht der Wert, nirgends sonst (DESIGN.md §2, §8).
 - [x] T033 [P] `app/assets/css/motion.css`: benannte Tokens für Dauer und Easing; keine Zahl in Komponenten (DESIGN.md §6, §8).
 - [x] T034 Layouts `app/layouts/default.vue` (eine Spalte, Höchstbreite von haex-ui) und `app/layouts/lesson.vue` (Kopf mit Phasenleiste und Merlin, Hauptbereich, Darstellungsbereich, Fuß; ab `split` nebeneinander, darunter übereinander mit der Darstellung zuerst; unterhalb von `md` kompakt) nach DESIGN.md §5. Bedienflächengröße folgt zusätzlich dem Eingabegerät `pointer: coarse` (DESIGN.md §5). Konkrete Breiten am ersten Bild mit Tablet und Computer festlegen und die zugehörigen `[OPEN]`-Punkte in DESIGN.md schließen.
-- [ ] T035 [P] Pinia-Stores `app/stores/progress.ts` (lädt Versuche und Vergaben, Sternanzeige) und `app/stores/session.ts` (aktuelle Sitzung); Tests der reinen Teile in `app/stores/progress.test.ts`.
+- [x] T035 [P] Pinia-Stores `app/stores/progress.ts` (lädt Versuche und Vergaben, Sternanzeige) und `app/stores/session.ts` (aktuelle Sitzung); Tests der reinen Teile in `app/stores/progress.test.ts`.
 
 **Checkpoint**: Prüfer-Kern, Schema, Freigabe-Tor, Datenbank und Layouts stehen; `pnpm check` grün. Die Nutzergeschichten können beginnen.
 
