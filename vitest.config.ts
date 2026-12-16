@@ -3,11 +3,12 @@ import { defineConfig } from "vitest/config";
 
 const app = fileURLToPath(new URL("./app", import.meta.url));
 const tests = fileURLToPath(new URL("./tests", import.meta.url));
+const scripts = fileURLToPath(new URL("./scripts", import.meta.url));
 
 export default defineConfig({
   // Tests import modules through the same alias as the app.
   resolve: {
-    alias: { "~": app, "@": app, "~~/tests": tests },
+    alias: { "~": app, "@": app, "~~/tests": tests, "~~/scripts": scripts },
   },
   test: {
     globals: true,
