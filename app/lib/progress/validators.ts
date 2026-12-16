@@ -4,12 +4,13 @@
  * merges what the devices wrote. These functions check a row before this device writes it, and
  * they say every problem, not only the first.
  */
-import type { attempts, sessions, starAwards } from "~/database/schemas";
+import type { attempts, sessions, starAwards, unitRuns } from "~/database/schemas";
 import { ATTEMPT_OUTCOMES, ATTEMPT_PHASES, DAILY_GOALS, HELP_LEVELS, STARS } from "./vocabulary";
 
 export type AttemptRow = typeof attempts.$inferSelect;
 export type StarAwardRow = typeof starAwards.$inferSelect;
 export type SessionRow = typeof sessions.$inferSelect;
+export type UnitRunRow = typeof unitRuns.$inferSelect;
 
 export type Validation = { readonly ok: true } | { readonly ok: false; readonly problems: readonly string[] };
 
@@ -91,5 +92,16 @@ export function validateSession(session: SessionRow): Validation {
     if (!isWhole(session.goalReachedAt, 0)) problems.push("goal_reached_at must be null or whole milliseconds");
     else if (isWhole(session.startedAt, 0) && session.goalReachedAt < session.startedAt) problems.push("goal_reached_at must not be before started_at");
   }
+  return result(problems);
+}
+
+/** Check the run of a unit before it is written: the phase index goes one past the last phase for a finished run. */
+export function validateUnitRun(run: UnitRunRow): Validation {
+  const problems: string[] = [];
+  if (!isText(run.unitId)) problems.push("unit_id must not be empty");
+  if (!isWhole(run.phaseIndex, 0) || run.phaseIndex > 6) problems.push("phase_index must be a whole number from 0 to 6");
+  if (!isWhole(run.stepIndex, 0)) problems.push("step_index must be a whole number from 0");
+  if (!isJson(run.draftJson)) problems.push("draft_json must be JSON");
+  if (!isWhole(run.updatedAt, 0)) problems.push("updated_at must be whole milliseconds from 0");
   return result(problems);
 }

@@ -117,7 +117,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - [x] T044 [P] [US1] `app/lib/stars/rules.ts` (Kriterien aus `Area.starCriteria`, ★1 und ★2) und `app/lib/stars/reconcile.ts` (idempotent, vergibt über `starAwards`, entzieht nie). Abhängig von T037, T030.
 - [x] T045 [P] [US1] `app/lib/parabola/model.ts` (Berechnung der Darstellung und der Vorhersage-Abweichung). Abhängig von T038.
 - [x] T046 [P] [US1] `app/composables/useMotion.ts` (Schalter und Systemeinstellung) und `app/lib/motion/useMotion.ts` für die reine Entscheidung. Abhängig von T039.
-- [ ] T047 [US1] `app/lib/progress/unitRuns.ts`: begonnenen Durchgang sichern und fortsetzen (FR-014), Test `app/lib/progress/unitRuns.test.ts` (Unterbrechen und Wiederaufnehmen mitten in der geführten Übung, `draft_json` bleibt erhalten).
+- [x] T047 [US1] `app/lib/progress/unitRuns.ts`: begonnenen Durchgang sichern und fortsetzen (FR-014), Test `app/lib/progress/unitRuns.test.ts` (Unterbrechen und Wiederaufnehmen mitten in der geführten Übung, `draft_json` bleibt erhalten).
 
 ### Bausteine und Oberfläche
 

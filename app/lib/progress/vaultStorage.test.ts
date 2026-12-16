@@ -9,7 +9,8 @@ import { awardStar } from "./starAwards";
 import { beginSession, reachGoal } from "./sessions";
 import { recordAttempt, listAttempts } from "./attempts";
 import type { AttemptRow } from "./validators";
-import { vaultAttempts, vaultSessions, vaultStarAwards } from "./vaultStorage";
+import { finishRun, resumeRun, saveRun } from "./unitRuns";
+import { vaultAttempts, vaultSessions, vaultStarAwards, vaultUnitRuns } from "./vaultStorage";
 
 /** The database of the vault is a sqlite proxy; here the proxy talks to an in-memory SQLite with the real migration. */
 function database() {
@@ -88,5 +89,17 @@ describe("storage over the vault database", () => {
     expect(reached.goalReachedAt).toBe(5000);
     expect(sqlite.prepare(`SELECT id, goal_reached_at FROM "${getTableName(schema.sessions)}"`).all()).toEqual([{ id: "s1", goal_reached_at: 5000 }]);
     expect(await storage.latestOfDay("2026-03-15")).toBeUndefined();
+  });
+
+  it("keeps one row per unit for the run and writes over it, and a finished run is not resumed", async () => {
+    const { orm, sqlite } = database();
+    const storage = vaultUnitRuns(orm);
+    await saveRun(storage, { unitId: "u", phaseIndex: 3, stepIndex: 0, draftJson: '{"baseSeed":1,"tasks":{}}', updatedAt: 1000 });
+    await saveRun(storage, { unitId: "u", phaseIndex: 3, stepIndex: 1, draftJson: '{"baseSeed":1,"tasks":{}}', updatedAt: 2000 });
+    expect(sqlite.prepare(`SELECT unit_id, step_index, updated_at FROM "${getTableName(schema.unitRuns)}"`).all()).toEqual([{ unit_id: "u", step_index: 1, updated_at: 2000 }]);
+    expect(await resumeRun(storage, "u")).toMatchObject({ unitId: "u", phaseIndex: 3, stepIndex: 1 });
+    await finishRun(storage, "u", 3000);
+    expect(await resumeRun(storage, "u")).toBeUndefined();
+    expect(await resumeRun(storage, "other")).toBeUndefined();
   });
 });
