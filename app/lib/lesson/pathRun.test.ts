@@ -3,7 +3,7 @@ import { taskTypes } from "~/content/mathematik/sachsen/klasse-9/quadratische-fu
 import { wrongPathLines } from "~/content/pathTask";
 import type { Solution, Task, TaskType } from "~/content/schema";
 import { blankLine, initialPathDraft, setLine, setSentence, type DraftLine, type PathDraft } from "./pathDraft";
-import { asJudgement, handIn, modelStepsOf, pathAnswerOf } from "./pathRun";
+import { asJudgement, handIn, modelStepsOf, pathAnswerOf, practiceOf } from "./pathRun";
 import { SINGLE_ANSWER } from "./submit";
 
 const type = (id: string): TaskType => {
@@ -98,5 +98,30 @@ describe("the judgement of a path in the words the page works with", () => {
     expect(asJudgement({ status: "unverifiable", reason: "r" })).toEqual({ status: "unverifiable", reason: "r" });
     expect(asJudgement({ status: "unreadable", problems: { "1": { reason: "missing-operand", where: { start: 0, end: 1 } } } })).toMatchObject({ status: "unreadable" });
     expect(asJudgement({ status: "empty" })).toMatchObject({ status: "unreadable", problems: { [SINGLE_ANSWER]: { reason: "empty" } } });
+  });
+});
+
+describe("practiceOf: everything the page needs to show a task with a path", () => {
+  const kind = type("quadgl-ausklammern");
+  const { solution } = taskOf(kind, 5);
+  const labelOf = (): string | null => null;
+
+  it("starts a free task with empty lines, nothing given, and the branches and the variables of the task", () => {
+    const practice = practiceOf(kind, solution, "freePractice", initialPathDraft(solution.path!, false), null, labelOf);
+    expect(practice).toMatchObject({ guided: false, askSentence: true, branches: ["x1", "x2"] });
+    expect(practice?.locked.size).toBe(0);
+    expect(practice?.variables).toContain("x2");
+    expect(practice?.shown.views.every((view) => view.state === "neutral")).toBe(true);
+  });
+
+  it("gives a guided task its model path with the gaps, judged at once", () => {
+    const practice = practiceOf(kind, solution, "guidedPractice", initialPathDraft(solution.path!, true), null, labelOf);
+    expect(practice?.guided).toBe(true);
+    expect([...(practice?.locked ?? [])].sort()).toEqual([0, 2, 3, 5]);
+    expect(practice?.shown.views.map((view) => view.state)).toEqual(["valid", "neutral", "valid", "valid", "neutral", "valid"]);
+  });
+
+  it("is nothing for a task without a path", () => {
+    expect(practiceOf(type("quadgl-anzahl-loesungen"), { correct: "x", context: { variables: ["x"] } }, "freePractice", { pages: [[blankLine]], sentence: "" }, null, labelOf)).toBeUndefined();
   });
 });

@@ -38,6 +38,13 @@ export const blankLine: DraftLine = { text: "", note: "", branch: "" };
 
 const branchName = (branch: string | undefined): string => normalizeVariable((branch ?? "").trim());
 
+/** The branch a line names itself with, as the checker reads it: `x₁ = 4` is on the branch `x1`. Empty for any other line. */
+export function namedBranch(text: string): string {
+  const named = /^\s*([A-Za-z](?:[_₀-₉]\d?|\d)[₀-₉\d]*)\s*=/.exec(text)?.[1];
+  const name = named === undefined ? "" : normalizeVariable(named);
+  return /^[A-Za-z]\d+$/.test(name) ? name : "";
+}
+
 type Model = Pick<PathSpec, "model" | "gaps">;
 
 /** The lines of a guided path that are given and cannot be changed: all but the gaps. Empty for a free path. */
@@ -53,7 +60,7 @@ export function initialPathDraft(spec: Model, guided: boolean): PathDraft {
   const lines = spec.model.map((line, index): DraftLine => ({
     text: locked.has(index) ? line.text : "",
     note: locked.has(index) ? (line.note ?? "") : "",
-    branch: branchName(line.branch),
+    branch: branchName(line.branch) || namedBranch(line.text),
   }));
   return { pages: [lines.length > 0 ? lines : [blankLine]], sentence: "" };
 }

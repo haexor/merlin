@@ -2,25 +2,18 @@
  * How the lines of a page are arranged (DESIGN.md section 4, `SolutionPath`): the main path runs down,
  * and where the path splits into the solutions `x₁` and `x₂` the lines of each branch stand side by side
  * as two branches. This is only the way the lines are shown; the order the checker reads them in is the
- * order they were written in, and every line is in exactly one place.
+ * order they were written in, and every line is in exactly one place. A line is in a branch by the branch
+ * it is set to, never by what it says: a line that moved while it is typed would lose the focus.
  */
 import type { CheckContext } from "~/lib/checker/context";
 import { prepareContext } from "~/lib/checker/line";
-import { normalizeVariable } from "~/lib/checker/parse";
-import type { DraftLine } from "./pathDraft";
+import type { DraftLine, PathDraft } from "./pathDraft";
+import type { LineView } from "./pathView";
 
 const SUBSCRIPTS = "₀₁₂₃₄₅₆₇₈₉";
 
 /** `x1` as it is written in the notes: `x₁`. */
 export const branchLabel = (branch: string): string => branch.replace(/\d/g, (digit) => SUBSCRIPTS[Number(digit)]!);
-
-/** The branch of a line: the one it is set to, or the one it names itself (`x₁ = 4`); empty for the main path. */
-export function branchOf(line: DraftLine): string {
-  if (line.branch !== "") return line.branch;
-  const named = /^\s*([A-Za-z](?:[_₀-₉]\d?|\d)[₀-₉\d]*)\s*=/.exec(line.text)?.[1];
-  const name = named === undefined ? "" : normalizeVariable(named);
-  return /^[A-Za-z]\d+$/.test(name) ? name : "";
-}
 
 /** The two branches a student can choose for a line: the unknown of the task with 1 and with 2. */
 export function branchChoices(context: CheckContext): [string, string] {
@@ -51,7 +44,7 @@ export function segments<T extends Placed>(items: readonly T[]): Segment<T>[] {
     fork = undefined;
   };
   for (const item of items) {
-    const branch = branchOf(item.line);
+    const branch = item.line.branch;
     if (branch === "") {
       closeFork();
       trunk.push(item);
@@ -64,4 +57,18 @@ export function segments<T extends Placed>(items: readonly T[]): Segment<T>[] {
   closeTrunk();
   closeFork();
   return result;
+}
+
+/** A line of a page, ready to be shown: with its number in the whole path, what may be shown of it, and whether it is given. */
+export interface PageItem extends Placed {
+  readonly view: LineView;
+  readonly locked: boolean;
+}
+
+/** The lines of one page. `views` and `locked` are about the whole path, by the number of the line in it. */
+export function pageItems(draft: PathDraft, page: number, views: readonly LineView[], locked: ReadonlySet<number>): PageItem[] {
+  const lines = draft.pages[page];
+  if (!lines) return [];
+  const first = draft.pages.slice(0, page).reduce((count, earlier) => count + earlier.length, 0);
+  return lines.map((line, at) => ({ index: first + at, line, view: views[first + at] ?? { state: "neutral" }, locked: locked.has(first + at) }));
 }

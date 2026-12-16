@@ -11,6 +11,7 @@ import {
   lineCount,
   locate,
   lockedLines,
+  namedBranch,
   pathDraftSchema,
   removeLine,
   setLine,
@@ -43,6 +44,11 @@ describe("the start of a path", () => {
     expect(flatLines(draft)[0]).toMatchObject({ note: "+ 16" });
     expect(flatLines(draft)[3]).toMatchObject({ branch: "x2" });
     expect([...lockedLines(spec, true)].sort()).toEqual([0, 2, 4]);
+  });
+
+  it("sets the branch of a guided line from the model, or from the branch the model line names itself, so the two branches stand apart from the start", () => {
+    const lines = flatLines(initialPathDraft({ model: [{ text: "x(-x + 6) = 0" }, { text: "x₁ = 0" }, { text: "-x + 6 = 0", branch: "x₂" }, { text: "x₂ = 6" }], gaps: [1] }, true));
+    expect(lines.map((line) => line.branch)).toEqual(["", "x1", "x2", "x2"]);
   });
 
   it("locks nothing when the task has no gaps", () => {
@@ -137,5 +143,17 @@ describe("the saved form of a path draft", () => {
     expect(v.parse(pathDraftSchema, JSON.parse(JSON.stringify(draft)))).toEqual(draft);
     expect(v.safeParse(pathDraftSchema, { pages: [], sentence: "" }).success).toBe(false);
     expect(v.safeParse(pathDraftSchema, { pages: [[{ text: 1 }]], sentence: "" }).success).toBe(false);
+  });
+});
+
+describe("namedBranch: the branch a line names itself with `x₁ = …`", () => {
+  it("is the index form of the unknown, however it is written", () => {
+    expect(namedBranch("x₁ = 4")).toBe("x1");
+    expect(namedBranch("x_2 = -4")).toBe("x2");
+    expect(namedBranch("  x1 = 4")).toBe("x1");
+  });
+
+  it("is empty for every other line", () => {
+    for (const text of ["x = 4", "x^2 = 16", "x₁ + 3 = 4", "L = {4}", ""]) expect(namedBranch(text), text).toBe("");
   });
 });
