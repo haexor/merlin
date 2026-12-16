@@ -4,7 +4,7 @@
  * coefficient, equal monomials combined. Two polynomials are equal exactly when their normal forms
  * are equal, so equality needs no sampling.
  */
-import { add, fromInt, isZero, mul, neg, numEquals, toText as numberText, div, type Num } from "./number";
+import { Unverifiable, add, div, fromInt, isZero, mul, neg, numEquals, toText as numberText, type Num } from "./number";
 
 /** One monomial with its coefficient, such as `3·x^2·a`. The powers are sorted by variable name. */
 interface PolyTerm {
@@ -18,6 +18,10 @@ export interface Poly {
   readonly terms: readonly PolyTerm[];
 }
 
+/** What a term of school mathematics never needs; beyond it a product is unverifiable instead of slow. */
+const MAX_PRODUCTS = 250_000;
+const MAX_TERMS = 2_000;
+
 const keyOf = (powers: PolyTerm["powers"]) => powers.map(([name, exponent]) => `${name}^${exponent}`).join("*");
 
 function normalised(terms: PolyTerm[]): Poly {
@@ -27,6 +31,7 @@ function normalised(terms: PolyTerm[]): Poly {
     byKey.set(term.key, known ? { ...known, coeff: add(known.coeff, term.coeff) } : term);
   }
   const kept = [...byKey.values()].filter((term) => !isZero(term.coeff));
+  if (kept.length > MAX_TERMS) throw new Unverifiable("the term is too large to check");
   kept.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   return { terms: kept };
 }
@@ -46,6 +51,7 @@ function multiplyPowers(a: PolyTerm["powers"], b: PolyTerm["powers"]): PolyTerm[
 }
 
 export function polyMul(p: Poly, q: Poly): Poly {
+  if (p.terms.length * q.terms.length > MAX_PRODUCTS) throw new Unverifiable("the term is too large to check");
   const products: PolyTerm[] = [];
   for (const s of p.terms) {
     for (const t of q.terms) {
