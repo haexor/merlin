@@ -29,3 +29,21 @@ describe("problemOf: whether what a student typed can be read (FR-008)", () => {
     expect(problemOf("number", "x", [])).toBe("unknown-variable");
   });
 });
+
+describe("problemOf for the form line: a line of a solution path", () => {
+  const variables = ["x", "p", "q", "D", "x1", "x2"];
+
+  it("reads a term, an equation and a set, which a path line may be", () => {
+    for (const text of ["x^2 - 16", "x^2 - 16 = 0", "x₁ = 4", "D = (p/2)^2 - q", "L = {4; -4}"]) expect(problemOf("line", text, variables), text).toBeNull();
+  });
+
+  it("names the reason for a line that cannot be read, as for any input", () => {
+    expect(problemOf("line", "x^2 =", variables)).toBe("missing-operand");
+    expect(problemOf("line", "x = z", variables)).toBe("unknown-variable");
+    expect(problemOf("line", "x = 1 = 2", variables)).toBe("multiple-equals");
+  });
+
+  it("says nothing about a line that is not typed yet", () => {
+    expect(problemOf("line", "  ", variables)).toBeNull();
+  });
+});

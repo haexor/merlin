@@ -56,3 +56,22 @@ describe("seedOf: the seed of the task at a place of a run", () => {
     expect(Number.isSafeInteger(seedOf(123456, 5, 2))).toBe(true);
   });
 });
+
+describe("the path of a task in the draft (FR-026, FR-038)", () => {
+  const path = { pages: [[{ text: "x^2 = 16", note: "√", branch: "" }], [{ text: "x₁ = 4", note: "", branch: "x1" }]], sentence: "Der Ball trifft nach 4 m auf." } as const;
+
+  it("is saved with the task and comes back unchanged, with all its pages", () => {
+    const draft = withTask(emptyDraft(5), "4:0", { answer: "", path, progress: FRESH_TASK, finished: false });
+    expect(parseDraft(serializeDraft(draft)).tasks["4:0"]!.path).toEqual(path);
+  });
+
+  it("is not there for a task that has none", () => {
+    const draft = withTask(emptyDraft(5), "4:0", { answer: "x", progress: FRESH_TASK, finished: false });
+    expect(parseDraft(serializeDraft(draft)).tasks["4:0"]!.path).toBeUndefined();
+  });
+
+  it("makes a draft with a broken path no draft, instead of failing the page", () => {
+    const broken = JSON.stringify({ baseSeed: 1, tasks: { "4:0": { answer: "", path: { pages: [], sentence: "" }, progress: { helpLevel: 0, submissions: 0, gaveUp: false }, finished: false } } });
+    expect(parseDraft(broken, 9)).toEqual(emptyDraft(9));
+  });
+});

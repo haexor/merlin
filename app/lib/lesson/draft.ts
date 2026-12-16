@@ -7,12 +7,15 @@
  */
 import * as v from "valibot";
 import type { TaskProgress } from "./flow";
+import { pathDraftSchema, type PathDraft } from "./pathDraft";
 
 /** The answer as typed: the text of a single answer, or the text of each named box. */
 export type DraftAnswer = string | Readonly<Record<string, string>>;
 
 export interface TaskDraft {
   readonly answer: DraftAnswer;
+  /** For a task with a solution path: the pages, the lines and the answer sentence. `answer` is then empty. */
+  readonly path?: PathDraft;
   readonly progress: TaskProgress;
   /** The task is done: its attempt is written and the student only reads the feedback. */
   readonly finished: boolean;
@@ -30,6 +33,7 @@ const draftSchema = v.object({
     v.string(),
     v.object({
       answer: v.union([v.string(), v.record(v.string(), v.string())]),
+      path: v.optional(pathDraftSchema),
       progress: v.object({
         helpLevel: v.picklist([0, 1, 2, 3]),
         submissions: v.pipe(v.number(), v.integer(), v.minValue(0)),
