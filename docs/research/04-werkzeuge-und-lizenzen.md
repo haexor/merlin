@@ -249,6 +249,15 @@ Quellen: Nutzungsbedingungen (Stand laut Seite 2026-12-16), Hilfezentrum (Eigent
 - **GSAP:** ob Webflow die Weitergabe in einer verkauften App oder einem Bildungsprodukt ausdrücklich bestätigt; kein Text dazu. Die Frage der Wirksamkeit der Vorgängerbedingung ("Endnutzer zahlen") nach Änderung des Textes habe ich nicht rechtlich bewertet.
 - **Eine Puppe:** nicht gebaut; Aufwand und Qualität sind Schätzung.
 
+## 9. three.js für die 3D-Figur (Nachtrag, 2026-12-17)
+
+Der Nutzer hat three.js für die 3D-Figur Merlin freigegeben (FR-045, `research.md` R6, Nachtrag).
+
+- **Paket `three` 0.187.0:** Lizenz MIT (Feld `license` im installierten Paket). Kein Konto, kein Dienst, läuft offline im Bundle; die Figur besteht aus Formen, die im Code entstehen, es werden keine Dateien nachgeladen. Es ist die einzige neue Laufzeitabhängigkeit; sie wird erst geladen, wenn eine Figur erscheint, und steht nicht im ersten Bündel der Seite.
+- **Paket `@types/three` 0.187.0 (nur Entwicklung):** Lizenz MIT, liefert nur Typen für den strengen TypeScript-Modus und gelangt nicht ins Bündel. Seine eigenen Abhängigkeiten (Typen und Hilfsbibliotheken, darunter `@dimforge/rapier3d-compat`, Apache-2.0) sind ebenfalls nur Entwicklung.
+- **Vorgabe 1 (keine proprietäre Software, kein Konto-Zwang):** erfüllt; MIT ist OSI-anerkannt, es gibt keine Anbieterbindung.
+- **Grundlage der Entscheidung:** die Probe `app/pages/dev/wasm.vue` im Vault: WebGL 2 mit Grafikkarte (Apple GPU), 62 Bilder pro Sekunde, 7 von 7 gleichzeitigen Kontexten.
+
 ## Quellen
 
 Alle Abrufe am 2026-12-17. Quellen mit (S) sind Sekundärquellen. Preise und Versionen ändern sich schnell.
