@@ -27,6 +27,13 @@ export const unit: Unit = {
     ],
     prior: "Du kannst einfache Gleichungen umformen, zum Beispiel $x + 3 = 5$, und du kennst die Normalparabel $y = x^2$.",
   },
+  application: {
+    question:
+      "Beim Basketball muss der Ball von oben durch den Ring in 3,05 m Höhe. Setzt man $y = 3,05$ in die Gleichung der Wurfbahn ein, hat sie zwei Lösungen. Welche gehört zum Korb, und woran erkennst du das? Die Szene zeigt einen Freiwurf.",
+    answer:
+      "Der Ball fliegt zweimal durch die Höhe 3,05 m: auf dem Weg nach oben und auf dem Weg nach unten. Beim Freiwurf der Szene sind das etwa $x₁ = 0,7$ und $x₂ = 4,2$. Der Ring ist etwa 4,2 m entfernt, und der Ball muss von oben hineinfallen. Also gehört die größere Lösung zum Korb, die kleinere liegt noch auf dem Weg nach oben.",
+    scene: { id: "throw", view: "freethrow", params: { peak: 4, distance: 4.225 } },
+  },
   released: false,
   contexts: [
     {

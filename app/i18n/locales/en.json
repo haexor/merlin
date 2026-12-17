@@ -124,6 +124,13 @@
     "done": {
       "title": "What you have shown"
     },
+    "application": {
+      "title": "And now you",
+      "hint": "Something to think about. This question is not marked and gives no stars. Take your time, write it down or tell someone.",
+      "show": "Show an example answer",
+      "hide": "Hide the example answer",
+      "answerLabel": "One possible answer"
+    },
     "notFound": {
       "title": "This unit does not exist",
       "text": "It is not released yet, or the address is wrong."

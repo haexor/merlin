@@ -202,6 +202,10 @@ describe("scenes in the content", () => {
     expect(merlin("TheoryStep")).toMatch(/<SceneBlock v-if="scene"/);
   });
 
+  it("ApplicationQuestion shows a scene only when the content sets one", () => {
+    expect(merlin("ApplicationQuestion")).toMatch(/<SceneBlock v-if="application\.scene"/);
+  });
+
   it("UnitRunner hands a step its scene, or the scene of its context", () => {
     expect(merlin("UnitRunner")).toContain("sceneOfStep(props.unit, theoryStep.value)");
     expect(merlin("UnitRunner")).toContain(':scene="scene"');

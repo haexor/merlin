@@ -20,6 +20,10 @@ export const unit: Unit = {
     ],
     prior: "Du kennst die Normalparabel $y = x^2$ und Punkte im Koordinatensystem.",
   },
+  application: {
+    question: "Du planst im Skatepark eine neue Mulde mit der Form der Normalparabel (waagerecht 1 Einheit = 2 m, senkrecht 1 Einheit = 1 m). Ihr tiefster Punkt soll 6 m weiter rechts und 2 m tiefer liegen als der Ursprung deines Plans. Wie lautet die Gleichung der Mulde?",
+    answer: "6 m sind waagerecht 3 Einheiten, 2 m sind senkrecht 2 Einheiten. Der Scheitelpunkt ist also $S(3 | -2)$, und die Gleichung lautet $y = (x - 3)^2 - 2$. Wer den Scheitelpunkt kennt, kennt die Lage der ganzen Mulde.",
+  },
   released: false,
   contexts: [
     {

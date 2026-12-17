@@ -174,6 +174,18 @@ const introSchema = v.object({
   scene: v.optional(sceneRefSchema),
 });
 
+/**
+ * What the student can do with it, at the end of the unit (FR-039): an open question about their
+ * surroundings with a short example answer to compare with. It is not checked and gives no star.
+ */
+const applicationSchema = v.object({
+  question: text,
+  /** An example answer, shown when the student asks for it. */
+  answer: text,
+  /** A scene, with other values than the unit used, when it carries the point of the question. */
+  scene: v.optional(sceneRefSchema),
+});
+
 const unitSchema = v.pipe(
   v.object({
     id,
@@ -184,6 +196,7 @@ const unitSchema = v.pipe(
     /** A person sets this after reading the explanations; without it the unit is for development only. */
     released: v.optional(v.boolean(), false),
     intro: introSchema,
+    application: applicationSchema,
     /** At least two contexts, so the idea does not stick to one (FR-004). */
     contexts: v.pipe(v.array(contextSchema), v.minLength(2)),
     phases: phasesSchema,

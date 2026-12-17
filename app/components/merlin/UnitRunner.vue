@@ -3,7 +3,8 @@
   `UnitRunner`). The header holds the phase bar and Merlin, the main area the thought or the task, the
   footer the one main action. All rules are in app/lib/lesson and in the composable `useUnitRun`; this
   only shows the current place. The guided practice gives feedback to each answer at once (FR-037). A
-  task with a solution path shows the task and the solution as two tabs, with the path on pages.
+  task with a solution path shows the task and the solution as two tabs, with the path on pages. The
+  closing picture shows the result and, below it, the open application question of the unit (FR-039).
 -->
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
@@ -107,13 +108,14 @@ const main = computed(() => {
       @give-up="run.giveUpTask"
     />
 
-    <template v-else>
+    <div v-else class="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <Celebration v-for="item in celebrations" :key="String(item)" :kind="item === 'unit' ? 'unit' : 'star'" :star="item === 'unit' ? undefined : item" @done="dismiss(item)" />
       <ShadcnCard>
         <ShadcnCardHeader><ShadcnCardTitle>{{ t("lesson.done.title") }}</ShadcnCardTitle></ShadcnCardHeader>
         <ShadcnCardContent><StarRating :display="stars" variant="detail" :new-star="run.newStars.value[0]" /></ShadcnCardContent>
       </ShadcnCard>
-    </template>
+      <ApplicationQuestion :application="unit.application" />
+    </div>
 
     <template #footer>
       <div class="flex gap-2">

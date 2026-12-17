@@ -7,6 +7,7 @@ import { sceneById } from "~/lib/scene/registry";
 /** Fixture units: nothing here is real content, and no unit.ts is touched. */
 type Overrides = {
   intro?: Record<string, unknown>;
+  application?: Record<string, unknown>;
   contexts?: Record<string, unknown>[];
   steps?: Record<string, unknown>[];
 };
@@ -18,6 +19,7 @@ function unit(overrides: Overrides = {}): Unit {
     title: "Einheit",
     estimatedMinutes: 10,
     intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."], ...overrides.intro },
+    application: { question: "Frage?", answer: "Antwort.", ...overrides.application },
     contexts: overrides.contexts ?? [{ id: "a", scenario: "A" }, { id: "b", scenario: "B" }],
     phases: [
       { kind: "activation", prompt: "Frage" },
@@ -93,6 +95,12 @@ describe("the gate for scenes in content", () => {
     const problems = problemsOfScenes([unit({ intro: { scene: { id: "throw", view: "freekick", params: { peak: 1.6, targetHeight: 2.5 } } } })]);
     expect(problems.length).toBeGreaterThan(0);
     expect(problems.join()).toMatch(/highest point/);
+  });
+
+  it("checks the scene of the application question like any other, and says where it is", () => {
+    expect(problemsOfScenes([unit({ application: { scene: freethrow } })])).toEqual([]);
+    expect(problemsOfScenes([unit({ application: { scene: { id: "nowhere", params: {} } } })])).toEqual(["unit u, application: there is no scene nowhere"]);
+    expect(problemsOfScenes([unit({ application: { scene: { id: "throw", view: "freethrow", params: { distance: 40 } } } })]).join()).toMatch(/application: distance = 40 is outside/);
   });
 
   it("names where in the unit the problem is", () => {

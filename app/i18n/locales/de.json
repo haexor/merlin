@@ -124,6 +124,13 @@
     "done": {
       "title": "Das hast du gezeigt"
     },
+    "application": {
+      "title": "Und jetzt du",
+      "hint": "Zum Weiterdenken. Diese Frage wird nicht bewertet und gibt keine Sterne. Du kannst sie in Ruhe überlegen, aufschreiben oder jemandem erzählen.",
+      "show": "Beispielantwort zeigen",
+      "hide": "Beispielantwort verbergen",
+      "answerLabel": "Eine mögliche Antwort"
+    },
     "notFound": {
       "title": "Diese Einheit gibt es nicht",
       "text": "Sie ist noch nicht freigegeben, oder die Adresse stimmt nicht."

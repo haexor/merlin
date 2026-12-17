@@ -19,7 +19,7 @@ const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
 const COMPONENTS = [
   "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonPhaseBar", "TheoryStep",
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "Celebration", "TaskPractice", "UnitRunner",
-  "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro",
+  "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion",
 ] as const;
 
 const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
@@ -163,6 +163,36 @@ describe("what each building block is made of", () => {
       expect(lookup(de), `de ${key}`).toEqual(expect.any(String));
       expect(lookup(en), `en ${key}`).toEqual(expect.any(String));
     }
+  });
+
+  it("ApplicationQuestion shows the open question, a scene when the content names one, and an example answer that opens on request (FR-039)", () => {
+    const text = source("ApplicationQuestion");
+    for (const field of ["application.question", "application.answer", "application.scene"]) expect(text, field).toContain(field);
+    expect(uses("ApplicationQuestion", "MathText")).toBe(true);
+    expect(uses("ApplicationQuestion", "SceneBlock")).toBe(true);
+    expect(text).toMatch(/<SceneBlock v-if="application\.scene"/);
+    expect(text).toMatch(/<div v-if="shown"/);
+    expect(text).toContain(":aria-expanded=\"shown\"");
+    for (const key of ["lesson.application.title", "lesson.application.hint", "lesson.application.show", "lesson.application.hide", "lesson.application.answerLabel"]) {
+      const lookup = (messages: unknown): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
+      expect(lookup(de), `de ${key}`).toEqual(expect.any(String));
+      expect(lookup(en), `en ${key}`).toEqual(expect.any(String));
+    }
+  });
+
+  it("ApplicationQuestion is not marked, gives no star and keeps no time: no input, no store, no motion", () => {
+    const text = source("ApplicationQuestion");
+    expect(text).not.toMatch(/useProgressStore|useUnitRun|useMotion|StarRating|Celebration/);
+    expect(tags("ApplicationQuestion").filter((tag) => ["ShadcnInput", "ShadcnTextarea", "NumberAnswer", "TermAnswer", "ChoiceAnswer"].includes(tag))).toEqual([]);
+    expect(source("ApplicationQuestion")).not.toMatch(/timer|countdown|setTimeout|setInterval/i);
+  });
+
+  it("UnitRunner shows the application question on the closing picture, after the result and not in the way of it", () => {
+    const text = source("UnitRunner");
+    expect(uses("UnitRunner", "ApplicationQuestion")).toBe(true);
+    expect(text).toContain(':application="unit.application"');
+    expect(text.indexOf("lesson.done.title")).toBeLessThan(text.indexOf("<ApplicationQuestion"));
+    expect(text.indexOf("<ApplicationQuestion")).toBeLessThan(text.indexOf("#footer"));
   });
 
   it("UnitRunner starts a unit with the intro, and puts the way out in the toolbar, not in the footer", () => {

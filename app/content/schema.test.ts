@@ -9,6 +9,7 @@ const goodUnit = () => ({
   title: "Normalparabel verschieben",
   estimatedMinutes: 12,
   intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
+  application: { question: "Wo siehst du das in deiner Umgebung?", answer: "Zum Beispiel beim Freistoß." },
   contexts: [
     { id: "bruecke", scenario: "Der Bogen einer Brücke wird als Parabel beschrieben.", values: { spannweite: 20 } },
     { id: "wasserstrahl", scenario: "Ein Wasserstrahl steigt auf und fällt.", values: {} },
@@ -97,6 +98,16 @@ describe("parseUnit", () => {
     expect(issuesOf(() => parseUnit(withoutIntro)).some((issue) => issue.startsWith("intro"))).toBe(true);
     expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { hook: "Warum?", goals: [] } })).some((issue) => issue.startsWith("intro.goals"))).toBe(true);
     expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { hook: "Warum?", goals: ["Ziel"], prior: "Vorwissen" } }))).toEqual([]);
+  });
+
+  it("needs an application question with an example answer, and takes a scene for it (FR-039)", () => {
+    const { application: _application, ...without } = goodUnit();
+    expect(issuesOf(() => parseUnit(without)).some((issue) => issue.startsWith("application"))).toBe(true);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), application: { question: "Frage?" } })).some((issue) => issue.startsWith("application.answer"))).toBe(true);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), application: { question: " ", answer: "Antwort." } })).some((issue) => issue.startsWith("application.question"))).toBe(true);
+    const scene = { id: "throw", view: "freethrow", params: { peak: 4 } };
+    expect(parseUnit({ ...goodUnit(), application: { question: "Frage?", answer: "Antwort.", scene } }).application.scene).toEqual({ ...scene, params: { peak: 4 } });
+    expect(parseUnit(goodUnit()).application.scene).toBeUndefined();
   });
 
   it("rejects fewer than six phases (FR-002)", () => {

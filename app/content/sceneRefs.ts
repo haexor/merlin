@@ -25,6 +25,7 @@ export function problemsOfScenes(units: readonly Unit[], find: SceneLookup = sce
   const problems: string[] = [];
   for (const unit of units) {
     if (unit.intro.scene) problems.push(...problemsOf(`unit ${unit.id}, intro`, unit.intro.scene, find));
+    if (unit.application.scene) problems.push(...problemsOf(`unit ${unit.id}, application`, unit.application.scene, find));
     for (const context of unit.contexts) {
       if (!context.scene) continue;
       problems.push(...problemsOf(`unit ${unit.id}, context ${context.id}`, context.scene, find));

@@ -24,6 +24,7 @@ const unit: Unit = parseUnit({
   title: "Einheit",
   estimatedMinutes: 12,
   intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
+  application: { question: "Wo siehst du das in deiner Umgebung?", answer: "Zum Beispiel beim Freistoß." },
   contexts: [{ id: "a", scenario: "A" }, { id: "b", scenario: "B" }],
   phases: [
     { kind: "activation", prompt: "Frage" },
