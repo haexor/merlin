@@ -361,6 +361,35 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ---
 
+## Phase 12: 3D-Merlin (Marke [3DM]; Priorität: nach Phase 9, dient FR-045, FR-035, FR-036)
+
+**Ziel**: Merlin als niedliche, verspielte 3D-Figur (three.js, prozedural), gesteuert von derselben `Pose` wie die flache Figur. Entscheidung und Gründe: `research.md` R6 (Nachtrag). Marke **[3DM]**. Die flache `MerlinPuppet` bleibt als Rückfall.
+
+**Prüfbar**: Haltung, Bewegung im Leerlauf und Aufbau der Figur ohne Browser (Hände und Füße liegen an den Gelenken von `jointsOf`); die Galerie zeigt die Figur im Vault in allen Posen und Gesichtern, hell und dunkel, mit Bewegung an und aus.
+
+### Tests
+
+- [ ] T149 [P] [3DM] Test `app/lib/scene3d/idle.test.ts`: Die Eigenbewegung (Atmen, Blinzeln, Wippen, Hut) ist eine reine Funktion der Zeit und ohne Browser reproduzierbar; das Blinzeln ist selten und kurz; bei `still` bleibt alles auf null.
+- [ ] T150 [P] [3DM] Test `app/lib/scene3d/figure.test.ts`: Die Figur hat die Gruppen aus `PUPPET_PARTS`; nach `apply(pose)` liegen Hände und Füße an den Gelenken von `jointsOf(pose)` (Toleranz einige cm); Gesicht und Stab folgen den Eigenschaften; `dispose` gibt alles frei.
+- [ ] T151 [P] [3DM] Test `app/lib/scene3d/sources.test.ts`: Keine Farb-Literale im Quelltext der Figur (nur Rollen `--merlin-*`), keine Netz-Adressen, `three` wird nur in `app/lib/scene3d/` geladen und dort nachgeladen (dynamischer Import), keine Quelldatei über 500 Zeilen.
+
+### Umsetzung
+
+- [ ] T152 [3DM] Abhängigkeit `three` und `@types/three` (Entwicklung) in `package.json`; Freigabe durch den Nutzer liegt vor (2026-12-17); Lizenz MIT in `docs/research/04-werkzeuge-und-lizenzen.md` eintragen.
+- [ ] T153 [3DM] `app/lib/scene3d/idle.ts` (Eigenbewegung), `app/lib/scene3d/palette.ts` (Rollen `--merlin-*` aus dem Stylesheet lesen, hell und dunkel), `app/lib/scene3d/figure.ts` (Aufbau und `apply(pose, idle)`).
+- [ ] T154 [3DM] `app/lib/scene3d/renderer.ts`: ein gemeinsamer WebGL-Kontext, Zeichnen in die Leinwand jeder Figur per `drawImage`; meldet, ob WebGL da ist.
+- [ ] T155 [3DM] Baustein `app/components/merlin/MerlinFigure.vue` (3D, sonst `MerlinPuppet`; Bewegung aus: ein Bild; zeichnet nur, solange sichtbar); `MerlinCompanion` und `Celebration` nutzen ihn; `DESIGN.md` anpassen.
+- [ ] T156 [3DM] Galerie `app/pages/dev/scenes.vue`: Abschnitt „Merlin in 3D“ mit Wahl von Pose und Gesicht.
+
+### Von Menschen
+
+- [ ] T157 [3DM] 3D-Merlin im Vault ansehen (Tablet und Handy): niedlich genug, was stört, Tempo und Akku; danach Entscheidung, ob die Szenen (`ThrowScene`) die 3D-Figur bekommen (T158) und ob später ein Blender-Modell die Grundformen ersetzt.
+- [ ] T158 [3DM] `ThrowScene` zeigt die 3D-Figur statt der flachen, Ball und Hand bleiben deckungsgleich (nach T157).
+
+**Checkpoint**: Begleiter und Feier zeigen die 3D-Figur, ohne WebGL oder bei abgeschalteter Bewegung bleibt alles benutzbar. `pnpm check` ist grün.
+
+---
+
 ## Abhängigkeiten und Reihenfolge
 
 ### Phasen
@@ -375,6 +404,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - **Abschluss (Phase 8)**: nach den gewünschten Geschichten.
 - **Szenen und Bildsystem (Phase 9)**: nach US1 (nutzt `UnitIntro`, `TheoryStep` und das Inhaltsformat); der Kern (T118 bis T123, T125, T127 bis T129) ist unabhängig von US3 bis US5. T130 und T131 ändern die Einheiten aus US1 und US2 und brauchen deren erneute Freigabe.
 - **Aufgabenkomfort (Phase 10)**: nach US1 und US2 (nutzt `TaskPractice`, `NumberAnswer`, den Prüfer und die Aufgabentypen); T133 bis T136 sind voneinander unabhängig; T139 braucht `parabola/model.ts` für die Prüfung; unabhängig von Phase 9.
+- **3D-Merlin (Phase 12)**: nach Phase 9 (nutzt `Pose`, `jointsOf`, `MerlinPuppet` als Rückfall); T149 bis T151 sind voneinander unabhängig; T152 vor T153; T154 vor T155; T158 erst nach T157. Unabhängig von Phase 10 und 11.
 - **Bibliothek und Lehrplan (Phase 11)**: nach den Einheiten von US1 und US2 und vor dem zweiten Thema; ändert nur Pfade, Zuordnung und die Übersicht, keine Inhalte und keine Kennungen. Unabhängig von Phase 10, aber nicht gleichzeitig mit größeren Umbauten an `app/content/` (T130, T131).
 
 ### Innerhalb einer Geschichte

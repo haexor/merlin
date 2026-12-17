@@ -20,7 +20,7 @@ Technischer Ansatz (Begründungen in [research.md](research.md)):
 
 **Language/Version**: TypeScript (`strict`), Vue 3 / Nuxt 4. Node und pnpm aus der Nix-Umgebung (`flake.nix`).
 
-**Primary Dependencies**: `@haex-space/ui` ^0.4.0 (Layer), `@haex-space/vault-sdk` ^6.4 (Datenbank, Migrationen), `drizzle-orm` 0.45.1, `pinia`, `@nuxtjs/i18n`, `@nuxtjs/color-mode`, `@lucide/vue`, `mathjax-full` 3.2.2 (über das gemeinsame Formelpaket). Eine Laufzeit-Prüfbibliothek für die Inhaltsformate (Zod oder gleichwertig) wird im Schritt S2 gewählt, mit Nachweis, dass sie offline und ohne Netz arbeitet.
+**Primary Dependencies**: `@haex-space/ui` ^0.4.0 (Layer), `@haex-space/vault-sdk` ^6.4 (Datenbank, Migrationen), `drizzle-orm` 0.45.1, `pinia`, `@nuxtjs/i18n`, `@nuxtjs/color-mode`, `@lucide/vue`, `mathjax-full` 3.2, `three` (3D-Merlin, FR-045; MIT, nur für die Figur, nachgeladen).2 (über das gemeinsame Formelpaket). Eine Laufzeit-Prüfbibliothek für die Inhaltsformate (Zod oder gleichwertig) wird im Schritt S2 gewählt, mit Nachweis, dass sie offline und ohne Netz arbeitet.
 
 **Storage**: Vault-Datenbank (SQLite über die SDK) für den Lernstand, gebündelte Daten für Inhalte. Keine Dateien, kein Netz.
 
@@ -188,6 +188,7 @@ Jeder Schritt ist ein eigener, prüfbarer Merge (Verfassung: kleine Änderungen,
 | **S10** Szenen und Bildsystem | Fachneutraler Kern: Szenenvertrag, Uhr, Player, Bühne, Quellenmanifest, Szenengalerie (nur Entwicklung); erste Szene „Wurf wird Parabel“ mit Merlin als Akteur; Merlin als SVG-Puppe; Kontexte aus der Lebenswelt in den Einheiten (Ballsport); WASM-Probe im Vault. Entscheidung und Werkzeugwahl: `docs/research/03-visualisierung.md`, Lizenzen und offene Alternativen: `docs/research/04-werkzeuge-und-lizenzen.md`. Karten und Klang sind nicht Teil von 001 (`docs/research/05-karten-und-klang.md`). | FR-004, FR-035, FR-036, FR-039, FR-040 |
 | **S11** Aufgabenkomfort | Verfahrenskasten ohne Abzug, „Graph zeichnen“ durch Antippen mit Koordinateneingabe als Alternative, Notizfläche je Aufgabe, Zahleneingabe mit Komma, Bruch und Tausendertrennung; Muster aus einer früheren Lern-App, Inhalte neu | FR-041 bis FR-044 |
 | **S12** Bibliothek und Lehrplan | Region und Klassenstufe aus dem Thema in einen Lehrplan auslagern, Themenbibliothek nach Fach und Thema ordnen, Übersicht liest den Lehrplan; Kennungen und Lernstand unverändert. Voraussetzung für das zweite Thema, für Lehrpläne je Bundesland und eigene Lehrpläne | Annahme „Themenbibliothek und Lehrpläne“ |
+| **S13** 3D-Merlin | Niedliche, verspielte Figur in 3D (three.js, prozedural, gleiche `Pose` wie die flache Figur), ein gemeinsamer Zeichner, flache Figur als Rückfall, Begleiter und Feier zuerst, Szenen danach; Entscheidung R6 (Nachtrag) | FR-045 |
 
 S1, S2 und S3 sind reine Logik und laufen ohne Vault. Die Oberfläche (S4 bis S6) wird im Vault geprüft.
 
