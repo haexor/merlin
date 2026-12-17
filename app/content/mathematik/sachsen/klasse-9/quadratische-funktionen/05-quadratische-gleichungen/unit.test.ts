@@ -19,6 +19,10 @@ const COMPARISON = /[<>≤≥]/;
 function texts(): { where: string; text: string }[] {
   const [activation, theory, example] = unit.phases;
   return [
+    { where: "intro.hook", text: unit.intro.hook },
+    ...unit.intro.goals.map((text, index) => ({ where: `intro.goals.${index}`, text })),
+    { where: "application.question", text: unit.application.question },
+    { where: "application.answer", text: unit.application.answer },
     { where: "activation.prompt", text: activation.prompt },
     { where: "activation.reveal", text: activation.reveal ?? "" },
     ...theory.steps.flatMap((step) => [
@@ -80,10 +84,11 @@ describe("the unit Quadratische Gleichungen", () => {
     expect(steps.some((step) => step.contextId === undefined && step.abstract !== true)).toBe(true);
   });
 
-  it("carries the unit by one realistic context, the thrown ball, from the first question on (FR-004)", () => {
+  it("carries the unit by one realistic context, a free kick, from the first question on (FR-004)", () => {
     const wurf = unit.contexts.find((context) => context.id === "wurf");
-    expect(wurf?.scenario).toContain("geworfen");
-    expect(unit.phases[0].prompt).toContain("-x^2 + 6x");
+    expect(wurf?.scenario).toContain("Freistoß");
+    expect(unit.intro.hook).toContain("Freistoß");
+    expect(unit.phases[0].prompt).toContain("y = -0,025x^2 + 0,6x");
     expect(unit.phases[1].steps.filter((step) => step.contextId === "wurf").length).toBeGreaterThanOrEqual(2);
   });
 

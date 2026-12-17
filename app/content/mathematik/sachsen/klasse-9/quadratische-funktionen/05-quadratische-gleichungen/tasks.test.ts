@@ -150,6 +150,46 @@ describe("the solution paths", () => {
   });
 });
 
+describe("the kicks of the task type quadgl-ausklammern (FR-004)", () => {
+  const type = typeOf("quadgl-ausklammern");
+
+  it("are kicks a ball can really make: it lands 14 to 30 m away, flies 2 to 5 m high and leaves the foot at 25 to 45 degrees (200 seeds)", () => {
+    for (const task of tasksOf(type)) {
+      const { m = 0, s = 0 } = task.values;
+      expect(s, task.statement).toBeGreaterThanOrEqual(14);
+      expect(s, task.statement).toBeLessThanOrEqual(30);
+      const peak = (s * s) / (4 * m);
+      expect(peak, task.statement).toBeGreaterThanOrEqual(2);
+      expect(peak, task.statement).toBeLessThanOrEqual(5);
+      const angle = (Math.atan(s / m) * 180) / Math.PI;
+      expect(angle, task.statement).toBeGreaterThanOrEqual(25);
+      expect(angle, task.statement).toBeLessThanOrEqual(45);
+    }
+  });
+
+  it("write the path with decimal numbers and the equation without them, and both have the solutions 0 and s: the ball is on the ground there (200 seeds)", () => {
+    for (const task of tasksOf(type)) {
+      const { m = 0, s = 0 } = task.values;
+      const formulas = mathOf(task.statement);
+      const path = formulas.find((formula) => formula.startsWith("y = "));
+      expect(path, task.statement).toBeDefined();
+      expect(path).toContain(",");
+      const [first = Number.NaN, second = Number.NaN] = rootsOf(`${(path ?? "").slice(4)} = 0`);
+      expect(first, task.statement).toBeCloseTo(0, 9);
+      expect(second, task.statement).toBeCloseTo(s, 9);
+      expect(task.statement, task.statement).toContain(`Mit ${m} multipliziert`);
+      const [low = Number.NaN, high = Number.NaN] = rootsOf(type.solve(task).path?.start ?? "");
+      expect(low, task.statement).toBeCloseTo(0, 9);
+      expect(high, task.statement).toBeCloseTo(s, 9);
+      expect(type.solve(task).correct, task.statement).toContain(`${s} m`);
+    }
+  });
+
+  it("have at least 12 different kicks, so a student meets few repeats", () => {
+    expect(new Set(tasksOf(type).map((task) => `${task.values.m}/${task.values.s}`)).size).toBeGreaterThanOrEqual(12);
+  });
+});
+
 describe("the number boxes and the count of solutions", () => {
   it("pq-werte: p, q and D are the values of the equation in the statement, D = (p/2)² − q (200 seeds)", () => {
     const type = typeOf("quadgl-pq-werte");

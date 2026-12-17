@@ -1,10 +1,13 @@
 /**
  * Unit 5 of the topic: quadratische Gleichungen lösen. One goal: solve x² = c and the equation with
  * x factored out, and solve x² + px + q = 0 with the p-q formula, reading from D how many solutions
- * there are. The unit is carried by one realistic context, a thrown ball; the same idea comes back in
- * a second context (a garden bed) and in the abstract. The notation is the one of the notes
- * (FR-006): D = (p/2)² − q, x₁ and x₂, L = {…}; the abc-Formel (Mitternachtsformel) is named where
- * it comes up. There is no plus-minus sign: the two solutions are written as two lines.
+ * there are. The unit is carried by one realistic context, a free kick in football, shown by the
+ * scene "throw" (the ball is a point, there is no air resistance); the same idea comes back in a
+ * second context (a garden bed) and in the abstract. The numbers of the kick are in kick.ts, and
+ * unit.scene.test.ts holds the text against the scene. The application question at the end turns to
+ * basketball: the same scene, a free throw. The notation is the one of the notes (FR-006):
+ * D = (p/2)² − q, x₁ and x₂, L = {…}; the abc-Formel (Mitternachtsformel) is named where it comes
+ * up. There is no plus-minus sign: the two solutions are written as two lines.
  *
  * The unit stays unreleased until an adult has read the explanations (spec assumption 2). The notes
  * the unit was made from say, in one place, "Ist D ≤ 0, gibt es gar keine Lösung", which contradicts
@@ -12,20 +15,33 @@
  */
 import type { Unit } from "~/content/schema";
 import { GOAL } from "./equations";
+import { decimal, GOAL_BALL_HEIGHT, GOAL_DISTANCE, heightEquation, KICK, KICK_SCENE, landingEquation, pathTerm, peakOf } from "./kick";
+
+const path = pathTerm(KICK);
+const landing = landingEquation(KICK);
+const half = KICK.s / 2;
+/** The solutions of the equation for the height of the ball at the goal: on the way up and on the way down. */
+const spread = Math.sqrt(half ** 2 - KICK.m * GOAL_BALL_HEIGHT);
+const peak = decimal(peakOf(KICK));
+/** A height above the highest point, to show D < 0. */
+const TOO_HIGH = 4;
+const dAt = (height: number): number => half ** 2 - KICK.m * height;
 
 export const unit: Unit = {
   id: "quadratische-gleichungen-loesen",
   goalId: GOAL,
   title: "Quadratische Gleichungen lösen",
-  estimatedMinutes: 18,
+  estimatedMinutes: 19,
   intro: {
-    hook: "Wirfst du einen Ball, fliegt er in einem Bogen. Wo er wieder auf dem Boden landet, kannst du ausrechnen. Dafür brauchst du quadratische Gleichungen.",
+    hook: `Merlin schießt einen Freistoß aus etwa ${GOAL_DISTANCE} m: Der Ball fliegt in einem Bogen über die Mauer Richtung Tor. Wo landet er, wenn ihn niemand hält, und an welchen Stellen ist er genau ${GOAL_BALL_HEIGHT} m hoch?`,
     goals: [
+      "Du rechnest aus, wo ein geschossener Ball landet und an welchen Stellen er eine bestimmte Höhe hat.",
       "Du löst Gleichungen wie $x^2 = 25$ und $x^2 + 6x = 0$.",
-      "Du löst auch Gleichungen wie $x^2 - 4x - 5 = 0$ mit einer Formel, der p-q-Formel.",
+      "Du löst auch Gleichungen wie $x^2 - 4x - 5 = 0$ mit einer festen Lösungsformel.",
       "Du siehst schon vor dem Rechnen, ob eine solche Gleichung keine, eine oder zwei Lösungen hat.",
     ],
     prior: "Du kannst einfache Gleichungen umformen, zum Beispiel $x + 3 = 5$, und du kennst die Normalparabel $y = x^2$.",
+    scene: KICK_SCENE,
   },
   application: {
     question:
@@ -38,8 +54,14 @@ export const unit: Unit = {
   contexts: [
     {
       id: "wurf",
-      scenario: "Ein Ball wird geworfen. Seine Bahn ist die Parabel $y = -x^2 + 6x$. Dabei ist x der Weg in Metern und y die Höhe in Metern.",
-      values: {},
+      scenario: `Merlin schießt einen Freistoß, das Tor ist angenommen etwa ${GOAL_DISTANCE} m entfernt. Die Bahn des Balls ist $y = ${path}$ (x: Weg, y: Höhe, in Metern). Wir rechnen ohne Luftwiderstand, der Ball zählt als Punkt.`,
+      values: { goalHeight: 2.44, wallDistance: 9.15 },
+      scene: KICK_SCENE,
+      source: {
+        title: "IFAB, Laws of the Game: Law 1 The Field of Play (goal 2.44 m high) and Law 13 Free Kicks (wall at least 9.15 m from the ball)",
+        url: "https://www.theifab.com/laws/latest/the-field-of-play/",
+        retrieved: "2026-12-17",
+      },
     },
     {
       id: "beet",
@@ -50,8 +72,8 @@ export const unit: Unit = {
   phases: [
     {
       kind: "activation",
-      prompt: "Ein Ball fliegt auf der Bahn $y = -x^2 + 6x$. Wo trifft er wieder auf den Boden? Überlege, welche Gleichung du dafür lösen musst. Denk kurz nach, dann schau nach.",
-      reveal: "Am Boden ist $y = 0$, also gilt $-x^2 + 6x = 0$. Gleichungen mit $x^2$ heißen quadratische Gleichungen. Wie du sie löst, hängt von ihrer Form ab.",
+      prompt: `Merlins Freistoß fliegt auf der Bahn $y = ${path}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Überlege, welche Gleichung du dafür lösen musst. Denk kurz nach, dann schau nach.`,
+      reveal: `Am Boden ist $y = 0$, also gilt $${path} = 0$. Gleichungen mit $x^2$ heißen quadratische Gleichungen. Wie du sie löst, hängt von ihrer Form ab.`,
     },
     {
       kind: "theory",
@@ -59,12 +81,12 @@ export const unit: Unit = {
         {
           id: "ziel",
           contextId: "wurf",
-          text: "Der Ball trifft den Boden dort, wo $y = 0$ ist. Gesucht sind also die Zahlen $x$ mit $-x^2 + 6x = 0$. Die Zahlen, die die Gleichung wahr machen, bilden die Lösungsmenge $L$.",
+          text: `Der Ball landet dort, wo $y = 0$ ist. Gesucht sind also die Zahlen $x$ mit $${path} = 0$. Beide Seiten mit ${KICK.m} multipliziert, fallen die Kommazahlen weg: $${landing}$. Die Zahlen, die die Gleichung wahr machen, bilden die Lösungsmenge $L$.`,
         },
         {
           id: "ausklammern",
           contextId: "wurf",
-          text: "In beiden Summanden steckt ein $x$: $x(-x + 6) = 0$. Ein Produkt ist null, wenn ein Faktor null ist. Also gilt $x₁ = 0$ (der Abwurf) oder $-x + 6 = 0$, das heißt $x₂ = 6$. Die Lösungsmenge ist $L = {0; 6}$.",
+          text: `In beiden Summanden steckt ein $x$: $x(-x + ${KICK.s}) = 0$. Ein Produkt ist null, wenn ein Faktor null ist. Also gilt $x₁ = 0$ (der Schuss) oder $-x + ${KICK.s} = 0$, das heißt $x₂ = ${KICK.s}$. Der Ball landet nach ${KICK.s} m, die Lösungsmenge ist $L = {0; ${KICK.s}}$.`,
         },
         {
           id: "rein-quadratisch",
@@ -86,8 +108,18 @@ export const unit: Unit = {
           text: "Für $x^2 + px + q = 0$ berechnest du zuerst $D = (p/2)^2 - q$. Die Lösungen sind $x₁ = -p/2 + √D$ und $x₂ = -p/2 - √D$. Beispiel: $x^2 - 6x + 5 = 0$ hat $p = -6$ und $q = 5$, also $D = 4$, $x₁ = 5$ und $x₂ = 1$.",
         },
         {
+          id: "hoehe",
+          contextId: "wurf",
+          text: `Wann ist der Ball genau ${GOAL_BALL_HEIGHT} m hoch? Dann gilt $${path} = ${GOAL_BALL_HEIGHT}$. Mit $-${KICK.m}$ multipliziert und alles auf eine Seite gebracht: $${heightEquation(KICK, GOAL_BALL_HEIGHT)}$. Es ist $p = -${KICK.s}$, $q = ${KICK.m * GOAL_BALL_HEIGHT}$ und $D = ${dAt(GOAL_BALL_HEIGHT)}$, also $x₁ = ${half - spread}$ und $x₂ = ${half + spread}$. Nach ${half - spread} m steigt der Ball durch ${GOAL_BALL_HEIGHT} m Höhe, nach ${half + spread} m sinkt er durch sie: Dort ist das Tor.`,
+        },
+        {
           id: "diskriminante",
           text: "$D$ nennt man die Diskriminante. Bei $D > 0$ gibt es zwei Lösungen, bei $D = 0$ genau eine, nämlich $x = -p/2$, und bei $D < 0$ keine, also $L = {}$. Aus einer negativen Zahl lässt sich keine Wurzel ziehen.",
+        },
+        {
+          id: "hoechster-punkt",
+          contextId: "wurf",
+          text: `Im höchsten Punkt, bei $x = ${half}$, ist der Ball ${peak} m hoch. Zu dieser Höhe gehört $${heightEquation(KICK, peakOf(KICK))}$ mit $D = ${dAt(peakOf(KICK))}$: genau eine Lösung. Höher kommt der Ball nie. Für ${TOO_HIGH} m ist $D = ${dAt(TOO_HIGH)}$, also $D < 0$ und $L = {}$.`,
         },
         {
           id: "beet-beispiel",

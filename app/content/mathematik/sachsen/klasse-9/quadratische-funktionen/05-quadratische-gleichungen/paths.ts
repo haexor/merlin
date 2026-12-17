@@ -10,6 +10,7 @@ import type { PathLineInput } from "~/lib/checker/path";
 import { createRandom } from "~/lib/tasks/random";
 import { beetErrors, factorErrors, pqErrors, pureErrors } from "./errors";
 import { bracketed, drawPq, GOAL, lin, modeOf, PQ_VARIABLES, poly, pqOf, setText, valuesOf, type Pq } from "./equations";
+import { isRealistic, KICKS, landingEquation, pathTerm, type Kick } from "./kick";
 
 const FREE_PARTS = ["approach", "transformations", "result", "solutionSet"] as const;
 
@@ -68,45 +69,53 @@ const rein: TaskType = {
 
 // ------------------------------------------------------------------ factoring out x
 
+const kickOf = (task: Task): Kick => ({ m: task.values.m ?? 40, s: task.values.s ?? 24 });
+
 const ausklammern: TaskType = {
   id: "quadgl-ausklammern",
   goalId: GOAL,
   kind: "procedure",
   aids: "none",
   answerForm: "path",
-  parameters: { s: { min: 2, max: 12, step: 1 } },
+  parameters: { m: { min: 20, max: 50, step: 5 }, s: { min: 14, max: 30, step: 2 } },
   hints: [
     "In beiden Summanden steckt ein $x$. Klammere es aus, dann steht ein Produkt da, das null sein soll.",
     "Ein Produkt ist null, wenn ein Faktor null ist. Setze jeden Faktor einzeln gleich null und löse.",
     "Die Musterlösung zeigt die Zeilen: $x$ ausklammern, jeden Faktor gleich null setzen, beide Lösungen in $L$ schreiben.",
   ],
   typicalErrors: factorErrors,
-  properties: [bounded("s", 2, 12)],
+  properties: [
+    {
+      id: "kick-is-realistic",
+      description: "the kick lands 14 to 30 m away, flies 2 to 5 m high and leaves the ground at 25 to 45 degrees, and s is even",
+      holds: (task) => isRealistic(kickOf(task)) && Number.isInteger(task.values.m) && task.values.s !== undefined && task.values.s % 2 === 0,
+    },
+  ],
   generate: (seed): Task => {
-    const s = createRandom(seed).int(2, 12);
-    const start = `${poly(-1, s, 0)} = 0`;
+    const kick = createRandom(seed).pick(KICKS);
+    const start = landingEquation(kick);
     return {
       typeId: "quadgl-ausklammern",
       seed,
-      values: { s },
-      statement: `Ein Ball wird geworfen. Seine Bahn ist $y = ${poly(-1, s, 0)}$ (x: Weg in Metern, y: Höhe in Metern). Wo trifft er wieder auf den Boden? Dort ist $y = 0$, also gilt $${start}$. Löse die Gleichung und antworte mit einem Satz.`,
+      values: { m: kick.m, s: kick.s },
+      statement: `Merlin schießt den Ball. Seine Bahn ist $y = ${pathTerm(kick)}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Dort ist $y = 0$. Mit ${kick.m} multipliziert gilt $${start}$. Löse diese Gleichung und antworte mit einem Satz.`,
     };
   },
   solve: (task): Solution => {
-    const s = task.values.s ?? 2;
-    const start = `${poly(-1, s, 0)} = 0`;
+    const kick = kickOf(task);
+    const start = landingEquation(kick);
     const model: PathLineInput[] = [
       { text: start },
-      { text: `x(${lin(-1, s)}) = 0` },
+      { text: `x(${lin(-1, kick.s)}) = 0` },
       { text: "x₁ = 0" },
-      { text: `${lin(-1, s)} = 0`, branch: "x₂" },
-      { text: `x₂ = ${s}` },
-      { text: setText(0, s) },
+      { text: `${lin(-1, kick.s)} = 0`, branch: "x₂" },
+      { text: `x₂ = ${kick.s}` },
+      { text: setText(0, kick.s) },
     ];
     return {
-      correct: `Der Ball trifft nach ${s} m wieder auf den Boden. Die Lösung $x = 0$ ist der Abwurfpunkt.`,
+      correct: `Der Ball landet nach ${kick.s} m wieder auf dem Boden. Die Lösung $x = 0$ ist der Schuss.`,
       context: { variables: ["x"] },
-      path: { start, goal: setText(0, s), parts: [...FREE_PARTS, "answerSentence"], model, gaps: [1, 4] },
+      path: { start, goal: setText(0, kick.s), parts: [...FREE_PARTS, "answerSentence"], model, gaps: [1, 4] },
     };
   },
 };
