@@ -1,7 +1,9 @@
 <!--
   A probe for development only (task T129): does WebAssembly run inside the vault, and do workers?
-  Open it in the vault through the dev server. The module is the smallest one there is: it exports
-  `add(a, b)`. Nothing here ships: outside development the page is empty.
+  Since the figure of Merlin is to become a 3D figure it asks the same of WebGL: is there a context,
+  does it draw, is the graphics card used or a slow software renderer, how many frames, how many
+  canvases at once. Open it in the vault through the dev server. The module is the smallest one there
+  is: it exports `add(a, b)`. Nothing here ships: outside development the page is empty.
 -->
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
@@ -58,6 +60,49 @@ function worker(): Promise<Probe> {
   });
 }
 
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+
+/** The checks of WebGL, one canvas for the first four; every line says what it found and why not. */
+async function webgl(): Promise<Probe[]> {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const gl = canvas.getContext("webgl2");
+  if (!gl) return [{ name: t("dev.wasm.webgl2"), ok: false, detail: t("dev.wasm.webglNone") }];
+  const probes: Probe[] = [{ name: t("dev.wasm.webgl2"), ok: true, detail: `${String(gl.getParameter(gl.VERSION))}; ${t("dev.wasm.textureSize", { size: Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) })}; ${t(gl.getContextAttributes()?.antialias ? "dev.wasm.antialiasOn" : "dev.wasm.antialiasOff")}` }];
+
+  gl.clearColor(1, 0, 0.5, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  const pixel = new Uint8Array(4);
+  gl.readPixels(32, 32, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+  const drew = pixel[0] === 255 && pixel[1] === 0 && Math.abs((pixel[2] ?? 0) - 128) <= 1;
+  probes.push({ name: t("dev.wasm.webglDraw"), ok: drew, detail: `${t("dev.wasm.pixel")}: ${[...pixel].join(", ")}` });
+
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : t("dev.wasm.rendererHidden");
+  probes.push({ name: t("dev.wasm.webglRenderer"), ok: !SOFTWARE_RENDERER.test(renderer), detail: SOFTWARE_RENDERER.test(renderer) ? `${renderer}: ${t("dev.wasm.rendererSoftware")}` : renderer });
+
+  const frames = await new Promise<number>((resolve) => {
+    let count = 0;
+    const start = performance.now();
+    const timer = setTimeout(() => resolve(-1), 3000);
+    const tick = (): void => {
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      count += 1;
+      if (performance.now() - start >= 1000) {
+        clearTimeout(timer);
+        resolve(count);
+      } else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  probes.push({ name: t("dev.wasm.webglFrames"), ok: frames >= 30, detail: frames < 0 ? t("dev.wasm.noAnswer") : t("dev.wasm.framesPerSecond", { frames }) });
+
+  const more = Array.from({ length: 6 }, () => document.createElement("canvas").getContext("webgl2"));
+  const alive = more.filter((context) => context && !context.isContextLost()).length + (gl.isContextLost() ? 0 : 1);
+  probes.push({ name: t("dev.wasm.webglMany"), ok: alive === 7, detail: t("dev.wasm.contextsAlive", { alive, total: 7 }) });
+  return probes;
+}
+
 function framed(): Probe {
   const inFrame = window.parent !== window;
   return { name: t("dev.wasm.frame"), ok: inFrame, detail: inFrame ? t("dev.wasm.frameYes") : t("dev.wasm.frameNo") };
@@ -65,7 +110,7 @@ function framed(): Probe {
 
 onMounted(async () => {
   if (!dev) return;
-  probes.value = [framed(), await wasmOnMainThread(), await worker()];
+  probes.value = [framed(), await wasmOnMainThread(), await worker(), ...(await webgl())];
 });
 </script>
 

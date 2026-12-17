@@ -10,7 +10,7 @@
   "dev": {
     "back": "Zur Übersicht",
     "wasm": {
-      "title": "WebAssembly-Probe",
+      "title": "Probe: WebAssembly und 3D-Grafik",
       "hint": "Öffne diese Seite im Vault. Jede Zeile sagt, ob es dort funktioniert, und warum nicht, wenn nicht.",
       "frame": "In einem Frame (dem Vault)",
       "frameYes": "ja, es gibt ein übergeordnetes Fenster",
@@ -18,7 +18,21 @@
       "window": "WebAssembly im Fenster",
       "worker": "Web Worker aus einem Blob, mit WebAssembly darin",
       "noAnswer": "keine Antwort innerhalb von 4 s",
-      "workerFailed": "der Worker ließ sich nicht starten"
+      "workerFailed": "der Worker ließ sich nicht starten",
+      "webgl2": "WebGL 2 (3D-Grafik)",
+      "webglNone": "kein WebGL-Kontext: 3D-Grafik ist hier nicht möglich",
+      "textureSize": "größte Textur {size} px",
+      "antialiasOn": "Kantenglättung an",
+      "antialiasOff": "Kantenglättung aus",
+      "webglDraw": "WebGL zeichnet wirklich",
+      "pixel": "gelesener Bildpunkt",
+      "webglRenderer": "Grafikkarte oder Software",
+      "rendererHidden": "der Name ist verborgen",
+      "rendererSoftware": "Software-Rendering, langsam",
+      "webglFrames": "Bilder pro Sekunde (nur Löschen, kein Modell)",
+      "framesPerSecond": "{frames} Bilder in einer Sekunde",
+      "webglMany": "Mehrere 3D-Flächen gleichzeitig",
+      "contextsAlive": "{alive} von {total} Kontexten leben"
     },
     "scenes": {
       "title": "Szenengalerie",
@@ -231,7 +245,7 @@
       "title": "Zum Ausprobieren (nur in der Entwicklung)",
       "scenes": "Szenen ansehen: Wurf, Merlin, Ansichten",
       "units": "Einheiten ansehen: Einstieg, Szenen und Anwendungsfrage",
-      "wasm": "WebAssembly im Vault prüfen"
+      "wasm": "WebAssembly und 3D-Grafik im Vault prüfen"
     },
     "title": "Einheiten",
     "none": "Noch keine Einheit freigegeben.",

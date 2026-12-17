@@ -10,7 +10,7 @@
   "dev": {
     "back": "To the overview",
     "wasm": {
-      "title": "WebAssembly probe",
+      "title": "Probe: WebAssembly and 3D graphics",
       "hint": "Open this page in the vault. Each line says whether it works there, and why not if it does not.",
       "frame": "Inside a frame (the vault)",
       "frameYes": "yes, there is a parent window",
@@ -18,7 +18,21 @@
       "window": "WebAssembly in the window",
       "worker": "Web Worker from a blob, with WebAssembly inside",
       "noAnswer": "no answer within 4 s",
-      "workerFailed": "the worker failed to start"
+      "workerFailed": "the worker failed to start",
+      "webgl2": "WebGL 2 (3D graphics)",
+      "webglNone": "no WebGL context: 3D graphics are not possible here",
+      "textureSize": "largest texture {size} px",
+      "antialiasOn": "antialiasing on",
+      "antialiasOff": "antialiasing off",
+      "webglDraw": "WebGL really draws",
+      "pixel": "pixel read back",
+      "webglRenderer": "Graphics card or software",
+      "rendererHidden": "the name is hidden",
+      "rendererSoftware": "software rendering, slow",
+      "webglFrames": "Frames per second (clearing only, no model)",
+      "framesPerSecond": "{frames} frames in one second",
+      "webglMany": "Several 3D surfaces at once",
+      "contextsAlive": "{alive} of {total} contexts alive"
     },
     "scenes": {
       "title": "Scene gallery",
@@ -231,7 +245,7 @@
       "title": "To try out (development only)",
       "scenes": "See the scenes: throw, Merlin, views",
       "units": "See the units: intro, scenes and application question",
-      "wasm": "Check WebAssembly in the vault"
+      "wasm": "Check WebAssembly and 3D graphics in the vault"
     },
     "title": "Units",
     "none": "No unit is released yet.",
