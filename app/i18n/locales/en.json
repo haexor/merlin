@@ -33,6 +33,11 @@
       "phone": "Phone",
       "view": "View",
       "figure": "Figure"
+    },
+    "units": {
+      "title": "Units without the vault",
+      "hint": "For development only. The intro, the thoughts with a scene and the application question of every unit, also the unreleased ones, as a student reads them. There are no tasks here.",
+      "steps": "Thoughts with a scene"
     }
   },
   "errors": {

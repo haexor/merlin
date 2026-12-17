@@ -206,6 +206,20 @@ describe("scenes in the content", () => {
     expect(merlin("ApplicationQuestion")).toMatch(/<SceneBlock v-if="application\.scene"/);
   });
 
+  it("the page of the units in the gallery shows the intro, the steps with a scene and the application question, without the vault, and only in development", () => {
+    const page = readFileSync(join(app, "pages", "dev", "units.vue"), "utf8");
+    for (const tag of ["<UnitIntro", "<TheoryStep", "<ApplicationQuestion"]) expect(page, tag).toContain(tag);
+    expect(page).toContain("sceneOfStep(");
+    expect(page).toContain("content.allUnits");
+    expect(page).toMatch(/<div v-if="dev"/);
+    expect(page).not.toMatch(/useUnitRun|useProgressStore|useVault/);
+    for (const key of ["dev.units.title", "dev.units.hint", "dev.units.steps"]) {
+      const lookup = (messages: unknown): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
+      expect(lookup(de), `de ${key}`).toEqual(expect.any(String));
+      expect(lookup(en), `en ${key}`).toEqual(expect.any(String));
+    }
+  });
+
   it("UnitRunner hands a step its scene, or the scene of its context", () => {
     expect(merlin("UnitRunner")).toContain("sceneOfStep(props.unit, theoryStep.value)");
     expect(merlin("UnitRunner")).toContain(':scene="scene"');

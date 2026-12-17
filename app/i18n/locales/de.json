@@ -33,6 +33,11 @@
       "phone": "Handy",
       "view": "Ansicht",
       "figure": "Figur"
+    },
+    "units": {
+      "title": "Einheiten ohne Vault",
+      "hint": "Nur für die Entwicklung. Der Einstieg, die Gedanken mit Szene und die Anwendungsfrage jeder Einheit, auch der nicht freigegebenen, so wie ein Schüler sie liest. Aufgaben gibt es hier nicht.",
+      "steps": "Gedanken mit Szene"
     }
   },
   "errors": {
