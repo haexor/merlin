@@ -362,6 +362,7 @@
       },
       "angle": "Angle of release",
       "speed": "Speed of release",
+      "more": "More numbers",
       "fixed": "fixed",
       "invalid": "With this highest point there is no path to the target. It has to be above the height of release and above the target.",
       "model": "Simplified: no air resistance and no spin, with g = 9.81 m/s². The ball counts as a disc.",
@@ -391,8 +392,6 @@
       "stepPrev": "Step back",
       "stepNext": "Step forward",
       "time": "Time",
-      "speed": "Speed",
-      "speedValue": "{n}×",
       "unit": {
         "s": "{t} s",
         "year": "Year {t}",

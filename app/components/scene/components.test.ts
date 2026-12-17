@@ -96,8 +96,10 @@ describe("every building block of the scenes", () => {
 });
 
 describe("ScenePlayer", () => {
-  it("is built from the buttons, the slider and the toggle group of haex-ui", () => {
-    for (const tag of ["ShadcnButton", "ShadcnSlider", "ShadcnToggleGroup"]) expect(tags("ScenePlayer")).toContain(tag);
+  it("is built from the buttons and the slider of haex-ui, with icon buttons only and no speed to set", () => {
+    for (const tag of ["ShadcnButton", "ShadcnSlider"]) expect(tags("ScenePlayer")).toContain(tag);
+    expect(tags("ScenePlayer")).not.toContain("ShadcnToggleGroup");
+    expect(source("ScenePlayer")).not.toMatch(/size="sm"/);
   });
 
   it("answers the keys space, left, right, Home and End", () => {

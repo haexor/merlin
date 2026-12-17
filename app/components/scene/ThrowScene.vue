@@ -24,9 +24,11 @@ const props = withDefaults(defineProps<{
   params?: ThrowParams;
   /** Force motion on or off, for the gallery; by default it follows the settings. */
   motion?: boolean;
-  /** Show the sliders for what the student may change in this view. */
+  /** Show the sliders for what the student may change in this view. Off in a unit: the task decides. */
   steerable?: boolean;
-}>(), { view: "freethrow", params: () => ({}), steerable: true });
+  /** Show where the numbers come from. For the people who check the scene, never for the student. */
+  sources?: boolean;
+}>(), { view: "freethrow", params: () => ({}), motion: undefined, steerable: false, sources: false });
 const { t, locale } = useI18n();
 
 const contract = throwContract;
@@ -36,6 +38,7 @@ const changed = ref<Record<string, number>>({});
 const values = computed(() => ({ ...props.params, ...changed.value }));
 const model = computed(() => modelOf(values.value, view.value?.id));
 const time = ref(0);
+const more = ref(false);
 const player = ref<{ dispatch(action: { type: "seek"; t: number }): void } | null>(null);
 
 const state = computed(() => (model.value ? stateAt(model.value.setup, time.value) : null));
@@ -129,11 +132,12 @@ const radius = computed(() => (model.value?.world.drawRadius ?? 0.12) * scale.va
       </template>
     </SceneStage>
 
-    <ScenePlayer ref="player" v-model:t="time" :time="contract.time" :end-state="contract.endState" :steps="steps" :status="status" :motion="motion" />
+    <ScenePlayer ref="player" v-model:t="time" :time="contract.time" :end-state="contract.endState" :steps="steps" :status="status" :motion="motion" :show-steps="false" />
 
     <p v-if="!model" class="rounded-md bg-muted p-3 text-sm" data-testid="throw-invalid">{{ t("scene.throw.invalid") }}</p>
+    <p v-else-if="status" class="text-base font-medium" data-testid="throw-result">{{ status }}</p>
 
-    <div v-if="model" class="grid gap-3 @lg:grid-cols-2">
+    <div v-if="model && steerable.length > 0" class="grid gap-3 @lg:grid-cols-2">
       <div v-for="name in steerable" :key="name" class="flex flex-col gap-2">
         <div class="flex items-baseline justify-between gap-2">
           <ShadcnLabel>{{ t(`scene.throw.param.${name}`) }}</ShadcnLabel>
@@ -143,18 +147,23 @@ const radius = computed(() => (model.value?.world.drawRadius ?? 0.12) * scale.va
       </div>
     </div>
 
-    <dl v-if="model" class="grid gap-x-6 gap-y-1 text-sm @lg:grid-cols-2" data-testid="throw-readout">
-      <div class="flex flex-wrap justify-between gap-x-2"><dt class="text-muted-foreground">{{ t("scene.throw.param.h0") }}</dt><dd class="tabular-nums">{{ t("scene.throw.metres", { n: format(model.values.h0) }) }} ({{ t("scene.throw.fixed") }})</dd></div>
-      <div class="flex flex-wrap justify-between gap-x-2"><dt class="text-muted-foreground">{{ t("scene.throw.angle") }}</dt><dd class="tabular-nums">{{ format(model.solution.launch.angleDeg, 1) }}°</dd></div>
-      <div class="flex flex-wrap justify-between gap-x-2"><dt class="text-muted-foreground">{{ t("scene.throw.speed") }}</dt><dd class="tabular-nums">{{ t("scene.throw.metresPerSecond", { n: format(model.solution.launch.v) }) }}</dd></div>
-      <div class="flex flex-wrap justify-between gap-x-2"><dt class="text-muted-foreground">{{ t("scene.throw.param.peak") }}</dt><dd class="tabular-nums">{{ t("scene.throw.vertex", { x: format(model.solution.xs), y: format(model.solution.ys) }) }}</dd></div>
-    </dl>
-    <p v-if="model && state?.finished" class="text-sm text-muted-foreground tabular-nums" data-testid="throw-zeros">
-      {{ t("scene.throw.parabola", { a: format(model.solution.a, 3), h: format(model.solution.xs, 3), k: format(model.solution.ys) }) }}
-      · {{ t("scene.throw.zeros", { x1: format(zeros[0] ?? 0), x2: format(zeros[1] ?? 0) }) }}
-    </p>
+    <ShadcnCollapsible v-if="model && state?.finished" v-model:open="more">
+      <ShadcnCollapsibleTrigger as-child>
+        <ShadcnButton type="button" variant="ghost" size="sm" class="self-start">{{ t("scene.throw.more") }}</ShadcnButton>
+      </ShadcnCollapsibleTrigger>
+      <ShadcnCollapsibleContent class="mt-2 flex flex-col gap-2">
+        <dl class="grid gap-x-6 gap-y-1 text-sm @lg:grid-cols-2" data-testid="throw-readout">
+          <div class="flex flex-wrap justify-between gap-x-2"><dt class="text-muted-foreground">{{ t("scene.throw.angle") }}</dt><dd class="tabular-nums">{{ format(model.solution.launch.angleDeg, 1) }}°</dd></div>
+          <div class="flex flex-wrap justify-between gap-x-2"><dt class="text-muted-foreground">{{ t("scene.throw.speed") }}</dt><dd class="tabular-nums">{{ t("scene.throw.metresPerSecond", { n: format(model.solution.launch.v) }) }}</dd></div>
+          <div class="flex flex-wrap justify-between gap-x-2"><dt class="text-muted-foreground">{{ t("scene.throw.param.peak") }}</dt><dd class="tabular-nums">{{ t("scene.throw.vertex", { x: format(model.solution.xs), y: format(model.solution.ys) }) }}</dd></div>
+        </dl>
+        <p class="text-sm text-muted-foreground tabular-nums" data-testid="throw-zeros">
+          {{ t("scene.throw.parabola", { a: format(model.solution.a, 3), h: format(model.solution.xs, 3), k: format(model.solution.ys) }) }}
+          · {{ t("scene.throw.zeros", { x1: format(zeros[0] ?? 0), x2: format(zeros[1] ?? 0) }) }}
+        </p>
+      </ShadcnCollapsibleContent>
+    </ShadcnCollapsible>
 
-    <p v-if="status" class="rounded-md bg-muted p-3 text-sm" data-testid="throw-result">{{ status }}</p>
-    <p class="text-xs text-muted-foreground">{{ t(`scene.throw.facts.${view?.id}`) }} {{ t("scene.throw.model") }}</p>
+    <p v-if="sources" class="text-xs text-muted-foreground" data-testid="throw-sources">{{ t(`scene.throw.facts.${view?.id}`) }} {{ t("scene.throw.model") }}</p>
   </section>
 </template>

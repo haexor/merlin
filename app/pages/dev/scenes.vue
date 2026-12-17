@@ -75,7 +75,7 @@ const poses = computed(() => POSE_KINDS.map((kind) => ({ kind, frames: times(kin
             <template v-for="theme in themes" :key="theme.id">
               <div v-for="motion in motions" :key="motion.id" :class="['flex flex-col gap-2 rounded-xl border border-border bg-background p-3 text-foreground', theme.dark && 'dark', !motion.motion && 'motion-off', widths[width]]" :data-testid="`cell-${view.id}-${theme.id}-${motion.id}`">
                 <p class="text-xs text-muted-foreground">{{ t(`dev.scenes.${theme.id}`) }} · {{ t(`dev.scenes.${motion.id}`) }}</p>
-                <ThrowScene :view="view.id" :motion="motion.motion" />
+                <ThrowScene :view="view.id" :motion="motion.motion" steerable sources />
               </div>
             </template>
           </div>

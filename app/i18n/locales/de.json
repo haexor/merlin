@@ -362,6 +362,7 @@
       },
       "angle": "Abwurfwinkel",
       "speed": "Abwurfgeschwindigkeit",
+      "more": "Mehr Zahlen",
       "fixed": "fest",
       "invalid": "Mit diesem höchsten Punkt gibt es keine Bahn zum Ziel. Er muss über der Abwurfhöhe und über dem Ziel liegen.",
       "model": "Vereinfacht: ohne Luftwiderstand und Drehung, mit g = 9,81 m/s². Der Ball zählt als Scheibe.",
@@ -391,8 +392,6 @@
       "stepPrev": "Schritt zurück",
       "stepNext": "Schritt vor",
       "time": "Zeit",
-      "speed": "Tempo",
-      "speedValue": "{n}×",
       "unit": {
         "s": "{t} s",
         "year": "Jahr {t}",

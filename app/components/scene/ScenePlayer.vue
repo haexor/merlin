@@ -1,6 +1,6 @@
 <!--
   The controls of a scene (DESIGN.md section 4, `ScenePlayer`; FR-040): play, pause, again, the
-  slider for the time, a step forward and back, and the speed. They are the same in every subject. The
+  slider for the time, and a step forward and back. They are the same in every subject. The
   time is a state of the clock (app/lib/scene/clock.ts), the player only sends it to the scene, which
   draws the picture for that time. Without motion (the switch in the settings or the system setting)
   the clock stands at the end state and the slider stays usable (FR-036).
@@ -14,7 +14,7 @@ import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "@lucide/vue";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { activeStep, applyClock, clockDelta, initialClock, type ClockAction, type ClockConfig } from "~/lib/scene/clock";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   /** The time domain of the scene, as in the contract. */
   time: { start: number; end: number; unit: "s" | "year" | "step"; defaultDuration: number; speeds: readonly number[] };
   /** The time shown as a still picture without motion. */
@@ -25,7 +25,9 @@ const props = defineProps<{
   status?: string;
   /** Force motion on or off, for the gallery; by default it follows the settings. */
   motion?: boolean;
-}>();
+  /** Write the text of the current step under the slider. A scene that says it in the picture turns it off. */
+  showSteps?: boolean;
+}>(), { steps: () => [], status: "", motion: undefined, showSteps: true });
 const emit = defineEmits<{ "update:t": [t: number] }>();
 const { t, locale } = useI18n();
 const { allowed } = useMotion();
@@ -68,9 +70,6 @@ const format = (value: number): string => new Intl.NumberFormat(locale.value, { 
 
 const toggle = (): void => dispatch({ type: state.value.playing ? "pause" : "play" });
 const seek = (value: number[] | undefined): void => dispatch({ type: "seek", t: value?.[0] ?? state.value.t });
-const setSpeed = (value: unknown): void => {
-  if (typeof value === "string" && value !== "") dispatch({ type: "setSpeed", speed: Number(value) });
-};
 
 function onKey(event: KeyboardEvent): void {
   const target = event.target as HTMLElement;
@@ -91,20 +90,13 @@ defineExpose({ dispatch });
 <template>
   <div class="flex flex-col gap-3 rounded-lg border border-border bg-card p-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" role="group" tabindex="0" :aria-label="t('scene.player.label')" :aria-description="t('scene.player.keys')" data-testid="scene-player" @keydown="onKey">
     <div class="flex flex-wrap items-center gap-2">
-      <ShadcnButton type="button" size="sm" :disabled="!motion" data-testid="player-toggle" @click="toggle">
+      <ShadcnButton type="button" size="icon-sm" :disabled="!motion" :title="!motion ? t('scene.player.still') : undefined" :aria-label="state.playing ? t('scene.player.pause') : t('scene.player.play')" data-testid="player-toggle" @click="toggle">
         <Pause v-if="state.playing" aria-hidden="true" />
         <Play v-else aria-hidden="true" />
-        {{ state.playing ? t("scene.player.pause") : t("scene.player.play") }}
       </ShadcnButton>
       <ShadcnButton type="button" size="icon-sm" variant="secondary" :disabled="!motion" :aria-label="t('scene.player.replay')" data-testid="player-replay" @click="dispatch({ type: 'replay' })"><RotateCcw aria-hidden="true" /></ShadcnButton>
       <ShadcnButton type="button" size="icon-sm" variant="secondary" :aria-label="t('scene.player.stepPrev')" data-testid="player-prev" @click="dispatch({ type: 'stepPrev' })"><SkipBack aria-hidden="true" /></ShadcnButton>
       <ShadcnButton type="button" size="icon-sm" variant="secondary" :aria-label="t('scene.player.stepNext')" data-testid="player-next" @click="dispatch({ type: 'stepNext' })"><SkipForward aria-hidden="true" /></ShadcnButton>
-      <div class="ml-auto flex items-center gap-2">
-        <span class="text-xs text-muted-foreground">{{ t("scene.player.speed") }}</span>
-        <ShadcnToggleGroup type="single" size="sm" variant="outline" :model-value="String(state.speed)" :aria-label="t('scene.player.speed')" @update:model-value="setSpeed">
-          <ShadcnToggleGroupItem v-for="speed in time.speeds" :key="speed" :value="String(speed)">{{ t("scene.player.speedValue", { n: format(speed) }) }}</ShadcnToggleGroupItem>
-        </ShadcnToggleGroup>
-      </div>
     </div>
 
     <div class="flex items-center gap-3" role="group" :aria-label="t('scene.player.time')">
@@ -112,8 +104,8 @@ defineExpose({ dispatch });
       <span class="w-16 shrink-0 text-right text-sm tabular-nums text-muted-foreground">{{ t(`scene.player.unit.${time.unit}`, { t: format(state.t) }) }}</span>
     </div>
 
-    <p v-if="stepText" class="text-sm" aria-hidden="true" data-testid="player-step">{{ stepText }}</p>
-    <p v-if="!motion" class="text-xs text-muted-foreground" data-testid="player-still">{{ t("scene.player.still") }}</p>
+    <p v-if="stepText && showSteps" class="text-sm" aria-hidden="true" data-testid="player-step">{{ stepText }}</p>
+    <p v-if="!motion" class="sr-only" data-testid="player-still">{{ t("scene.player.still") }}</p>
     <p class="sr-only" role="status" aria-live="polite" data-testid="player-live">{{ announcement }} {{ t(`scene.player.state.${where}`) }}</p>
   </div>
 </template>
