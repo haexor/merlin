@@ -8,6 +8,7 @@
     "loading": "Loading …"
   },
   "dev": {
+    "back": "To the overview",
     "wasm": {
       "title": "WebAssembly probe",
       "hint": "Open this page in the vault. Each line says whether it works there, and why not if it does not.",
@@ -225,6 +226,12 @@
     "skip": "Continue"
   },
   "index": {
+    "dev": {
+      "title": "To try out (development only)",
+      "scenes": "See the scenes: throw, Merlin, views",
+      "units": "See the units: intro, scenes and application question",
+      "wasm": "Check WebAssembly in the vault"
+    },
     "title": "Units",
     "none": "No unit is released yet.",
     "minutes": "about {minutes} minutes",

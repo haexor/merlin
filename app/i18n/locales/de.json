@@ -8,6 +8,7 @@
     "loading": "Lädt …"
   },
   "dev": {
+    "back": "Zur Übersicht",
     "wasm": {
       "title": "WebAssembly-Probe",
       "hint": "Öffne diese Seite im Vault. Jede Zeile sagt, ob es dort funktioniert, und warum nicht, wenn nicht.",
@@ -225,6 +226,12 @@
     "skip": "Weiter"
   },
   "index": {
+    "dev": {
+      "title": "Zum Ausprobieren (nur in der Entwicklung)",
+      "scenes": "Szenen ansehen: Wurf, Merlin, Ansichten",
+      "units": "Einheiten ansehen: Einstieg, Szenen und Anwendungsfrage",
+      "wasm": "WebAssembly im Vault prüfen"
+    },
     "title": "Einheiten",
     "none": "Noch keine Einheit freigegeben.",
     "minutes": "etwa {minutes} Minuten",

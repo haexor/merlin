@@ -11,6 +11,7 @@ import { useLearningRecord } from "~/composables/useLearningRecord";
 import { useProgressStore } from "~/stores/progress";
 
 const { t } = useI18n();
+const dev = import.meta.dev;
 const progress = useProgressStore();
 useLearningRecord();
 
@@ -34,5 +35,11 @@ const entries = computed(() =>
         <ShadcnButton as-child><NuxtLink :to="`/unit/${unit.id}`">{{ t("index.open") }}</NuxtLink></ShadcnButton>
       </ShadcnCardFooter>
     </ShadcnCard>
+    <section v-if="dev" data-testid="dev-links" class="mt-6 flex flex-col gap-2 border-t border-border pt-4">
+      <h2 class="text-sm font-medium text-muted-foreground">{{ t("index.dev.title") }}</h2>
+      <ShadcnButton as-child variant="outline" class="justify-start"><NuxtLink to="/dev/scenes">{{ t("index.dev.scenes") }}</NuxtLink></ShadcnButton>
+      <ShadcnButton as-child variant="outline" class="justify-start"><NuxtLink to="/dev/units">{{ t("index.dev.units") }}</NuxtLink></ShadcnButton>
+      <ShadcnButton as-child variant="outline" class="justify-start"><NuxtLink to="/dev/wasm">{{ t("index.dev.wasm") }}</NuxtLink></ShadcnButton>
+    </section>
   </div>
 </template>

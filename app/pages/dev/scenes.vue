@@ -6,6 +6,7 @@
   vault: in development the pages under #/dev/ start without it (lib/sandbox/standalone.ts).
 -->
 <script setup lang="ts">
+import { ArrowLeft } from "@lucide/vue";
 import { computed, ref } from "vue";
 import { POSE_KINDS, poseAt, type PoseKind } from "~/lib/scene/puppet";
 import { RELEASE_AT } from "~/lib/scene/throw";
@@ -33,6 +34,7 @@ const poses = computed(() => POSE_KINDS.map((kind) => ({ kind, frames: times(kin
   <div v-if="dev" class="h-screen w-screen overflow-auto bg-background text-foreground" data-testid="scene-gallery">
     <main class="flex flex-col gap-8 p-6">
       <header class="flex max-w-3xl flex-col gap-2">
+        <ShadcnButton as-child variant="ghost" size="sm" class="self-start"><NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("dev.back") }}</NuxtLink></ShadcnButton>
         <h1 class="text-2xl font-semibold">{{ t("dev.scenes.title") }}</h1>
         <p class="text-sm text-muted-foreground">{{ t("dev.scenes.hint") }}</p>
         <ShadcnToggleGroup type="single" size="sm" variant="outline" class="self-start" :model-value="width" @update:model-value="setWidth">

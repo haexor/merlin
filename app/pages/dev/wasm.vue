@@ -4,6 +4,7 @@
   `add(a, b)`. Nothing here ships: outside development the page is empty.
 -->
 <script setup lang="ts">
+import { ArrowLeft } from "@lucide/vue";
 import { onMounted, ref } from "vue";
 
 /** `(module (func (export "add") (param i32 i32) (result i32) local.get 0 local.get 1 i32.add))` */
@@ -70,6 +71,7 @@ onMounted(async () => {
 
 <template>
   <main v-if="dev" class="mx-auto flex max-w-2xl flex-col gap-4 p-6" data-testid="wasm-probe">
+    <ShadcnButton as-child variant="ghost" size="sm" class="self-start"><NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("dev.back") }}</NuxtLink></ShadcnButton>
     <h1 class="text-2xl font-semibold">{{ t("dev.wasm.title") }}</h1>
     <p class="text-sm text-muted-foreground">{{ t("dev.wasm.hint") }}</p>
     <ul class="flex flex-col gap-2">

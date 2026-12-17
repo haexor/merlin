@@ -6,6 +6,7 @@
   with the real text around it, also for units that are not released.
 -->
 <script setup lang="ts">
+import { ArrowLeft } from "@lucide/vue";
 import { sceneOfStep } from "~/content/sceneRefs";
 import { content } from "~/content";
 
@@ -24,6 +25,7 @@ const sceneSteps = (unit: (typeof content.allUnits)[number]) =>
   <div v-if="dev" class="h-screen w-screen overflow-auto bg-background text-foreground" data-testid="unit-gallery">
     <main class="mx-auto flex max-w-3xl flex-col gap-12 p-6">
       <header class="flex flex-col gap-2">
+        <ShadcnButton as-child variant="ghost" size="sm" class="self-start"><NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("dev.back") }}</NuxtLink></ShadcnButton>
         <h1 class="text-2xl font-semibold">{{ t("dev.units.title") }}</h1>
         <p class="text-sm text-muted-foreground">{{ t("dev.units.hint") }}</p>
       </header>
