@@ -1,7 +1,7 @@
 <!--
   Merlin, the companion (DESIGN.md section 4, `MerlinCompanion`; FR-035). A small figure with a short
   sentence beside it, never over the task or the picture. It is the same figure as in the scenes
-  (`MerlinPuppet`, head and chest), held still in a pose per state. When motion is allowed the happy
+  (`MerlinFigure`, head and chest), held still in a pose per state. When motion is allowed the happy
   state hops once; otherwise only the still picture changes (FR-036).
 -->
 <script setup lang="ts">
@@ -25,7 +25,7 @@ const hops = computed(() => allowed.value && props.state === "happy");
 
 <template>
   <div class="flex items-center gap-3">
-    <MerlinPuppet standalone view="bust" :staff="false" :pose="poses[state]" :title="t(`merlin.alt.${state}`)" :class="['size-20 shrink-0', hops && 'merlin-hop']" />
+    <MerlinFigure view="bust" :staff="false" :pose="poses[state]" :title="t(`merlin.alt.${state}`)" :class="['size-20 shrink-0', hops && 'merlin-hop']" />
     <p v-if="say" class="min-w-0 text-sm text-muted-foreground" aria-live="polite">{{ say }}</p>
   </div>
 </template>

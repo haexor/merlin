@@ -18,7 +18,7 @@ const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
 
 const COMPONENTS = [
   "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonPhaseBar", "TheoryStep",
-  "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "Celebration", "TaskPractice", "UnitRunner",
+  "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "MerlinFigure", "Celebration", "TaskPractice", "UnitRunner",
   "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion",
 ] as const;
 
@@ -144,12 +144,21 @@ describe("what each building block is made of", () => {
     expect(source("FeedbackNote")).not.toMatch(/dismiss|closable|onClose|\bclose\b/i);
   });
 
-  it("MerlinCompanion and Celebration draw the same figure as the scenes and move only when allowed", () => {
+  it("MerlinCompanion and Celebration draw Merlin in 3D, and move only when allowed", () => {
     for (const name of ["MerlinCompanion", "Celebration"] as const) {
       expect(source(name)).toContain("useMotion");
-      expect(uses(name, "MerlinPuppet"), name).toBe(true);
+      expect(uses(name, "MerlinFigure"), name).toBe(true);
       expect(source(name), `${name} has no picture of its own`).not.toContain("assets/merlin");
     }
+  });
+
+  it("MerlinFigure falls back to the flat figure, loads 3D on demand and is lively only when motion is allowed", () => {
+    expect(uses("MerlinFigure", "MerlinPuppet")).toBe(true);
+    const text = source("MerlinFigure");
+    expect(text).toMatch(/await import\(["']~\/lib\/scene3d\/renderer["']\)/);
+    expect(text).toContain("useMotion");
+    expect(text).toContain("setLively(allowed.value)");
+    expect(text).not.toMatch(/from ["']three["']/);
   });
 
   it("UnitRunner shows the phase bar, Merlin, the theory, the task and the celebration in the layout lesson", () => {

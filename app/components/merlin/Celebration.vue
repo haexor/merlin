@@ -22,7 +22,7 @@ const text = computed(() => (props.kind === "star" ? t("celebration.star.text") 
 <template>
   <ShadcnCard :class="['celebration', allowed && 'celebration-in']" role="status">
     <ShadcnCardHeader class="flex-row items-center gap-3">
-      <MerlinPuppet standalone view="bust" :staff="false" :pose="happy" :title="t('merlin.alt.happy')" class="size-20 shrink-0" />
+      <MerlinFigure view="bust" :staff="false" :pose="happy" :title="t('merlin.alt.happy')" class="size-20 shrink-0" />
       <div class="min-w-0">
         <ShadcnCardTitle>{{ title }}</ShadcnCardTitle>
         <ShadcnCardDescription>{{ text }}</ShadcnCardDescription>

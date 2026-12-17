@@ -8,7 +8,7 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
 import { computed, ref } from "vue";
-import { POSE_KINDS, poseAt, type PoseKind } from "~/lib/scene/puppet";
+import { POSE_KINDS, poseAt, type Face, type PoseKind } from "~/lib/scene/puppet";
 import { RELEASE_AT } from "~/lib/scene/throw";
 import { scenes } from "~/lib/scene/registry";
 
@@ -28,6 +28,25 @@ const setWidth = (value: unknown): void => {
 
 /** The times at which a pose is shown: the moving ones at a few moments, the others once. */
 const times = (kind: PoseKind): number[] => (kind === "throws" || kind === "kicks" ? [0, 0.4, RELEASE_AT, 1.2] : kind === "cheers" ? [0, 0.2] : [0]);
+
+/** The 3D figure of the gallery: a pose at a time, with the face of the pose or one of your own. */
+const faces: readonly Face[] = ["calm", "happy", "focus", "thinking"];
+const kind = ref<PoseKind>("stands");
+const face = ref<Face | "auto">("auto");
+const seconds = ref(0);
+const shown = computed(() => {
+  const pose = poseAt(kind.value, seconds.value);
+  return face.value === "auto" ? pose : { ...pose, face: face.value };
+});
+const setKind = (value: unknown): void => {
+  if (typeof value === "string" && (POSE_KINDS as readonly string[]).includes(value)) kind.value = value as PoseKind;
+};
+const setFace = (value: unknown): void => {
+  if (value === "auto" || (typeof value === "string" && (faces as readonly string[]).includes(value))) face.value = value as Face | "auto";
+};
+const setSeconds = (value: number[] | undefined): void => {
+  seconds.value = value?.[0] ?? 0;
+};
 const poses = computed(() => POSE_KINDS.map((kind) => ({ kind, frames: times(kind).map((time) => ({ time, pose: poseAt(kind, time) })) })));
 </script>
 
@@ -64,6 +83,33 @@ const poses = computed(() => POSE_KINDS.map((kind) => ({ kind, frames: times(kin
       </section>
 
       <section class="flex flex-col gap-3">
+        <h2 class="text-xl font-semibold">{{ t("dev.scenes.figure3d") }}</h2>
+        <p class="max-w-3xl text-sm text-muted-foreground">{{ t("dev.scenes.figure3dHint") }}</p>
+        <div class="flex max-w-3xl flex-col gap-2">
+          <p class="text-xs text-muted-foreground">{{ t("dev.scenes.pose") }}</p>
+          <ShadcnToggleGroup type="single" size="sm" variant="outline" class="flex-wrap self-start" :model-value="kind" @update:model-value="setKind">
+            <ShadcnToggleGroupItem v-for="k in POSE_KINDS" :key="k" :value="k">{{ t(`scene.puppet.alt.${k}`) }}</ShadcnToggleGroupItem>
+          </ShadcnToggleGroup>
+          <p class="text-xs text-muted-foreground">{{ t("dev.scenes.face") }}</p>
+          <ShadcnToggleGroup type="single" size="sm" variant="outline" class="flex-wrap self-start" :model-value="face" @update:model-value="setFace">
+            <ShadcnToggleGroupItem value="auto">{{ t("dev.scenes.faceAuto") }}</ShadcnToggleGroupItem>
+            <ShadcnToggleGroupItem v-for="f in faces" :key="f" :value="f">{{ t(`dev.scenes.faces.${f}`) }}</ShadcnToggleGroupItem>
+          </ShadcnToggleGroup>
+          <p class="text-xs text-muted-foreground">{{ t("dev.scenes.time", { seconds: seconds.toFixed(2) }) }}</p>
+          <ShadcnSlider :model-value="[seconds]" :min="0" :max="2" :step="0.02" class="max-w-sm" @update:model-value="setSeconds" />
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <div v-for="theme in themes" :key="theme.id" :class="['flex flex-col gap-3 rounded-xl border border-border bg-background p-3 text-foreground', theme.dark && 'dark']">
+            <p class="text-xs text-muted-foreground">{{ t(`dev.scenes.${theme.id}`) }}</p>
+            <div class="flex items-end gap-4">
+              <MerlinFigure :pose="shown" :staff="kind !== 'throws' && kind !== 'kicks'" :title="t(`scene.puppet.alt.${kind}`)" class="h-96 rounded-lg border border-border bg-card" />
+              <MerlinFigure view="bust" :staff="false" :pose="shown" :title="t(`scene.puppet.alt.${kind}`)" class="size-48 rounded-lg border border-border bg-card" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-3">
         <h2 class="text-xl font-semibold">{{ t("dev.scenes.companion") }}</h2>
         <div class="flex flex-wrap gap-4">
           <div v-for="theme in themes" :key="theme.id" :class="['flex flex-col gap-3 rounded-xl border border-border bg-background p-3 text-foreground', theme.dark && 'dark']">
@@ -74,7 +120,7 @@ const poses = computed(() => POSE_KINDS.map((kind) => ({ kind, frames: times(kin
       </section>
 
       <section class="flex flex-col gap-3">
-        <h2 class="text-xl font-semibold">{{ t("dev.scenes.poses") }}</h2>
+        <h2 class="text-xl font-semibold">{{ t("dev.scenes.poses") }} ({{ t("dev.scenes.flat") }})</h2>
         <div class="flex flex-wrap gap-4">
           <div v-for="theme in themes" :key="theme.id" :class="['flex flex-col gap-3 rounded-xl border border-border bg-background p-3 text-foreground', theme.dark && 'dark']">
             <p class="text-xs text-muted-foreground">{{ t(`dev.scenes.${theme.id}`) }}</p>

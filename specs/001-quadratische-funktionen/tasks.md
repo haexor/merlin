@@ -369,17 +369,17 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Tests
 
-- [ ] T149 [P] [3DM] Test `app/lib/scene3d/idle.test.ts`: Die Eigenbewegung (Atmen, Blinzeln, Wippen, Hut) ist eine reine Funktion der Zeit und ohne Browser reproduzierbar; das Blinzeln ist selten und kurz; bei `still` bleibt alles auf null.
-- [ ] T150 [P] [3DM] Test `app/lib/scene3d/figure.test.ts`: Die Figur hat die Gruppen aus `PUPPET_PARTS`; nach `apply(pose)` liegen Hände und Füße an den Gelenken von `jointsOf(pose)` (Toleranz einige cm); Gesicht und Stab folgen den Eigenschaften; `dispose` gibt alles frei.
-- [ ] T151 [P] [3DM] Test `app/lib/scene3d/sources.test.ts`: Keine Farb-Literale im Quelltext der Figur (nur Rollen `--merlin-*`), keine Netz-Adressen, `three` wird nur in `app/lib/scene3d/` geladen und dort nachgeladen (dynamischer Import), keine Quelldatei über 500 Zeilen.
+- [x] T149 [P] [3DM] Test `app/lib/scene3d/idle.test.ts`: Die Eigenbewegung (Atmen, Blinzeln, Wippen, Hut) ist eine reine Funktion der Zeit und ohne Browser reproduzierbar; das Blinzeln ist selten und kurz; bei `still` bleibt alles auf null.
+- [x] T150 [P] [3DM] Test `app/lib/scene3d/figure.test.ts`: Die Figur hat die Gruppen aus `PUPPET_PARTS`; nach `apply(pose)` liegen Hände und Füße an den Gelenken von `jointsOf(pose)` (Toleranz einige cm); Gesicht und Stab folgen den Eigenschaften; `dispose` gibt alles frei.
+- [x] T151 [P] [3DM] Test `app/lib/scene3d/sources.test.ts`: Keine Farb-Literale im Quelltext der Figur (nur Rollen `--merlin-*`), keine Netz-Adressen, `three` wird nur in `app/lib/scene3d/` geladen und dort nachgeladen (dynamischer Import), keine Quelldatei über 500 Zeilen.
 
 ### Umsetzung
 
-- [ ] T152 [3DM] Abhängigkeit `three` und `@types/three` (Entwicklung) in `package.json`; Freigabe durch den Nutzer liegt vor (2026-12-17); Lizenz MIT in `docs/research/04-werkzeuge-und-lizenzen.md` eintragen.
-- [ ] T153 [3DM] `app/lib/scene3d/idle.ts` (Eigenbewegung), `app/lib/scene3d/palette.ts` (Rollen `--merlin-*` aus dem Stylesheet lesen, hell und dunkel), `app/lib/scene3d/figure.ts` (Aufbau und `apply(pose, idle)`).
-- [ ] T154 [3DM] `app/lib/scene3d/renderer.ts`: ein gemeinsamer WebGL-Kontext, Zeichnen in die Leinwand jeder Figur per `drawImage`; meldet, ob WebGL da ist.
-- [ ] T155 [3DM] Baustein `app/components/merlin/MerlinFigure.vue` (3D, sonst `MerlinPuppet`; Bewegung aus: ein Bild; zeichnet nur, solange sichtbar); `MerlinCompanion` und `Celebration` nutzen ihn; `DESIGN.md` anpassen.
-- [ ] T156 [3DM] Galerie `app/pages/dev/scenes.vue`: Abschnitt „Merlin in 3D“ mit Wahl von Pose und Gesicht.
+- [x] T152 [3DM] Abhängigkeit `three` und `@types/three` (Entwicklung) in `package.json`; Freigabe durch den Nutzer liegt vor (2026-12-17); Lizenz MIT in `docs/research/04-werkzeuge-und-lizenzen.md` eintragen.
+- [x] T153 [3DM] `app/lib/scene3d/idle.ts` (Eigenbewegung), `app/lib/scene3d/palette.ts` (Rollen `--merlin-*` aus dem Stylesheet lesen, hell und dunkel), `app/lib/scene3d/figure.ts` (Aufbau und `apply(pose, idle)`).
+- [x] T154 [3DM] `app/lib/scene3d/renderer.ts`: ein gemeinsamer WebGL-Kontext, Zeichnen in die Leinwand jeder Figur per `drawImage`; meldet, ob WebGL da ist.
+- [x] T155 [3DM] Baustein `app/components/merlin/MerlinFigure.vue` (3D, sonst `MerlinPuppet`; Bewegung aus: ein Bild; zeichnet nur, solange sichtbar); `MerlinCompanion` und `Celebration` nutzen ihn; `DESIGN.md` anpassen.
+- [x] T156 [3DM] Galerie `app/pages/dev/scenes.vue`: Abschnitt „Merlin in 3D“ mit Wahl von Pose und Gesicht.
 
 ### Von Menschen
 
