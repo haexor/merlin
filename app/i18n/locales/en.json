@@ -18,6 +18,21 @@
       "worker": "Web Worker from a blob, with WebAssembly inside",
       "noAnswer": "no answer within 4 s",
       "workerFailed": "the worker failed to start"
+    },
+    "scenes": {
+      "title": "Scene gallery",
+      "hint": "For development only. Every scene and every pose of Merlin in light and dark, with motion on and off, at tablet and phone width. This page also runs without the vault.",
+      "scenes": "Scenes",
+      "poses": "Poses of Merlin",
+      "purpose": "Purpose",
+      "light": "Light",
+      "dark": "Dark",
+      "motionOn": "Motion on",
+      "motionOff": "Motion off",
+      "tablet": "Tablet",
+      "phone": "Phone",
+      "view": "View",
+      "figure": "Figure"
     }
   },
   "errors": {
@@ -275,6 +290,89 @@
     "feedback": {
       "firstFault": "The first line that does not fit is line {n}. It is marked.",
       "unfinished": "There is no wrong step so far, but the path has not reached the solution set yet."
+    }
+  },
+  "scene": {
+    "throw": {
+      "title": "A throw becomes a parabola",
+      "summary": "Merlin throws or kicks a ball. The path grows as a parabola with a highest point and runs through the target.",
+      "view": {
+        "freethrow": "Basketball: free throw",
+        "freekick": "Football: free kick"
+      },
+      "param": {
+        "h0": "Height of release",
+        "peak": "Highest point",
+        "distance": "Distance",
+        "targetHeight": "Height of the target"
+      },
+      "step": {
+        "windup": "Merlin winds up",
+        "release": "The ball leaves",
+        "flight": "The path grows as a parabola",
+        "result": "The result"
+      },
+      "a11y": {
+        "windup": "Merlin winds up. The ball is still with him.",
+        "release": "The ball leaves the hand or the foot and follows a parabola from here.",
+        "flight": "The ball is flying. Its path so far is a part of the parabola.",
+        "result": "The path is drawn in full, the result is below the picture."
+      },
+      "angle": "Angle of release",
+      "speed": "Speed of release",
+      "fixed": "fixed",
+      "invalid": "With this highest point there is no path to the target. It has to be above the height of release and above the target.",
+      "model": "Simplified: no air resistance and no spin, with g = 9.81 m/s². The ball counts as a disc.",
+      "outcome": {
+        "hit": "Hit: the ball goes through the target.",
+        "short": "Too short: the ball is down before it reaches the target.",
+        "long": "Too far: the ball flies past behind the target.",
+        "over": "Over: the ball flies above the target.",
+        "blocked": "Stuck: the ball hits the wall.",
+        "flying": "The ball is on its way."
+      },
+      "facts": {
+        "freethrow": "Measures from the FIBA rules 2024: ring 3.05 m high and 45 cm wide, free-throw line 4.225 m from the centre of the ring, ball of size 7. The height of release of 2.2 m is unchecked.",
+        "freekick": "Measures from the IFAB laws: goal 7.32 m wide and 2.44 m high, wall 9.15 m from the ball, ball with a circumference of 68 to 70 cm. The wall height of 1.8 m and the 20 m to the goal are unchecked; the ball is drawn larger than it is."
+      },
+      "vertex": "Vertex S({x} | {y})",
+      "zeros": "Zeros x₁ ≈ {x1} and x₂ ≈ {x2}",
+      "parabola": "y = {a}·(x − {h})² + {k}"
+    },
+    "player": {
+      "label": "Controls of the scene",
+      "play": "Play",
+      "pause": "Pause",
+      "replay": "Again",
+      "stepPrev": "Step back",
+      "stepNext": "Step forward",
+      "time": "Time",
+      "speed": "Speed",
+      "speedValue": "{n}×",
+      "unit": {
+        "s": "{t} s",
+        "year": "Year {t}",
+        "step": "Step {t}"
+      },
+      "still": "Motion is off. You see the result; use the slider to move the time yourself.",
+      "keys": "Keys: space plays or pauses, left and right arrow go one step, Home and End jump to the start and the end.",
+      "announce": "Step {n} of {total}: {text}",
+      "state": {
+        "playing": "Playing",
+        "paused": "Paused",
+        "start": "At the start",
+        "end": "At the end"
+      }
+    },
+    "puppet": {
+      "alt": {
+        "stands": "Merlin stands",
+        "throws": "Merlin throws",
+        "kicks": "Merlin kicks",
+        "points": "Merlin points",
+        "cheers": "Merlin cheers",
+        "thinks": "Merlin thinks"
+      }
     }
   }
 }

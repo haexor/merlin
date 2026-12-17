@@ -18,6 +18,21 @@
       "worker": "Web Worker aus einem Blob, mit WebAssembly darin",
       "noAnswer": "keine Antwort innerhalb von 4 s",
       "workerFailed": "der Worker ließ sich nicht starten"
+    },
+    "scenes": {
+      "title": "Szenengalerie",
+      "hint": "Nur für die Entwicklung. Jede Szene und jede Pose von Merlin in Hell und Dunkel, mit Bewegung an und aus, in Tablet- und Handybreite. Diese Seite läuft auch ohne Vault.",
+      "scenes": "Szenen",
+      "poses": "Posen von Merlin",
+      "purpose": "Zweck",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "motionOn": "Bewegung an",
+      "motionOff": "Bewegung aus",
+      "tablet": "Tablet",
+      "phone": "Handy",
+      "view": "Ansicht",
+      "figure": "Figur"
     }
   },
   "errors": {
@@ -275,6 +290,89 @@
     "feedback": {
       "firstFault": "Die erste Zeile, die nicht passt, ist Zeile {n}. Sie ist markiert.",
       "unfinished": "Bis hierhin gibt es keinen falschen Schritt, aber der Weg ist noch nicht bei der Lösungsmenge angekommen."
+    }
+  },
+  "scene": {
+    "throw": {
+      "title": "Wurf wird Parabel",
+      "summary": "Merlin wirft oder schießt einen Ball. Die Flugbahn wächst als Parabel mit einem höchsten Punkt und läuft durch das Ziel.",
+      "view": {
+        "freethrow": "Basketball: Freiwurf",
+        "freekick": "Fußball: Freistoß"
+      },
+      "param": {
+        "h0": "Abwurfhöhe",
+        "peak": "Höchster Punkt",
+        "distance": "Entfernung",
+        "targetHeight": "Zielhöhe"
+      },
+      "step": {
+        "windup": "Merlin holt aus",
+        "release": "Der Ball fliegt los",
+        "flight": "Die Bahn wächst als Parabel",
+        "result": "Das Ergebnis"
+      },
+      "a11y": {
+        "windup": "Merlin holt aus. Der Ball ist noch bei ihm.",
+        "release": "Der Ball verlässt Hand oder Fuß und folgt von hier an einer Parabel.",
+        "flight": "Der Ball fliegt. Seine Bahn bis hierher ist ein Stück der Parabel.",
+        "result": "Die Bahn ist fertig gezeichnet, das Ergebnis steht unter dem Bild."
+      },
+      "angle": "Abwurfwinkel",
+      "speed": "Abwurfgeschwindigkeit",
+      "fixed": "fest",
+      "invalid": "Mit diesem höchsten Punkt gibt es keine Bahn zum Ziel. Er muss über der Abwurfhöhe und über dem Ziel liegen.",
+      "model": "Vereinfacht: ohne Luftwiderstand und Drehung, mit g = 9,81 m/s². Der Ball zählt als Scheibe.",
+      "outcome": {
+        "hit": "Treffer: Der Ball geht durch das Ziel.",
+        "short": "Zu kurz: Der Ball ist unten, bevor er das Ziel erreicht.",
+        "long": "Zu weit: Der Ball fliegt hinter dem Ziel vorbei.",
+        "over": "Darüber: Der Ball fliegt über das Ziel.",
+        "blocked": "Hängen geblieben: Der Ball trifft die Mauer.",
+        "flying": "Der Ball ist unterwegs."
+      },
+      "facts": {
+        "freethrow": "Maße nach den FIBA-Regeln 2024: Ring 3,05 m hoch und 45 cm weit, Freiwurflinie 4,225 m vom Ringmittelpunkt, Ball der Größe 7. Die Abwurfhöhe von 2,2 m ist ungeprüft.",
+        "freekick": "Maße nach den Regeln der IFAB: Tor 7,32 m breit und 2,44 m hoch, Mauer 9,15 m vom Ball, Ball mit 68 bis 70 cm Umfang. Die Mauerhöhe von 1,8 m und die 20 m bis zum Tor sind ungeprüft; der Ball ist größer gezeichnet, als er ist."
+      },
+      "vertex": "Scheitelpunkt S({x} | {y})",
+      "zeros": "Nullstellen x₁ ≈ {x1} und x₂ ≈ {x2}",
+      "parabola": "y = {a}·(x − {h})² + {k}"
+    },
+    "player": {
+      "label": "Steuerung der Szene",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "replay": "Noch einmal",
+      "stepPrev": "Schritt zurück",
+      "stepNext": "Schritt vor",
+      "time": "Zeit",
+      "speed": "Tempo",
+      "speedValue": "{n}×",
+      "unit": {
+        "s": "{t} s",
+        "year": "Jahr {t}",
+        "step": "Schritt {t}"
+      },
+      "still": "Bewegung ist aus. Du siehst das Ergebnis; mit dem Regler bewegst du die Zeit selbst.",
+      "keys": "Tasten: Leertaste spielt oder hält an, Pfeil links und rechts gehen einen Schritt, Pos1 und Ende springen an den Anfang und ans Ende.",
+      "announce": "Schritt {n} von {total}: {text}",
+      "state": {
+        "playing": "Wiedergabe läuft",
+        "paused": "Angehalten",
+        "start": "Am Anfang",
+        "end": "Am Ende"
+      }
+    },
+    "puppet": {
+      "alt": {
+        "stands": "Merlin steht",
+        "throws": "Merlin wirft",
+        "kicks": "Merlin schießt",
+        "points": "Merlin zeigt",
+        "cheers": "Merlin freut sich",
+        "thinks": "Merlin überlegt"
+      }
     }
   }
 }
