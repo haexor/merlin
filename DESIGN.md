@@ -169,23 +169,27 @@ Gilt für jede Visualisierung, in jedem Fach. Die Gründe und die Werkzeugwahl s
 
 ## 11. Sprache und Ton
 
-Gilt für jeden Text, den ein Schüler liest: Einstieg, Theorie, Aufgaben, Rückmeldungen, Beschriftungen. Anlass: Der erste Entwurf klang nach Lehrbuch („Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick.“). Kein Schüler redet so.
+Gilt für jeden Text, den ein Schüler liest: Einstieg, Theorie, Aufgaben, Rückmeldungen, Beschriftungen. Anlass: Der erste Entwurf klang nach Lehrbuch. Das Vorbild des Nutzers ist die Machart eines Erklärkanals, den er für perfekt hält (einfach, übersichtlich, ein Problem, kleinschrittig erklärt). Die Transkripte liegen außerhalb des Repos und sind urheberrechtlich geschützt; hier steht nur, was wir von der **Machart** übernehmen, in eigenen Worten.
 
-- **Prüffrage vor jedem Text**: Würde ein Vierzehnjähriger das so sagen, wenn er es einem Freund erklärt? Wenn nicht, neu schreiben.
-- **Die Dinge heißen, wie sie heißen.** Eine Half Pipe ist eine Half Pipe, ein Freistoß ein Freistoß, eine Mulde eine Mulde, wenn es wirklich eine ist. Wir benutzen das Wort, das die Leute benutzen, die damit zu tun haben, auch Mathematik-Wörter, wo sie die Sache treffen. Falsch ist ein Wort, das die Sache verfehlt oder nach Amt klingt, nicht ein Wort von einer Liste. Es gibt keine Wortliste.
-- **Kurze Sätze**: ein Gedanke je Satz, Richtwert 12 Wörter, mehr als 20 nur mit gutem Grund. Verben statt Hauptwörter („Du suchst den tiefsten Punkt“, nicht „Die Bestimmung des tiefsten Punktes“). Aktiv, „du“, keine Nebensatzketten.
-- **Einstieg**: eine Frage, die man selbst gern beantwortet haben möchte, in höchstens zwei kurzen Sätzen. Kein Vorspann, der die Lage erst beschreibt.
-- **Fachwörter** kommen einmal, genau dann, wenn man sie braucht, mit dem Bild dazu. „Scheitelpunkt“ steht erst, nachdem man ihn gesehen hat.
-- **Maße und Annahmen** gehören nicht in den Satz und nicht unter das Bild. Der Text nennt die Zahl; woher sie kommt, steht im Inhalt und auf den Prüfseiten (Abschnitt 12), nie als Einschub wie „(angenommene Maße)“.
-- **Merlin** spricht genauso: kurz, freundlich, mit einem Augenzwinkern; die Mathematik darin bleibt genau. Kein Lob in Floskeln („Hervorragend!“), keine Belehrung.
+**Die Machart: ein Problem, Schritt für Schritt, wie am Tisch erklärt.**
+- **Mit der Aufgabe anfangen, nicht mit der Regel.** Der Schüler sieht zuerst ein Problem und löst es mit; die Regel ergibt sich aus dem Lösen und wird danach in einem Satz festgehalten. Ein Fachwort fällt erst, nachdem man getan hat, was es benennt.
+- **In der Reihenfolge des Denkens sprechen.** Der Text stellt die Frage, die man sich an dieser Stelle selbst stellt („Was kommt vorne hin?“), und beantwortet sie sofort. Jeder Schritt ist ein Gedanke und sagt, **warum** er erlaubt ist (zum Beispiel: man darf etwas hinzufügen, wenn man es gleich wieder abzieht).
+- **Eselsbrücken für das, was man verwechselt**, kurz und merkbar (Vorzeichen, Stellen in der Gleichung).
+- **Drei Beispiele mit demselben Ablauf, vom leichten zum schweren.** Das letzte bringt das Unangenehme (Bruch, Komma, negative Zahl) und löst es, statt es zu umgehen.
+- **Ehrlich sagen, was heute nicht gilt** („Das geht so nur, wenn vor dem x² keine Zahl steht; der andere Fall kommt später“). So lernt der Schüler die Grenze mit.
+- **Aufgaben mit Geschichte**: erst klären, worum es geht, mit einer Skizze; ist der Aufgabentext kompliziert, einmal in einfachen Worten wiederholen; dann rechnen. Die Größen werden benannt, bevor sie vorkommen.
+- **Der Ton ist gesprochene Sprache**: „du“, kurze Sätze, ein Gedanke je Satz, Wiederholung ist erlaubt, kleine Übergänge wie „okay“ und „schauen wir mal“. Kein Amtsdeutsch, keine Nebensatzketten, Verben statt Hauptwörter. Am Ende zwei Sätze: was ist jetzt anders als vorher.
+- **Merlin** ist der, der erklärt: freundlich, mit einem Augenzwinkern; die Mathematik darin bleibt genau. Keine Floskeln („Hervorragend!“), keine Belehrung.
+
+**Die Dinge heißen, wie sie heißen.** Eine Half Pipe ist eine Half Pipe, ein Freistoß ein Freistoß, eine Mulde eine Mulde, wenn es wirklich eine ist; Mathematik-Wörter bleiben, wo sie die Sache treffen (Scheitelpunkt, Nullstelle). Falsch ist ein Wort, das die Sache verfehlt oder nach Amt klingt. Es gibt keine Wortliste.
+
+**Prüffrage vor jedem Text**: Würde ein Vierzehnjähriger das so sagen, wenn er es einem Freund erklärt? Wenn nicht, neu schreiben.
+
+- **Einstieg**: eine Frage, die man selbst gern beantwortet haben möchte, in höchstens zwei kurzen Sätzen. Kein Vorspann.
+- **Maße und Annahmen** gehören nicht in den Satz und nicht unter das Bild. Der Text nennt die Zahl; woher sie kommt, steht im Inhalt und auf den Prüfseiten (Abschnitt 12).
 - **Rückmeldung** nennt die Stelle und sagt, was als Nächstes zu tun ist, in einem Satz.
 
-| Statt | Besser |
-| ----- | ------ |
-| Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick. Wie findest du ihn, wenn du nur die Gleichung der Mulde kennst, ohne Zeichnung? | In der Half Pipe nimmst du unten am meisten Fahrt mit. Wo ist dieser tiefste Punkt, wenn du nur die Gleichung hast? |
-| Du planst im Skatepark eine neue Mulde mit der Form der Normalparabel … | Du baust eine neue Half Pipe. … |
-
-**Mechanisch geprüft** (Test über den Inhalt, `app/content/style.test.ts`) wird nur die Länge von Sätzen und des Einstiegs. Ob ein Text gut klingt, prüft kein Test, sondern ein Mensch, der so redet. Dafür stehen unten die Beispiele, an denen sich der Ton misst: **[OPEN: Beispiele mit dem Nutzer abgleichen]**.
+**Mechanisch geprüft** (Test über den Inhalt, `app/content/style.test.ts`) wird nur die Länge von Sätzen und des Einstiegs. Ob ein Text gut klingt, prüft kein Test, sondern ein Mensch, der so redet. **[OPEN: Beispiele für „so ja“ und „so nein“ nach den ersten Texten mit dem Nutzer abgleichen und hier eintragen.]**
 
 ## 12. Diagramme: wenig Text, viel Fläche
 
