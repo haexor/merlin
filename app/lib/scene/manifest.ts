@@ -17,9 +17,6 @@ export const ALLOWED_LICENCES: readonly RegExp[] = [
   /^CC BY(?: \d\.\d)?$/,
 ];
 
-/** What an own shape carries until the project has a licence. */
-export const OWN_LICENCE_PENDING = "projekteigen, Lizenz folgt";
-
 export interface ManifestSymbol {
   readonly symbol: string;
   /** `own`: drawn for this project; `third-party`: taken from elsewhere, then the licence must be an allowed one. */
@@ -53,7 +50,7 @@ export function manifestProblems(manifest: Manifest, scenes: readonly Pick<Scene
     if (entry.origin !== "own" && entry.origin !== "third-party") problems.push(`${where}: origin must be own or third-party`);
     if (!blank(entry.licence)) {
       const allowed = ALLOWED_LICENCES.some((pattern) => pattern.test(entry.licence));
-      if (!allowed && !(entry.origin === "own" && entry.licence === OWN_LICENCE_PENDING)) problems.push(`${where}: the licence ${entry.licence} is not an allowed one`);
+      if (!allowed) problems.push(`${where}: the licence ${entry.licence} is not an allowed one`);
     }
     if (entry.file !== undefined && !fileExists(entry.file)) problems.push(`${where}: the file ${entry.file} does not exist`);
     if (entry.usedBy.length === 0) problems.push(`${where}: no scene uses it, so it does not belong in the manifest`);

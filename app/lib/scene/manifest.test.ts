@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import manifestJson from "~/assets/scenes/manifest.json";
-import { ALLOWED_LICENCES, OWN_LICENCE_PENDING, manifestProblems, type Manifest, type ManifestSymbol } from "./manifest";
+import { ALLOWED_LICENCES, manifestProblems, type Manifest, type ManifestSymbol } from "./manifest";
 import { scenes } from "./registry";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -11,7 +11,7 @@ const manifest = manifestJson as Manifest;
 const contracts = scenes.map((entry) => entry.contract);
 
 const own = (over: Partial<ManifestSymbol> = {}): ManifestSymbol => ({
-  symbol: "ball", origin: "own", source: "Own drawing", author: "Merlin-Projekt", licence: OWN_LICENCE_PENDING,
+  symbol: "ball", origin: "own", source: "Own drawing", author: "Merlin-Projekt", licence: "MIT",
   alt: { de: "Ball", en: "Ball" }, usedBy: ["throw"], ...over,
 });
 const only = (...symbols: ManifestSymbol[]): Manifest => ({ symbols });
@@ -27,8 +27,8 @@ describe("the manifest of the pictures", () => {
     expect(new Set(manifest.symbols.map((entry) => entry.symbol))).toEqual(named);
   });
 
-  it("keeps the placeholder licence only on the project's own shapes", () => {
-    for (const entry of manifest.symbols) if (entry.licence === OWN_LICENCE_PENDING) expect(entry.origin).toBe("own");
+  it("gives the project's own shapes the licence of the project", () => {
+    for (const entry of manifest.symbols) if (entry.origin === "own") expect(entry.licence).toBe("MIT");
   });
 
   it("holds nothing but text: no picture file is hiding in it", () => {
@@ -47,10 +47,6 @@ describe("what the manifest check refuses", () => {
     const refused = ["CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-ND 4.0", "GPL-3.0", "all rights reserved", "unbekannt"];
     for (const licence of refused) expect(manifestProblems(only(own({ origin: "third-party", licence })), fixtureScene).join(), licence).toMatch(/not an allowed one/);
     expect(ALLOWED_LICENCES.length).toBe(6);
-  });
-
-  it("lets the placeholder through for an own shape and not for a picture from elsewhere", () => {
-    expect(manifestProblems(only(own({ origin: "third-party" })), fixtureScene).join()).toMatch(/not an allowed one/);
   });
 
   it("asks for source, author, licence and both text alternatives", () => {
