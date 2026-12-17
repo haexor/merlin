@@ -85,7 +85,8 @@ export const throwContract = parseScene({
       id: "freekick", labelKey: `${P}.view.freekick`,
       values: { h0: 0.11, peak: 4, distance: 20, targetHeight: 1.5 },
       steer: ["peak", "targetHeight"],
-      ranges: { h0: { min: 0.11, max: 0.11 }, peak: { min: 1.6, max: 6 }, distance: { min: 20, max: 20 }, targetHeight: { min: 0.2, max: 3 } },
+      // h0: the ball lies on the ground, its middle 0.11 m up (its radius); a unit of the mathematics may set 0 and treat the ball as a point.
+      ranges: { h0: { min: 0, max: 0.11 }, peak: { min: 1.6, max: 6 }, distance: { min: 20, max: 20 }, targetHeight: { min: 0.2, max: 3 } },
       stage: { width: 840, height: 280, world: { xMin: -3, xMax: 27, yMin: -1.7, yMax: 8.3 }, axes: true },
     },
   ],

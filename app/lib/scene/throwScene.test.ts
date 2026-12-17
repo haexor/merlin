@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { anchorOf, jointsOf, poseAt } from "./puppet";
 import { stateAt, RELEASE_AT } from "./throw";
+import { paramProblems } from "./contract";
 import { WORLDS, figureOf, heldBallAt, modelOf, throwContract, valuesOf } from "./throwScene";
 
 /** The scene of the throw as the pieces fit together: the views, the figure and the ball in its hand. */
@@ -53,6 +54,26 @@ describe("the model of a view", () => {
         }
       }
     }
+  });
+});
+
+describe("the free kick from the ground, as a unit of the mathematics sets it", () => {
+  // The ball as a point on the ground: y(0) = 0 makes y = -x²/40 + 0.6 x, with the zeros 0 and 24 and the vertex S(12 | 3.6).
+  const kick = { h0: 0, peak: 3.6, distance: 20, targetHeight: 2 };
+
+  it("allows the ball to start at ground level, and no higher than its radius", () => {
+    expect(paramProblems(throwContract, { h0: 0 }, "freekick")).toEqual([]);
+    expect(paramProblems(throwContract, { h0: 0.11 }, "freekick")).toEqual([]);
+    expect(paramProblems(throwContract, { h0: 0.5 }, "freekick")).toHaveLength(1);
+  });
+
+  it("is the parabola y = -0.025 (x - 12)² + 3.6 that goes over the wall and into the goal", () => {
+    const model = modelOf(kick, "freekick");
+    expect(model?.solution.a).toBeCloseTo(-0.025, 12);
+    expect(model?.solution.xs).toBeCloseTo(12, 12);
+    expect(model?.solution.ys).toBe(3.6);
+    if (!model) throw new Error("no model");
+    expect(stateAt(model.setup, 3.6).verdict?.outcome).toBe("hit");
   });
 });
 
