@@ -172,7 +172,7 @@ Gilt für jede Visualisierung, in jedem Fach. Die Gründe und die Werkzeugwahl s
 Gilt für jeden Text, den ein Schüler liest: Einstieg, Theorie, Aufgaben, Rückmeldungen, Beschriftungen. Anlass: Der erste Entwurf klang nach Lehrbuch („Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick.“). Kein Schüler redet so.
 
 - **Prüffrage vor jedem Text**: Würde ein Vierzehnjähriger das so sagen, wenn er es einem Freund erklärt? Wenn nicht, neu schreiben.
-- **Die Wörter der Lebenswelt, nicht die der Mathematik oder des Amtes.** Half Pipe, nicht „Mulde“; Freistoß, Korb, Rampe, Beet. Heißt etwas im Alltag anders als im Bauplan, gewinnt der Alltag. Wörter wie „Querschnitt“, „Szenario“, „Kontext“, „angenommen“, „Zusammenhang“, „Sachverhalt“ stehen nicht im Lesetext.
+- **Die Dinge heißen, wie sie heißen.** Eine Half Pipe ist eine Half Pipe, ein Freistoß ein Freistoß, eine Mulde eine Mulde, wenn es wirklich eine ist. Wir benutzen das Wort, das die Leute benutzen, die damit zu tun haben, auch Mathematik-Wörter, wo sie die Sache treffen. Falsch ist ein Wort, das die Sache verfehlt oder nach Amt klingt, nicht ein Wort von einer Liste. Es gibt keine Wortliste.
 - **Kurze Sätze**: ein Gedanke je Satz, Richtwert 12 Wörter, mehr als 20 nur mit gutem Grund. Verben statt Hauptwörter („Du suchst den tiefsten Punkt“, nicht „Die Bestimmung des tiefsten Punktes“). Aktiv, „du“, keine Nebensatzketten.
 - **Einstieg**: eine Frage, die man selbst gern beantwortet haben möchte, in höchstens zwei kurzen Sätzen. Kein Vorspann, der die Lage erst beschreibt.
 - **Fachwörter** kommen einmal, genau dann, wenn man sie braucht, mit dem Bild dazu. „Scheitelpunkt“ steht erst, nachdem man ihn gesehen hat.
@@ -185,7 +185,7 @@ Gilt für jeden Text, den ein Schüler liest: Einstieg, Theorie, Aufgaben, Rück
 | Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick. Wie findest du ihn, wenn du nur die Gleichung der Mulde kennst, ohne Zeichnung? | In der Half Pipe nimmst du unten am meisten Fahrt mit. Wo ist dieser tiefste Punkt, wenn du nur die Gleichung hast? |
 | Du planst im Skatepark eine neue Mulde mit der Form der Normalparabel … | Du baust eine neue Half Pipe. … |
 
-**Mechanisch geprüft** (Test über den Inhalt, `app/content/style.test.ts`): eine Liste verbotener Wörter, die Länge von Sätzen und die Länge des Einstiegs. Der Test findet das Steife nicht allein; die Prüffrage oben bleibt die Regel, der Test fängt nur Rückfälle.
+**Mechanisch geprüft** (Test über den Inhalt, `app/content/style.test.ts`) wird nur die Länge von Sätzen und des Einstiegs. Ob ein Text gut klingt, prüft kein Test, sondern ein Mensch, der so redet. Dafür stehen unten die Beispiele, an denen sich der Ton misst: **[OPEN: Beispiele mit dem Nutzer abgleichen]**.
 
 ## 12. Diagramme: wenig Text, viel Fläche
 

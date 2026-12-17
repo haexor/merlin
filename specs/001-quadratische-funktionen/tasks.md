@@ -400,13 +400,13 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Tests
 
-- [ ] T159 [P] [TON] Test `app/content/style.test.ts` (rot zuerst): Im Lesetext aller Einheiten (Einstieg, Theorie, Beispiele, Aufgaben, Anwendungsfrage, Rückmeldungen) kommen die Wörter einer Liste in `app/content/style.ts` nicht vor („Mulde“, „Querschnitt“, „Szenario“, „angenommen“, „Sachverhalt“, „Zusammenhang“ und was der Nutzer ergänzt); kein Satz hat mehr als 25 Wörter (Formeln zählen als ein Wort); der Einstieg (`intro.hook`) hat höchstens zwei Sätze und höchstens 40 Wörter.
+- [ ] T159 [P] [TON] Test `app/content/style.test.ts` (rot zuerst): Im Lesetext aller Einheiten hat kein Satz mehr als 25 Wörter (Formeln zählen als ein Wort); der Einstieg (`intro.hook`) hat höchstens zwei Sätze und höchstens 40 Wörter. **Keine Wortliste** (Nutzer: eine Half Pipe ist eine Half Pipe, eine Mulde eine Mulde; die Wortwahl prüft ein Mensch).
 - [ ] T160 [P] [TON] Test `app/components/scene/density.test.ts` (rot zuerst): Die Szene „Wurf“ zeigt in der Standardansicht höchstens die Textknoten „Abspielen“-Steuerung, einen Satz Ergebnis und höchstens drei Beschriftungen im Bild; Regler, Zahlen und Quelle erscheinen erst nach dem Öffnen von „Mehr Zahlen“; die Quelle erscheint dem Schüler nie.
 - [ ] T161 [P] [TON] Test `app/lib/scene/framing.test.ts` (rot zuerst): Der zugeschnittene Weltausschnitt jeder Ansicht lässt die Parabel mindestens zwei Drittel der Breite und die Hälfte der Höhe füllen; die Figur ist mindestens ein Viertel so hoch wie die Bühne; Teilstriche der Achsen stehen in Schritten 1, 2, 5 oder 10.
 
 ### Umsetzung
 
-- [ ] T162 [TON] `app/content/style.ts` (Liste, Satzzähler) und die Prüfung im Tor `content:verify`, damit ein Verstoß die Freigabe sperrt.
+- [ ] T162 [TON] `app/content/style.ts` (Satzzähler) und die Prüfung im Tor `content:verify`, damit ein Verstoß die Freigabe sperrt.
 - [x] T163 [TON] (Stand 2026-12-17: Standardansicht, „Mehr Zahlen“, Quellen nur auf den Prüfseiten, Icon-Knöpfe ohne Tempo; offen bleibt der Zuschnitt in T164) `ThrowScene` aufräumen: Standardansicht nur Bühne, Abspielen und ein Ergebnissatz am Gegenstand („Tor!“); Beschriftung höchstens am Scheitelpunkt und an den Nullstellen; Regler nur, wenn die Szene als steuerbar eingebunden ist; Messwerte, Gleichung und Zahlen hinter `ShadcnCollapsible` „Mehr Zahlen“; Quelle und Modellannahmen nur auf den Prüfseiten (Nutzer: sie haben mit der Aufgabe nichts zu tun); kein Tempo, Abspielen und Pause als Icon-Knopf gleicher Größe; die doppelte Statuszeile und der Bedienhinweis entfallen (Hinweis als Symbol mit Tooltip). Texte in `app/i18n/locales/` (de, en).
 - [ ] T164 [TON] Weltausschnitt, Figurengröße und Achsen: `app/lib/scene/stage.ts` und die Ansichten in `app/lib/scene/throwScene.ts` auf den Inhalt zuschneiden (T161); `ParabolaExplorer` bekommt dieselben Achsenregeln und nur noch Beschriftungen am Scheitelpunkt.
 - [ ] T165 [TON] Szene nur einmal je Einheit: `UnitRunner` und `TheoryStep` zeigen eine Szene, die mehrere Gedanken nennen, im Bereich `visual` des Layouts `lesson` (ab `split` neben dem Text, darunter oben), nicht in jedem Gedanken; `SceneBlock` und `app/content/sceneRefs.ts` bleiben die Verbindung. `/dev/units` zeigt dieselbe Anordnung.
@@ -417,7 +417,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Von Menschen
 
-- [ ] T170 [TON] Neue Texte und Bilder in `/dev/units` und in der Szenen-Galerie im Vault ansehen (Tablet und Handy): klingt es, wie man spricht; sind die Bilder ruhig und füllend; fehlt etwas Wichtiges. Die Wortliste (T159) ergänzen, was dem Nutzer noch auffällt.
+- [ ] T170 [TON] Neue Texte und Bilder in `/dev/units` und in der Szenen-Galerie im Vault ansehen (Tablet und Handy): klingt es, wie man spricht; sind die Bilder ruhig und füllend; fehlt etwas Wichtiges. Auffälliges fließt als Beispiel in `DESIGN.md` Abschnitt 11.
 
 **Checkpoint**: Eine Einheit liest sich, als hätte sie ein netter Mensch geschrieben; ein Bild zeigt eine Sache und füllt seine Fläche; die Regeln aus `DESIGN.md` 11 und 12 sind durch Tests gehalten, die den Rückfall fangen.
 
