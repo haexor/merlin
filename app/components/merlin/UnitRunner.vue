@@ -8,6 +8,7 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
 import { computed, ref } from "vue";
+import { sceneOfStep } from "~/content/sceneRefs";
 import type { Area, Unit } from "~/content/schema";
 import type { RecallRequirement } from "~/lib/stars/rules";
 import type { Star } from "~/lib/progress/vocabulary";
@@ -32,6 +33,7 @@ const say = computed(() => {
 
 const theoryStep = computed(() => (phase.value?.kind === "theory" ? phase.value.steps[step.value] : undefined));
 const scenario = computed(() => props.unit.contexts.find((context) => context.id === theoryStep.value?.contextId)?.scenario);
+const scene = computed(() => (theoryStep.value ? sceneOfStep(props.unit, theoryStep.value) : undefined));
 const lastLine = computed(() => phase.value?.kind === "workedExample" && step.value + 1 >= phase.value.lines.length);
 const lastTask = computed(() => run.kind.value === "finalRecall" && run.current.value !== null && step.value + 1 >= run.current.value.total);
 const celebrations = computed<("unit" | Star)[]>(() => [...run.newStars.value, "unit" as const].filter((item) => !seen.value.has(String(item))));
@@ -78,7 +80,7 @@ const main = computed(() => {
       <p v-if="thought && phase.reveal" class="rounded-md bg-muted p-4 text-base leading-relaxed"><MathText :text="phase.reveal" /></p>
     </section>
 
-    <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" />
+    <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" :scene="scene" />
     <TheoryStep v-else-if="phase?.kind === 'workedExample'" :lines="phase.lines" :revealed="step + 1" />
 
     <TaskPractice

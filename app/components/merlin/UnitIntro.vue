@@ -20,6 +20,8 @@ const { t } = useI18n();
 
     <p class="text-lg leading-relaxed"><MathText :text="unit.intro.hook" /></p>
 
+    <SceneBlock v-if="unit.intro.scene" :scene="unit.intro.scene" />
+
     <section class="flex flex-col gap-2">
       <h2 class="text-base font-semibold">{{ t("lesson.intro.goals") }}</h2>
       <ul class="flex list-disc flex-col gap-1 pl-5 text-base leading-relaxed">

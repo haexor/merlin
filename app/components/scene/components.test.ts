@@ -20,6 +20,7 @@ const FILES = {
   ScenePlayer: join(here, "ScenePlayer.vue"),
   SceneStage: join(here, "SceneStage.vue"),
   ThrowScene: join(here, "ThrowScene.vue"),
+  SceneBlock: join(here, "SceneBlock.vue"),
   MerlinPuppet: join(app, "components", "merlin", "MerlinPuppet.vue"),
 } as const;
 type Name = keyof typeof FILES;
@@ -183,5 +184,26 @@ describe("MerlinPuppet", () => {
     const text = source("MerlinPuppet");
     expect(text).toMatch(/fill-merlin-/);
     expect(text).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+});
+
+describe("scenes in the content", () => {
+  const merlin = (name: string): string => readFileSync(join(app, "components", "merlin", `${name}.vue`), "utf8");
+
+  it("SceneBlock finds the scene by its id and hands over the view and the values", () => {
+    const text = source("SceneBlock");
+    expect(text).toContain("scene.id === 'throw'");
+    expect(text).toContain(':view="scene.view"');
+    expect(text).toContain(':params="scene.params"');
+  });
+
+  it("UnitIntro and TheoryStep show a scene only when the content sets one", () => {
+    expect(merlin("UnitIntro")).toMatch(/<SceneBlock v-if="unit\.intro\.scene"/);
+    expect(merlin("TheoryStep")).toMatch(/<SceneBlock v-if="scene"/);
+  });
+
+  it("UnitRunner hands a step its scene, or the scene of its context", () => {
+    expect(merlin("UnitRunner")).toContain("sceneOfStep(props.unit, theoryStep.value)");
+    expect(merlin("UnitRunner")).toContain(':scene="scene"');
   });
 });

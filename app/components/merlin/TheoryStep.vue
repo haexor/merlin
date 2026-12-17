@@ -4,13 +4,15 @@
   one at a time, each with its reason in a quiet colour. No decorative pictures (FR-004).
 -->
 <script setup lang="ts">
-import type { TheoryStep } from "~/content/schema";
+import type { SceneRef, TheoryStep } from "~/content/schema";
 
 defineProps<{
   /** A thought of the theory. */
   step?: Pick<TheoryStep, "text" | "exploration">;
   /** The situation a thought is set in, when it names one. */
   scenario?: string;
+  /** A scene that shows the situation, when the content names one. */
+  scene?: SceneRef;
   /** The lines of the worked example, and how many of them are uncovered. */
   lines?: readonly { readonly text: string; readonly reason: string }[];
   revealed?: number;
@@ -22,6 +24,7 @@ const { t } = useI18n();
   <div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
     <template v-if="step">
       <p v-if="scenario" class="rounded-md bg-muted p-3 text-sm text-muted-foreground"><MathText :text="scenario" /></p>
+      <SceneBlock v-if="scene" :scene="scene" />
       <p class="text-lg leading-relaxed"><MathText :text="step.text" /></p>
       <ParabolaExplorer
         v-if="step.exploration && step.exploration.kind === 'parabola'"

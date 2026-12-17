@@ -11,6 +11,7 @@
  */
 import { ContentError, parseTaskType, parseTopic, parseUnit, type TaskType, type Topic, type Unit } from "./schema";
 import { isVerified, taskTypeIdsOf, type Verified } from "./gate";
+import { problemsOfScenes } from "./sceneRefs";
 import verifiedJson from "./verified.json";
 
 /** The files found, by path. Shaped like the result of `import.meta.glob` with `eager`. */
@@ -79,6 +80,7 @@ export function loadContent(modules: ContentModules, options: LoadOptions): Cont
   for (const type of allTaskTypes) {
     if (!goalIds.has(type.goalId)) references.push(`task type ${type.id} has the goal ${type.goalId}, which no topic has`);
   }
+  references.push(...problemsOfScenes(allUnits));
   if (references.length > 0) throw new ContentError("content", references);
 
   const problems: string[] = [];

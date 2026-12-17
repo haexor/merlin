@@ -80,10 +80,31 @@ function fn<F extends (...args: never[]) => unknown>() {
 
 // ---------------------------------------------------------------- unit
 
+/**
+ * A scene shown with a piece of content: which scene, with which values, in which view. The names
+ * and ranges of the values are those of the scene's contract; the content gate checks them (sceneRefs.ts).
+ */
+const sceneRefSchema = v.object({
+  id,
+  params: v.optional(v.record(v.string(), v.number()), {}),
+  /** A view of the scene (for example a sport); without it the first view. */
+  view: v.optional(id),
+});
+
+/** Where a real size comes from: the rule or the table it was read from, and when it was read. */
+const sourceSchema = v.object({
+  title: text,
+  url: v.optional(text),
+  retrieved: v.pipe(v.string(), v.regex(/^\d{4}-\d{2}-\d{2}$/, "must be a date like 2026-12-17")),
+});
+
 const contextSchema = v.object({
   id,
   scenario: text,
   values: v.optional(v.record(v.string(), v.number()), {}),
+  /** A scene that shows the situation. With a scene, real sizes in `values` need a `source`. */
+  scene: v.optional(sceneRefSchema),
+  source: v.optional(sourceSchema),
 });
 
 const explorationSchema = v.object({
@@ -98,6 +119,8 @@ const theoryStepSchema = v.object({
   id,
   text,
   contextId: v.optional(id),
+  /** A scene of this thought; without one, the scene of its context is shown, if it has one. */
+  scene: v.optional(sceneRefSchema),
   exploration: v.optional(explorationSchema),
   abstract: v.optional(v.boolean()),
 });
@@ -147,6 +170,8 @@ const introSchema = v.object({
   goals: v.pipe(v.array(text), v.minLength(1)),
   /** What the student should know before, if anything. */
   prior: v.optional(text),
+  /** A scene that sets the topic in a situation the student knows. */
+  scene: v.optional(sceneRefSchema),
 });
 
 const unitSchema = v.pipe(
@@ -179,6 +204,8 @@ const unitSchema = v.pipe(
 export type Unit = v.InferOutput<typeof unitSchema>;
 export type TheoryStep = Unit["phases"][1]["steps"][number];
 export type Phase = Unit["phases"][number];
+export type SceneRef = v.InferOutput<typeof sceneRefSchema>;
+export type Context = Unit["contexts"][number];
 
 // ---------------------------------------------------------------- topic
 
