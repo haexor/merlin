@@ -307,6 +307,60 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ---
 
+## Phase 10: Aufgabenkomfort (Marke [CMF]; Priorität: nach Phase 9, dient FR-041 bis FR-044)
+
+**Ziel**: Vier Muster aus einer früheren Lern-App zu linearen Funktionen, neu und im Stil von Merlin gebaut: Verfahrenskasten ohne Abzug, „Graph zeichnen“ durch Antippen, Notizfläche je Aufgabe und Zahleneingabe mit den üblichen Schreibweisen. Keine Erfahrungspunkte, Ränge, Streaks oder Punktabzüge (FR-018); keine Lehrbuchaufgaben oder -bilder.
+
+**Prüfbar**: Ein Aufgabentyp mit Verfahrenskasten zeigt ihn, ohne die Hilfeleiter oder einen Versuch zu verändern; ein „Graph zeichnen“-Versuch wird gegen das Modell geprüft und lässt sich auch mit Zahlen eingeben; die Notizfläche überlebt Zurückgehen und Neustart; `3/4`, `0,75`, `−3` und `1 000,5` werden als dieselben Zahlen gelesen wie ihre Normalform.
+
+### Tests
+
+- [ ] T133 [P] [CMF] Test `app/content/schema.test.ts` und `app/lib/lesson/procedure.test.ts`: Ein Aufgabentyp darf ein `procedure` haben (`title`, `steps` mit mindestens einem Schritt, `example` als Zeilen mit Umformungsangabe); das Freigabe-Tor rechnet das Beispiel mit dem Prüfer nach, und ein Beispiel, das das Ergebnis der gestellten Aufgabe enthält, wird abgelehnt (FR-041).
+- [ ] T134 [P] [CMF] Test `app/lib/checker/number.test.ts` und `app/lib/checker/parse.test.ts`: Zahleneingaben mit Dezimalkomma und Dezimalpunkt, Bruch `a/b` (auch mit Vorzeichen), Minuszeichen `-`, `−` und `–`, Leerzeichen und Tausendertrennung (`1 000,5`, `1.000,5`) ergeben dieselbe exakte Zahl; mehrdeutige Eingaben (`1.000` als eintausend oder Eins Komma Null Null Null) werden nach einer festen Regel gelesen und die Regel ist getestet; eine gerundete Eingabe gilt nur, wo die Aufgabe Rundung zulässt (FR-044).
+- [ ] T135 [P] [CMF] Test `app/lib/checker/graph.test.ts`: Prüfung einer Punktauswahl gegen das Modell der Aufgabe: Gerade `y = mx + n` durch zwei gesetzte Punkte, Parabel durch Scheitelpunkt und einen weiteren Punkt; zu viele, zu wenige oder auf einer Linie liegende Punkte; Punkte auf dem Raster mit Fangradius; Ergebnis `correct`, `wrong` oder `unverifiable`, nie „falsch“ ohne Beweis (FR-042, FR-007).
+- [ ] T136 [P] [CMF] Test `app/lib/progress/sketches.test.ts`: Notizen werden als anhängende Zeilen mit Zeitstempel je Aufgabe gespeichert, die jüngste gilt, das Laden liefert sie zurück, nichts davon fließt in Sterne, Versuche oder Lernstand (FR-043, Regel R2 der Datenhaltung).
+
+### Umsetzung
+
+- [ ] T137 [CMF] Inhaltsformat: `procedure` am Aufgabentyp (`app/content/schema.ts`, `contracts/content-format.md`), Prüfung im Freigabe-Tor (`app/content/gate.ts`); Baustein `app/components/merlin/ProcedureBox.vue` (aufklappbar, nach DESIGN.md §4), Einbau in `TaskPractice.vue` für geführte und freie Übung, nicht für Abschlussabruf und Themen-Check; Zeile in DESIGN.md. Abhängig von T133.
+- [ ] T138 [CMF] Zahlenparser in `app/lib/checker/number.ts` und `app/lib/checker/parse.ts` ergänzen, soweit T134 fehlende Fälle zeigt; Eingabefeld `NumberAnswer.vue` zeigt, was gelesen wurde. Abhängig von T134.
+- [ ] T139 [CMF] `app/lib/checker/graph.ts` (Prüfung gegen das Modell) und Baustein `app/components/merlin/GraphPlot.vue` (Antippen mit Fangradius, Punkte verschieben und entfernen, Eingabe der Koordinaten als Zahlen als gleichwertige Alternative, Tastaturbedienung, Textalternative); Aufgabentyp-Art `graph` im Schema und im Freigabe-Tor; DESIGN.md. Abhängig von T135.
+- [ ] T140 [CMF] Notizfläche: Tabelle `sketches` (anhängend, `task_key`, `strokes` als JSON, `saved_at`) in `app/lib/progress/` und im Schema der Datenbank, Baustein `app/components/merlin/SketchPad.vue` (Stift, Finger, Maus, Radierer, Löschen mit Rückfrage), Einbau in `TaskPractice.vue`; Daten nur lokal; `data-model.md` und DESIGN.md ergänzen. Abhängig von T136.
+
+### Von Menschen
+
+- [ ] T141 [CMF] Verfahrenskasten, Zeichnen per Antippen und Notizfläche auf Tablet und Handy im Vault ausprobieren: treffen die Finger die Punkte, stört die Notizfläche beim Tippen, ist der Kasten klein genug, um nicht zu überladen.
+
+**Checkpoint**: Mindestens ein Aufgabentyp in Einheit 1 hat einen Verfahrenskasten, die Notizfläche ist an jeder Aufgabe, Zahlenfelder lesen die üblichen Schreibweisen; „Graph zeichnen“ ist als Art im Schema und in der Prüfung vorhanden. `pnpm check` und `content:verify` sind grün.
+
+---
+
+## Phase 11: Bibliothek und Lehrplan trennen (Marke [LIB]; Priorität: vor dem zweiten Thema, dient der Annahme „Themenbibliothek und Lehrpläne“)
+
+**Ziel**: Themen, Einheiten und Aufgaben gehören zur Themenbibliothek und kennen weder Bundesland noch Klassenstufe. Ein **Lehrplan** (Datei im Inhalt) wählt Stoffgebiete oder Einheiten aus und ordnet sie für ein Bundesland, eine Schulform und eine Klassenstufe. Die Übersicht liest den Lehrplan. Eigene Lehrpläne der Schüler und weitere Lehrpläne sind spätere Features; dieser Schritt macht sie möglich.
+
+**Prüfbar**: Das Thema „Quadratische Funktionen“ liegt in der Bibliothek ohne `region` und `grade`; ein Lehrplan „Sachsen, Gymnasium, Klasse 9“ verweist auf seine Stoffgebiete; die Übersicht sieht aus wie vorher; Kennungen von Stoffgebiet, Lernziel und Aufgabentyp sind unverändert, ein vorhandener Lernstand bleibt gültig; `verified.json` ändert sich nicht, nur weil Dateien verschoben wurden.
+
+### Tests
+
+- [ ] T142 [P] [LIB] Test `app/content/schema.test.ts` und `app/content/curriculum.test.ts`: `Topic` hat keine `region` und keine `grade` mehr; `Curriculum` hat `id`, `title`, `region`, `schoolType`, `grade`, `entries` (Verweise auf `areaId` oder `unitId` mit `order`) und `curriculumRef?`; ein Verweis auf ein nicht vorhandenes Stoffgebiet oder eine nicht vorhandene Einheit stoppt das Laden mit dem Namen der Datei; ein Stoffgebiet darf in mehreren Lehrplänen vorkommen.
+- [ ] T143 [P] [LIB] Test `app/content/index.test.ts`: Der Lader findet Themen unter `app/content/<fach>/<thema>/` (Bibliothek) und Lehrpläne unter `app/content/lehrplaene/`; nur Aufgabentypen mit gültigem Hash und nur freigegebene Einheiten werden angeboten wie bisher (SC-002); Pfadwechsel allein ändert keinen Hash.
+- [ ] T144 [P] [LIB] Test `app/lib/progress/vaultStorage.test.ts` und `app/lib/stars/stars.test.ts`: Der Lernstand eines Schülers vor der Umstellung (Versuche, Sterne, Sitzungen) wird nach der Umstellung unverändert gelesen und angezeigt; die Schlüssel `<area>:<star>`, `goalId` und Aufgabentyp-Kennungen ändern sich nicht.
+
+### Umsetzung
+
+- [ ] T145 [LIB] Entwurf: `specs/001-quadratische-funktionen/contracts/curriculum-format.md` (Felder, Verweise, Beispiel „Sachsen, Gymnasium, Klasse 9“, Lehrplanbezug als Metadatum mit Prüfstatus), `data-model.md` (Abschnitt Thema ohne Region und Klassenstufe, neuer Abschnitt Lehrplan), `contracts/content-format.md` (Ordnerstruktur der Bibliothek). Abhängig von T142 bis T144.
+- [ ] T146 [LIB] Umsetzung: `app/content/schema.ts` (`Topic` ohne `region` und `grade`, neues `Curriculum`), `app/content/index.ts` (Bibliothek und Lehrpläne laden), Dateien von `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/` nach `app/content/mathematik/quadratische-funktionen/` verschieben (`git mv`, kleine Commits), neue Datei `app/content/lehrplaene/sachsen-gymnasium-klasse-9.ts`; `scripts/verify.ts` und `scripts/content-verify.ts` anpassen; `content:verify` ausführen und prüfen, dass `verified.json` bis auf die Pfade unverändert ist. Abhängig von T145.
+- [ ] T147 [LIB] Übersicht und Stores lesen den Lehrplan statt `Topic.region` und `Topic.grade` (`app/pages/index.vue` und die Stellen, die `topic.grade` benutzen); gibt es nur einen Lehrplan, wählt die Übersicht ihn ohne Auswahlfeld; Spec-Annahmen und DESIGN.md nachführen. Abhängig von T146.
+
+### Von Menschen
+
+- [ ] T148 [LIB] Entscheidung, wie ein Lehrplan benannt und gefunden wird (Bundesland und Klassenstufe als Auswahl, Schulform, „eigener Lehrplan“ als späterer Schritt), und wo der verifizierte Lehrplanbezug (`curriculumRef`) herkommt; danach eigene Features: Lehrpläne je Bundesland, eigene Lehrpläne, Thema „Lineare Funktionen“ (Klasse 8, Aufgaben neu geschrieben).
+
+**Checkpoint**: Die Bibliothek enthält das Thema ohne Region und Klassenstufe, der Lehrplan „Sachsen, Gymnasium, Klasse 9“ trägt die Zuordnung, die Übersicht und der Lernstand sind unverändert. `pnpm check`, `content:verify` und `pnpm build` sind grün.
+
+---
+
 ## Abhängigkeiten und Reihenfolge
 
 ### Phasen
@@ -320,6 +374,8 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - **US5 (Phase 7)**: nach US1; ★3 braucht den Abschluss einer Einheit.
 - **Abschluss (Phase 8)**: nach den gewünschten Geschichten.
 - **Szenen und Bildsystem (Phase 9)**: nach US1 (nutzt `UnitIntro`, `TheoryStep` und das Inhaltsformat); der Kern (T118 bis T123, T125, T127 bis T129) ist unabhängig von US3 bis US5. T130 und T131 ändern die Einheiten aus US1 und US2 und brauchen deren erneute Freigabe.
+- **Aufgabenkomfort (Phase 10)**: nach US1 und US2 (nutzt `TaskPractice`, `NumberAnswer`, den Prüfer und die Aufgabentypen); T133 bis T136 sind voneinander unabhängig; T139 braucht `parabola/model.ts` für die Prüfung; unabhängig von Phase 9.
+- **Bibliothek und Lehrplan (Phase 11)**: nach den Einheiten von US1 und US2 und vor dem zweiten Thema; ändert nur Pfade, Zuordnung und die Übersicht, keine Inhalte und keine Kennungen. Unabhängig von Phase 10, aber nicht gleichzeitig mit größeren Umbauten an `app/content/` (T130, T131).
 
 ### Innerhalb einer Geschichte
 
@@ -353,4 +409,4 @@ Jede Nutzergeschichte ist ein eigener Merge mit Tests und `DESIGN.md`-Änderung;
 
 ### Was nur von Menschen kommt
 
-T001 (Paket in `haextension`), T002 (privaten Schlüssel im Passwortmanager ablegen), T057, T074, T087, T094, T106, T108, T111 (Prüfung im Vault), T112 und T132 (Entscheidung zur Figur und Blick auf die Szene), T079, T080, T066 (Klärung der drei Stellen in den Aufzeichnungen), T058, T075 und T089 (Freigabe der Erklärungen je Einheit).
+T001 (Paket in `haextension`), T002 (privaten Schlüssel im Passwortmanager ablegen), T057, T074, T087, T094, T106, T108, T111 (Prüfung im Vault), T112 und T132 (Entscheidung zur Figur und Blick auf die Szene), T141 (Aufgabenkomfort im Vault ausprobieren), T148 (Benennung der Lehrpläne und Herkunft des Lehrplanbezugs), T079, T080, T066 (Klärung der drei Stellen in den Aufzeichnungen), T058, T075 und T089 (Freigabe der Erklärungen je Einheit).

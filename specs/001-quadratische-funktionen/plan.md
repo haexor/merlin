@@ -185,8 +185,9 @@ Jeder Schritt ist ein eigener, prüfbarer Merge (Verfassung: kleine Änderungen,
 | **S7** Übrige Stoffgebiete | Einheiten für die weiteren sechs Gebiete (Inhalt, geprüft, freigegeben) | FR-005, SC-003 |
 | **S8** Vertiefung ★4/★5 | Aufgabentypen für Transfer und tieferes Verständnis, Sternregeln | FR-033, FR-034 (darf ins zweite Release) |
 | **S9** Figur | Endfassung mit Blender und optional Higgsfield, Prüfung und Freigabe durch den Nutzer | FR-035 |
-
 | **S10** Szenen und Bildsystem | Fachneutraler Kern: Szenenvertrag, Uhr, Player, Bühne, Quellenmanifest, Szenengalerie (nur Entwicklung); erste Szene „Wurf wird Parabel“ mit Merlin als Akteur; Merlin als SVG-Puppe; Kontexte aus der Lebenswelt in den Einheiten (Ballsport); WASM-Probe im Vault. Entscheidung und Werkzeugwahl: `docs/research/03-visualisierung.md`, Lizenzen und offene Alternativen: `docs/research/04-werkzeuge-und-lizenzen.md`. Karten und Klang sind nicht Teil von 001 (`docs/research/05-karten-und-klang.md`). | FR-004, FR-035, FR-036, FR-039, FR-040 |
+| **S11** Aufgabenkomfort | Verfahrenskasten ohne Abzug, „Graph zeichnen“ durch Antippen mit Koordinateneingabe als Alternative, Notizfläche je Aufgabe, Zahleneingabe mit Komma, Bruch und Tausendertrennung; Muster aus einer früheren Lern-App, Inhalte neu | FR-041 bis FR-044 |
+| **S12** Bibliothek und Lehrplan | Region und Klassenstufe aus dem Thema in einen Lehrplan auslagern, Themenbibliothek nach Fach und Thema ordnen, Übersicht liest den Lehrplan; Kennungen und Lernstand unverändert. Voraussetzung für das zweite Thema, für Lehrpläne je Bundesland und eigene Lehrpläne | Annahme „Themenbibliothek und Lehrpläne“ |
 
 S1, S2 und S3 sind reine Logik und laufen ohne Vault. Die Oberfläche (S4 bis S6) wird im Vault geprüft.
 
@@ -206,6 +207,9 @@ S1, S2 und S3 sind reine Logik und laufen ohne Vault. Die Oberfläche (S4 bis S6
 | Schreibfehler in den privaten Aufzeichnungen (Spec Assumptions) | falsche Inhalte | Stelle (1) ist entschieden (D < 0); der Autor klärt (2) und (3) vor der Freigabe der betroffenen Einheiten. |
 | Aufgabe und Lösung als Tabs verleiten zum Hin- und Herspringen | Überlastung (Forschung §5) | `TaskHeader` auf jeder Lösungsseite; Entscheidung am ersten Entwurf (DESIGN.md Offen). |
 | Rechte an KI-erzeugten Figurgrafiken unklar | Rechtsrisiko | Entscheidung des Nutzers vor der Freigabe (S9); Platzhalterfigur bis dahin. |
+| Inhalte hängen an Region und Klassenstufe (Pfad `mathematik/sachsen/klasse-9`, `Topic.region`, `Topic.grade`) | Mit dem zweiten Thema und dem zweiten Bundesland wird die Umstellung teuer; Lehrpläne und eigene Lehrpläne sind verbaut | S12 vor dem zweiten Thema; Kennungen bleiben, nur Pfad und Zuordnung ändern sich; Tests für Laden und Lernstand zuerst. |
+| Aufgabenkomfort aus der früheren Lern-App bringt Punkte, Ränge oder Streaks mit | Widerspruch zu FR-018 | Es werden nur Muster übernommen (FR-041 bis FR-044), keine Erfahrungspunkte, Ränge, Streaks oder Punktabzüge; Lehrbuchaufgaben und -bilder werden nicht übernommen. |
+| Zeichnen per Antippen ist ohne Zeigegerät nicht bedienbar | Ausschluss von Schülern (FR-024) | Koordinaten als Zahlen eingeben als gleichwertige Alternative (FR-042). |
 
 ## Complexity Tracking
 
