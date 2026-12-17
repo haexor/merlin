@@ -3,9 +3,14 @@
  * the vertex S(−d | e) and, the other way round, write the term for a shift. The notation is the one
  * of the student's notes (FR-006); the other common one is named in the last theory step.
  *
+ * The context is a hollow in a skatepark; its scale is in skatepark.ts. The scene "throw" is not
+ * used here: its parabola opens downwards, this one upwards. A later unit with the factor a and the
+ * reflection can take it up (a throw is y = −a·(x − xs)² + ys).
+ *
  * The unit stays unreleased until an adult has read the explanations (spec assumption 2).
  */
 import type { Unit } from "~/content/schema";
+import { PLAN } from "./skatepark";
 
 export const unit: Unit = {
   id: "normalparabel-verschieben",
@@ -13,7 +18,7 @@ export const unit: Unit = {
   title: "Normalparabel verschieben",
   estimatedMinutes: 13,
   intro: {
-    hook: "Im Skatepark liegt eine Mulde. Wo ihr tiefster Punkt liegt, siehst du auf einen Blick. Hier lernst du, wie du diesen Punkt auch aus einer Formel ablesen kannst, ganz ohne Zeichnung.",
+    hook: "Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick. Wie findest du ihn, wenn du nur die Gleichung der Mulde kennst, ohne Zeichnung?",
     goals: [
       "Du liest an einem Term wie $y = (x - 3)^2 + 1$ ab, wo der tiefste Punkt der Parabel liegt.",
       "Du schreibst zu einer verschobenen Parabel den passenden Term.",
@@ -21,8 +26,8 @@ export const unit: Unit = {
     prior: "Du kennst die Normalparabel $y = x^2$ und Punkte im Koordinatensystem.",
   },
   application: {
-    question: "Du planst im Skatepark eine neue Mulde mit der Form der Normalparabel (waagerecht 1 Einheit = 2 m, senkrecht 1 Einheit = 1 m). Ihr tiefster Punkt soll 6 m weiter rechts und 2 m tiefer liegen als der Ursprung deines Plans. Wie lautet die Gleichung der Mulde?",
-    answer: "6 m sind waagerecht 3 Einheiten, 2 m sind senkrecht 2 Einheiten. Der Scheitelpunkt ist also $S(3 | -2)$, und die Gleichung lautet $y = (x - 3)^2 - 2$. Wer den Scheitelpunkt kennt, kennt die Lage der ganzen Mulde.",
+    question: `Du planst im Skatepark eine neue Mulde mit der Form der Normalparabel (waagerecht 1 Einheit = ${PLAN.metresPerUnitX} m, senkrecht 1 Einheit = ${PLAN.metresPerUnitY} m). Ihr tiefster Punkt soll 6 m weiter rechts und 2 m tiefer liegen als der Ursprung deines Plans. Wie lautet die Gleichung der Mulde?`,
+    answer: `6 m sind waagerecht ${6 / PLAN.metresPerUnitX} Einheiten, 2 m sind senkrecht ${2 / PLAN.metresPerUnitY} Einheiten. Der Scheitelpunkt ist also $S(${6 / PLAN.metresPerUnitX} | -${2 / PLAN.metresPerUnitY})$, und die Gleichung lautet $y = (x - ${6 / PLAN.metresPerUnitX})^2 - ${2 / PLAN.metresPerUnitY}$. Wer den Scheitelpunkt kennt, kennt die Lage der ganzen Mulde.`,
   },
   released: false,
   contexts: [
@@ -33,7 +38,7 @@ export const unit: Unit = {
     },
     {
       id: "skatepark",
-      scenario: "Im Skatepark liegt eine kleine Mulde, deren Querschnitt eine Normalparabel ist. Eine Einheit ist ein Meter.",
+      scenario: `Im Plan eines Skateparks ist der Querschnitt einer Mulde die Normalparabel $y = x^2$. Eine Einheit ist waagerecht ${PLAN.metresPerUnitX} m, senkrecht ${PLAN.metresPerUnitY} m. So ist die Mulde ${2 * PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m tief (angenommene Maße).`,
       values: {},
     },
   ],
@@ -81,7 +86,7 @@ export const unit: Unit = {
         {
           id: "skatepark-beispiel",
           contextId: "skatepark",
-          text: "Dieselbe Idee im Skatepark: Die Mulde liegt 4 m weiter rechts und 1 m tiefer. Ihr Scheitelpunkt ist $S(4 | -1)$, also $-d = 4$ und $e = -1$. Die Gleichung ist $y = (x - 4)^2 - 1$.",
+          text: `Dieselbe Idee im Skatepark: Eine zweite Mulde liegt 4 Einheiten (${4 * PLAN.metresPerUnitX} m) weiter rechts und 1 Einheit (${PLAN.metresPerUnitY} m) tiefer. Ihr Scheitelpunkt ist $S(4 | -1)$, also $-d = 4$ und $e = -1$. Die Gleichung ist $y = (x - 4)^2 - 1$.`,
         },
         {
           id: "allgemein",

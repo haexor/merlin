@@ -4,7 +4,9 @@ import { taskTypeIdsOf } from "~/content/gate";
 import { mathOf } from "~/lib/formula/segments";
 import { parse } from "~/lib/checker/parse";
 import { compareTerms } from "~/lib/checker/equal";
+import { vertexOfTerm } from "~/lib/parabola/vertexTerm";
 import { topic } from "../topic";
+import { PLAN } from "./skatepark";
 import { unit } from "./unit";
 import { taskTypes } from "./tasks";
 
@@ -14,6 +16,10 @@ const VARIABLES = ["x", "y", "d", "e", "a"];
 function texts(): { where: string; text: string }[] {
   const [activation, theory, example] = unit.phases;
   return [
+    { where: "intro.hook", text: unit.intro.hook },
+    ...unit.intro.goals.map((text, index) => ({ where: `intro.goals.${index}`, text })),
+    { where: "application.question", text: unit.application.question },
+    { where: "application.answer", text: unit.application.answer },
     { where: "activation.prompt", text: activation.prompt },
     { where: "activation.reveal", text: activation.reveal ?? "" },
     ...theory.steps.flatMap((step) => [
@@ -27,6 +33,65 @@ function texts(): { where: string; text: string }[] {
     ...unit.contexts.map((context) => ({ where: `context.${context.id}`, text: context.scenario })),
   ];
 }
+
+const skatepark = unit.contexts.find((context) => context.id === "skatepark");
+
+describe("the context of the skatepark: sizes a hollow can have, and a scale that says so (FR-004)", () => {
+  // y = x² on the plan: the hollow between the heights 0 and 1 is 2 units wide and 1 unit deep, and its slope at the rim is 2 per unit across.
+  const width = 2 * PLAN.metresPerUnitX;
+  const depth = 1 * PLAN.metresPerUnitY;
+  const slopeAtRim = (2 * PLAN.metresPerUnitY) / PLAN.metresPerUnitX;
+
+  it("makes the normal parabola a hollow that is 4 m wide and 1 m deep, with a slope at the rim of at most 50 degrees", () => {
+    expect([width, depth]).toEqual([4, 1]);
+    expect((Math.atan(slopeAtRim) * 180) / Math.PI).toBeLessThanOrEqual(50);
+    expect(width).toBeGreaterThanOrEqual(3);
+    expect(width).toBeLessThanOrEqual(8);
+    expect(depth).toBeGreaterThanOrEqual(0.5);
+    expect(depth).toBeLessThanOrEqual(2);
+  });
+
+  it("says the scale of the plan, the size of the hollow, and that the sizes are assumed", () => {
+    const scenario = skatepark?.scenario ?? "";
+    expect(scenario).toContain(`waagerecht ${PLAN.metresPerUnitX} m`);
+    expect(scenario).toContain(`senkrecht ${PLAN.metresPerUnitY} m`);
+    expect(scenario).toContain(`${width} m breit`);
+    expect(scenario).toContain(`${depth} m tief`);
+    expect(scenario).toMatch(/angenommen/);
+  });
+
+  it("gives the shift in the example in units and in metres, and the metres agree with the scale", () => {
+    const text = unit.phases[1].steps.find((step) => step.id === "skatepark-beispiel")?.text ?? "";
+    const [units, metres] = [/(\d+) Einheiten \((\d+) m\) weiter rechts/.exec(text), /(\d+) Einheit \((\d+) m\) tiefer/.exec(text)];
+    expect(units).not.toBeNull();
+    expect(metres).not.toBeNull();
+    expect(Number(units?.[2])).toBe(Number(units?.[1]) * PLAN.metresPerUnitX);
+    expect(Number(metres?.[2])).toBe(Number(metres?.[1]) * PLAN.metresPerUnitY);
+  });
+
+  it("has an application whose example answer is the term of the hollow the question describes, worked out with the scale", () => {
+    const { question, answer } = unit.application;
+    const wanted = /(\d+) m weiter rechts und (\d+) m tiefer/.exec(question);
+    expect(wanted).not.toBeNull();
+    const vertex = { x: Number(wanted?.[1]) / PLAN.metresPerUnitX, y: -Number(wanted?.[2]) / PLAN.metresPerUnitY };
+    const term = mathOf(answer).find((formula) => formula.startsWith("y = "))?.slice(4) ?? "";
+    const parsed = parse(term, { variables: VARIABLES });
+    expect(parsed.kind).toBe("expression");
+    expect(parsed.kind === "expression" ? vertexOfTerm(parsed.expr) : undefined).toEqual(vertex);
+  });
+
+  it("starts with a question the unit answers, and keeps the signs that come later out of the intro (FR-039)", () => {
+    expect(unit.intro.hook.trim().endsWith("?")).toBe(true);
+    const intro = [unit.intro.hook, ...unit.intro.goals, unit.intro.prior ?? ""].join("\n");
+    expect(intro).not.toMatch(/(?<![\p{L}\d])[pqdeD](?![\p{L}\d])/u);
+  });
+
+  it("shows no scene of the throw: its parabola opens downwards, this one upwards", () => {
+    expect(unit.intro.scene).toBeUndefined();
+    expect(unit.contexts.every((context) => context.scene === undefined)).toBe(true);
+    expect(unit.phases[1].steps.every((step) => step.scene === undefined)).toBe(true);
+  });
+});
 
 describe("the unit Normalparabel verschieben", () => {
   it("keeps the content format, as a unit and as a topic", () => {
