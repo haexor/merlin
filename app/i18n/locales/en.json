@@ -24,7 +24,7 @@
       "hint": "For development only. Every scene and every pose of Merlin in light and dark, with motion on and off, at tablet and phone width. This page also runs without the vault.",
       "scenes": "Scenes",
       "poses": "Poses of Merlin",
-      "purpose": "Purpose",
+      "purpose": "Purpose from the contract",
       "light": "Light",
       "dark": "Dark",
       "motionOn": "Motion on",
@@ -335,7 +335,9 @@
         "freethrow": "Measures from the FIBA rules 2024: ring 3.05 m high and 45 cm wide, free-throw line 4.225 m from the centre of the ring, ball of size 7. The height of release of 2.2 m is unchecked.",
         "freekick": "Measures from the IFAB laws: goal 7.32 m wide and 2.44 m high, wall 9.15 m from the ball, ball with a circumference of 68 to 70 cm. The wall height of 1.8 m and the 20 m to the goal are unchecked; the ball is drawn larger than it is."
       },
-      "vertex": "Vertex S({x} | {y})",
+      "metres": "{n} m",
+      "metresPerSecond": "{n} m/s",
+      "vertex": "Vertex S({x}; {y})",
       "zeros": "Zeros x₁ ≈ {x1} and x₂ ≈ {x2}",
       "parabola": "y = {a}·(x − {h})² + {k}"
     },

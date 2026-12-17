@@ -8,6 +8,13 @@
         "colour-literal"
       ],
       "reason": "The role `star` (gold for reached stars) is a fixed role that haex-ui has no token for. Its two values, light and dark, live only here and are checked in merlin.test.ts for contrast and distance from `warning` (DESIGN.md section 8)."
+    },
+    {
+      "path": "app/assets/css/puppet.css",
+      "rules": [
+        "colour-literal"
+      ],
+      "reason": "The colours of the figure Merlin: a figure with a character of its own does not map onto the tokens of haex-ui (DESIGN.md section 8). Declared once, here; the drawing in MerlinPuppet.vue takes them as `merlin-*` roles and holds no colour itself."
     }
   ],
   "include": [

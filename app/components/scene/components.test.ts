@@ -1,0 +1,187 @@
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parse, type SFCTemplateBlock } from "vue/compiler-sfc";
+import { describe, expect, it } from "vitest";
+import de from "~/i18n/locales/de.json";
+import en from "~/i18n/locales/en.json";
+
+/**
+ * Structure tests of the building blocks of the scenes (DESIGN.md section 4). Like the tests of the
+ * lesson components there is no browser here: they read the single-file components and check what
+ * they are made of and that every text they ask for exists in both languages. How the scenes look
+ * and feel is judged in the gallery (`/dev/scenes`) and in the vault.
+ */
+const here = dirname(fileURLToPath(import.meta.url));
+const app = join(here, "..", "..");
+const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
+
+const FILES = {
+  ScenePlayer: join(here, "ScenePlayer.vue"),
+  SceneStage: join(here, "SceneStage.vue"),
+  ThrowScene: join(here, "ThrowScene.vue"),
+  MerlinPuppet: join(app, "components", "merlin", "MerlinPuppet.vue"),
+} as const;
+type Name = keyof typeof FILES;
+const NAMES = Object.keys(FILES) as Name[];
+
+const source = (name: Name): string => readFileSync(FILES[name], "utf8");
+
+interface Node {
+  type: number;
+  tag?: string;
+  props?: { name: string; value?: { content: string } }[];
+  children?: Node[];
+}
+
+function nodes(name: Name): Node[] {
+  const { descriptor, errors } = parse(source(name));
+  expect(errors, `${name} parses`).toEqual([]);
+  const root = descriptor.template?.ast as SFCTemplateBlock["ast"] | null | undefined;
+  const found: Node[] = [];
+  const visit = (node: Node): void => {
+    if (node.type === 1) found.push(node);
+    for (const child of node.children ?? []) visit(child);
+  };
+  for (const child of (root?.children ?? []) as unknown as Node[]) visit(child);
+  return found;
+}
+const tags = (name: Name): string[] => nodes(name).flatMap((node) => (node.tag ? [node.tag] : []));
+const attribute = (node: Node, attr: string): string | undefined => node.props?.find((prop) => prop.name === attr)?.value?.content;
+
+/** The keys a component asks the translation for: literal ones, and the fixed start of built ones. */
+function keysOf(name: Name): { literal: string[]; built: string[] } {
+  const text = source(name);
+  const literal = [...text.matchAll(/\bt\(\s*["']([\w.]+)["']/g)].map((match) => match[1] ?? "");
+  const built = [...text.matchAll(/\bt\(\s*`([\w.]+)\.\$\{/g)].map((match) => match[1] ?? "");
+  return { literal, built };
+}
+const lookup = (locale: unknown, key: string): unknown => key.split(".").reduce<unknown>((node, part) => (node !== null && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined), locale);
+
+describe("every building block of the scenes", () => {
+  for (const name of NAMES) {
+    describe(name, () => {
+      it("exists, is a script-setup component in TypeScript, and is described in DESIGN.md", () => {
+        expect(existsSync(FILES[name])).toBe(true);
+        expect(source(name)).toMatch(/<script setup lang="ts">/);
+        expect(design).toContain(`\`${name}\``);
+      });
+
+      it("uses no raw form element: the components of haex-ui exist for them", () => {
+        expect(tags(name).filter((tag) => ["button", "input", "select", "textarea"].includes(tag))).toEqual([]);
+      });
+
+      it("stays short and has no any", () => {
+        const text = source(name);
+        expect(text.split("\n").length).toBeLessThanOrEqual(300);
+        expect(text).not.toMatch(/:\s*any\b|\bas any\b|<any>/);
+      });
+
+      it("asks only for texts that exist in German and in English", () => {
+        const { literal, built } = keysOf(name);
+        for (const key of literal) {
+          expect(typeof lookup(de, key), `${name}: ${key} in de`).toBe("string");
+          expect(typeof lookup(en, key), `${name}: ${key} in en`).toBe("string");
+        }
+        for (const prefix of built) {
+          const inDe = lookup(de, prefix);
+          const inEn = lookup(en, prefix);
+          expect(inDe !== null && typeof inDe === "object", `${name}: ${prefix}.* in de`).toBe(true);
+          expect(Object.keys((inDe ?? {}) as object).sort(), `${name}: ${prefix}.* same keys`).toEqual(Object.keys((inEn ?? {}) as object).sort());
+        }
+      });
+    });
+  }
+});
+
+describe("ScenePlayer", () => {
+  it("is built from the buttons, the slider and the toggle group of haex-ui", () => {
+    for (const tag of ["ShadcnButton", "ShadcnSlider", "ShadcnToggleGroup"]) expect(tags("ScenePlayer")).toContain(tag);
+  });
+
+  it("answers the keys space, left, right, Home and End", () => {
+    const text = source("ScenePlayer");
+    for (const key of ['" "', '"ArrowRight"', '"ArrowLeft"', '"Home"', '"End"']) expect(text).toContain(`event.key === ${key}`);
+  });
+
+  it("says the step and the state in a polite live region and keeps the controls labelled", () => {
+    const live = nodes("ScenePlayer").find((node) => attribute(node, "data-testid") === "player-live");
+    expect(live && attribute(live, "role")).toBe("status");
+    expect(live && attribute(live, "aria-live")).toBe("polite");
+    const buttons = nodes("ScenePlayer").filter((node) => node.tag === "ShadcnButton" && node.props?.some((prop) => prop.name === "size" && prop.value?.content === "icon-sm"));
+    expect(buttons.length).toBeGreaterThanOrEqual(3);
+    for (const button of buttons) {
+      expect(button.props?.some((prop) => prop.name === "aria-label" || (prop.name === "bind" && String((prop as { rawName?: string }).rawName).includes("aria-label"))), "icon button has a label").toBe(true);
+    }
+  });
+
+  it("has the only timer of the scenes and stops it when it goes", () => {
+    const text = source("ScenePlayer");
+    expect(text).toContain("requestAnimationFrame");
+    expect(text).toContain("cancelAnimationFrame");
+    expect(text).not.toMatch(/setTimeout|setInterval/);
+  });
+
+  it("shows the end state at once and says so when motion is off", () => {
+    expect(source("ScenePlayer")).toContain('data-testid="player-still"');
+    expect(source("ScenePlayer")).toMatch(/:disabled="!motion"/);
+  });
+});
+
+describe("SceneStage", () => {
+  it("is an svg with a fixed viewBox, a role of image, a title and a description", () => {
+    const svg = nodes("SceneStage").find((node) => node.tag === "svg");
+    expect(svg).toBeDefined();
+    expect(source("SceneStage")).toContain('role="img"');
+    expect(source("SceneStage")).toMatch(/:viewBox="viewBox"/);
+    expect(tags("SceneStage")).toEqual(expect.arrayContaining(["title", "desc"]));
+    expect(source("SceneStage")).toContain("aria-labelledby");
+  });
+
+  it("offers a layer behind the axes and one in front of them", () => {
+    expect(source("SceneStage")).toContain('name="back"');
+    expect(source("SceneStage")).toContain("<slot");
+  });
+});
+
+describe("ThrowScene", () => {
+  it("draws the stage with the figure of Merlin and puts the player below it", () => {
+    const list = tags("ThrowScene");
+    expect(list).toEqual(expect.arrayContaining(["SceneStage", "MerlinPuppet", "ScenePlayer", "ShadcnSlider"]));
+    expect(list.indexOf("SceneStage")).toBeLessThan(list.indexOf("ScenePlayer"));
+  });
+
+  it("shows the parabola, the peak, the angle and the speed once there is something to show", () => {
+    const text = source("ThrowScene");
+    for (const id of ["throw-trail", "throw-parabola", "throw-vertex", "throw-readout", "throw-zeros", "throw-result"]) expect(text).toContain(`data-testid="${id}"`);
+    expect(text).toContain("scene.throw.angle");
+    expect(text).toContain("scene.throw.speed");
+  });
+
+  it("names the values in the language of mathematics", () => {
+    for (const key of ["h0", "peak", "distance", "targetHeight"]) {
+      expect(typeof lookup(de, `scene.throw.param.${key}`)).toBe("string");
+      expect(typeof lookup(en, `scene.throw.param.${key}`)).toBe("string");
+    }
+    expect(lookup(de, "scene.throw.param.h0")).toBe("Abwurfhöhe");
+    expect(lookup(de, "scene.throw.param.peak")).toBe("Höchster Punkt");
+    expect(lookup(de, "scene.throw.param.distance")).toBe("Entfernung");
+    expect(lookup(de, "scene.throw.param.targetHeight")).toBe("Zielhöhe");
+  });
+});
+
+describe("MerlinPuppet", () => {
+  it("names its groups in the header and draws them in that order", () => {
+    const text = source("MerlinPuppet");
+    const order = [...text.matchAll(/data-part="([\w-]+)"/g)].map((match) => match[1]);
+    expect(order).toEqual(["staff", "arm-back", "leg-back", "robe", "leg-front", "beard", "face", "hat", "arm-front"]);
+    const header = text.slice(0, text.indexOf("<script"));
+    for (const part of order) expect(header, `header names ${part}`).toContain(part ?? "");
+  });
+
+  it("takes its colours from the roles, not from literals", () => {
+    const text = source("MerlinPuppet");
+    expect(text).toMatch(/fill-merlin-/);
+    expect(text).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+});

@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "@haex-space/ui/assets/css/theme.css";
 @import "./merlin.css";
+@import "./puppet.css";
 @import "./motion.css";
 
 /* Include haex-ui components in Tailwind scanning */

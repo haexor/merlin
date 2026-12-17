@@ -1,5 +1,12 @@
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { installMemoryStorage } from "./app/lib/sandbox/memoryStorage";
+
+// The plugin of the vault SDK, which the app wraps (app/lib/sandbox/vaultSdkPlugin.ts) so that the pages
+// under #/dev/ can start in a plain browser in development.
+const sdkPlugin = join(dirname(createRequire(import.meta.url).resolve("@haex-space/vault-sdk/nuxt")), "runtime", "nuxt.plugin.client.mjs");
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -9,11 +16,24 @@ export default defineNuxtConfig({
   extends: ["@haex-space/ui"],
 
   // Components keep the name of their file: `components/merlin/StarRating.vue` is <StarRating>,
-  // not <MerlinStarRating>.
-  components: [{ path: "~/components/merlin", pathPrefix: false }],
+  // not <MerlinStarRating>. The scenes (`components/scene`) are the same: <ScenePlayer>.
+  components: [
+    { path: "~/components/merlin", pathPrefix: false },
+    { path: "~/components/scene", pathPrefix: false },
+  ],
 
   vue: {
     runtimeCompiler: false,
+  },
+
+  alias: { "#vault-sdk-plugin": sdkPlugin },
+
+  hooks: {
+    "app:resolve"(app) {
+      for (const plugin of app.plugins) {
+        if (plugin.src === sdkPlugin) plugin.src = fileURLToPath(new URL("./app/lib/sandbox/vaultSdkPlugin.ts", import.meta.url));
+      }
+    },
   },
 
   modules: [

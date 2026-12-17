@@ -6,6 +6,8 @@ import { toast } from "vue-sonner";
  */
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.hook("app:mounted", () => {
+    // Without the vault (only the pages under #/dev/ in development, see lib/sandbox/standalone.ts) there is nothing to connect to.
+    if (!nuxtApp.$haexVault) return;
     useHaexVaultStore()
       .initializeAsync()
       .catch((error: unknown) => {

@@ -9,7 +9,8 @@
  * 2026-12-17, with the exceptions marked "unchecked" below.
  */
 import { parseScene, type SceneEntry } from "./contract";
-import { launchThrough, RELEASE_AT, stateAt, type Gate, type Obstacle, type ThrowSetup, type ThroughSolution } from "./throw";
+import { anchorOf, blendPose, jointsOf, poseAt, type Pose, type PoseKind } from "./puppet";
+import { launchThrough, RELEASE_AT, stateAt, type Gate, type Obstacle, type Point, type ThrowSetup, type ThroughSolution } from "./throw";
 
 export const THROW_ID = "throw";
 export type ThrowAction = "throw" | "kick";
@@ -85,7 +86,7 @@ export const throwContract = parseScene({
       values: { h0: 0.11, peak: 4, distance: 20, targetHeight: 1.5 },
       steer: ["peak", "targetHeight"],
       ranges: { h0: { min: 0.11, max: 0.11 }, peak: { min: 1.6, max: 6 }, distance: { min: 20, max: 20 }, targetHeight: { min: 0.2, max: 3 } },
-      stage: { width: 840, height: 210, world: { xMin: -3, xMax: 27, yMin: -0.8, yMax: 6.7 }, axes: true },
+      stage: { width: 840, height: 280, world: { xMin: -3, xMax: 27, yMin: -1.7, yMax: 8.3 }, axes: true },
     },
   ],
   time: { start: 0, end: 3.6, unit: "s", defaultDuration: 7.2, speeds: [0.5, 1, 2] },
@@ -166,7 +167,7 @@ export function modelOf(params: ThrowParams, viewId?: string): ThrowModel | null
 
 export const throwEntry: SceneEntry = {
   contract: throwContract,
-  probe(params, t, viewId) {
+  probe(params, t, viewId): Record<string, number> {
     const model = modelOf(params, viewId);
     if (!model) return {};
     const state = stateAt(model.setup, t);
@@ -177,3 +178,32 @@ export const throwEntry: SceneEntry = {
     return launchThrough(values) ? [] : [`the highest point ${values.peak} must be above the start ${values.h0} and the target ${values.targetHeight}`];
   },
 };
+
+// ---------------------------------------------------------------- the figure
+
+/** How long the figure takes to change from the follow-through to the pose of the result, in seconds. */
+const FINISH_BLEND = 0.4;
+
+const actionKind = (model: ThrowModel): PoseKind => (model.world.action === "throw" ? "throws" : "kicks");
+
+/** Where the middle of the soles of the figure stands in the world, so that its hand or foot is at the start of the path at the release. */
+export const figureX = (model: ThrowModel): number => -(anchorOf(actionKind(model))?.forward ?? 0);
+
+/** The pose of the figure at the time `t`: the throw or the kick, and when the flight is over, cheering for a hit and thinking for a miss. */
+export function figureOf(model: ThrowModel, t: number): { kind: PoseKind; pose: Pose } {
+  const kind = actionKind(model);
+  const base = poseAt(kind, t);
+  const verdict = stateAt(model.setup, t).verdict;
+  if (!verdict) return { kind, pose: base };
+  const ending: PoseKind = verdict.outcome === "hit" ? "cheers" : "thinks";
+  const since = t - (RELEASE_AT + verdict.t);
+  const amount = since / FINISH_BLEND;
+  return { kind: amount >= 0.5 ? ending : kind, pose: blendPose(base, poseAt(ending, since), amount) };
+}
+
+/** The ball before the release: carried in the hand of the thrower, or lying at the foot of the kicker. */
+export function heldBallAt(model: ThrowModel, t: number): Point {
+  if (model.world.action === "kick") return { x: 0, y: model.values.h0 };
+  const hand = jointsOf(poseAt("throws", t)).handFront;
+  return { x: figureX(model) + hand.x / 100, y: -hand.y / 100 };
+}

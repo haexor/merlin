@@ -8,6 +8,12 @@ import { RELEASE_AT } from "./throw";
  * spans about y = −200 to 0. A joint angle is measured from "hanging down", forward positive.
  */
 
+/** The anchor of a pose that has one: the test fails, with a name, when it has none. */
+const anchored = (kind: PoseKind): { forward: number; height: number } => {
+  const anchor = anchorOf(kind);
+  if (anchor === null) throw new Error(`${kind} has no anchor`);
+  return anchor;
+};
 const close = (actual: number, expected: number, digits = 6): void => expect(actual).toBeCloseTo(expected, digits);
 
 describe("the pose is a function of the kind and the time", () => {
@@ -95,27 +101,27 @@ describe("the joints follow from the pose", () => {
 
 describe("the figure meets the ball where the scene says", () => {
   it("lets go of the ball at the hand, high over the head, in the throw: about 2.2 m", () => {
-    const anchor = anchorOf("throws");
+    const anchor = anchored("throws");
     expect(anchor.height).toBeGreaterThan(2.1);
     expect(anchor.height).toBeLessThan(2.3);
   });
 
   it("strikes the ball with the foot, just above the ground, in the kick", () => {
-    const anchor = anchorOf("kicks");
+    const anchor = anchored("kicks");
     expect(anchor.height).toBeGreaterThan(0.03);
     expect(anchor.height).toBeLessThan(0.2);
   });
 
   it("puts the ball in front of the figure at the release", () => {
-    expect(anchorOf("throws").forward).toBeGreaterThan(0);
-    expect(anchorOf("kicks").forward).toBeGreaterThan(0);
+    expect(anchored("throws").forward).toBeGreaterThan(0);
+    expect(anchored("kicks").forward).toBeGreaterThan(0);
   });
 
   it("measures the anchor at the release of the scene", () => {
     const pose = poseAt("kicks", RELEASE_AT);
     const toe = jointsOf(pose).toeFront;
-    close(anchorOf("kicks").forward, toe.x / 100, 9);
-    close(anchorOf("kicks").height, -toe.y / 100, 9);
+    close(anchored("kicks").forward, toe.x / 100, 9);
+    close(anchored("kicks").height, -toe.y / 100, 9);
     expect(ANKLE_TO_TOE.x).toBeGreaterThan(0);
   });
 
