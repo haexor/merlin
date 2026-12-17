@@ -186,12 +186,18 @@ Jeder Schritt ist ein eigener, prüfbarer Merge (Verfassung: kleine Änderungen,
 | **S8** Vertiefung ★4/★5 | Aufgabentypen für Transfer und tieferes Verständnis, Sternregeln | FR-033, FR-034 (darf ins zweite Release) |
 | **S9** Figur | Endfassung mit Blender und optional Higgsfield, Prüfung und Freigabe durch den Nutzer | FR-035 |
 
+| **S10** Szenen und Bildsystem | Fachneutraler Kern: Szenenvertrag, Uhr, Player, Bühne, Quellenmanifest, Szenengalerie (nur Entwicklung); erste Szene „Wurf wird Parabel“ mit Merlin als Akteur; Merlin als SVG-Puppe; Kontexte aus der Lebenswelt in den Einheiten (Ballsport); WASM-Probe im Vault. Entscheidung und Werkzeugwahl: `docs/research/03-visualisierung.md`, Lizenzen und offene Alternativen: `docs/research/04-werkzeuge-und-lizenzen.md`. Karten und Klang sind nicht Teil von 001 (`docs/research/05-karten-und-klang.md`). | FR-004, FR-035, FR-036, FR-039, FR-040 |
+
 S1, S2 und S3 sind reine Logik und laufen ohne Vault. Die Oberfläche (S4 bis S6) wird im Vault geprüft.
 
 ## Risiken
 
 | Risiko | Folge | Gegenmaßnahme |
 | ------ | ----- | ------------- |
+| Szenen werden dekorativ oder lenken beim Rechnen ab | Lernwirkung sinkt (FR-004, FR-036) | Pflichtfeld `purpose` je Szene; Szenen laufen nur auf Wunsch des Schülers oder im Einstieg, nie während der Rückmeldung zu einem Rechenschritt; Endzustand bei abgeschalteter Bewegung. |
+| Zahlen der Kontexte sind nicht realistisch oder nicht belegt | Schüler lernt Falsches über die Welt | Quelle je Größe im Inhalt, Prüfung durch einen Erwachsenen vor der Freigabe; Modellgrenzen werden genannt. |
+| Der Stil driftet zwischen Szenen und Fächern | Wirkt zusammengewürfelt | Eine Bildsprache (DESIGN.md §10), Szenengalerie als Prüfstand, Tokens statt Farbliterale. |
+| Eine Lizenz einer Grafik, Karte oder Klangdatei trägt nicht | Rechtsfrage in einem öffentlichen Repository | Manifest mit Quelle und Lizenz je Datei, Lint auf erlaubte Lizenzen, KI-Bilder nur als Vorlage. |
 | Der exakte Zahlbereich reicht für einzelne Aufgaben nicht | Zeile bleibt `unverifiable` | Das Urteil „nicht prüfbar“ ist nie „falsch“ (checker.md §3); Aufgabentypen vermeiden solche Terme. |
 | Prüfer erkennt gültige abweichende Wege nicht (SC-011) | Schüler sieht zu Unrecht einen Fehler | Fixtures mit abweichenden Wegen je Aufgabentyp vor jeder Freigabe; Zeilen, die nicht entscheidbar sind, werden nicht als Fehler gewertet. |
 | Inhaltsaufwand für sieben Gebiete und für ★4/★5 | Verzögerung | Stufenweise Lieferung (S2, S7, S8); ein erstes Release darf nur ★1 bis ★3 liefern (Spec). |

@@ -50,7 +50,8 @@ describe("the task types of Quadratische Gleichungen", () => {
       expect(report.variants).toBe(25);
       expect(report.distinct, type.id).toBeGreaterThanOrEqual(10);
     }
-  });
+    // The gate checks 25 variants of 6 types with the exact checker: it needs more than the default 5 s when the machine is busy.
+  }, 30_000);
 
   it("give the same hash twice, and different hashes for different types", () => {
     const hashes = taskTypes.map((type) => contentHash(type));

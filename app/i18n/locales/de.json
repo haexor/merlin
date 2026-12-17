@@ -7,6 +7,19 @@
     "continue": "Weiter",
     "loading": "Lädt …"
   },
+  "dev": {
+    "wasm": {
+      "title": "WebAssembly-Probe",
+      "hint": "Öffne diese Seite im Vault. Jede Zeile sagt, ob es dort funktioniert, und warum nicht, wenn nicht.",
+      "frame": "In einem Frame (dem Vault)",
+      "frameYes": "ja, es gibt ein übergeordnetes Fenster",
+      "frameNo": "nein: das ist der normale Browser, das Ergebnis sagt nichts über den Vault",
+      "window": "WebAssembly im Fenster",
+      "worker": "Web Worker aus einem Blob, mit WebAssembly darin",
+      "noAnswer": "keine Antwort innerhalb von 4 s",
+      "workerFailed": "der Worker ließ sich nicht starten"
+    }
+  },
   "errors": {
     "vaultStart": "Merlin konnte keine Verbindung zum Vault herstellen.",
     "save": "Das konnte nicht gespeichert werden."

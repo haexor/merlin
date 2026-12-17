@@ -16,7 +16,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 ## Format: `[ID] [P?] [Story] Beschreibung mit Dateipfad`
 
 - **[P]**: kann parallel laufen (andere Dateien, keine Abhängigkeit von unfertigen Aufgaben)
-- **[Story]**: US1 bis US5; Setup, Grundlage und Abschluss tragen keine Marke
+- **[Story]**: US1 bis US5, oder VIS für die Phase 9 (Szenen und Bildsystem, ein Anliegen über alle Geschichten); Setup, Grundlage und Abschluss tragen keine Marke
 - Pfade sind relativ zur Wurzel dieses Repositories, außer wo „Repository haextension“ steht
 
 ## Regeln für alle Aufgaben
@@ -270,6 +270,43 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ---
 
+## Phase 9: Szenen und Bildsystem (Priorität: nach US2, dient FR-004, FR-035, FR-036, FR-039, FR-040)
+
+**Ziel**: Ein fachneutraler Kern für steuerbare Szenen (Szenenvertrag, Uhr, Player, Bühne, Quellenmanifest, Galerie) mit einer ersten Szene „Wurf wird Parabel“, in der Merlin als Akteur den Ball wirft oder schießt. Grundlage: `docs/research/03-visualisierung.md` (Abschnitte 10 und 11) und DESIGN.md §10. Marke **[VIS]**. Der Kern kennt weder Mathematik noch Merlin-Inhalte und liegt unter `app/lib/scene/` und `app/components/scene/`, damit er später wie der Formelcode in ein gemeinsames Paket herausgelöst werden kann.
+
+**Prüfbar**: Szenenvertrag und Uhr mit Tests ohne Browser; die Wurfbahn stimmt mit der Parabel der Aufgabe überein; die Galerie `/dev/scenes` zeigt die Szene in Hell und Dunkel, mit Bewegung an und aus.
+
+### Tests
+
+- [ ] T118 [P] [VIS] Test `app/lib/scene/contract.test.ts`: Der Szenenvertrag (Felder laut docs/research/03-visualisierung.md Abschnitt 11) wird geprüft: `purpose` ist Pflicht und nicht leer, `endState` liegt in der Zeitdomäne, Parameterbereiche sind gültig, `a11y` hat Kurzbeschreibung und Text je Schritt, alle Textschlüssel gibt es in `de` und `en`, `provenance` ist bei jedem Symbol da.
+- [ ] T119 [P] [VIS] Test `app/lib/scene/clock.test.ts`: Die Uhr (Abspielen, Pause, Wiederholen, Regler, Schritt vor und zurück, Tempo) ist mit festem Zeittakt ohne Browser reproduzierbar; bei abgeschalteter Bewegung springt sie auf den Endzustand und der Regler bleibt benutzbar (FR-036, SC-016).
+- [ ] T120 [P] [VIS] Test `app/lib/scene/throw.test.ts`: Der Zustand der Wurfszene zum Zeitpunkt `t` kommt aus der Formel; die Bahn ist die Parabel der Aufgabe (Vergleich mit `app/lib/parabola/model.ts`), Treffer und Fehlschlag gegen Ziel und Hindernis stimmen, Winkel und Geschwindigkeit werden aus derselben Formel abgeleitet; Stützpunkte aus der Hand gerechnet.
+
+### Kern
+
+- [ ] T121 [VIS] `app/lib/scene/contract.ts` (Typen und valibot-Schema), `app/lib/scene/clock.ts` (Uhr), `app/lib/scene/throw.ts` (Wurf- und Schussmodell: Abwurfpunkt, Ziel mit Position, Höhe und Breite, Hindernis wie Mauer oder Netz); reine Funktionen, keine Abhängigkeit von Vue. Abhängig von T118 bis T120.
+- [ ] T122 [P] [VIS] `app/components/scene/ScenePlayer.vue` (Steuerung nach DESIGN.md §4, Tastatur, Live-Ansage der Schritte) und `app/components/scene/SceneStage.vue` (Bühne mit `viewBox`, Achsen optional, Textalternative). Abhängig von T121.
+- [ ] T123 [P] [VIS] `app/components/merlin/MerlinPuppet.vue` und `app/lib/scene/puppet.ts`: Merlin aus benannten SVG-Gruppen (Hut, Bart, Robe, Arme, Beine, Stab) mit Posen (steht, wirft, schießt, zeigt, freut sich, überlegt); die Pose ist eine Funktion von Zeit und Zustand; erste Fassung aus einfachen Formen, die Kunst ist austauschbar, solange die Gruppen so heißen; eigene Farben nur laut Ausnahme in DESIGN.md §8 (Eintrag in `design-check.config.json`).
+- [ ] T124 [VIS] `app/components/scene/ThrowScene.vue`: Szene „Wurf wird Parabel“: Merlin wirft oder schießt den Ball, die Bahn wächst als Parabel, Ziel und Hindernis, Regler für Zeit; Parameter Abwurfhöhe, höchster Punkt, Entfernung (in der Sprache der Mathematik-Einheiten), dazu Anzeige von Winkel und Geschwindigkeit; `purpose` und Textalternative; erster Kontext Ballsport mit echten Maßen **und Quelle** (Maße vorher an der Regelquelle prüfen). Abhängig von T121 bis T123.
+- [ ] T125 [P] [VIS] `app/pages/dev/scenes.vue` (nur im Entwicklungsmodus, sonst leer): Szenengalerie mit jeder Szene und Pose in Hell und Dunkel, Bewegung an und aus, Tablet- und Handybreite, Regler. Abhängig von T124.
+
+### Inhalte und Prüfung
+
+- [ ] T126 [VIS] Inhaltsformat: `Context` und `TheoryStep` bekommen ein optionales `scene` (Verweis auf eine Szene mit Parametern, Schema in `app/content/schema.ts`), das Freigabe-Tor prüft, dass die Szene existiert und ihre Parameter in den Bereichen liegen und dass die Größen eines Kontexts eine `source` haben; `UnitIntro` und `TheoryStep` zeigen die Szene. `contracts/content-format.md` nachziehen. Abhängig von T121.
+- [ ] T127 [P] [VIS] Quellenmanifest `app/assets/scenes/manifest.json` (Symbol, Quelle, Autor, Lizenz, Alternativtext) mit Test, der nur erlaubte Lizenzen zulässt (CC0, gemeinfrei, MIT, ISC, BSD, CC BY) und Pflichtfelder verlangt.
+- [ ] T128 [P] [VIS] Prüfregel (Quelltext-Test) für `app/components/scene/**` und `app/lib/scene/**`: Bewegung nur über die Tokens aus `motion.css`, keine Farbliterale, keine Palettenklassen; Größenlimit für Szenendateien. Eintrag in DESIGN.md §9.
+- [x] T129 [P] [VIS] WASM-Probe `app/pages/dev/wasm.vue` (nur im Entwicklungsmodus): lädt ein winziges WebAssembly-Modul, startet einen Worker und meldet Erfolg oder Grund des Scheiterns, damit der Nutzer im Vault sieht, ob WASM dort läuft.
+- [ ] T130 [VIS] Die Einheiten „Normalparabel verschieben“ und „Quadratische Gleichungen lösen“ bekommen Kontexte aus der Lebenswelt (Ballsport) mit echten, belegten Größen und der Szene aus T124 im Einstieg; Aufgabentypen, Hashes und `verified.json` neu; Freigabe-Tor und Prüfer bleiben die Grundlage (FR-004, FR-039). Abhängig von T124, T126; die Zahlen und die Texte liest vor der Freigabe ein Erwachsener.
+- [ ] T131 [VIS] **Anwendungsfrage** am Ende jeder Einheit (FR-039): eine Frage, die zeigt, was man mit dem Gelernten in der Umgebung anfangen kann; Format im Inhaltsvertrag, Anzeige im Abschlussbild. Abhängig von T130.
+
+### Von Menschen
+
+- [ ] T132 [VIS] Szene und Merlin-Puppe im Vault ansehen (Tablet und Handy), Stil beurteilen; Entscheidung zur Endfassung der Figur (Entwurf mit Blender oder Higgsfield, Zeichnung in Inkscape), Rechte und Abgrenzung zu geschützten Filmfiguren (ersetzt die offene Frage in T112). Higgsfield anbinden, wenn Entwürfe gebraucht werden.
+
+**Checkpoint**: Die Wurfszene läuft mit Merlin als Akteur, ist über den Regler steuerbar, hat ohne Bewegung einen aussagekräftigen Endzustand, und ihre Zahlen stimmen mit dem Modell der Aufgabe überein.
+
+---
+
 ## Abhängigkeiten und Reihenfolge
 
 ### Phasen
@@ -282,6 +319,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - **US4 (Phase 6)**: nach US1 und US3 (Aufgaben aus mehreren Gebieten); nutzt `SolutionPath` aus US2 für Verfahrensaufgaben.
 - **US5 (Phase 7)**: nach US1; ★3 braucht den Abschluss einer Einheit.
 - **Abschluss (Phase 8)**: nach den gewünschten Geschichten.
+- **Szenen und Bildsystem (Phase 9)**: nach US1 (nutzt `UnitIntro`, `TheoryStep` und das Inhaltsformat); der Kern (T118 bis T123, T125, T127 bis T129) ist unabhängig von US3 bis US5. T130 und T131 ändern die Einheiten aus US1 und US2 und brauchen deren erneute Freigabe.
 
 ### Innerhalb einer Geschichte
 
@@ -315,4 +353,4 @@ Jede Nutzergeschichte ist ein eigener Merge mit Tests und `DESIGN.md`-Änderung;
 
 ### Was nur von Menschen kommt
 
-T001 (Paket in `haextension`), T002 (privaten Schlüssel im Passwortmanager ablegen), T057, T074, T087, T094, T106, T108, T111 (Prüfung im Vault), T112 (Entscheidung zur Figur), T079, T080, T066 (Klärung der drei Stellen in den Aufzeichnungen), T058, T075 und T089 (Freigabe der Erklärungen je Einheit).
+T001 (Paket in `haextension`), T002 (privaten Schlüssel im Passwortmanager ablegen), T057, T074, T087, T094, T106, T108, T111 (Prüfung im Vault), T112 und T132 (Entscheidung zur Figur und Blick auf die Szene), T079, T080, T066 (Klärung der drei Stellen in den Aufzeichnungen), T058, T075 und T089 (Freigabe der Erklärungen je Einheit).

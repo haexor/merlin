@@ -7,6 +7,19 @@
     "continue": "Continue",
     "loading": "Loading …"
   },
+  "dev": {
+    "wasm": {
+      "title": "WebAssembly probe",
+      "hint": "Open this page in the vault. Each line says whether it works there, and why not if it does not.",
+      "frame": "Inside a frame (the vault)",
+      "frameYes": "yes, there is a parent window",
+      "frameNo": "no: this is the plain browser, so the result says nothing about the vault",
+      "window": "WebAssembly in the window",
+      "worker": "Web Worker from a blob, with WebAssembly inside",
+      "noAnswer": "no answer within 4 s",
+      "workerFailed": "the worker failed to start"
+    }
+  },
   "errors": {
     "vaultStart": "Merlin could not connect to the vault.",
     "save": "This could not be saved."
