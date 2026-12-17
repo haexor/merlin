@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ANKLE_TO_TOE, ARM, LEG, PUPPET_PARTS, anchorOf, blendPose, jointsOf, poseAt, POSE_KINDS, type PoseKind } from "./puppet";
+import { ANKLE_TO_TOE, ARM, LEG, PUPPET_PARTS, anchorOf, blendPose, holdsStaff, jointsOf, poseAt, POSE_KINDS, type PoseKind } from "./puppet";
 import { RELEASE_AT } from "./throw";
 
 /**
@@ -153,5 +153,22 @@ describe("the contract of the drawing", () => {
   it("has a kind for every pose that a scene may ask for", () => {
     const kinds: PoseKind[] = ["stands", "throws", "kicks", "points", "cheers", "thinks"];
     for (const kind of kinds) expect(POSE_KINDS).toContain(kind);
+  });
+});
+
+describe("the staff", () => {
+  it("is held while the back hand hangs low and let go of when it is raised", () => {
+    for (const kind of ["stands", "points", "thinks"] as const) expect(holdsStaff(poseAt(kind, 0)), kind).toBe(true);
+    // The cheer raises both arms: a staff in a raised hand looks like a stick held up in the air.
+    for (const t of [0, 0.2, 0.4, 0.6]) expect(holdsStaff(poseAt("cheers", t)), `cheers at ${t}`).toBe(false);
+  });
+
+  it("is let go of by every pose in which the back hand rises above the shoulder", () => {
+    for (const kind of POSE_KINDS) {
+      for (const t of [0, 0.3, 0.6, 0.9, 1.2, 1.6]) {
+        const pose = poseAt(kind, t);
+        if (pose.armBack.shoulder + pose.lean >= 90) expect(holdsStaff(pose), `${kind} at ${t}`).toBe(false);
+      }
+    }
   });
 });

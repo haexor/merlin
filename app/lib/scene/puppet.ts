@@ -122,6 +122,16 @@ export function jointsOf(pose: Pose): Joints {
   };
 }
 
+/** Up to this angle of the back arm (degrees from hanging down) the hand is low enough to hold the staff planted on the ground. */
+export const STAFF_ARM_LIMIT = 45;
+
+/**
+ * Whether Merlin still holds his staff in this pose. A staff planted in a hand that is raised (the
+ * cheer) looks like a walking stick held up in the air, so it is let go of: the staff is drawn
+ * only while the back hand hangs low. Both the flat and the 3D figure follow this one rule.
+ */
+export const holdsStaff = (pose: Pose): boolean => pose.armBack.shoulder + pose.lean < STAFF_ARM_LIMIT;
+
 // ---------------------------------------------------------------- the poses
 
 const stand = (change: Partial<Pose> = {}): Pose => ({

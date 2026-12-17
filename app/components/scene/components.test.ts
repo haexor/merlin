@@ -184,6 +184,7 @@ describe("MerlinPuppet", () => {
     expect(source("MerlinPuppet")).toMatch(/staff\?: boolean/);
     expect(source("MerlinPuppet")).toMatch(/view\?: "full" \| "bust"/);
     expect(source("ThrowScene")).toContain(':staff="false"');
+    expect(source("MerlinPuppet")).toContain("holdsStaff(pose)");
     expect(readFileSync(join(app, "components", "merlin", "MerlinCompanion.vue"), "utf8")).toContain('view="bust"');
   });
 

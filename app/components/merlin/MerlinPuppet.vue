@@ -26,7 +26,7 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { ARM, FOOT_FOLLOWS, jointsOf, LEG, PUPPET_BUST_VIEWBOX, PUPPET_VIEWBOX, TORSO, type Pose, type Point } from "~/lib/scene/puppet";
+import { ARM, FOOT_FOLLOWS, holdsStaff, jointsOf, LEG, PUPPET_BUST_VIEWBOX, PUPPET_VIEWBOX, TORSO, type Pose, type Point } from "~/lib/scene/puppet";
 
 const props = withDefaults(defineProps<{
   pose: Pose;
@@ -36,7 +36,7 @@ const props = withDefaults(defineProps<{
   standalone?: boolean;
   /** For a picture of its own: the whole figure, or head and chest (for the small companion). */
   view?: "full" | "bust";
-  /** The staff; left out where the hands are busy with a ball. */
+  /** The staff; left out where the hands are busy with a ball. It is also let go of when the back hand is raised (`holdsStaff`). */
   staff?: boolean;
 }>(), { title: undefined, view: "full", staff: true });
 
@@ -55,7 +55,7 @@ const STAR = "M 0 -7 L 2.1 -2.4 L 7 -2.1 L 3.3 1.2 L 4.4 6 L 0 3.4 L -4.4 6 L -3
 
 <template>
   <component :is="standalone ? 'svg' : 'g'" :viewBox="standalone ? viewBox : undefined" :role="title ? 'img' : undefined" :aria-label="title" :aria-hidden="title ? undefined : true" data-testid="merlin-puppet">
-    <g data-part="staff" :display="staff ? undefined : 'none'" :transform="at(joints.handBack, backArm + pose.armBack.elbow)">
+    <g data-part="staff" :display="staff && holdsStaff(pose) ? undefined : 'none'" :transform="at(joints.handBack, backArm + pose.armBack.elbow)">
       <path d="M 1 74 C 3 40 -3 -20 0 -92" class="stroke-merlin-wood" stroke-width="5.5" stroke-linecap="round" fill="none" />
       <circle cx="0" cy="-100" r="13" class="fill-merlin-gold" opacity="0.28" />
       <circle cx="0" cy="-100" r="8.5" class="fill-merlin-gold stroke-merlin-wood" stroke-width="2.4" />
