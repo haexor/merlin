@@ -20,6 +20,7 @@ type Width = "tablet" | "phone";
 const width = ref<Width>("tablet");
 const widths: Record<Width, string> = { tablet: "w-192", phone: "w-96" };
 const themes = [{ id: "light", dark: false }, { id: "dark", dark: true }] as const;
+const companionStates = ["calm", "happy", "thinking", "helping"] as const;
 const motions = [{ id: "motionOn", motion: true }, { id: "motionOff", motion: false }] as const;
 const setWidth = (value: unknown): void => {
   if (value === "tablet" || value === "phone") width.value = value;
@@ -63,6 +64,16 @@ const poses = computed(() => POSE_KINDS.map((kind) => ({ kind, frames: times(kin
       </section>
 
       <section class="flex flex-col gap-3">
+        <h2 class="text-xl font-semibold">{{ t("dev.scenes.companion") }}</h2>
+        <div class="flex flex-wrap gap-4">
+          <div v-for="theme in themes" :key="theme.id" :class="['flex flex-col gap-3 rounded-xl border border-border bg-background p-3 text-foreground', theme.dark && 'dark']">
+            <p class="text-xs text-muted-foreground">{{ t(`dev.scenes.${theme.id}`) }}</p>
+            <MerlinCompanion v-for="state in companionStates" :key="state" :state="state" :say="t(`merlin.alt.${state}`)" />
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-3">
         <h2 class="text-xl font-semibold">{{ t("dev.scenes.poses") }}</h2>
         <div class="flex flex-wrap gap-4">
           <div v-for="theme in themes" :key="theme.id" :class="['flex flex-col gap-3 rounded-xl border border-border bg-background p-3 text-foreground', theme.dark && 'dark']">
@@ -70,7 +81,7 @@ const poses = computed(() => POSE_KINDS.map((kind) => ({ kind, frames: times(kin
             <div v-for="pose in poses" :key="pose.kind" class="flex flex-col gap-1">
               <p class="text-sm">{{ t(`scene.puppet.alt.${pose.kind}`) }}</p>
               <div class="flex gap-2">
-                <MerlinPuppet v-for="frame in pose.frames" :key="frame.time" standalone :pose="frame.pose" :title="`${t(`scene.puppet.alt.${pose.kind}`)} (${frame.time} s)`" class="h-44 rounded-lg border border-border bg-card" />
+                <MerlinPuppet v-for="frame in pose.frames" :key="frame.time" standalone :staff="pose.kind !== 'throws' && pose.kind !== 'kicks'" :pose="frame.pose" :title="`${t(`scene.puppet.alt.${pose.kind}`)} (${frame.time} s)`" class="h-44 rounded-lg border border-border bg-card" />
               </div>
             </div>
           </div>

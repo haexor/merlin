@@ -25,6 +25,7 @@
       "hint": "For development only. Every scene and every pose of Merlin in light and dark, with motion on and off, at tablet and phone width. This page also runs without the vault.",
       "scenes": "Scenes",
       "poses": "Poses of Merlin",
+      "companion": "Merlin as the companion (head and chest)",
       "purpose": "Purpose from the contract",
       "light": "Light",
       "dark": "Dark",

@@ -36,7 +36,9 @@ export const FOOT_FOLLOWS = 0.5;
 const HIP_SPREAD = 4;
 
 /** The part of the picture that holds the figure, for a picture of its own. */
-export const PUPPET_VIEWBOX = { x: -70, y: -215, width: 140, height: 220 } as const;
+export const PUPPET_VIEWBOX = { x: -75, y: -245, width: 175, height: 255 } as const;
+/** Head and chest, for a small picture beside the text (the companion). */
+export const PUPPET_BUST_VIEWBOX = { x: -45, y: -238, width: 125, height: 122 } as const;
 
 export type Face = "calm" | "happy" | "focus" | "thinking";
 

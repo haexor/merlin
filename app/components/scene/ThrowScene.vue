@@ -124,7 +124,7 @@ const radius = computed(() => (model.value?.world.drawRadius ?? 0.12) * scale.va
         </template>
 
         <g :transform="`translate(${project({ x: model ? figureX(model) : 0, y: 0 }).x} ${project({ x: 0, y: 0 }).y}) scale(${pixels / 100})`" data-testid="throw-figure">
-          <MerlinPuppet :pose="figure.pose" :title="t(`scene.puppet.alt.${figure.kind}`)" />
+          <MerlinPuppet :pose="figure.pose" :staff="false" :title="t(`scene.puppet.alt.${figure.kind}`)" />
         </g>
       </template>
     </SceneStage>

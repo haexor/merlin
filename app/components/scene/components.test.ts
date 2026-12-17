@@ -180,6 +180,13 @@ describe("MerlinPuppet", () => {
     for (const part of order) expect(header, `header names ${part}`).toContain(part ?? "");
   });
 
+  it("leaves the staff out where the hands hold a ball, and offers a view of head and chest", () => {
+    expect(source("MerlinPuppet")).toMatch(/staff\?: boolean/);
+    expect(source("MerlinPuppet")).toMatch(/view\?: "full" \| "bust"/);
+    expect(source("ThrowScene")).toContain(':staff="false"');
+    expect(readFileSync(join(app, "components", "merlin", "MerlinCompanion.vue"), "utf8")).toContain('view="bust"');
+  });
+
   it("takes its colours from the roles, not from literals", () => {
     const text = source("MerlinPuppet");
     expect(text).toMatch(/fill-merlin-/);

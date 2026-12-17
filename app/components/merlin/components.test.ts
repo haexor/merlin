@@ -144,9 +144,12 @@ describe("what each building block is made of", () => {
     expect(source("FeedbackNote")).not.toMatch(/dismiss|closable|onClose|\bclose\b/i);
   });
 
-  it("MerlinCompanion and Celebration take their pictures from app/assets/merlin and move only when allowed", () => {
-    for (const name of ["MerlinCompanion", "Celebration"] as const) expect(source(name)).toContain("useMotion");
-    expect(source("MerlinCompanion")).toContain("assets/merlin");
+  it("MerlinCompanion and Celebration draw the same figure as the scenes and move only when allowed", () => {
+    for (const name of ["MerlinCompanion", "Celebration"] as const) {
+      expect(source(name)).toContain("useMotion");
+      expect(uses(name, "MerlinPuppet"), name).toBe(true);
+      expect(source(name), `${name} has no picture of its own`).not.toContain("assets/merlin");
+    }
   });
 
   it("UnitRunner shows the phase bar, Merlin, the theory, the task and the celebration in the layout lesson", () => {

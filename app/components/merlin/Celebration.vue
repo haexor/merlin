@@ -6,13 +6,14 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import happy from "~/assets/merlin/happy.svg";
+import { poseAt, type Pose } from "~/lib/scene/puppet";
 import type { Star } from "~/lib/progress/vocabulary";
 
 const props = defineProps<{ kind: "star" | "unit"; star?: Star }>();
 const emit = defineEmits<{ done: [] }>();
 const { t } = useI18n();
 const { allowed } = useMotion();
+const happy: Pose = { ...poseAt("stands", 0), face: "happy" };
 
 const title = computed(() => (props.kind === "star" ? t("celebration.star.title", { star: props.star ?? 1 }) : t("celebration.unit.title")));
 const text = computed(() => (props.kind === "star" ? t("celebration.star.text") : t("celebration.unit.text")));
@@ -21,7 +22,7 @@ const text = computed(() => (props.kind === "star" ? t("celebration.star.text") 
 <template>
   <ShadcnCard :class="['celebration', allowed && 'celebration-in']" role="status">
     <ShadcnCardHeader class="flex-row items-center gap-3">
-      <img :src="happy" :alt="t('merlin.alt.happy')" class="size-14 shrink-0" >
+      <MerlinPuppet standalone view="bust" :staff="false" :pose="happy" :title="t('merlin.alt.happy')" class="size-20 shrink-0" />
       <div class="min-w-0">
         <ShadcnCardTitle>{{ title }}</ShadcnCardTitle>
         <ShadcnCardDescription>{{ text }}</ShadcnCardDescription>
