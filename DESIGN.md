@@ -126,13 +126,15 @@ Eine Seite benutzt eines dieser Layouts und definiert keine eigene äußere Stru
 ## 7. Do and don't
 
 - Do: ein Gedanke oder eine Aufgabe je Bildschirm; die Darstellung zeigt die Struktur des Konzepts und hat eine Funktion (FR-003, FR-004).
-- Do: Merlin spricht in kurzen Sätzen. Der Ton darf witzig sein, die Mathematik bleibt neutral und genau.
+- Do: Merlin spricht in kurzen Sätzen, mit den Wörtern der Lebenswelt (Abschnitt 11). Der Ton darf witzig sein, die Mathematik bleibt neutral und genau.
+- Do: Ein Bild füllt seine Fläche und trägt höchstens drei kurze Beschriftungen am Gegenstand (Abschnitt 12).
 - Do: Sterne zeigen nachgewiesenes Verstehen (FR-033).
 - Don't: dekorative Bilder, Figuren oder Animationen in Theorie und Aufgaben ohne mathematische Funktion.
 - Don't: Serien (Streaks), Leben oder Herzen, Ranglisten, Vergleiche mit anderen, kaufbare Vorteile, Belohnung allein für Teilnahme, Benachrichtigungen von sich aus (FR-018).
 - Don't: Sterne abziehen oder fehlende Sterne als Rückstand zeigen; die Sterne 4 und 5 sind freiwillig (FR-034).
 - Don't: `primary` oder `success` als Schmuck, und keine Markenfarbe für die Oberfläche von Merlin.
 - Don't: Merlin darf Aufgabe oder Darstellung nie verdecken oder eine Antwort vorwegnehmen.
+- Don't: Lehrbuchdeutsch („Mulde“, „Querschnitt“, „angenommene Maße“ im Satz) und Fließtext, Messwerte oder Fußnoten im Bild; dieselbe Szene mehrfach in einer Einheit (Abschnitte 11 und 12).
 
 ## 8. Exceptions
 
@@ -164,6 +166,47 @@ Gilt für jede Visualisierung, in jedem Fach. Die Gründe und die Werkzeugwahl s
 - **Offene Werkzeuge**: keine proprietäre Software und kein Konto-, Cloud- oder Abo-Zwang zum Bauen oder im Betrieb. Optionale Hilfsdienste (zum Beispiel Higgsfield als Entwurfshilfe) liefern Dateien, die eingecheckt werden; nichts davon ist zum Bauen oder zur Laufzeit nötig.
 - **Zugang im Vault**: Die Erweiterung läuft nur im Vault, dort lässt sich keine Adresse eintippen. Im Entwicklungsmodus führt die Übersicht deshalb per Knopf zu `/dev/scenes`, `/dev/units` und `/dev/wasm`, und jede dieser Seiten hat oben „Zur Übersicht“. Im Bau fehlen diese Knöpfe.
 - **Prüfstand**: Die Szenengalerie (nur im Entwicklungsmodus, `/dev/scenes`) zeigt jede Szene in Hell und Dunkel, mit Bewegung an und aus, in Tablet- und Handybreite und mit dem Regler. Dort beurteilen wir, ob der Stil über Szenen und Fächer hinweg zusammenpasst. Die Seite `/dev/units` zeigt Einstieg, Szenen und Anwendungsfrage jeder Einheit mit dem Text darum, ebenfalls ohne Vault.
+
+## 11. Sprache und Ton
+
+Gilt für jeden Text, den ein Schüler liest: Einstieg, Theorie, Aufgaben, Rückmeldungen, Beschriftungen. Anlass: Der erste Entwurf klang nach Lehrbuch („Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick.“). Kein Schüler redet so.
+
+- **Prüffrage vor jedem Text**: Würde ein Vierzehnjähriger das so sagen, wenn er es einem Freund erklärt? Wenn nicht, neu schreiben.
+- **Die Wörter der Lebenswelt, nicht die der Mathematik oder des Amtes.** Half Pipe, nicht „Mulde“; Freistoß, Korb, Rampe, Beet. Heißt etwas im Alltag anders als im Bauplan, gewinnt der Alltag. Wörter wie „Querschnitt“, „Szenario“, „Kontext“, „angenommen“, „Zusammenhang“, „Sachverhalt“ stehen nicht im Lesetext.
+- **Kurze Sätze**: ein Gedanke je Satz, Richtwert 12 Wörter, mehr als 20 nur mit gutem Grund. Verben statt Hauptwörter („Du suchst den tiefsten Punkt“, nicht „Die Bestimmung des tiefsten Punktes“). Aktiv, „du“, keine Nebensatzketten.
+- **Einstieg**: eine Frage, die man selbst gern beantwortet haben möchte, in höchstens zwei kurzen Sätzen. Kein Vorspann, der die Lage erst beschreibt.
+- **Fachwörter** kommen einmal, genau dann, wenn man sie braucht, mit dem Bild dazu. „Scheitelpunkt“ steht erst, nachdem man ihn gesehen hat.
+- **Maße und Annahmen** gehören nicht in den Satz. Der Text nennt die Zahl; woher sie kommt („geschätzt“, Quelle) steht klein darunter oder hinter „Woher die Zahlen?“ (Abschnitt 12), nie als Einschub wie „(angenommene Maße)“.
+- **Merlin** spricht genauso: kurz, freundlich, mit einem Augenzwinkern; die Mathematik darin bleibt genau. Kein Lob in Floskeln („Hervorragend!“), keine Belehrung.
+- **Rückmeldung** nennt die Stelle und sagt, was als Nächstes zu tun ist, in einem Satz.
+
+| Statt | Besser |
+| ----- | ------ |
+| Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick. Wie findest du ihn, wenn du nur die Gleichung der Mulde kennst, ohne Zeichnung? | In der Half Pipe nimmst du unten am meisten Fahrt mit. Wo ist dieser tiefste Punkt, wenn du nur die Gleichung hast? |
+| Du planst im Skatepark eine neue Mulde mit der Form der Normalparabel … | Du baust eine neue Half Pipe. … |
+
+**Mechanisch geprüft** (Test über den Inhalt, `app/content/style.test.ts`): eine Liste verbotener Wörter, die Länge von Sätzen und die Länge des Einstiegs. Der Test findet das Steife nicht allein; die Prüffrage oben bleibt die Regel, der Test fängt nur Rückfälle.
+
+## 12. Diagramme: wenig Text, viel Fläche
+
+Gilt für jede Szene und jede Darstellung (`SceneStage`, `ParabolaExplorer`, später Karten). Anlass: Eine Szene trug unter der Bühne Abspielleiste, Statuszeile, zwei Regler, vier Messwerte, eine Gleichung, eine Faktenzeile und einen Ergebnissatz, und die Figur war in der Bühne eine Briefmarke. Dieselbe Szene stand in einer Einheit viermal untereinander.
+
+**Zeigen, nicht erklären.**
+- Text im Bild nur als Beschriftung **direkt am Gegenstand**: höchstens drei je Bild, jede höchstens drei Wörter oder eine Zahl oder Formel. Keine Sätze, keine Fußnoten, keine Wertetabellen im Bild.
+- Das Ergebnis steht **einmal** und am Gegenstand („Tor!“), nicht als Statuszeile und Satz und Alternativtext zugleich. Der Alternativtext ist für Hilfstechnik, nicht für die Anzeige.
+- Bedienhinweise („Bewegung ist aus …“) stehen höchstens als Symbol mit Tooltip.
+
+**Den Platz füllen.**
+- Der Weltausschnitt wird auf den Inhalt zugeschnitten: Die Parabel nimmt mindestens zwei Drittel der Breite und die Hälfte der Höhe ein; kein leerer Himmel, kein leeres Drittel.
+- Merlin als Akteur ist mindestens ein Viertel so hoch wie die Bühne. Eine Figur, die man nicht erkennt, wird weggelassen oder größer gezeichnet.
+- Achsen sparsam: Teilstriche in sinnvollen Schritten (2, 5, 10), nur eine Einheit je Achse.
+- Das Bild bekommt die Breite des Bereichs; ab `split` steht es im Bereich `visual` neben dem Text (Abschnitt 5), unterhalb von `split` oben.
+
+**Ein Bild, nicht viele.**
+- Eine Szene steht in einer Einheit **einmal**. Zeigen mehrere Gedanken dasselbe Bild, bleibt es stehen (Bereich `visual`) und der Text daneben wechselt; Gedanken wiederholen die Szene nie untereinander.
+- Die Standardansicht ist Bühne und Abspielen. Alles andere ist auf Wunsch da: Regler nur, wenn die Aufgabe das Verändern verlangt; die Zahlen (Winkel, Tempo, Gleichung) hinter „Mehr Zahlen“; Quelle und Modellannahmen hinter „Woher die Zahlen?“ (beides `ShadcnCollapsible`).
+
+**Budget für die erste Sicht** einer Szene: ein Bild, eine Steuerung (Abspielen), höchstens ein Satz Text. Was darüber hinausgeht, ist eine Entscheidung, die im Pull Request begründet wird. Geprüft in der Galerie (`/dev/scenes`) mit einem Test, der die sichtbaren Textknoten einer Szene in der Standardansicht zählt.
 
 ## Offen
 

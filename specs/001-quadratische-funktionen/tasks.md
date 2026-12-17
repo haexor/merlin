@@ -390,6 +390,39 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ---
 
+## Phase 13: Ton und Bildsprache überarbeiten (Marke [TON]; Priorität: vor weiteren Einheiten, dient FR-046, FR-004, FR-035)
+
+**Anlass** (Rückmeldung des Nutzers, 2026-12-17): Die Texte klingen steif und kompliziert („Mulde“ statt „Half Pipe“), die Diagramme tragen viel unnötigen Text, wirken überfrachtet und füllen ihren Platz schlecht. Befund an `/dev/units`: Eine Szene steht in Einheit 5 viermal untereinander, jedes Mal mit Abspielleiste, Statuszeile, zwei Reglern, vier Messwerten, Gleichungszeile, Faktenzeile und Ergebnissatz; die Figur ist klein in einer weitgehend leeren Bühne.
+
+**Ziel**: Die Regeln stehen in `DESIGN.md` (Abschnitte 11 und 12, erledigt) und werden an den beiden vorhandenen Einheiten und der Wurfszene durchgesetzt. Marke **[TON]**. Reihenfolge: Regeln prüfbar machen, Szene aufräumen, Texte neu schreiben, Nutzer sieht es im Vault. Erst danach kommen weitere Einheiten.
+
+**Prüfbar**: Ein Test über den Inhalt fängt verbotene Wörter und zu lange Sätze; ein Test zählt die sichtbaren Textknoten der Szene in der Standardansicht; die Galerie und `/dev/units` zeigen das Ergebnis, der Nutzer urteilt.
+
+### Tests
+
+- [ ] T159 [P] [TON] Test `app/content/style.test.ts` (rot zuerst): Im Lesetext aller Einheiten (Einstieg, Theorie, Beispiele, Aufgaben, Anwendungsfrage, Rückmeldungen) kommen die Wörter einer Liste in `app/content/style.ts` nicht vor („Mulde“, „Querschnitt“, „Szenario“, „angenommen“, „Sachverhalt“, „Zusammenhang“ und was der Nutzer ergänzt); kein Satz hat mehr als 25 Wörter (Formeln zählen als ein Wort); der Einstieg (`intro.hook`) hat höchstens zwei Sätze und höchstens 40 Wörter.
+- [ ] T160 [P] [TON] Test `app/components/scene/density.test.ts` (rot zuerst): Die Szene „Wurf“ zeigt in der Standardansicht höchstens die Textknoten „Abspielen“-Steuerung, einen Satz Ergebnis und höchstens drei Beschriftungen im Bild; Regler, Zahlen und Quelle erscheinen erst nach dem Öffnen von „Mehr Zahlen“ und „Woher die Zahlen?“.
+- [ ] T161 [P] [TON] Test `app/lib/scene/framing.test.ts` (rot zuerst): Der zugeschnittene Weltausschnitt jeder Ansicht lässt die Parabel mindestens zwei Drittel der Breite und die Hälfte der Höhe füllen; die Figur ist mindestens ein Viertel so hoch wie die Bühne; Teilstriche der Achsen stehen in Schritten 1, 2, 5 oder 10.
+
+### Umsetzung
+
+- [ ] T162 [TON] `app/content/style.ts` (Liste, Satzzähler) und die Prüfung im Tor `content:verify`, damit ein Verstoß die Freigabe sperrt.
+- [ ] T163 [TON] `ThrowScene` aufräumen: Standardansicht nur Bühne, Abspielen und ein Ergebnissatz am Gegenstand („Tor!“); Beschriftung höchstens am Scheitelpunkt und an den Nullstellen; Regler nur, wenn die Szene als steuerbar eingebunden ist; Messwerte, Gleichung und Zahlen hinter `ShadcnCollapsible` „Mehr Zahlen“; Quelle und Modellannahmen hinter „Woher die Zahlen?“; die doppelte Statuszeile und der Bedienhinweis entfallen (Hinweis als Symbol mit Tooltip). Texte in `app/i18n/locales/` (de, en).
+- [ ] T164 [TON] Weltausschnitt, Figurengröße und Achsen: `app/lib/scene/stage.ts` und die Ansichten in `app/lib/scene/throwScene.ts` auf den Inhalt zuschneiden (T161); `ParabolaExplorer` bekommt dieselben Achsenregeln und nur noch Beschriftungen am Scheitelpunkt.
+- [ ] T165 [TON] Szene nur einmal je Einheit: `UnitRunner` und `TheoryStep` zeigen eine Szene, die mehrere Gedanken nennen, im Bereich `visual` des Layouts `lesson` (ab `split` neben dem Text, darunter oben), nicht in jedem Gedanken; `SceneBlock` und `app/content/sceneRefs.ts` bleiben die Verbindung. `/dev/units` zeigt dieselbe Anordnung.
+- [ ] T166 [TON] Texte der Einheit 1 (`01-normalparabel-verschieben`) neu schreiben nach `DESIGN.md` Abschnitt 11: Einstieg, Ziele, Theorie, Beispiel (Half Pipe), Anwendungsfrage, Aufgabentexte und Rückmeldungen in `tasks.ts`. Mathematik und Kennungen bleiben unverändert; die Inhaltsprüfung (`content:verify`) bleibt grün, die Einheit braucht danach die Freigabe neu (T057).
+- [ ] T167 [TON] Texte der Einheit 5 (`05-quadratische-gleichungen`) ebenso; der Freistoß bleibt der Aufhänger, die Rechenschritte werden kürzer erzählt.
+- [ ] T168 [TON] Die Oberflächentexte (`app/i18n/locales/de.json`) durchgehen: Knöpfe, Hinweise, Fehlermeldungen, Szenentexte nach Abschnitt 11; englische Fassung nachziehen.
+- [ ] T169 [TON] `DESIGN.md` nachführen: Zeilen von `ThrowScene`, `SceneBlock`, `UnitRunner`, `ParabolaExplorer` (neue Standardansicht, „Mehr Zahlen“, „Woher die Zahlen?“, Szene im Bereich `visual`); `pnpm check` und `pnpm content:verify` grün.
+
+### Von Menschen
+
+- [ ] T170 [TON] Neue Texte und Bilder in `/dev/units` und in der Szenen-Galerie im Vault ansehen (Tablet und Handy): klingt es, wie man spricht; sind die Bilder ruhig und füllend; fehlt etwas Wichtiges. Die Wortliste (T159) ergänzen, was dem Nutzer noch auffällt.
+
+**Checkpoint**: Eine Einheit liest sich, als hätte sie ein netter Mensch geschrieben; ein Bild zeigt eine Sache und füllt seine Fläche; die Regeln aus `DESIGN.md` 11 und 12 sind durch Tests gehalten, die den Rückfall fangen.
+
+---
+
 ## Abhängigkeiten und Reihenfolge
 
 ### Phasen
@@ -405,6 +438,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - **Szenen und Bildsystem (Phase 9)**: nach US1 (nutzt `UnitIntro`, `TheoryStep` und das Inhaltsformat); der Kern (T118 bis T123, T125, T127 bis T129) ist unabhängig von US3 bis US5. T130 und T131 ändern die Einheiten aus US1 und US2 und brauchen deren erneute Freigabe.
 - **Aufgabenkomfort (Phase 10)**: nach US1 und US2 (nutzt `TaskPractice`, `NumberAnswer`, den Prüfer und die Aufgabentypen); T133 bis T136 sind voneinander unabhängig; T139 braucht `parabola/model.ts` für die Prüfung; unabhängig von Phase 9.
 - **3D-Merlin (Phase 12)**: nach Phase 9 (nutzt `Pose`, `jointsOf`, `MerlinPuppet` als Rückfall); T149 bis T151 sind voneinander unabhängig; T152 vor T153; T154 vor T155; T158 erst nach T157. Unabhängig von Phase 10 und 11.
+- **Ton und Bildsprache (Phase 13)**: nach Phase 9 und US1/US2 (überarbeitet deren Texte und die Wurfszene); T159 bis T161 sind voneinander unabhängig und stehen vor T162 bis T165; T163 vor T164 (Zuschnitt auf der aufgeräumten Szene), T165 nach T163; T166 und T167 nach T162; T169 zuletzt. Vor weiteren Einheiten und vor Phase 11; berührt die Einheiten wie T130 und T131, also nicht gleichzeitig mit Phase 11.
 - **Bibliothek und Lehrplan (Phase 11)**: nach den Einheiten von US1 und US2 und vor dem zweiten Thema; ändert nur Pfade, Zuordnung und die Übersicht, keine Inhalte und keine Kennungen. Unabhängig von Phase 10, aber nicht gleichzeitig mit größeren Umbauten an `app/content/` (T130, T131).
 
 ### Innerhalb einer Geschichte
