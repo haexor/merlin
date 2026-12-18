@@ -444,6 +444,18 @@
         "halfpipe": "Der Querschnitt einer Half Pipe im Koordinatensystem, gezeichnet als Parabel. Tiefste Punkte: {vertices}.",
         "valley": "Der Querschnitt eines Tals im Koordinatensystem, gezeichnet als Parabel, mit einer Kugel am Hang. Tiefster Punkt: {vertices}."
       }
+    },
+    "arcs": {
+      "caption": {
+        "ball": "Geworfener Ball",
+        "jet": "Wasserstrahl",
+        "halfpipe": "Half Pipe"
+      },
+      "alt": {
+        "ball": "Ein geworfener Ball fliegt im Bogen nach oben und wieder nach unten. Die Flugbahn ist eine Parabel, nach unten geöffnet.",
+        "jet": "Ein Wasserstrahl spritzt aus einer Düse im Bogen und fällt wieder herab. Der Bogen ist eine Parabel, nach unten geöffnet.",
+        "halfpipe": "Der Querschnitt einer Half Pipe mit einem Skateboarder an der Wand. Die Form ist eine Parabel, nach oben geöffnet."
+      }
     }
   }
 }

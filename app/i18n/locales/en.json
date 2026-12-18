@@ -444,6 +444,18 @@
         "halfpipe": "The cross-section of a half pipe in the coordinate system, drawn as a parabola. Lowest points: {vertices}.",
         "valley": "The cross-section of a valley in the coordinate system, drawn as a parabola, with a ball on the slope. Lowest point: {vertices}."
       }
+    },
+    "arcs": {
+      "caption": {
+        "ball": "Thrown ball",
+        "jet": "Jet of water",
+        "halfpipe": "Half pipe"
+      },
+      "alt": {
+        "ball": "A thrown ball flies up in an arch and down again. The path is a parabola that opens downwards.",
+        "jet": "A jet of water sprays from a nozzle in an arch and falls down again. The arch is a parabola that opens downwards.",
+        "halfpipe": "The cross-section of a half pipe with a skateboarder on the wall. The shape is a parabola that opens upwards."
+      }
     }
   }
 }

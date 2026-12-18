@@ -10,6 +10,7 @@ import * as v from "valibot";
 import type { CheckContext } from "~/lib/checker/context";
 import type { ErrorMatch, TypicalError } from "~/lib/checker/errors";
 import type { PathLineInput, PartId } from "~/lib/checker/path";
+import { ARC_ITEMS } from "~/lib/scene/arcs";
 
 // ---------------------------------------------------------------- types a task type works with
 
@@ -105,6 +106,12 @@ const hollowFigureSchema = v.object({
   ),
 });
 
+/** The examples a unit starts from, side by side, each in a small picture of its own (FR-049): two or three of a ball, a jet of water, a half pipe. */
+const arcsFigureSchema = v.object({ kind: v.literal("arcs"), items: v.pipe(v.array(v.picklist(ARC_ITEMS)), v.minLength(2), v.maxLength(3)) });
+
+/** A picture an author can name next to a text: the examples, or a hollow in the coordinate system. */
+const figureSchema = v.variant("kind", [hollowFigureSchema, arcsFigureSchema]);
+
 /** Where a real size comes from: the rule or the table it was read from, and when it was read. */
 const sourceSchema = v.object({
   title: text,
@@ -121,7 +128,7 @@ const contextSchema = v.object({
   /** A scene that shows the situation. With a scene, real sizes in `values` need a `source`. */
   scene: v.optional(sceneRefSchema),
   /** Or a picture of the hollow the story is about (FR-049); a scene wins when both are given. */
-  figure: v.optional(hollowFigureSchema),
+  figure: v.optional(figureSchema),
   source: v.optional(sourceSchema),
 });
 
@@ -197,8 +204,10 @@ const introSchema = v.object({
   prior: v.optional(text),
   /** A scene that sets the topic in a situation the student knows. */
   scene: v.optional(sceneRefSchema),
-  /** Or a picture of the hollow the lead and the question talk about (FR-049). */
-  figure: v.optional(hollowFigureSchema),
+  /** Or a picture of what the lead talks about: the examples side by side (FR-049). */
+  figure: v.optional(figureSchema),
+  /** A picture of what the question talks about, under the question: for example the two half pipes in the coordinate system. */
+  questionFigure: v.optional(figureSchema),
 });
 
 /**
@@ -245,7 +254,7 @@ export type Unit = v.InferOutput<typeof unitSchema>;
 export type TheoryStep = Unit["phases"][1]["steps"][number];
 export type Phase = Unit["phases"][number];
 export type SceneRef = v.InferOutput<typeof sceneRefSchema>;
-export type Figure = v.InferOutput<typeof hollowFigureSchema>;
+export type Figure = v.InferOutput<typeof figureSchema>;
 export type Context = Unit["contexts"][number];
 
 // ---------------------------------------------------------------- topic

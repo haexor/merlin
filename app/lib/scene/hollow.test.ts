@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ballOf, contentOf, curveOf, HALF_WIDTH, HOLLOW_WIDTH, labelsOf, stageOf, verticesText, type HollowFigure } from "./hollow";
+import { ballOf, contentOf, curveOf, HALF_WIDTH, HOLLOW_WIDTH, labelsOf, stageOf, riderOf, verticesText, type HollowFigure } from "./hollow";
 
 const pipes: HollowFigure = { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 4, e: -1 }] };
 
@@ -41,6 +41,14 @@ describe("the picture of a hollow", () => {
     const ball = ballOf({ d: 1, e: 2 });
     expect(ball.y).toBeCloseTo((ball.x - 1) ** 2 + 2, 9);
     expect(ball.x).toBeLessThan(1);
+  });
+
+  it("lets the skateboarder stand on the left slope with the board tilted along it", () => {
+    const { point, angleDeg } = riderOf({ d: 1, e: 2 });
+    expect(point.y).toBeCloseTo((point.x - 1) ** 2 + 2, 9);
+    expect(point.x).toBeLessThan(1);
+    expect(angleDeg).toBeGreaterThan(0);
+    expect(angleDeg).toBeLessThan(90);
   });
 
   it("names the lowest points for the text alternative", () => {

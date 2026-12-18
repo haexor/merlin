@@ -23,9 +23,10 @@ export const unit: Unit = {
   title: "Normalparabel verschieben",
   estimatedMinutes: 14,
   intro: {
-    lead: "Eine Half Pipe, ein Wasserstrahl, ein geworfener Ball: Alle haben fast dieselbe Form. Sie heißt Parabel. Mit einer kurzen Gleichung beschreibst du sie genau, zum Beispiel, wo ihr tiefster Punkt liegt.",
+    lead: "Ein geworfener Ball und ein Wasserstrahl fliegen im Bogen, und dieser Bogen heißt Parabel. Der Querschnitt einer Half Pipe hat dieselbe Form, nur nach oben offen. Mit einer kurzen Gleichung beschreibst du so eine Kurve genau, zum Beispiel, wo ihr tiefster Punkt liegt.",
+    figure: { kind: "arcs", items: ["ball", "jet", "halfpipe"] },
     hook: "Im Skatepark stehen zwei gleiche Half Pipes, die zweite weiter rechts und tiefer. Wie sagst du das mit einer Gleichung?",
-    figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 4, e: -1 }] },
+    questionFigure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 4, e: -1 }] },
     goals: [
       "Du liest an $y = (x - 3)^2 + 1$ ab, wo der tiefste Punkt liegt.",
       "Du schreibst zu einer verschobenen Parabel die Gleichung auf.",

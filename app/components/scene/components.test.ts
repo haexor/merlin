@@ -22,6 +22,7 @@ const FILES = {
   ThrowScene: join(here, "ThrowScene.vue"),
   SceneBlock: join(here, "SceneBlock.vue"),
   HollowFigure: join(here, "HollowFigure.vue"),
+  ArcExamples: join(here, "ArcExamples.vue"),
   MerlinPuppet: join(app, "components", "merlin", "MerlinPuppet.vue"),
 } as const;
 type Name = keyof typeof FILES;
@@ -215,6 +216,22 @@ describe("HollowFigure (FR-049)", () => {
   });
 });
 
+describe("ArcExamples (FR-049)", () => {
+  it("draws one small picture for each example with the roles of the tokens, and stands still", () => {
+    const text = source("ArcExamples");
+    expect(text).toMatch(/v-for="item in items"/);
+    expect(text).toMatch(/stroke-chart-1/);
+    expect(text).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    expect(text).not.toContain("useMotion");
+  });
+
+  it("gives every picture a text alternative and a caption", () => {
+    const text = source("ArcExamples");
+    expect(text).toContain("scene.arcs.alt.");
+    expect(text).toContain("scene.arcs.caption.");
+  });
+});
+
 describe("scenes in the content", () => {
   const merlin = (name: string): string => readFileSync(join(app, "components", "merlin", `${name}.vue`), "utf8");
 
@@ -226,11 +243,13 @@ describe("scenes in the content", () => {
   });
 
   it("SceneBlock shows the picture of a hollow when the content gives a figure and no scene", () => {
-    expect(source("SceneBlock")).toMatch(/<HollowFigure v-else-if="figure"/);
+    expect(source("SceneBlock")).toMatch(/<HollowFigure v-else-if="figure\?\.kind === 'hollow'"/);
+    expect(source("SceneBlock")).toMatch(/<ArcExamples v-else-if="figure\?\.kind === 'arcs'"/);
   });
 
   it("UnitIntro and TheoryStep show a scene only when the content sets one", () => {
     expect(merlin("UnitIntro")).toMatch(/<SceneBlock :scene="unit\.intro\.scene" :figure="unit\.intro\.figure"/);
+    expect(merlin("UnitIntro")).toMatch(/<SceneBlock :figure="unit\.intro\.questionFigure"/);
     expect(merlin("TheoryStep")).toMatch(/<SceneBlock v-if="scene"/);
   });
 

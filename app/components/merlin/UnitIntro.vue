@@ -35,6 +35,7 @@ const { t } = useI18n();
     <section class="flex flex-col gap-2 rounded-lg border-l-4 border-primary bg-muted p-4" data-testid="unit-question">
       <h2 class="text-base font-semibold">{{ t("lesson.intro.question") }}</h2>
       <p class="text-lg leading-relaxed"><MathText :text="unit.intro.hook" /></p>
+      <SceneBlock :figure="unit.intro.questionFigure" />
     </section>
 
     <section class="flex flex-col gap-2">
