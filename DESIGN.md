@@ -171,6 +171,14 @@ Gilt für jede Visualisierung, in jedem Fach. Die Gründe und die Werkzeugwahl s
 
 Gilt für jeden Text, den ein Schüler liest: Einstieg, Theorie, Aufgaben, Rückmeldungen, Beschriftungen. Anlass: Der erste Entwurf klang nach Lehrbuch. Das Vorbild des Nutzers ist die Machart eines Erklärkanals, den er für perfekt hält (einfach, übersichtlich, ein Problem, kleinschrittig erklärt). Die Transkripte liegen außerhalb des Repos und sind urheberrechtlich geschützt; hier steht nur, was wir von der **Machart** übernehmen, in eigenen Worten.
 
+**Oberstes Ziel: Verstehen, nicht Auswendiglernen.** Jeder Sachverhalt, jede Formel und jedes Problem wird so erklärt, dass der Schüler sieht, **warum** es gilt, und die Formel im Notfall selbst wieder herleiten könnte. Daran messen wir jeden Text und jede Aufgabe. Ein Alltagsbezug (zum Beispiel Fußball) ist nur eine Anschauungshilfe, wo er die Mathematik klarer macht; er ist nie das Ziel und wird nicht um jeden Preis gesucht. Daraus folgt:
+- **Herkunft vor Formel.** Die Scheitelpunktform entsteht aus dem Verschieben der Normalparabel, die p-q-Formel aus der quadratischen Ergänzung; der Schüler sieht den Schritt selbst, bevor die Formel dasteht.
+- **Zu jedem Schritt das Warum**, vor allem bei Kniffen und Vorzeichen (warum steht in der Klammer das Gegenteil?).
+- **Selbst prüfen statt glauben.** Der Schüler setzt ein, vergleicht mit dem Graphen und erkennt, dass es stimmt.
+- **Die Grenze gehört zur Regel** (wann gilt sie nicht, und was dann).
+- **Aufgaben, die Verstehen verlangen**, nicht nur Nachrechnen: Begründen, einen Fehler im Rechenweg finden, dieselbe Aufgabe auf einem anderen Weg lösen, eine Aussage am Graphen erklären. Diese Aufgaben zählen für die Sterne (FR-033).
+- **Nur eine Quelle der Wahrheit pro Formel:** Merksatz und Herleitung stehen zusammen, nie die Formel allein.
+
 **Die Machart: ein Problem, Schritt für Schritt, wie am Tisch erklärt.**
 - **Mit der Aufgabe anfangen, nicht mit der Regel.** Der Schüler sieht zuerst ein Problem und löst es mit; die Regel ergibt sich aus dem Lösen und wird danach in einem Satz festgehalten. Ein Fachwort fällt erst, nachdem man getan hat, was es benennt.
 - **In der Reihenfolge des Denkens sprechen.** Der Text stellt die Frage, die man sich an dieser Stelle selbst stellt („Was kommt vorne hin?“), und beantwortet sie sofort. Jeder Schritt ist ein Gedanke und sagt, **warum** er erlaubt ist (zum Beispiel: man darf etwas hinzufügen, wenn man es gleich wieder abzieht).

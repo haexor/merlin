@@ -212,6 +212,8 @@ Zu Beginn jeder Sitzung stellt Merlin drei bis fünf Abrufaufgaben aus Einheiten
 
 - **FR-046**: Texte und Darstellungen MÜSSEN **leicht lesbar und aufgeräumt** sein. Texte benutzen die Wörter der Lebenswelt der Schüler (zum Beispiel „Half Pipe“ statt „Mulde“), kurze Sätze und einen Einstieg aus einer Frage in höchstens zwei Sätzen; Lehrbuch- und Amtsdeutsch ist ein Fehler. Darstellungen tragen nur wenige kurze Beschriftungen direkt am Gegenstand, füllen ihre Fläche, und dieselbe Szene steht in einer Einheit nur einmal; Zahlen, Quellen und Modellannahmen sind auf Wunsch erreichbar, nicht ständig sichtbar. Die Regeln stehen in `DESIGN.md` (Abschnitte 11 und 12) und sind, soweit möglich, durch Tests geprüft.
 
+- **FR-047**: Erklärungen MÜSSEN auf **Verstehen statt Auswendiglernen** zielen. Zu jeder Formel und jedem Verfahren zeigt die Einheit, woraus es entsteht und warum es gilt (Herleitung oder Entdeckung vor dem Merksatz), nennt die Grenze, in der es gilt, und enthält mindestens eine Aufgabe, die Begründen, Fehlersuchen oder einen anderen Lösungsweg verlangt statt bloßes Nachrechnen. Ein Alltagsbezug dient nur der Anschauung und ist nie Selbstzweck. Die Regeln stehen in `DESIGN.md` (Abschnitt 11).
+
 **Motivation, Datenschutz, Betrieb**
 
 - **FR-018**: Das System DARF KEINE Serien mit Verlust bei Pause (Streaks), keine Leben oder Herzen, keine Ranglisten, keine Vergleiche mit anderen, keine kaufbaren Vorteile, keine Belohnung allein für Teilnahme und keine Benachrichtigungen von sich aus verwenden. Fortschritt wird als eigener Lernstand je Stoffgebiet in Sternen gezeigt (FR-033).
