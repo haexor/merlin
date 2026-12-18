@@ -1,6 +1,6 @@
 <!--
   One thought of the theory, or the worked example (DESIGN.md section 4, `TheoryStep`). A thought is a
-  short text; with an exploration it holds the changeable picture. The worked example shows its lines
+  short text; its picture, and the changeable picture of an exploration, stand beside it in the layout. The worked example shows its lines
   one at a time, each with its reason in a quiet colour. No decorative pictures (FR-004).
 -->
 <script setup lang="ts">
@@ -8,7 +8,7 @@ import type { SceneRef, TheoryStep } from "~/content/schema";
 
 defineProps<{
   /** A thought of the theory. */
-  step?: Pick<TheoryStep, "text" | "exploration">;
+  step?: Pick<TheoryStep, "text">;
   /** The situation a thought is set in, when it names one. */
   scenario?: string;
   /** A scene that shows the situation, when the content names one. */
@@ -16,6 +16,8 @@ defineProps<{
   /** The lines of the worked example, and how many of them are uncovered. */
   lines?: readonly { readonly text: string; readonly reason: string }[];
   revealed?: number;
+  /** A thought with no picture beside it: its text is set larger, so it still fills the screen. */
+  alone?: boolean;
 }>();
 const { t } = useI18n();
 </script>
@@ -25,12 +27,7 @@ const { t } = useI18n();
     <template v-if="step">
       <p v-if="scenario" class="rounded-md bg-muted p-4 text-base text-muted-foreground"><MathText :text="scenario" /></p>
       <SceneBlock v-if="scene" :scene="scene" />
-      <p class="text-xl leading-relaxed split:text-2xl"><MathText :text="step.text" /></p>
-      <ParabolaExplorer
-        v-if="step.exploration && step.exploration.kind === 'parabola'"
-        :target="{ d: step.exploration.initial.d ?? 0, e: step.exploration.initial.e ?? 0 }"
-        :prompt="step.exploration.challenge"
-      />
+      <p :class="alone ? 'text-2xl leading-relaxed split:text-3xl' : 'text-xl leading-relaxed split:text-2xl'"><MathText :text="step.text" /></p>
     </template>
     <ol v-if="lines" class="flex flex-col gap-3" :aria-label="t('lesson.example.label')">
       <li v-for="(line, index) in lines.slice(0, revealed ?? lines.length)" :key="index" class="flex flex-col gap-1 rounded-lg border border-border bg-card p-3">

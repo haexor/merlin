@@ -49,7 +49,7 @@ export const unit: Unit = {
     {
       id: "skatepark",
       scenario: `Im Plan eines Skateparks ist der Querschnitt einer Half Pipe die Normalparabel $y = x^2$. Wir nehmen an: Ein Kästchen ist waagerecht ${PLAN.metresPerUnitX} m, senkrecht ${PLAN.metresPerUnitY} m. Dann ist die Half Pipe ${2 * PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m tief.`,
-      figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }] },
+      figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 4, e: -1 }] },
       values: {},
     },
   ],
@@ -78,6 +78,7 @@ export const unit: Unit = {
         },
         {
           id: "senkrecht",
+          figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 0, e: 2 }, { d: 0, e: -3 }] },
           text: "Schieben wir erst nur nach oben oder unten. Dann ändert sich jeder y-Wert um dieselbe Zahl: $y = x^2 + e$. Bei $e = 2$ ist der Scheitelpunkt $S(0 | 2)$, bei $e = -3$ ist er $S(0 | -3)$.",
         },
         {
@@ -92,15 +93,18 @@ export const unit: Unit = {
         },
         {
           id: "klammer-warum",
+          figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           role: "origin",
           text: "Warum zieht das $+3$ nach links? Frag dich, wann die Klammer null ist: $(x + 3)$ ist null bei $x = -3$. Dort ist das Quadrat am kleinsten, denn unter null geht es nie. Also steht in der Klammer das Gegenteil der Verschiebung.",
         },
         {
           id: "pruefen",
+          figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           text: "Probe: Setz $x = -3$ ein. Dann ist $(-3 + 3)^2 + 1 = 1$. Der tiefste Punkt von $y = (x + 3)^2 + 1$ ist also wirklich $S(-3 | 1)$. Mach diese Probe, wenn du beim Vorzeichen unsicher bist.",
         },
         {
           id: "merksatz",
+          figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           text: "Merksatz: Die Parabel $y = (x + d)^2 + e$ ist die Normalparabel, verschoben um $-d$ in x-Richtung und um $e$ in y-Richtung. Ihr Scheitelpunkt ist $S(-d | e)$. Man nennt das die Scheitelpunktform.",
         },
         {

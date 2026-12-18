@@ -129,9 +129,9 @@ describe("what each building block is made of", () => {
     expect(text).toContain("emit('select'");
   });
 
-  it("TheoryStep shows a thought, may hold the exploration, and uncovers the lines of the worked example one by one", () => {
+  it("TheoryStep shows a thought (the unit runner puts the exploration beside it), and uncovers the lines of the worked example one by one", () => {
     expect(uses("TheoryStep", "MathText")).toBe(true);
-    expect(uses("TheoryStep", "ParabolaExplorer")).toBe(true);
+    expect(uses("UnitRunner", "ParabolaExplorer")).toBe(true);
   });
 
   it("ParabolaExplorer has two sliders of haex-ui that act at once, no prediction before, and draws with the chart roles", () => {

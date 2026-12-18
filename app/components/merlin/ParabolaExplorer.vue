@@ -71,7 +71,7 @@ const moveE = (value: number[] | undefined): void => {
 
 <template>
   <div class="flex flex-col gap-4">
-    <p class="text-sm"><MathText :text="prompt" /></p>
+    <p class="text-base font-medium"><MathText :text="prompt" /></p>
 
     <div class="flex flex-col items-center gap-1" data-testid="explore-equation" :aria-label="t('explore.equation', { term: termOfShift(state) })">
       <p class="flex items-end gap-1 text-4xl font-semibold tabular-nums" aria-hidden="true">

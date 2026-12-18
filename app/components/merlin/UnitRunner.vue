@@ -51,6 +51,10 @@ const scenario = computed(() => {
   if (!current?.contextId || steps[step.value - 1]?.contextId === current.contextId) return undefined;
   return props.unit.contexts.find((context) => context.id === current.contextId)?.scenario;
 });
+const exploration = computed(() => {
+  const found = theoryStep.value?.exploration;
+  return found?.kind === "parabola" ? found : undefined;
+});
 const scene = computed(() => (theoryStep.value ? sceneOfStep(props.unit, theoryStep.value) : undefined));
 const figure = computed(() => (theoryStep.value ? figureOfStep(props.unit, theoryStep.value) : undefined));
 /** Where the student is inside the phase: the thought or the line, as "3 of 9"; the tasks say it themselves. */
@@ -100,7 +104,7 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
     <UnitIntro v-else-if="atIntro" :unit="unit" :topic="area.title" />
     <WarmUp v-else-if="phase?.kind === 'activation'" v-model:picked="picked" :phase="phase" :checked="thought" @check="main.act()" />
 
-    <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" />
+    <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" :alone="!scene && !figure && !exploration" />
     <TheoryStep v-else-if="phase?.kind === 'workedExample'" :lines="phase.lines" :revealed="step + 1" />
 
     <TaskPractice
@@ -137,8 +141,9 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
       <ApplicationQuestion :application="unit.application" />
     </div>
 
-    <template v-if="(scene || figure) && theoryStep" #visual>
-      <SceneBlock :key="JSON.stringify(scene ?? figure)" :scene="scene" :figure="figure" />
+    <template v-if="(scene || figure || exploration) && theoryStep" #visual>
+      <ParabolaExplorer v-if="exploration" :key="theoryStep.id" :target="{ d: exploration.initial.d ?? 0, e: exploration.initial.e ?? 0 }" :prompt="exploration.challenge" />
+      <SceneBlock v-else :key="JSON.stringify(scene ?? figure)" :scene="scene" :figure="figure" />
     </template>
 
     <template #footer>

@@ -45,8 +45,9 @@ export function sceneOfStep(unit: Pick<Unit, "contexts">, step: { scene?: SceneR
   return step.scene ?? unit.contexts.find((context) => context.id === step.contextId)?.scene;
 }
 
-/** The picture of a hollow to show with a theory step: the one of its context, when the context has no scene. */
-export function figureOfStep(unit: Pick<Unit, "contexts">, step: { scene?: SceneRef; contextId?: string }): Figure | undefined {
+/** The picture to show with a theory step: its own, else the one of its context; none when a scene is shown. */
+export function figureOfStep(unit: Pick<Unit, "contexts">, step: { scene?: SceneRef; figure?: Figure; contextId?: string }): Figure | undefined {
   if (sceneOfStep(unit, step)) return undefined;
+  if (step.figure) return step.figure;
   return unit.contexts.find((context) => context.id === step.contextId)?.figure;
 }

@@ -146,6 +146,8 @@ const theoryStepSchema = v.object({
   contextId: v.optional(id),
   /** A scene of this thought; without one, the scene of its context is shown, if it has one. */
   scene: v.optional(sceneRefSchema),
+  /** A picture of this thought, for example the hollows it talks about; without one, the picture of its context is shown, if it has one. */
+  figure: v.optional(figureSchema),
   exploration: v.optional(explorationSchema),
   abstract: v.optional(v.boolean()),
   /**

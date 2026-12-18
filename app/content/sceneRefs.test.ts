@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { parseUnit, type Unit } from "./schema";
+import { parseUnit, type Figure, type Unit } from "./schema";
 import { loadContent, type ContentModules } from "./index";
-import { problemsOfScenes, sceneOfStep } from "./sceneRefs";
+import { figureOfStep, problemsOfScenes, sceneOfStep } from "./sceneRefs";
 import { sceneById } from "~/lib/scene/registry";
 
 /** Fixture units: nothing here is real content, and no unit.ts is touched. */
@@ -75,6 +75,27 @@ describe("the format of a scene in content", () => {
     expect(first && sceneOfStep(parsed, first)?.params).toEqual({});
     expect(second && sceneOfStep(parsed, second)?.view).toBe("freethrow");
     expect(sceneOfStep(unit(), { id: "x" } as never)).toBeUndefined();
+  });
+});
+
+describe("the picture of a theory step", () => {
+  const own: Figure = { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 2 }] };
+  const ofContext: Figure = { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }] };
+  const content = unit({ contexts: [{ id: "a", scenario: "A", figure: ofContext }, { id: "b", scenario: "B" }] });
+
+  it("is the picture of the step, else the picture of its context, else none", () => {
+    expect(figureOfStep(content, { figure: own, contextId: "a" })).toEqual(own);
+    expect(figureOfStep(content, { contextId: "a" })).toEqual(ofContext);
+    expect(figureOfStep(content, { contextId: "b" })).toBeUndefined();
+  });
+
+  it("gives way to a scene of the step", () => {
+    expect(figureOfStep(content, { figure: own, scene: { id: "throw", params: {} } })).toBeUndefined();
+  });
+
+  it("is accepted on a step by the format", () => {
+    const steps = unit({ steps: [{ id: "t1", text: "Text.", figure: own, exploration: { kind: "parabola", variant: "shift", challenge: "Ziel?" } }, { id: "t2", text: "Abstrakt.", abstract: true }] }).phases[1].steps;
+    expect(steps[0]!.figure).toEqual(own);
   });
 });
 
