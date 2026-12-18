@@ -6,7 +6,7 @@ describe("photographs of the examples", () => {
     for (const id of ARC_ITEMS) {
       const { credit } = PHOTOS[id];
       expect(credit.author.length).toBeGreaterThan(0);
-      expect(credit.licence).toMatch(/^CC /u);
+      expect(credit.licence).toMatch(/^CC( |0)/u);
       expect(credit.licenceUrl).toMatch(/^https:\/\/creativecommons\.org\//u);
       expect(credit.source).toMatch(/^https:\/\/commons\.wikimedia\.org\//u);
     }
