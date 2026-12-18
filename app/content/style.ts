@@ -52,6 +52,7 @@ export function textsOfUnit(unit: Unit): { where: string; text: string }[] {
     { where: "application.answer", text: unit.application.answer },
     { where: "activation.prompt", text: activation.prompt },
     { where: "activation.reveal", text: activation.reveal ?? "" },
+    ...(activation.choice?.options ?? []).map((option) => ({ where: `activation.choice.${option.id}`, text: option.why ?? "" })),
     ...theory.steps.flatMap((step) => [
       { where: `theory.${step.id}`, text: step.text },
       { where: `theory.${step.id}.challenge`, text: step.exploration?.challenge ?? "" },

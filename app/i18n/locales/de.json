@@ -138,7 +138,9 @@
       "handIn": "Abgeben"
     },
     "activation": {
-      "thought": "Ich habe überlegt"
+      "thought": "Ich habe überlegt",
+      "right": "Richtig!",
+      "wrong": "Das passt nicht ganz."
     },
     "finish": "Abschließen",
     "connecting": "Merlin verbindet sich mit dem Vault …",

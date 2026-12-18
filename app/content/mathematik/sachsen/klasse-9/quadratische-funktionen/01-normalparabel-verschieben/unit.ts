@@ -56,8 +56,17 @@ export const unit: Unit = {
   phases: [
     {
       kind: "activation",
-      prompt: "Die Normalparabel $y = x^2$ ist wie eine Half Pipe. Wo liegt ihr tiefster Punkt, und warum wird kein y-Wert kleiner als 0? Denk kurz nach, dann schau nach.",
-      reveal: "Bei $x = 0$ ist $x^2 = 0$, und ein Quadrat ist nie negativ. Der tiefste Punkt ist $S(0 | 0)$. Genau den schieben wir gleich.",
+      prompt: "Die Normalparabel $y = x^2$ ist wie eine Half Pipe. Wo liegt ihr tiefster Punkt? Setz im Kopf ein paar x-Werte ein, dann wähle.",
+      choice: {
+        correctId: "ursprung",
+        options: [
+          { id: "ursprung", text: "$S(0 | 0)$" },
+          { id: "unten", text: "$S(0 | -1)$", why: "Dafür müsste $x^2$ irgendwo $-1$ ergeben. Ein Quadrat ist aber nie negativ." },
+          { id: "seite", text: "$S(1 | 0)$", why: "Bei $x = 1$ ist $x^2 = 1$ und nicht $0$. Die $0$ kommt bei $x = 0$ heraus." },
+          { id: "keiner", text: "Sie hat keinen tiefsten Punkt", why: "Nach unten geht sie nie weiter, denn $y$ ist immer $0$ oder größer. Nur nach oben wird sie immer steiler." },
+        ],
+      },
+      reveal: "Bei $x = 0$ ist $x^2 = 0$, und ein Quadrat ist nie negativ. Darum wird kein y-Wert kleiner als 0, und der tiefste Punkt ist $S(0 | 0)$. Genau den schieben wir gleich.",
     },
     {
       kind: "theory",

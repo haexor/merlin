@@ -93,6 +93,20 @@ describe("parseUnit", () => {
     expect(parseUnit({ ...goodUnit(), released: true }).released).toBe(true);
   });
 
+  it("takes a choice in the warm-up with one right option and a why for each wrong one", () => {
+    const withChoice = (choice: unknown) => {
+      const unit = goodUnit();
+      unit.phases[0] = { kind: "activation", prompt: "Welche?", choice } as never;
+      return unit;
+    };
+    const options = [{ id: "a", text: "$S(0 | 0)$" }, { id: "b", text: "$S(1 | 0)$", why: "Bei $x = 1$ ist $x^2 = 1$." }];
+    expect(issuesOf(() => parseUnit(withChoice({ options, correctId: "a" })))).toEqual([]);
+    expect(issuesOf(() => parseUnit(withChoice({ options, correctId: "z" }))).join("\n")).toContain("none of the options");
+    expect(issuesOf(() => parseUnit(withChoice({ options: [options[0], { id: "b", text: "$S(1 | 0)$" }], correctId: "a" }))).join("\n")).toContain("needs a why");
+    expect(issuesOf(() => parseUnit(withChoice({ options: [options[0]], correctId: "a" }))).length).toBeGreaterThan(0);
+    expect(issuesOf(() => parseUnit(withChoice({ options: [options[0], { ...options[1], id: "a" }], correctId: "a" }))).join("\n")).toContain("must be different");
+  });
+
   it("needs an intro with a reason and at least one goal, and takes a note on what to know before", () => {
     const { intro: _intro, ...withoutIntro } = goodUnit();
     expect(issuesOf(() => parseUnit(withoutIntro)).some((issue) => issue.startsWith("intro"))).toBe(true);

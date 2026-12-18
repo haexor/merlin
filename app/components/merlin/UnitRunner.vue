@@ -27,6 +27,7 @@ const run = useUnitRun(props.unit, props.area, props.recalls);
 const progress = useProgressStore();
 
 const thought = ref(false);
+const picked = ref("");
 const seen = ref<Set<string>>(new Set());
 
 const phase = computed(() => run.phase.value);
@@ -66,9 +67,13 @@ const dismiss = (item: "unit" | Star): void => {
 };
 
 /** The label and action of the main button, by place. */
-const main = computed(() => {
+const main = computed<{ label: string; act: () => void; disabled?: boolean }>(() => {
   if (atIntro.value) return { label: t("lesson.intro.start"), act: run.advance };
-  if (run.kind.value === "activation") return thought.value ? { label: t("common.continue"), act: run.advance } : { label: t("lesson.activation.thought"), act: () => (thought.value = true) };
+  if (run.kind.value === "activation") {
+    if (thought.value) return { label: t("common.continue"), act: run.advance };
+    if (phase.value?.kind === "activation" && phase.value.choice) return { label: t("lesson.task.check"), act: () => (thought.value = picked.value !== ""), disabled: picked.value === "" };
+    return { label: t("lesson.activation.thought"), act: () => (thought.value = true) };
+  }
   if (run.kind.value === "workedExample") return { label: lastLine.value ? t("common.continue") : t("lesson.example.next"), act: run.advance };
   if (run.current.value) {
     if (!run.taskDraft.value.finished) return { label: run.current.value.type.answerForm === "path" ? t("lesson.task.handIn") : t("lesson.task.check"), act: run.submit };
@@ -93,11 +98,7 @@ const main = computed(() => {
     </div>
 
     <UnitIntro v-else-if="atIntro" :unit="unit" :topic="area.title" />
-    <section v-else-if="phase?.kind === 'activation'" class="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <p class="text-sm text-muted-foreground">{{ t("lesson.intro.warmup") }}</p>
-      <p class="text-lg leading-relaxed"><MathText :text="phase.prompt" /></p>
-      <p v-if="thought && phase.reveal" class="rounded-md bg-muted p-4 text-base leading-relaxed"><MathText :text="phase.reveal" /></p>
-    </section>
+    <WarmUp v-else-if="phase?.kind === 'activation'" v-model:picked="picked" :phase="phase" :checked="thought" @check="main.act()" />
 
     <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" />
     <TheoryStep v-else-if="phase?.kind === 'workedExample'" :lines="phase.lines" :revealed="step + 1" />
@@ -145,7 +146,7 @@ const main = computed(() => {
         <ShadcnButton v-if="run.loaded.value && run.canGoBack.value" type="button" variant="secondary" data-testid="back" @click="run.back()">{{ t("common.back") }}</ShadcnButton>
       </div>
       <p v-if="place" class="text-sm text-muted-foreground" data-testid="place">{{ place }}</p>
-      <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" @click="main.act()">{{ main.label }}</ShadcnButton>
+      <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" :disabled="main.disabled" @click="main.act()">{{ main.label }}</ShadcnButton>
     </template>
   </NuxtLayout>
 </template>

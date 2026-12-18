@@ -138,7 +138,9 @@
       "handIn": "Hand in"
     },
     "activation": {
-      "thought": "I have thought about it"
+      "thought": "I have thought about it",
+      "right": "Right!",
+      "wrong": "That does not quite fit."
     },
     "finish": "Finish",
     "connecting": "Merlin is connecting to the vault …",

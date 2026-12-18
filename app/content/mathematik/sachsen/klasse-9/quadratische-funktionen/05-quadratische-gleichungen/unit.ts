@@ -80,7 +80,15 @@ export const unit: Unit = {
   phases: [
     {
       kind: "activation",
-      prompt: `Merlins Freistoß fliegt auf der Bahn $y = ${path}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Welche Gleichung musst du dafür lösen? Denk kurz nach, dann schau nach.`,
+      prompt: `Merlins Freistoß fliegt auf der Bahn $y = ${path}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Welche Gleichung musst du dafür lösen?`,
+      choice: {
+        correctId: "boden",
+        options: [
+          { id: "boden", text: `$${path} = 0$` },
+          { id: "start", text: "$x = 0$", why: "Bei $x = 0$ steht der Ball vor dem Schuss. Dort fliegt er los, gelandet ist er da noch nicht." },
+          { id: "spitze", text: `$${path} = ${peak}$`, why: `Das ist die höchste Höhe des Balls, ${peak} m. Dort ist er in der Luft und landet nicht.` },
+        ],
+      },
       reveal: `Am Boden ist $y = 0$, also gilt $${path} = 0$. Eine Gleichung mit $x^2$ heißt quadratische Gleichung. Wie du sie löst, hängt von ihrer Form ab.`,
     },
     {

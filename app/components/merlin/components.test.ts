@@ -20,7 +20,7 @@ const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
 const COMPONENTS = [
   "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonSteps", "TheoryStep",
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "MerlinFigure", "Celebration", "TaskPractice", "UnitRunner",
-  "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion",
+  "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion", "WarmUp",
 ] as const;
 
 const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
@@ -89,6 +89,12 @@ describe("what each building block is made of", () => {
     expect(uses("NumberAnswer", "UiInput")).toBe(true);
     expect(source("NumberAnswer")).toContain("problemOf");
     expect(source("NumberAnswer")).toContain(":error");
+  });
+
+  it("WarmUp asks by choice with ChoiceAnswer and shows what is wrong with a wrong pick", () => {
+    expect(uses("WarmUp", "ChoiceAnswer")).toBe(true);
+    expect(uses("WarmUp", "MathText")).toBe(true);
+    expect(source("WarmUp")).toContain("warmup-feedback");
   });
 
   it("ChoiceAnswer is made of ShadcnRadioGroup and UiRadioGroupTile", () => {

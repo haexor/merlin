@@ -179,9 +179,40 @@ const finalRecallPhaseSchema = v.pipe(
   }),
 );
 
+/**
+ * The question of the warm-up, answered by choice: the student picks one option and checks it. Each
+ * wrong option says in `why` what is wrong with it, so a wrong pick teaches something. It is not
+ * graded; it opens the unit.
+ */
+const activationChoiceSchema = v.pipe(
+  v.object({
+    options: v.pipe(v.array(v.object({ id, text, why: v.optional(text) })), v.minLength(2), v.maxLength(4)),
+    correctId: id,
+  }),
+  v.rawCheck(({ dataset, addIssue }) => {
+    if (!dataset.typed) return;
+    const { options, correctId } = dataset.value;
+    const ids = options.map((option) => option.id);
+    if (new Set(ids).size !== ids.length) addIssue({ message: "option ids must be different" });
+    if (!ids.includes(correctId)) addIssue({ message: `correctId "${correctId}" is none of the options` });
+    for (const option of options) {
+      if (option.id !== correctId && option.why === undefined) addIssue({ message: `the wrong option "${option.id}" needs a why` });
+    }
+  }),
+);
+
+const activationPhaseSchema = v.object({
+  kind: v.literal("activation"),
+  prompt: text,
+  /** A question with options to pick from; without it the student only thinks and looks. */
+  choice: v.optional(activationChoiceSchema),
+  /** What the student checks their thought against after thinking or answering. */
+  reveal: v.optional(text),
+});
+
 /** Exactly six phases, in this order (FR-002). A tuple holds both: the length and the order. */
 const phasesSchema = v.strictTuple([
-  v.object({ kind: v.literal("activation"), prompt: text, /** What the student checks their thought against after thinking. */ reveal: v.optional(text) }),
+  activationPhaseSchema,
   theoryPhaseSchema,
   v.object({ kind: v.literal("workedExample"), lines: v.pipe(v.array(v.object({ text, reason: text })), v.minLength(1)) }),
   v.object({ kind: v.literal("guidedPractice"), taskTypeIds }),
