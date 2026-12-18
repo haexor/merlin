@@ -8,13 +8,14 @@
   end state is shown: the finished parabola and the result.
 
   One scene, two views (the same mathematics in another world): a free throw in basketball and a free
-  kick in football. Colours are the roles of the tokens; the figure has its own (MerlinPuppet).
+  kick in football. Colours are the roles of the tokens; the figure has its own (MerlinPuppet). The
+  picture is cut to its content (`frameOf`), not the fixed window of the view.
 -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { linePath, type Point, type Stage } from "~/lib/scene/stage";
 import { stateAt } from "~/lib/scene/throw";
-import { figureOf, figureX, heldBallAt, modelOf, throwContract, valuesOf, type ThrowParams } from "~/lib/scene/throwScene";
+import { figureOf, figureX, frameOf, heldBallAt, modelOf, throwContract, valuesOf, type ThrowParams } from "~/lib/scene/throwScene";
 import { poseAt } from "~/lib/scene/puppet";
 
 const props = withDefaults(defineProps<{
@@ -33,10 +34,14 @@ const { t, locale } = useI18n();
 
 const contract = throwContract;
 const view = computed(() => contract.views.find((candidate) => candidate.id === props.view) ?? contract.views[0]);
-const stage = computed<Stage>(() => view.value?.stage ?? contract.stage);
 const changed = ref<Record<string, number>>({});
 const values = computed(() => ({ ...props.params, ...changed.value }));
 const model = computed(() => modelOf(values.value, view.value?.id));
+/** The picture is cut to its content, so the parabola and the figure fill it (DESIGN.md section 12). */
+const stage = computed<Stage>(() => {
+  const base = view.value?.stage ?? contract.stage;
+  return model.value ? frameOf(model.value, base) : base;
+});
 const time = ref(0);
 const more = ref(false);
 const player = ref<{ dispatch(action: { type: "seek"; t: number }): void } | null>(null);

@@ -114,12 +114,12 @@
   },
   "lesson": {
     "phase": {
-      "activation": "Activation",
-      "theory": "Theory",
-      "workedExample": "Worked example",
-      "guidedPractice": "Guided practice",
-      "freePractice": "Free practice",
-      "finalRecall": "Final recall",
+      "activation": "Warm-up",
+      "theory": "Explanation",
+      "workedExample": "Example",
+      "guidedPractice": "Practice with help",
+      "freePractice": "Practice alone",
+      "finalRecall": "Final round",
       "finished": "Finished"
     },
     "phaseBar": {
@@ -146,7 +146,7 @@
       "goals": "What you can do afterwards",
       "prior": "What you should know already",
       "course": "How it goes",
-      "courseText": "First a short thought to get started, then the explanation step by step and a worked example. After that you practise, first with help and in the end on your own. You can go back one step at any time.",
+      "courseText": "First you warm up, then Merlin explains step by step, with an example. After that you practise: first with help, in the end on your own.",
       "start": "Let’s start",
       "warmup": "To get started"
     },
@@ -155,7 +155,7 @@
     },
     "application": {
       "title": "And now you",
-      "hint": "Something to think about. This question is not marked and gives no stars. Take your time, write it down or tell someone.",
+      "hint": "Something to think about. This question gives no stars.",
       "show": "Show an example answer",
       "hide": "Hide the example answer",
       "answerLabel": "One possible answer"
@@ -209,7 +209,7 @@
     "reveal": "Show the result",
     "outcome": {
       "hit": "Your prediction matches the result.",
-      "mirrored": "You had {prediction}, the result is {vertex}. The number is right, but a sign is reversed. Remember: the number in the bracket works with the opposite sign.",
+      "mirrored": "You had {prediction}, the result is {vertex}. The number is right, but a sign is reversed. Remember: the bracket holds the opposite.",
       "off": "You had {prediction}, the result is {vertex}. Compare how far the vertex moved sideways and up or down."
     }
   },
@@ -222,9 +222,9 @@
     },
     "say": {
       "intro": "Hello! I am Merlin. Take a quiet look at what this is about.",
-      "activation": "First, a small spell of thinking.",
+      "activation": "Think first, then we check.",
       "theory": "One thought after another.",
-      "workedExample": "Watch how the spell works, line by line.",
+      "workedExample": "Watch how it works, line by line.",
       "guidedPractice": "Now you try, and I watch along.",
       "freePractice": "Now on your own. I will hold back.",
       "finalRecall": "Last round, without help.",
@@ -367,8 +367,8 @@
       "invalid": "With this highest point there is no path to the target. It has to be above the height of release and above the target.",
       "model": "Simplified: no air resistance and no spin, with g = 9.81 m/s². The ball counts as a disc.",
       "outcome": {
-        "hit": "Hit: the ball goes through the target.",
-        "short": "Too short: the ball is down before it reaches the target.",
+        "hit": "Hit!",
+        "short": "Too short: the ball lands before the target.",
         "long": "Too far: the ball flies past behind the target.",
         "over": "Over: the ball flies above the target.",
         "blocked": "Stuck: the ball hits the wall.",

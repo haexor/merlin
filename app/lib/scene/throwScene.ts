@@ -10,6 +10,7 @@
  */
 import { parseScene, type SceneEntry } from "./contract";
 import { anchorOf, blendPose, jointsOf, poseAt, type Pose, type PoseKind } from "./puppet";
+import { fitStage, type Box, type Fit, type Stage } from "./stage";
 import { launchThrough, RELEASE_AT, stateAt, type Gate, type Obstacle, type Point, type ThrowSetup, type ThroughSolution } from "./throw";
 
 export const THROW_ID = "throw";
@@ -207,4 +208,25 @@ export function heldBallAt(model: ThrowModel, t: number): Point {
   if (model.world.action === "kick") return { x: 0, y: model.values.h0 };
   const hand = jointsOf(poseAt("throws", t)).handFront;
   return { x: figureX(model) + hand.x / 100, y: -hand.y / 100 };
+}
+
+// ---------------------------------------------------------------- the frame
+
+/** The figure in metres: from its left edge to the hand or foot that reaches forward, and from the soles to the tip of the hat (the viewbox of the puppet, 100 units to the metre). */
+export const FIGURE_BOX = { left: 0.75, right: 1, height: 2.45 } as const;
+/** How the picture is fitted around the content (DESIGN.md section 12). */
+export const FRAME_FIT: Fit = { margin: 0.05, minRatio: 0.25, maxRatio: 0.75 };
+
+/** What the picture has to show of a throw: the figure, the flight to its end, the target and the walls and the highest point. */
+export function contentOf(model: ThrowModel): Box {
+  const end = stateAt(model.setup, throwContract.endState);
+  const gate = model.setup.gate;
+  const reach = Math.max(end.trail.at(-1)?.x ?? 0, gate.entry === "side" ? gate.x + 1.2 : gate.x + gate.width / 2);
+  const top = Math.max(model.solution.ys, FIGURE_BOX.height, gate.yHigh, ...model.setup.obstacles.map((wall) => wall.height));
+  return { xMin: figureX(model) - FIGURE_BOX.left, xMax: reach, yMin: 0, yMax: top };
+}
+
+/** The stage of a throw: as wide as the one of its view, cut to the content so the parabola and the figure fill it. */
+export function frameOf(model: ThrowModel, base: Stage): Stage {
+  return fitStage(contentOf(model), base.width, FRAME_FIT, base.axes);
 }

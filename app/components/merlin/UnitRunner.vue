@@ -5,6 +5,8 @@
   only shows the current place. The guided practice gives feedback to each answer at once (FR-037). A
   task with a solution path shows the task and the solution as two tabs, with the path on pages. The
   closing picture shows the result and, below it, the open application question of the unit (FR-039).
+  A scene of a thought stands once in the region `visual` of the layout, next to the text (above it on
+  a narrow screen), and stays while the next thoughts name the same scene (DESIGN.md section 12).
 -->
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
@@ -33,7 +35,13 @@ const say = computed(() => {
 });
 
 const theoryStep = computed(() => (phase.value?.kind === "theory" ? phase.value.steps[step.value] : undefined));
-const scenario = computed(() => props.unit.contexts.find((context) => context.id === theoryStep.value?.contextId)?.scenario);
+/** The situation is told once, at the first thought of a context, and not again at every thought after it. */
+const scenario = computed(() => {
+  const steps = phase.value?.kind === "theory" ? phase.value.steps : [];
+  const current = theoryStep.value;
+  if (!current?.contextId || steps[step.value - 1]?.contextId === current.contextId) return undefined;
+  return props.unit.contexts.find((context) => context.id === current.contextId)?.scenario;
+});
 const scene = computed(() => (theoryStep.value ? sceneOfStep(props.unit, theoryStep.value) : undefined));
 const lastLine = computed(() => phase.value?.kind === "workedExample" && step.value + 1 >= phase.value.lines.length);
 const lastTask = computed(() => run.kind.value === "finalRecall" && run.current.value !== null && step.value + 1 >= run.current.value.total);
@@ -81,7 +89,7 @@ const main = computed(() => {
       <p v-if="thought && phase.reveal" class="rounded-md bg-muted p-4 text-base leading-relaxed"><MathText :text="phase.reveal" /></p>
     </section>
 
-    <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" :scene="scene" />
+    <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" />
     <TheoryStep v-else-if="phase?.kind === 'workedExample'" :lines="phase.lines" :revealed="step + 1" />
 
     <TaskPractice
@@ -116,6 +124,10 @@ const main = computed(() => {
       </ShadcnCard>
       <ApplicationQuestion :application="unit.application" />
     </div>
+
+    <template v-if="scene && theoryStep" #visual>
+      <SceneBlock :key="JSON.stringify(scene)" :scene="scene" />
+    </template>
 
     <template #footer>
       <div class="flex gap-2">

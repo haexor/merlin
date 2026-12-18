@@ -114,12 +114,12 @@
   },
   "lesson": {
     "phase": {
-      "activation": "Aktivierung",
-      "theory": "Theorie",
-      "workedExample": "Gelöstes Beispiel",
-      "guidedPractice": "Geführte Übung",
-      "freePractice": "Freie Übung",
-      "finalRecall": "Abschlussabruf",
+      "activation": "Einstimmen",
+      "theory": "Erklärung",
+      "workedExample": "Beispiel",
+      "guidedPractice": "Üben mit Hilfe",
+      "freePractice": "Allein üben",
+      "finalRecall": "Abschlussrunde",
       "finished": "Fertig"
     },
     "phaseBar": {
@@ -146,7 +146,7 @@
       "goals": "Das kannst du danach",
       "prior": "Das solltest du schon kennen",
       "course": "So läuft es ab",
-      "courseText": "Erst ein kurzer Gedanke zum Einstimmen, dann die Erklärung Schritt für Schritt und ein gelöstes Beispiel. Danach übst du, zuerst mit Hilfe und zuletzt allein. Du kannst jederzeit einen Schritt zurückgehen.",
+      "courseText": "Erst stimmst du dich ein, dann erklärt Merlin Schritt für Schritt, mit einem Beispiel. Danach übst du: erst mit Hilfe, am Ende allein.",
       "start": "Los geht’s",
       "warmup": "Zum Einstimmen"
     },
@@ -155,7 +155,7 @@
     },
     "application": {
       "title": "Und jetzt du",
-      "hint": "Zum Weiterdenken. Diese Frage wird nicht bewertet und gibt keine Sterne. Du kannst sie in Ruhe überlegen, aufschreiben oder jemandem erzählen.",
+      "hint": "Zum Weiterdenken. Diese Frage gibt keine Sterne.",
       "show": "Beispielantwort zeigen",
       "hide": "Beispielantwort verbergen",
       "answerLabel": "Eine mögliche Antwort"
@@ -209,7 +209,7 @@
     "reveal": "Ergebnis zeigen",
     "outcome": {
       "hit": "Deine Vorhersage stimmt mit dem Ergebnis überein.",
-      "mirrored": "Du hattest {prediction}, das Ergebnis ist {vertex}. Die Zahl stimmt, aber ein Vorzeichen ist umgekehrt. Merke: Die Zahl in der Klammer wirkt mit umgekehrtem Vorzeichen.",
+      "mirrored": "Du hattest {prediction}, das Ergebnis ist {vertex}. Die Zahl stimmt, aber ein Vorzeichen ist umgekehrt. Denk daran: In der Klammer steht das Gegenteil.",
       "off": "Du hattest {prediction}, das Ergebnis ist {vertex}. Vergleiche, wie weit der Scheitelpunkt zur Seite und nach oben oder unten gewandert ist."
     }
   },
@@ -222,9 +222,9 @@
     },
     "say": {
       "intro": "Hallo! Ich bin Merlin. Schau dir in Ruhe an, worum es geht.",
-      "activation": "Zuerst ein kleiner Zauber des Denkens.",
+      "activation": "Erst mal nachdenken, dann schauen wir nach.",
       "theory": "Ein Gedanke nach dem anderen.",
-      "workedExample": "Schau, wie der Zauber Zeile für Zeile gelingt.",
+      "workedExample": "Schau zu, wie es Zeile für Zeile klappt.",
       "guidedPractice": "Jetzt probierst du es, ich schaue mit.",
       "freePractice": "Jetzt allein. Ich halte mich zurück.",
       "finalRecall": "Letzte Runde, ohne Hilfe.",
@@ -367,11 +367,11 @@
       "invalid": "Mit diesem höchsten Punkt gibt es keine Bahn zum Ziel. Er muss über der Abwurfhöhe und über dem Ziel liegen.",
       "model": "Vereinfacht: ohne Luftwiderstand und Drehung, mit g = 9,81 m/s². Der Ball zählt als Scheibe.",
       "outcome": {
-        "hit": "Treffer: Der Ball geht durch das Ziel.",
-        "short": "Zu kurz: Der Ball ist unten, bevor er das Ziel erreicht.",
-        "long": "Zu weit: Der Ball fliegt hinter dem Ziel vorbei.",
+        "hit": "Treffer!",
+        "short": "Zu kurz: Der Ball landet vor dem Ziel.",
+        "long": "Zu weit: Der Ball fliegt am Ziel vorbei.",
         "over": "Darüber: Der Ball fliegt über das Ziel.",
-        "blocked": "Hängen geblieben: Der Ball trifft die Mauer.",
+        "blocked": "Der Ball bleibt in der Mauer hängen.",
         "flying": "Der Ball ist unterwegs."
       },
       "facts": {

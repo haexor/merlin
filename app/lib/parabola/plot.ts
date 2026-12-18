@@ -34,11 +34,5 @@ export function linePath(points: readonly Point[], view: View): string {
     .join(" ");
 }
 
-/** The whole numbers to label on an axis from `min` to `max`, without 0, thinned to at most about `maxTicks`. */
-export function axisTicks(min: number, max: number, maxTicks = 12): number[] {
-  let step = 1;
-  while ((max - min) / step > maxTicks) step += 1;
-  const ticks: number[] = [];
-  for (let value = Math.ceil(min / step) * step; value <= max; value += step) if (value !== 0) ticks.push(value);
-  return ticks;
-}
+/** The numbers to label on an axis: the same rule as in the scenes, steps of 1, 2, 5 or 10 (DESIGN.md section 12). */
+export { axisTicks } from "~/lib/scene/stage";

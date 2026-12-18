@@ -14,11 +14,25 @@ definePageMeta({ layout: false });
 const { t } = useI18n();
 const dev = import.meta.dev;
 
-/** The thoughts of a unit that show a scene, each with the situation it is set in. */
-const sceneSteps = (unit: (typeof content.allUnits)[number]) =>
-  unit.phases[1].steps
-    .map((step) => ({ step, scene: sceneOfStep(unit, step), scenario: unit.contexts.find((context) => context.id === step.contextId)?.scenario }))
+/**
+ * The thoughts of a unit that show a scene, in the order of the unit. The situation stands at the first thought
+ * of a context only, and a scene is drawn once, at the first thought that names it, as in `UnitRunner`.
+ */
+const sceneSteps = (unit: (typeof content.allUnits)[number]) => {
+  const steps = unit.phases[1].steps;
+  const shown = new Set<string>();
+  return steps
+    .map((step, index) => {
+      const scene = sceneOfStep(unit, step);
+      const context = unit.contexts.find((candidate) => candidate.id === step.contextId);
+      const first = context !== undefined && steps[index - 1]?.contextId !== step.contextId;
+      const key = scene ? JSON.stringify(scene) : "";
+      const isNew = scene !== undefined && !shown.has(key);
+      if (scene) shown.add(key);
+      return { step, scene, isNew, scenario: first ? context?.scenario : undefined, assumptions: first ? context?.assumptions : undefined };
+    })
     .filter((item) => item.scene !== undefined);
+};
 </script>
 
 <template>
@@ -33,7 +47,11 @@ const sceneSteps = (unit: (typeof content.allUnits)[number]) =>
       <section v-for="unit in content.allUnits" :key="unit.id" class="flex flex-col gap-8" :data-testid="`unit-${unit.id}`">
         <UnitIntro :unit="unit" />
         <h2 class="text-xl font-semibold">{{ t("dev.units.steps") }}</h2>
-        <TheoryStep v-for="item in sceneSteps(unit)" :key="item.step.id" :step="item.step" :scenario="item.scenario" :scene="item.scene" />
+        <template v-for="item in sceneSteps(unit)" :key="item.step.id">
+          <SceneBlock v-if="item.scene && item.isNew" :scene="item.scene" />
+          <p v-if="item.assumptions" class="text-xs text-muted-foreground" data-testid="unit-assumptions">{{ item.assumptions }}</p>
+          <TheoryStep :step="item.step" :scenario="item.scenario" />
+        </template>
         <ApplicationQuestion :application="unit.application" />
       </section>
     </main>
