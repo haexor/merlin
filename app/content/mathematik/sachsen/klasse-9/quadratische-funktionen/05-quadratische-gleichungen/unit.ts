@@ -80,7 +80,7 @@ export const unit: Unit = {
   phases: [
     {
       kind: "activation",
-      prompt: `Merlins Freistoß fliegt auf der Bahn $y = ${path}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Welche Gleichung musst du dafür lösen?`,
+      prompt: `Merlins Freistoß fliegt auf der Bahn $y = ${path}$ (x: Weg in Metern, y: Höhe in Metern). Welche Gleichung musst du lösen, um zu finden, wo der Ball landet?`,
       choice: {
         correctId: "boden",
         options: [
@@ -122,7 +122,7 @@ export const unit: Unit = {
         {
           id: "quadrat-bauen",
           role: "origin",
-          text: "Und wenn du nichts ausklammern kannst, wie bei $x^2 - 6x + 5 = 0$? Mach aus dem Anfang ein Quadrat: $(x - 3)^2 = x^2 - 6x + 9$. Dir fehlt die 9. Du addierst sie und ziehst sie gleich wieder ab. Das ändert nichts.",
+          text: "Kannst du nichts ausklammern, wie bei $x^2 - 6x + 5 = 0$, hilft ein Trick: Mach aus dem Anfang ein Quadrat: $(x - 3)^2 = x^2 - 6x + 9$. Dir fehlt die 9. Du addierst sie und ziehst sie gleich wieder ab. Das ändert nichts.",
         },
         {
           id: "aufloesen",
@@ -135,7 +135,7 @@ export const unit: Unit = {
         {
           id: "hoehe",
           contextId: "wurf",
-          text: `Wann ist der Ball ${GOAL_BALL_HEIGHT} m hoch? Dann gilt $${path} = ${GOAL_BALL_HEIGHT}$. Mal $-${KICK.m}$ und alles auf eine Seite: $${heightEquation(KICK, GOAL_BALL_HEIGHT)}$. Mit $p = -${KICK.s}$, $q = ${KICK.m * GOAL_BALL_HEIGHT}$ und $D = ${dAt(GOAL_BALL_HEIGHT)}$ folgt $x₁ = ${half - spread}$ und $x₂ = ${half + spread}$. Bei ${half - spread} m steigt der Ball durch diese Höhe, bei ${half + spread} m sinkt er hindurch: Dort ist das Tor.`,
+          text: `Die Höhe ${GOAL_BALL_HEIGHT} m erreicht der Ball, wenn gilt $${path} = ${GOAL_BALL_HEIGHT}$. Mal $-${KICK.m}$ und alles auf eine Seite: $${heightEquation(KICK, GOAL_BALL_HEIGHT)}$. Mit $p = -${KICK.s}$, $q = ${KICK.m * GOAL_BALL_HEIGHT}$ und $D = ${dAt(GOAL_BALL_HEIGHT)}$ folgt $x₁ = ${half - spread}$ und $x₂ = ${half + spread}$. Bei ${half - spread} m steigt der Ball durch diese Höhe, bei ${half + spread} m sinkt er hindurch: Dort ist das Tor.`,
         },
         {
           id: "diskriminante",

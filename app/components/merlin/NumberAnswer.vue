@@ -33,6 +33,7 @@ const onLeave = (id: string): void => {
 };
 const errorOf = (id: string): string | undefined => {
   const reason = props.problems?.[id] ?? left.value[id];
+  if (reason === "unexpected-character") return t("input.problem.number-unexpected-character");
   return reason ? t(`input.problem.${reason}`) : undefined;
 };
 const frameOf = (id: string): string | undefined => {
@@ -42,20 +43,23 @@ const frameOf = (id: string): string | undefined => {
 </script>
 
 <template>
-  <div class="grid gap-4 sm:grid-cols-2">
-    <UiInput
-      v-for="field in fields"
-      :key="field.id"
-      :model-value="modelValue[field.id] ?? ''"
-      :label="field.label"
-      :error="errorOf(field.id)"
-      :disabled="disabled"
-      :class="frameOf(field.id)"
-      inputmode="text"
-      autocomplete="off"
-      @update:model-value="update(field.id, String($event ?? ''))"
-      @blur="onLeave(field.id)"
-      @keydown.enter="emit('submit')"
-    />
+  <div class="flex flex-col gap-3">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <UiInput
+        v-for="field in fields"
+        :key="field.id"
+        :model-value="modelValue[field.id] ?? ''"
+        :label="field.label"
+        :error="errorOf(field.id)"
+        :disabled="disabled"
+        :class="frameOf(field.id)"
+        inputmode="text"
+        autocomplete="off"
+        @update:model-value="update(field.id, String($event ?? ''))"
+        @blur="onLeave(field.id)"
+        @keydown.enter="emit('submit')"
+      />
+    </div>
+    <p class="text-sm text-muted-foreground">{{ t("answer.number.format") }}</p>
   </div>
 </template>

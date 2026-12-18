@@ -87,7 +87,8 @@
       "multiple-equals": "Es steht mehr als ein Gleichheitszeichen da.",
       "bad-set": "Die Mengenschreibweise ist nicht lesbar.",
       "bad-point": "Die Punktschreibweise ist nicht lesbar.",
-      "wrong-form": "Das ist nicht die Art Antwort, nach der gefragt ist."
+      "wrong-form": "Das ist nicht die Art Antwort, nach der gefragt ist.",
+      "number-unexpected-character": "In ein Feld passt nur eine Zahl, zum Beispiel -3 oder 2,5. Schreib x und y jeweils in ihr eigenes Feld."
     }
   },
   "answer": {
@@ -104,6 +105,9 @@
         "divide": "Geteilt",
         "times": "Mal"
       }
+    },
+    "number": {
+      "format": "Ein Feld, eine Zahl: zum Beispiel -3, 2,5 oder 1/2."
     }
   },
   "stars": {

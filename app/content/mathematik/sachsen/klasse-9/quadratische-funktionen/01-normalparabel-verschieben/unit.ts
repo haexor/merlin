@@ -83,7 +83,7 @@ export const unit: Unit = {
             kind: "parabola",
             variant: "vertical",
             initial: { d: 0, e: -3 },
-            challenge: "Schieb den Regler an der y-Achse, bis der tiefste Punkt bei $S(0 | -3)$ liegt. Was fällt dir an der Zahl e auf?",
+            challenge: "Schieb den Regler an der y-Achse, bis der tiefste Punkt bei $S(0 | -3)$ liegt.",
           },
         },
         {
@@ -93,14 +93,14 @@ export const unit: Unit = {
             kind: "parabola",
             variant: "shift",
             initial: { d: 3, e: 1 },
-            challenge: "Stell die Regler so ein, dass der tiefste Punkt bei $S(-3 | 1)$ liegt. Was fällt dir bei d auf?",
+            challenge: "Stell die Regler so ein, dass der tiefste Punkt bei $S(-3 | 1)$ liegt.",
           },
         },
         {
           id: "klammer-warum",
           figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           role: "origin",
-          text: "Warum zieht das $+3$ nach links? Frag dich, wann die Klammer null ist: $(x + 3)$ ist null bei $x = -3$. Dort ist das Quadrat am kleinsten, denn unter null geht es nie. Also steht in der Klammer das Gegenteil der Verschiebung.",
+          text: "Für $S(-3 | 1)$ brauchst du $d = 3$, das Gegenteil von $-3$. Der Grund: Die Klammer $(x + 3)$ ist null bei $x = -3$. Dort ist das Quadrat am kleinsten, denn unter null geht es nie. Also steht in der Klammer das Gegenteil der Verschiebung.",
         },
         {
           id: "pruefen",
@@ -136,9 +136,9 @@ export const unit: Unit = {
     {
       kind: "workedExample",
       lines: [
-        { text: "Aufgabe: Wo liegt der tiefste Punkt von $y = (x + 4)^2 - 1$?", reason: "Wir vergleichen mit $y = (x + d)^2 + e$. Hier ist $d = 4$ und $e = -1$." },
-        { text: "Wann ist die Klammer null? Bei $x + 4 = 0$, also bei $x = -4$.", reason: "Dort ist das Quadrat am kleinsten. Das ist die x-Koordinate des Scheitelpunkts, also $-d$." },
-        { text: "Wie groß ist y dort? $(-4 + 4)^2 - 1 = -1$.", reason: "Die Klammer ist 0, übrig bleibt die Zahl am Ende. Das ist die y-Koordinate, also $e$." },
+        { text: "Aufgabe: Bestimme den tiefsten Punkt von $y = (x + 4)^2 - 1$.", reason: "Wir vergleichen mit $y = (x + d)^2 + e$. Hier ist $d = 4$ und $e = -1$." },
+        { text: "Die Klammer ist null bei $x + 4 = 0$, also bei $x = -4$.", reason: "Dort ist das Quadrat am kleinsten. Das ist die x-Koordinate des Scheitelpunkts, also $-d$." },
+        { text: "Dort ergibt sich $(-4 + 4)^2 - 1 = -1$.", reason: "Die Klammer ist 0, übrig bleibt die Zahl am Ende. Das ist die y-Koordinate, also $e$." },
         { text: "Der Scheitelpunkt ist $S(-4 | -1)$.", reason: "Erst x, dann y, so wie in $S(-d | e)$." },
         { text: "Die Parabel liegt 4 Einheiten links und 1 Einheit unter der Normalparabel.", reason: "$-4$ heißt nach links, $-1$ heißt nach unten. So liest du die Verschiebung am Scheitelpunkt ab." },
       ],

@@ -87,7 +87,8 @@
       "multiple-equals": "There is more than one equals sign.",
       "bad-set": "The set notation cannot be read.",
       "bad-point": "The point notation cannot be read.",
-      "wrong-form": "This is not the kind of answer that was asked for."
+      "wrong-form": "This is not the kind of answer that was asked for.",
+      "number-unexpected-character": "Each box takes one number, for example -3 or 2.5. Write x and y each in its own box."
     }
   },
   "answer": {
@@ -104,6 +105,9 @@
         "divide": "Divide",
         "times": "Times"
       }
+    },
+    "number": {
+      "format": "One box, one number: for example -3, 2.5 or 1/2."
     }
   },
   "stars": {
