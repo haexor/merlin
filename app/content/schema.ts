@@ -137,7 +137,7 @@ const explorationSchema = v.object({
   kind: text,
   variant: text,
   initial: v.optional(v.record(v.string(), v.number()), {}),
-  predictionPrompt: text,
+  challenge: text,
 });
 
 const theoryStepSchema = v.object({

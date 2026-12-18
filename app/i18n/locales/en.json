@@ -215,21 +215,11 @@
   },
   "explore": {
     "chart": "Parabola with the vertex {vertex}",
-    "predict": {
-      "x": "x coordinate of the vertex",
-      "y": "y coordinate of the vertex",
-      "commit": "Keep the prediction"
-    },
     "shift": {
       "d": "d (the number in the bracket)",
       "e": "e (the number at the end)"
     },
-    "reveal": "Show the result",
-    "outcome": {
-      "hit": "Your prediction matches the result.",
-      "mirrored": "You had {prediction}, the result is {vertex}. The number is right, but a sign is reversed. Remember: the bracket holds the opposite.",
-      "off": "You had {prediction}, the result is {vertex}. Compare how far the vertex moved sideways and up or down."
-    }
+    "found": "Found it: $y = {term}$ has its vertex at {vertex}."
   },
   "merlin": {
     "alt": {

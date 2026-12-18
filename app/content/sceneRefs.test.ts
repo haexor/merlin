@@ -26,7 +26,7 @@ function unit(overrides: Overrides = {}): Unit {
       {
         kind: "theory",
         steps: overrides.steps ?? [
-          { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", predictionPrompt: "Was?" } },
+          { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
           { id: "s2", text: "zwei", abstract: true },
         ],
       },
@@ -51,7 +51,7 @@ describe("the format of a scene in content", () => {
     const parsed = unit({
       intro: { scene: freethrow },
       contexts: [{ id: "a", scenario: "A", scene: freethrow, values: { ring: 3.05 }, source }, { id: "b", scenario: "B" }],
-      steps: [{ id: "s1", text: "eins", scene: freethrow, exploration: { kind: "parabola", variant: "shift", predictionPrompt: "Was?" } }, { id: "s2", text: "zwei", abstract: true }],
+      steps: [{ id: "s1", text: "eins", scene: freethrow, exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } }, { id: "s2", text: "zwei", abstract: true }],
     });
     expect(parsed.intro.scene?.id).toBe("throw");
     expect(parsed.contexts[0]?.scene?.params).toEqual({ peak: 4, distance: 4.225 });
@@ -67,7 +67,7 @@ describe("the format of a scene in content", () => {
     const parsed = unit({
       contexts: [{ id: "a", scenario: "A", scene: { id: "throw", params: {} } }, { id: "b", scenario: "B" }],
       steps: [
-        { id: "s1", text: "eins", contextId: "a", exploration: { kind: "parabola", variant: "shift", predictionPrompt: "Was?" } },
+        { id: "s1", text: "eins", contextId: "a", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
         { id: "s2", text: "zwei", abstract: true, scene: freethrow, contextId: "a" },
       ],
     });
@@ -106,7 +106,7 @@ describe("the gate for scenes in content", () => {
   it("names where in the unit the problem is", () => {
     const problems = problemsOfScenes([unit({
       contexts: [{ id: "a", scenario: "A", scene: { id: "gone", params: {} } }, { id: "b", scenario: "B" }],
-      steps: [{ id: "s1", text: "eins", scene: { id: "gone", params: {} }, exploration: { kind: "parabola", variant: "shift", predictionPrompt: "Was?" } }, { id: "s2", text: "zwei", abstract: true }],
+      steps: [{ id: "s1", text: "eins", scene: { id: "gone", params: {} }, exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } }, { id: "s2", text: "zwei", abstract: true }],
     })]);
     expect(problems).toEqual(["unit u, context a: there is no scene gone", "unit u, step s1: there is no scene gone"]);
   });

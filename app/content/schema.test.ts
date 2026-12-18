@@ -24,7 +24,7 @@ const goodUnit = () => ({
           id: "t2",
           text: "Verschiebe die Parabel und beobachte den Scheitelpunkt.",
           contextId: "wasserstrahl",
-          exploration: { kind: "parabola", variant: "shift", initial: { d: 0, e: 0 }, predictionPrompt: "Wohin wandert der Scheitelpunkt?" },
+          exploration: { kind: "parabola", variant: "shift", initial: { d: 0, e: 0 }, challenge: "Wohin wandert der Scheitelpunkt?" },
         },
         { id: "t3", text: "Allgemein gilt: y = (x − d)² + e hat den Scheitelpunkt S(d | e).", abstract: true },
       ],

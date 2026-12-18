@@ -24,7 +24,7 @@ function texts(): { where: string; text: string }[] {
     { where: "activation.reveal", text: activation.reveal ?? "" },
     ...theory.steps.flatMap((step) => [
       { where: `theory.${step.id}`, text: step.text },
-      { where: `theory.${step.id}.prediction`, text: step.exploration?.predictionPrompt ?? "" },
+      { where: `theory.${step.id}.challenge`, text: step.exploration?.challenge ?? "" },
     ]),
     ...example.lines.flatMap((line, index) => [
       { where: `example.${index}.text`, text: line.text },
@@ -114,12 +114,18 @@ describe("the unit Normalparabel verschieben", () => {
     expect(unit.phases.map((phase) => phase.kind)).toEqual(["activation", "theory", "workedExample", "guidedPractice", "freePractice", "finalRecall"]);
   });
 
-  it("has exactly one step with the changeable representation, and it asks for a prediction first (FR-003)", () => {
+  it("has exactly one step with the changeable representation, and it gives a task to try with the two sliders (FR-003)", () => {
     const theory = unit.phases[1];
     const steps = theory.steps.filter((step) => step.exploration !== undefined);
     expect(steps).toHaveLength(1);
     expect(steps[0]?.exploration?.kind).toBe("parabola");
-    expect(steps[0]?.exploration?.predictionPrompt.length).toBeGreaterThan(20);
+    expect(steps[0]?.exploration?.challenge.length).toBeGreaterThan(20);
+  });
+
+  it("names in the task the vertex that the sliders have to show: with d = 3 and e = 1 the vertex is S(-3 | 1)", () => {
+    const exploration = unit.phases[1].steps.find((step) => step.exploration)?.exploration;
+    const { d, e } = { d: exploration?.initial.d ?? 0, e: exploration?.initial.e ?? 0 };
+    expect(exploration?.challenge).toContain(`$S(${-d} | ${e})$`);
   });
 
   it("shows the same idea in two contexts and in the abstract, and every context is used (FR-004)", () => {

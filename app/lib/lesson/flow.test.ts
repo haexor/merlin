@@ -32,7 +32,7 @@ const unit: Unit = parseUnit({
       kind: "theory",
       steps: [
         { id: "s1", text: "eins" },
-        { id: "s2", text: "zwei", exploration: { kind: "parabola", variant: "shift", predictionPrompt: "Was?" } },
+        { id: "s2", text: "zwei", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
         { id: "s3", text: "drei", abstract: true },
       ],
     },

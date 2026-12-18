@@ -102,13 +102,13 @@ export const unit: Unit = {
         },
         {
           id: "erkunden",
-          text: "Zu $x^2 + px + q = 0$ gehört die Parabel $y = x^2 + px + q$. Ihre Schnittpunkte mit der x-Achse sind die Lösungen. Rate zuerst, dann probiere mit d und e aus.",
+          text: "Zu $x^2 + px + q = 0$ gehört die Parabel $y = x^2 + px + q$. Ihre Schnittpunkte mit der x-Achse sind die Lösungen. Probier mit d und e aus, wie sich die Parabel verschiebt.",
           exploration: {
             kind: "parabola",
             variant: "shift",
             initial: { d: -3, e: -4 },
-            predictionPrompt:
-              "Eine Parabel $y = (x + d)^2 + e$ schneidet die x-Achse bei $x = 1$ und $x = 5$. Ihr tiefster Punkt liegt 4 Einheiten unter der x-Achse. Wo liegt ihr Scheitelpunkt? Die Parabel ist symmetrisch.",
+            challenge:
+              "Stell die Regler so ein, dass die Parabel die x-Achse bei $x = 1$ und $x = 5$ schneidet. Ihr tiefster Punkt liegt dabei 4 Einheiten unter der x-Achse. Die Parabel ist symmetrisch, das hilft dir.",
           },
         },
         {

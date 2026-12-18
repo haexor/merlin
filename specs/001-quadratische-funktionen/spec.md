@@ -56,7 +56,7 @@ Der Schüler öffnet Merlin, wählt die Einheit „Normalparabel verschieben“ 
 **Acceptance Scenarios**:
 
 1. **Given** der Schüler hat die Einheit noch nie geöffnet, **When** er sie startet, **Then** durchläuft er nacheinander Aktivierung, Theorie, gelöstes Beispiel, geführte Übung, freie Übung und Abschlussabruf, und jede Phase ist als solche erkennbar.
-2. **Given** die Darstellung der Parabel in der Theorie, **When** der Schüler eine Vorhersage abgibt und danach den Wert verändert, **Then** sieht er die Abweichung zwischen Vorhersage und Ergebnis und eine kurze Erklärung.
+2. **Given** die Darstellung der Parabel in der Theorie, **When** der Schüler einen der beiden Regler verschiebt, **Then** ändert sich die Parabel, ihre Gleichung und ihr Scheitelpunkt sofort; stellt er die in der Aufgabe genannte Parabel ein, sagt die Darstellung das.
 3. **Given** eine Aufgabe, **When** der Schüler eine falsche Antwort gibt, die einem hinterlegten typischen Fehler entspricht (zum Beispiel falsche Richtung der Verschiebung), **Then** erhält er einen Hinweis, der diesen Fehler benennt, aber nicht die Lösung verrät.
 4. **Given** der Schüler unterbricht mitten in der Einheit, **When** er Merlin später wieder öffnet, **Then** kann er an der Stelle weitermachen, an der er aufgehört hat.
 
@@ -158,7 +158,7 @@ Zu Beginn jeder Sitzung stellt Merlin drei bis fünf Abrufaufgaben aus Einheiten
 
 - **FR-001**: Jede Einheit MUSS genau ein Lernziel behandeln (ein Konzept oder ein Verfahren) und eine geschätzte Dauer von etwa 10 bis 15 Minuten haben; größere Themen MÜSSEN in mehrere Einheiten zerlegt sein.
 - **FR-002**: Jede Einheit MUSS die Phasen Aktivierung, Theorie, gelöstes Beispiel, geführte Übung, freie Übung und Abschlussabruf in dieser Reihenfolge enthalten.
-- **FR-003**: Die Theorie MUSS aus kurzen Schritten mit je einem Gedanken bestehen und eine zentrale, vom Schüler veränderbare Darstellung enthalten, bei der er vor der Veränderung eine Vorhersage abgibt.
+- **FR-003**: Die Theorie MUSS aus kurzen Schritten mit je einem Gedanken bestehen und eine zentrale, vom Schüler veränderbare Darstellung enthalten: zwei Regler, deren Wirkung er sofort im Bild sieht, sodass er damit spielen und den Einfluss der Werte selbst erkennen kann. Eine Aufgabe zum Ausprobieren („Stell die Regler so ein, dass …“) ist erlaubt; eine Vorhersage vor dem Ausprobieren ist nicht verlangt (Entscheidung des Nutzers).
 - **FR-004**: Jede Einheit MUSS einen tragenden Realitätskontext für die Altersgruppe verwenden, danach denselben Gedanken in einem zweiten Kontext und abstrakt zeigen; dekorative Details ohne mathematische Funktion MÜSSEN entfallen. Der Kontext MUSS aus der Umgebung der Schüler stammen (zum Beispiel Ballsport) und **realistische Größen** verwenden; woher eine Größe stammt, steht im Inhalt (Quelle), und wo das Modell vereinfacht (zum Beispiel ohne Luftwiderstand), sagt die Einheit es.
 - **FR-039**: Jede Einheit MUSS einen Einstieg vor der ersten Frage haben (Thema, warum es sich lohnt, Ziele als „Du kannst …“, Vorwissen, Ablauf), der nur Zeichen benutzt, die der Schüler schon kennt, und mit einer Frage oder Aufgabe enden, die zeigt, was sich mit dem Gelernten in der Umgebung anfangen lässt (Anwendung). Der Schüler MUSS jederzeit einen Schritt zurückgehen können; „Zur Übersicht“ steht in einer Werkzeugleiste oben.
 - **FR-040**: Beispiele DÜRFEN als **steuerbare Szene** ablaufen (Abspielen, Wiederholen, Regler zum Vor- und Zurückschieben der Zeit, bei Rechenszenen aus der Formel der Aufgabe berechnet statt als Film). Szenen MÜSSEN sich in denselben Bausteinen und in einem einheitlichen Stil beschreiben lassen, **unabhängig vom Fach**, ohne Farbwerte außerhalb der Tokens, mit Beschreibung als Text und mit einem sinnvollen Endzustand, wenn Bewegung ausgeschaltet ist (FR-036). Die Szene MUSS gegen das Modell der Aufgabe geprüft werden können, wenn sie Zahlen zeigt.
@@ -234,7 +234,7 @@ Zu Beginn jeder Sitzung stellt Merlin drei bis fünf Abrufaufgaben aus Einheiten
 - **Stoffgebiet**: ein Themenabschnitt aus den Aufzeichnungen (zum Beispiel „quadratische Ergänzung“), enthält mehrere Lernziele.
 - **Lernziel**: ein Konzept oder Verfahren; Grundlage jeder Einheit und der Lernstandsanzeige; trägt als Metadatum die Zuordnung zum Lehrplan, sobald diese geprüft ist.
 - **Einheit**: eine abgeschlossene Lerneinheit zu einem Lernziel mit Phasen (Aktivierung, Theorie, gelöstes Beispiel, geführte Übung, freie Übung, Abschlussabruf).
-- **Theorie-Schritt**: ein Bildschirm mit einem Gedanken; kann eine veränderbare Darstellung mit Vorhersage enthalten.
+- **Theorie-Schritt**: ein Bildschirm mit einem Gedanken; kann eine veränderbare Darstellung mit zwei Reglern enthalten.
 - **Kontext**: eine realitätsnahe Situation, die ein Konzept trägt (mit realistischen Werten).
 - **Aufgabentyp**: eine parametrisierte Vorlage mit Eingabeform, Regeln für zulässige Werte, prüfbarer Lösung, Hinweisleiter und hinterlegten typischen Fehlern; Grundlage von Lernstand und Wiederholung.
 - **Aufgabe**: eine konkrete Variante eines Aufgabentyps mit festen Zahlen; wird nicht für die Wiederholung wiederverwendet.

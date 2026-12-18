@@ -52,7 +52,7 @@ const unitData = (id: string, released: boolean, typeIds: string[], goalId = "g1
     {
       kind: "theory",
       steps: [
-        { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", predictionPrompt: "Was?" } },
+        { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
         { id: "s2", text: "zwei", abstract: true },
       ],
     },

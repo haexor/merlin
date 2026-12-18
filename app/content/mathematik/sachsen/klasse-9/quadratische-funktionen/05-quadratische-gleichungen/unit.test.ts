@@ -27,7 +27,7 @@ function texts(): { where: string; text: string }[] {
     { where: "activation.reveal", text: activation.reveal ?? "" },
     ...theory.steps.flatMap((step) => [
       { where: `theory.${step.id}`, text: step.text },
-      { where: `theory.${step.id}.prediction`, text: step.exploration?.predictionPrompt ?? "" },
+      { where: `theory.${step.id}.challenge`, text: step.exploration?.challenge ?? "" },
     ]),
     ...example.lines.flatMap((line, index) => [
       { where: `example.${index}.text`, text: line.text },
@@ -58,22 +58,22 @@ describe("the unit Quadratische Gleichungen", () => {
     expect(unit.phases.map((phase) => phase.kind)).toEqual(["activation", "theory", "workedExample", "guidedPractice", "freePractice", "finalRecall"]);
   });
 
-  it("has exactly one step with the changeable representation, within the range of the sliders, and it asks for a prediction first (FR-003)", () => {
+  it("has exactly one step with the changeable representation, within the range of the sliders, and it gives a task to try with the two sliders (FR-003)", () => {
     const steps = unit.phases[1].steps.filter((step) => step.exploration !== undefined);
     expect(steps).toHaveLength(1);
     const exploration = steps[0]?.exploration;
     expect(exploration?.kind).toBe("parabola");
-    expect(exploration?.predictionPrompt.length).toBeGreaterThan(20);
+    expect(exploration?.challenge.length).toBeGreaterThan(20);
     for (const value of Object.values(exploration?.initial ?? {})) expect(Math.abs(value)).toBeLessThanOrEqual(SHIFT_RANGE.max);
   });
 
-  it("makes the prediction one the picture settles: a parabola with the zeros 1 and 5 and its lowest point 4 below the axis has the vertex S(3 | -4)", () => {
+  it("makes the task one the picture settles: a parabola with the zeros 1 and 5 and its lowest point 4 below the axis has the vertex S(3 | -4)", () => {
     const exploration = unit.phases[1].steps.find((step) => step.exploration)?.exploration;
     // y = (x + d)^2 + e with d = -3 and e = -4: the zeros are -d ± sqrt(-e) = 3 ± 2.
     expect(exploration?.initial).toEqual({ d: -3, e: -4 });
-    expect(exploration?.predictionPrompt).toContain("$x = 1$");
-    expect(exploration?.predictionPrompt).toContain("$x = 5$");
-    expect(exploration?.predictionPrompt).toContain("4 Einheiten");
+    expect(exploration?.challenge).toContain("$x = 1$");
+    expect(exploration?.challenge).toContain("$x = 5$");
+    expect(exploration?.challenge).toContain("4 Einheiten");
   });
 
   it("shows the same idea in two contexts and in the abstract, and every context is used (FR-004)", () => {

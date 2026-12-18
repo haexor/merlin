@@ -128,12 +128,15 @@ describe("what each building block is made of", () => {
     expect(uses("TheoryStep", "ParabolaExplorer")).toBe(true);
   });
 
-  it("ParabolaExplorer has the sliders and number fields of haex-ui, draws with the chart roles, and follows the steps of the exploration", () => {
+  it("ParabolaExplorer has two sliders of haex-ui that act at once, no prediction before, and draws with the chart roles", () => {
     const text = source("ParabolaExplorer");
     expect(uses("ParabolaExplorer", "ShadcnSlider")).toBe(true);
-    expect(uses("ParabolaExplorer", "ShadcnNumberField")).toBe(true);
-    expect(text).toContain("commitPrediction");
-    expect(text).toContain("outcomeOf");
+    expect(uses("ParabolaExplorer", "ShadcnNumberField")).toBe(false);
+    expect(text).toContain("setShift");
+    expect(text).toContain("matchesTarget");
+    expect(text).not.toContain("commitPrediction");
+    expect((text.match(/<ShadcnSlider/g) ?? []).length).toBe(1); // one in a loop over d and e: two sliders
+    expect(text).toMatch(/\(\['d', 'e'\] as const\)/);
     expect(text).toMatch(/stroke-chart-1/);
     expect(text).toMatch(/chart-[2-5]/);
   });

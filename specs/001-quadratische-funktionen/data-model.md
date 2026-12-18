@@ -12,7 +12,7 @@ Geprüft beim Laden und im Test. Format und Regeln: [contracts/content-format.md
 | `Area` (Stoffgebiet) | `id`, `title`, `order` (nur Anzeige, keine Pflicht), `starCriteria` | gehört zu `Topic`, hat mehrere `LearningGoal` |
 | `LearningGoal` (Lernziel) | `id`, `title`, `curriculumRef?` | gehört zu `Area`, hat genau eine `Unit` |
 | `Unit` (Einheit) | `id`, `goalId`, `estimatedMinutes`, `intro`, `application`, `released`, `phases[]` | sechs Phasen in fester Reihenfolge (FR-002); `application` = offene Anwendungsfrage mit Beispielantwort am Ende, nicht bewertet (FR-039) |
-| `TheoryStep` | `id`, `text`, `exploration?` | `exploration` = veränderbare Darstellung mit Vorhersage (FR-003) |
+| `TheoryStep` | `id`, `text`, `exploration?` | `exploration` = veränderbare Darstellung mit zwei Reglern und einer Aufgabe zum Ausprobieren (FR-003) |
 | `Context` (Kontext) | `id`, `scenario`, `values` | trägt ein Konzept; ein zweiter Kontext und die abstrakte Fassung folgen (FR-004) |
 | `TaskType` (Aufgabentyp) | `id`, `goalId`, `answerForm`, `parameters`, `generate(seed)`, `solve(task)`, `hints[3]`, `typicalErrors[]`, `kind`, `aids` | `kind` ∈ Abruf, Verfahren, Vertiefung (Sterne 4 und 5); `aids` ∈ `none`, `calculator` (ob die Aufgabe ohne Rechenhilfsmittel lösbar ist, für den Themen-Check, FR-013) |
 | `TypicalError` (Typischer Fehler) | `id`, `label`, `hint`, `produce(prevLine) → Line[]` | an ein Ergebnis oder an einen Schritt gebunden |

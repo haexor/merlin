@@ -29,7 +29,7 @@ const { t } = useI18n();
       <ParabolaExplorer
         v-if="step.exploration && step.exploration.kind === 'parabola'"
         :target="{ d: step.exploration.initial.d ?? 0, e: step.exploration.initial.e ?? 0 }"
-        :prompt="step.exploration.predictionPrompt"
+        :prompt="step.exploration.challenge"
       />
     </template>
     <ol v-if="lines" class="flex flex-col gap-3" :aria-label="t('lesson.example.label')">

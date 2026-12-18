@@ -73,12 +73,12 @@ export const unit: Unit = {
         },
         {
           id: "erkunden",
-          text: "Jetzt nach links und rechts. Das steckt in der Klammer: $y = (x + d)^2$. Rate zuerst, dann probiere mit d und e aus.",
+          text: "Jetzt nach links und rechts. Das steckt in der Klammer: $y = (x + d)^2$. Schieb die Regler und schau, was mit der Parabel passiert.",
           exploration: {
             kind: "parabola",
             variant: "shift",
             initial: { d: 3, e: 1 },
-            predictionPrompt: "Wohin liegt der Scheitelpunkt der Parabel $y = (x + 3)^2 + 1$? Sag es voraus: nach links oder rechts, nach oben oder unten, und um wie viel.",
+            challenge: "Stell die Regler so ein, dass der tiefste Punkt bei $S(-3 | 1)$ liegt. Was fällt dir bei d auf?",
           },
         },
         {

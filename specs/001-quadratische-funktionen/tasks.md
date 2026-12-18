@@ -429,6 +429,7 @@ Anlass: Der Nutzer sah die Einheit im Vault: Sie beginnt mitten in einer Geschic
 - [x] T174 [US1] Einstieg neu: `Unit.intro.lead` („Worum geht es?“), `hook` als abgesetzte Frage, „So läuft es ab“ als nummerierte Liste der sechs Schritte; Längenprüfung des `lead` in `style.ts` (FR-049).
 - [x] T175 [US1] Das Bild der Geschichte: `HollowFigure` (Half Pipe, Tal im Koordinatensystem, `app/lib/scene/hollow.ts`), Inhaltsfeld `figure` an Einstieg und Kontext, `SceneBlock` zeigt es; Einheit 1 nutzt es im Einstieg und in den Kontexten (FR-049).
 - [ ] T176 [US1] Im Vault ansehen (Nutzer): Kopf mit „Zur Übersicht“ und den Phasen, Einstieg mit Bild, Platz im Hauptbereich. Auffälliges fließt als Beispiel in `DESIGN.md`.
+- [x] T177 [US1] Die veränderbare Darstellung der Parabel nur noch mit zwei Reglern, die sofort wirken, ohne Vorhersage davor; das Inhaltsfeld `predictionPrompt` heißt jetzt `challenge` (Aufgabe zum Ausprobieren); FR-003 angepasst (Nutzerwunsch).
 
 **Checkpoint**: Eine Einheit liest sich, als hätte sie ein netter Mensch geschrieben; ein Bild zeigt eine Sache und füllt seine Fläche; die Regeln aus `DESIGN.md` 11 und 12 sind durch Tests gehalten, die den Rückfall fangen.
 

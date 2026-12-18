@@ -34,7 +34,7 @@ function unit(id: string, released: boolean, ids: { guided: string[]; free: stri
       {
         kind: "theory",
         steps: [
-          { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", predictionPrompt: "Was?" } },
+          { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
           { id: "s2", text: "zwei", abstract: true },
         ],
       },

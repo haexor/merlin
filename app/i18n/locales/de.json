@@ -215,21 +215,11 @@
   },
   "explore": {
     "chart": "Parabel mit dem Scheitelpunkt {vertex}",
-    "predict": {
-      "x": "x-Koordinate des Scheitelpunkts",
-      "y": "y-Koordinate des Scheitelpunkts",
-      "commit": "Vorhersage festhalten"
-    },
     "shift": {
       "d": "d (die Zahl in der Klammer)",
       "e": "e (die Zahl am Ende)"
     },
-    "reveal": "Ergebnis zeigen",
-    "outcome": {
-      "hit": "Deine Vorhersage stimmt mit dem Ergebnis überein.",
-      "mirrored": "Du hattest {prediction}, das Ergebnis ist {vertex}. Die Zahl stimmt, aber ein Vorzeichen ist umgekehrt. Denk daran: In der Klammer steht das Gegenteil.",
-      "off": "Du hattest {prediction}, das Ergebnis ist {vertex}. Vergleiche, wie weit der Scheitelpunkt zur Seite und nach oben oder unten gewandert ist."
-    }
+    "found": "Geschafft: $y = {term}$ hat den Scheitelpunkt {vertex}."
   },
   "merlin": {
     "alt": {
