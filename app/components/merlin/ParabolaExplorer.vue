@@ -88,7 +88,7 @@ const moveE = (value: number[] | undefined): void => {
         <line :x1="at({ x: view.xMin, y: 0 }).x" :y1="at({ x: 0, y: 0 }).y" :x2="at({ x: view.xMax, y: 0 }).x" :y2="at({ x: 0, y: 0 }).y" class="stroke-border" stroke-width="1" />
         <line :x1="at({ x: 0, y: 0 }).x" :y1="at({ x: 0, y: view.yMin }).y" :x2="at({ x: 0, y: 0 }).x" :y2="at({ x: 0, y: view.yMax }).y" class="stroke-border" stroke-width="1" />
         <text v-for="tick in xTicks" :key="`x${tick}`" :x="at({ x: tick, y: 0 }).x" :y="at({ x: tick, y: 0 }).y + 16" text-anchor="middle" class="fill-muted-foreground text-xs">{{ tick }}</text>
-        <text v-for="tick in yTicks" :key="`y${tick}`" :x="at({ x: 0, y: tick }).x + 12" :y="at({ x: 0, y: tick }).y + 3" text-anchor="start" class="fill-muted-foreground text-xs">{{ tick }}</text>
+        <text v-for="tick in yTicks" :key="`y${tick}`" :x="at({ x: 0, y: tick }).x + 12" :y="Math.max(at({ x: 0, y: tick }).y + 3, 12)" text-anchor="start" class="fill-muted-foreground text-xs">{{ tick }}</text>
         <path :d="normalPath" fill="none" class="stroke-chart-5" stroke-width="1.5" stroke-dasharray="4 3" />
         <line :x1="at(vertex).x" :y1="at(vertex).y" :x2="at(vertex).x" :y2="at({ x: vertex.x, y: 0 }).y" class="stroke-chart-3" stroke-width="1.5" stroke-dasharray="3 3" />
         <line :x1="at(vertex).x" :y1="at(vertex).y" :x2="at({ x: 0, y: vertex.y }).x" :y2="at(vertex).y" class="stroke-chart-2" stroke-width="1.5" stroke-dasharray="3 3" />

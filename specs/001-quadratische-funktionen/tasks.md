@@ -431,6 +431,7 @@ Anlass: Der Nutzer sah die Einheit im Vault: Sie beginnt mitten in einer Geschic
 - [ ] T176 [US1] Im Vault ansehen (Nutzer): Kopf mit „Zur Übersicht“ und den Phasen, Einstieg mit Bild, Platz im Hauptbereich. Auffälliges fließt als Beispiel in `DESIGN.md`.
 - [x] T177 [US1] Die veränderbare Darstellung der Parabel nur noch mit zwei Reglern, die sofort wirken, ohne Vorhersage davor; das Inhaltsfeld `predictionPrompt` heißt jetzt `challenge` (Aufgabe zum Ausprobieren); FR-003 angepasst (Nutzerwunsch).
 - [x] T178 [US1] Die zwei Regler sitzen auf den Achsen (d waagerecht auf der x-Achse, e senkrecht auf der y-Achse), die Gleichung steht groß über dem Bild mit d und e in der Farbe ihres Reglers (Nutzerwunsch); `app/components/merlin/ParabolaExplorer.vue`.
+- [x] T179 [US1] Echte Fotos statt Zeichnungen im Einstieg: Ball, Wasserstrahl und Half Pipe mit eingezeichneter Parabel, als gleich große Quadrate (`app/lib/scene/photos.ts`, `app/components/scene/ArcExamples.vue`, `app/assets/photos/`); freie Lizenzen, Bildnachweis in der App (`UnitIntro`) und in `CREDITS.md` (FR-049, Nutzerwunsch).
 
 **Checkpoint**: Eine Einheit liest sich, als hätte sie ein netter Mensch geschrieben; ein Bild zeigt eine Sache und füllt seine Fläche; die Regeln aus `DESIGN.md` 11 und 12 sind durch Tests gehalten, die den Rückfall fangen.
 
