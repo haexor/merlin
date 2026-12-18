@@ -19,7 +19,7 @@ export interface Photo {
   /** The size of the file in pixels; all coordinates are in these units. */
   readonly width: number;
   readonly height: number;
-  /** The part of the file that is shown. */
+  /** The part of the file that is shown: always a square, so the pictures side by side are equally big. */
   readonly view: { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   /** The turn of the frame the curve is given in, in degrees (0: the curve is given in the pixels of the photograph). */
   readonly angle: number;
@@ -43,7 +43,7 @@ export const PHOTOS: Readonly<Record<ArcItem, Photo>> = {
     id: "ball",
     width: 960,
     height: 618,
-    view: { x: 0, y: 0, width: 960, height: 618 },
+    view: { x: 20, y: 0, width: 618, height: 618 },
     angle: 0,
     h: 351.7,
     k: 84.8,
@@ -61,7 +61,7 @@ export const PHOTOS: Readonly<Record<ArcItem, Photo>> = {
     id: "jet",
     width: 520,
     height: 580,
-    view: { x: 0, y: 0, width: 520, height: 580 },
+    view: { x: 0, y: 30, width: 520, height: 520 },
     angle: -6.8,
     h: 220.9,
     k: 20.2,
@@ -79,7 +79,7 @@ export const PHOTOS: Readonly<Record<ArcItem, Photo>> = {
     id: "halfpipe",
     width: 960,
     height: 720,
-    view: { x: 400, y: 330, width: 330, height: 240 },
+    view: { x: 430, y: 330, width: 280, height: 280 },
     angle: -0.3,
     h: 569,
     k: 509.4,

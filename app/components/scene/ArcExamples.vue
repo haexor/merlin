@@ -19,7 +19,7 @@ const paths: Readonly<Record<ArcItem, string>> = { ball: photoPath(PHOTOS.ball),
 </script>
 
 <template>
-  <ul class="grid grid-cols-3 items-start gap-2" data-testid="arc-examples">
+  <ul class="grid grid-cols-3 gap-2" data-testid="arc-examples">
     <li v-for="item in items" :key="item" class="flex min-w-0 flex-col gap-1" :data-testid="`arc-${item}`">
       <svg
         :viewBox="`${PHOTOS[item].view.x} ${PHOTOS[item].view.y} ${PHOTOS[item].view.width} ${PHOTOS[item].view.height}`"

@@ -24,11 +24,19 @@ describe("photographs of the examples", () => {
     }
   });
 
-  it("shows the part of the photograph the picture is about", () => {
+  it("shows a square part of the photograph with the whole curve in it", () => {
     for (const id of ARC_ITEMS) {
-      const { view, width, height } = PHOTOS[id];
-      expect(view.x + view.width).toBeLessThanOrEqual(width);
-      expect(view.y + view.height).toBeLessThanOrEqual(height);
+      const photo = PHOTOS[id];
+      const { view } = photo;
+      expect(view.width).toBe(view.height);
+      expect(view.x + view.width).toBeLessThanOrEqual(photo.width);
+      expect(view.y + view.height).toBeLessThanOrEqual(photo.height);
+      for (const point of photoCurve(photo)) {
+        expect(point.x).toBeGreaterThanOrEqual(view.x);
+        expect(point.x).toBeLessThanOrEqual(view.x + view.width);
+        expect(point.y).toBeGreaterThanOrEqual(view.y);
+        expect(point.y).toBeLessThanOrEqual(view.y + view.height);
+      }
     }
   });
 
