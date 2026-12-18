@@ -420,6 +420,16 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 - [ ] T170 [TON] Neue Texte und Bilder in `/dev/units` und in der Szenen-Galerie im Vault ansehen (Tablet und Handy): klingt es, wie man spricht; sind die Bilder ruhig und füllend; fehlt etwas Wichtiges. Auffälliges fließt als Beispiel in `DESIGN.md` Abschnitt 11.
 - [x] T171 [TON] Verständnisprüfung je Einheit (FR-047): Jede Einheit hat eine Herleitung oder Entdeckung vor dem Merksatz, nennt die Grenze der Regel und enthält mindestens eine Aufgabe, die Begründen, Fehlersuchen oder einen anderen Weg verlangt. Mechanisch prüfbar ist das Vorhandensein dieser Bausteine (Test über den Inhalt, `app/content/understanding.test.ts`, rot zuerst); ob die Erklärung trägt, beurteilt der Nutzer in T170.
 
+### Phase 14: Einstieg und Führung (FR-048, FR-049)
+
+Anlass: Der Nutzer sah die Einheit im Vault: Sie beginnt mitten in einer Geschichte, hat keine Struktur, der dauerhafte Kopf mit Merlin und Fortschrittsbalken nimmt Platz und lenkt ab, die Schritte sind nicht anklickbar, „Zur Übersicht“ gehört in den Kopf des Fensters, und von der Half Pipe ist nichts zu sehen.
+
+- [x] T172 [US1] Fensterkopf des Vaults: `app/lib/lesson/header.ts` (Beschreibung mit „Zur Übersicht“, Titel und den sechs Phasen als Auswahl; Ereignisse lesen), `app/composables/useWindowHeader.ts` (übergibt an `sdk.header`, leert beim Verlassen, meldet, ob der Host einen Kopf hat), Test `header.test.ts` (FR-048).
+- [x] T173 [US1] Das Layout `lesson` ohne dauerhaften Kopf (nur schmale Leiste, wenn der Host keinen Kopf hat); `LessonSteps` (anklickbare Phasen) ersetzt `LessonPhaseBar`; `useUnitRun.goToPhase`; Ort in der Phase im Fuß; Merlin nur zur Begrüßung und am Ende (FR-048).
+- [x] T174 [US1] Einstieg neu: `Unit.intro.lead` („Worum geht es?“), `hook` als abgesetzte Frage, „So läuft es ab“ als nummerierte Liste der sechs Schritte; Längenprüfung des `lead` in `style.ts` (FR-049).
+- [x] T175 [US1] Das Bild der Geschichte: `HollowFigure` (Half Pipe, Tal im Koordinatensystem, `app/lib/scene/hollow.ts`), Inhaltsfeld `figure` an Einstieg und Kontext, `SceneBlock` zeigt es; Einheit 1 nutzt es im Einstieg und in den Kontexten (FR-049).
+- [ ] T176 [US1] Im Vault ansehen (Nutzer): Kopf mit „Zur Übersicht“ und den Phasen, Einstieg mit Bild, Platz im Hauptbereich. Auffälliges fließt als Beispiel in `DESIGN.md`.
+
 **Checkpoint**: Eine Einheit liest sich, als hätte sie ein netter Mensch geschrieben; ein Bild zeigt eine Sache und füllt seine Fläche; die Regeln aus `DESIGN.md` 11 und 12 sind durch Tests gehalten, die den Rückfall fangen.
 
 ---

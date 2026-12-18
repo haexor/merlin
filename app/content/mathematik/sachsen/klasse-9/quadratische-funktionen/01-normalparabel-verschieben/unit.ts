@@ -23,7 +23,9 @@ export const unit: Unit = {
   title: "Normalparabel verschieben",
   estimatedMinutes: 14,
   intro: {
-    hook: "Dieselbe Half Pipe steht zweimal im Skatepark, die zweite weiter rechts und tiefer. Wie sagst du das mit einer Gleichung?",
+    lead: "Eine Half Pipe, ein Wasserstrahl, ein geworfener Ball: Alle haben fast dieselbe Form. Sie heißt Parabel. Mit einer kurzen Gleichung beschreibst du sie genau, zum Beispiel, wo ihr tiefster Punkt liegt.",
+    hook: "Im Skatepark stehen zwei gleiche Half Pipes, die zweite weiter rechts und tiefer. Wie sagst du das mit einer Gleichung?",
+    figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 4, e: -1 }] },
     goals: [
       "Du liest an $y = (x - 3)^2 + 1$ ab, wo der tiefste Punkt liegt.",
       "Du schreibst zu einer verschobenen Parabel die Gleichung auf.",
@@ -40,11 +42,13 @@ export const unit: Unit = {
     {
       id: "kugelbahn",
       scenario: "In einem Computerspiel rollt eine Kugel durch ein Tal. Sein Querschnitt ist die Normalparabel $y = x^2$, ein Kästchen ist eine Einheit.",
+      figure: { kind: "hollow", setting: "valley", shifts: [{ d: 0, e: 0 }] },
       values: {},
     },
     {
       id: "skatepark",
       scenario: `Im Plan eines Skateparks ist der Querschnitt einer Half Pipe die Normalparabel $y = x^2$. Wir nehmen an: Ein Kästchen ist waagerecht ${PLAN.metresPerUnitX} m, senkrecht ${PLAN.metresPerUnitY} m. Dann ist die Half Pipe ${2 * PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m tief.`,
+      figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }] },
       values: {},
     },
   ],

@@ -2,7 +2,8 @@
  * The course of a unit and the help ladder, as pure rules (FR-002, FR-010, FR-012). A unit has six
  * phases in a fixed order; inside a phase the student goes step by step (a thought of the theory, a
  * line of the worked example, a task of a practice phase). The student can go one step back, also
- * into the phase before, but never past a phase: the way forward is step by step.
+ * into the phase before, and can choose any phase from the row of phases (FR-048); inside a phase the
+ * way forward is step by step.
  *
  * The help ladder has three rungs: a hint, a partial step and the model solution. The model solution
  * is not offered before the first own attempt, unless the student gives the task up on purpose. The

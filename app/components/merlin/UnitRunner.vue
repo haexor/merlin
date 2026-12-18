@@ -1,8 +1,10 @@
 <!--
   A unit from the first phase to the last, in the layout `lesson` (DESIGN.md sections 4 and 5,
-  `UnitRunner`). The header holds the phase bar and Merlin, the main area the thought or the task, the
-  footer the one main action. All rules are in app/lib/lesson and in the composable `useUnitRun`; this
-  only shows the current place. The guided practice gives feedback to each answer at once (FR-037). A
+  `UnitRunner`). The way back to the overview and the six phases to choose from are in the header of
+  the vault window (`useWindowHeader`); where the host has none, a slim bar of the page shows the same.
+  There is no permanent header with Merlin: he greets at the start and cheers at the end. The main
+  area holds the thought or the task, the footer the one main action. All rules are in app/lib/lesson
+  and in the composable `useUnitRun`; this only shows the current place. The guided practice gives feedback to each answer at once (FR-037). A
   task with a solution path shows the task and the solution as two tabs, with the path on pages. The
   closing picture shows the result and, below it, the open application question of the unit (FR-039).
   A scene of a thought stands once in the region `visual` of the layout, next to the text (above it on
@@ -11,8 +13,10 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
 import { computed, ref } from "vue";
-import { sceneOfStep } from "~/content/sceneRefs";
+import { figureOfStep, sceneOfStep } from "~/content/sceneRefs";
 import type { Area, Unit } from "~/content/schema";
+import { PHASE_KINDS } from "~/lib/lesson/flow";
+import { lessonHeader } from "~/lib/lesson/header";
 import type { RecallRequirement } from "~/lib/stars/rules";
 import type { Star } from "~/lib/progress/vocabulary";
 import { useProgressStore } from "~/stores/progress";
@@ -29,10 +33,14 @@ const phase = computed(() => run.phase.value);
 const step = computed(() => run.position.value.step);
 const stars = computed(() => progress.display(props.area.id));
 const atIntro = computed(() => run.kind.value === "activation" && step.value === 0);
-const say = computed(() => {
-  if (["correct", "wrong", "help", "input", "gaveUp", "done"].includes(run.event.value)) return t(`merlin.say.${run.event.value}`);
-  return t(`merlin.say.${atIntro.value ? "intro" : run.kind.value}`);
-});
+const { push } = useRouter();
+
+// The way back and the phases belong in the header of the vault window; the page draws them only without one.
+const phaseIndex = computed(() => (run.kind.value === "finished" ? null : run.position.value.phase));
+const header = computed(() =>
+  lessonHeader({ overview: t("lesson.overview"), title: props.unit.title, phasesLabel: t("lesson.steps.label"), phases: PHASE_KINDS.map((kind) => t(`lesson.phase.${kind}`)) }, phaseIndex.value),
+);
+const { inPage } = useWindowHeader(header, (action) => (action.kind === "overview" ? void push("/") : void run.goToPhase(action.index)));
 
 const theoryStep = computed(() => (phase.value?.kind === "theory" ? phase.value.steps[step.value] : undefined));
 /** The situation is told once, at the first thought of a context, and not again at every thought after it. */
@@ -43,6 +51,13 @@ const scenario = computed(() => {
   return props.unit.contexts.find((context) => context.id === current.contextId)?.scenario;
 });
 const scene = computed(() => (theoryStep.value ? sceneOfStep(props.unit, theoryStep.value) : undefined));
+const figure = computed(() => (theoryStep.value ? figureOfStep(props.unit, theoryStep.value) : undefined));
+/** Where the student is inside the phase: the thought or the line, as "3 of 9"; the tasks say it themselves. */
+const place = computed(() => {
+  if (phase.value?.kind === "theory") return t("lesson.progress.thought", { n: step.value + 1, total: phase.value.steps.length });
+  if (phase.value?.kind === "workedExample") return t("lesson.progress.line", { n: step.value + 1, total: phase.value.lines.length });
+  return "";
+});
 const lastLine = computed(() => phase.value?.kind === "workedExample" && step.value + 1 >= phase.value.lines.length);
 const lastTask = computed(() => run.kind.value === "finalRecall" && run.current.value !== null && step.value + 1 >= run.current.value.total);
 const celebrations = computed<("unit" | Star)[]>(() => [...run.newStars.value, "unit" as const].filter((item) => !seen.value.has(String(item))));
@@ -65,16 +80,11 @@ const main = computed(() => {
 
 <template>
   <NuxtLayout name="lesson">
-    <template #toolbar>
+    <template v-if="inPage" #toolbar>
       <ShadcnButton as-child variant="ghost" size="sm">
         <NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("lesson.overview") }}</NuxtLink>
       </ShadcnButton>
-      <p class="min-w-0 truncate text-sm text-muted-foreground">{{ unit.title }} · {{ t("lesson.minutes", { n: unit.estimatedMinutes }) }}</p>
-    </template>
-
-    <template #header>
-      <LessonPhaseBar :current="run.position.value.phase" />
-      <MerlinCompanion :state="run.mood.value" :say="say" class="max-w-xs" />
+      <LessonSteps v-if="phaseIndex !== null" :current="phaseIndex" @select="run.goToPhase($event)" />
     </template>
 
     <div v-if="!run.loaded.value" class="flex flex-col gap-3" data-testid="connecting">
@@ -82,7 +92,7 @@ const main = computed(() => {
       <ShadcnSkeleton class="h-24 w-full" />
     </div>
 
-    <UnitIntro v-else-if="atIntro" :unit="unit" />
+    <UnitIntro v-else-if="atIntro" :unit="unit" :topic="area.title" />
     <section v-else-if="phase?.kind === 'activation'" class="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <p class="text-sm text-muted-foreground">{{ t("lesson.intro.warmup") }}</p>
       <p class="text-lg leading-relaxed"><MathText :text="phase.prompt" /></p>
@@ -118,6 +128,7 @@ const main = computed(() => {
 
     <div v-else class="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <Celebration v-for="item in celebrations" :key="String(item)" :kind="item === 'unit' ? 'unit' : 'star'" :star="item === 'unit' ? undefined : item" @done="dismiss(item)" />
+      <MerlinCompanion :state="run.mood.value" :say="t('merlin.say.done')" />
       <ShadcnCard>
         <ShadcnCardHeader><ShadcnCardTitle>{{ t("lesson.done.title") }}</ShadcnCardTitle></ShadcnCardHeader>
         <ShadcnCardContent><StarRating :display="stars" variant="detail" :new-star="run.newStars.value[0]" /></ShadcnCardContent>
@@ -125,14 +136,15 @@ const main = computed(() => {
       <ApplicationQuestion :application="unit.application" />
     </div>
 
-    <template v-if="scene && theoryStep" #visual>
-      <SceneBlock :key="JSON.stringify(scene)" :scene="scene" />
+    <template v-if="(scene || figure) && theoryStep" #visual>
+      <SceneBlock :key="JSON.stringify(scene ?? figure)" :scene="scene" :figure="figure" />
     </template>
 
     <template #footer>
       <div class="flex gap-2">
         <ShadcnButton v-if="run.loaded.value && run.canGoBack.value" type="button" variant="secondary" data-testid="back" @click="run.back()">{{ t("common.back") }}</ShadcnButton>
       </div>
+      <p v-if="place" class="text-sm text-muted-foreground" data-testid="place">{{ place }}</p>
       <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" @click="main.act()">{{ main.label }}</ShadcnButton>
     </template>
   </NuxtLayout>

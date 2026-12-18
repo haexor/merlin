@@ -18,7 +18,7 @@ function unit(overrides: Overrides = {}): Unit {
     goalId: "g",
     title: "Einheit",
     estimatedMinutes: 10,
-    intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."], ...overrides.intro },
+    intro: { lead: "Darum geht es.", hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."], ...overrides.intro },
     application: { question: "Frage?", answer: "Antwort.", ...overrides.application },
     contexts: overrides.contexts ?? [{ id: "a", scenario: "A" }, { id: "b", scenario: "B" }],
     phases: [

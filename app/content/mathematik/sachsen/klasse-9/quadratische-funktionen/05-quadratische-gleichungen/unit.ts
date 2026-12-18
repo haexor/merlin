@@ -38,6 +38,7 @@ export const unit: Unit = {
   title: "Quadratische Gleichungen lösen",
   estimatedMinutes: 20,
   intro: {
+    lead: "Ein geschossener Ball fliegt im Bogen, und dieser Bogen ist eine Parabel. Wo der Ball landet und wann er eine bestimmte Höhe hat, findest du, wenn du eine quadratische Gleichung löst. Hier lernst du, wie das geht und warum die Formel stimmt.",
     hook: `Merlin schießt einen Freistoß aus etwa ${GOAL_DISTANCE} m Entfernung. Wo landet der Ball, und an welchen Stellen ist er genau ${GOAL_BALL_HEIGHT} m hoch?`,
     goals: [
       "Du rechnest aus, wo ein geschossener Ball landet und wo er eine bestimmte Höhe hat.",

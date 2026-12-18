@@ -44,7 +44,12 @@
       "pose": "Pose",
       "face": "Gesicht",
       "faceAuto": "wie die Pose",
-      "faces": { "calm": "ruhig", "happy": "froh", "focus": "konzentriert", "thinking": "überlegt" },
+      "faces": {
+        "calm": "ruhig",
+        "happy": "froh",
+        "focus": "konzentriert",
+        "thinking": "überlegt"
+      },
       "time": "Zeit in der Pose: {seconds} s",
       "flat": "Die flache Figur zum Vergleich",
       "companion": "Merlin als Begleiter (Kopf und Brust)",
@@ -122,9 +127,6 @@
       "finalRecall": "Abschlussrunde",
       "finished": "Fertig"
     },
-    "phaseBar": {
-      "label": "Phase: {phase}"
-    },
     "example": {
       "label": "Gelöstes Beispiel, Zeile für Zeile",
       "because": "Warum:",
@@ -146,9 +148,18 @@
       "goals": "Das kannst du danach",
       "prior": "Das solltest du schon kennen",
       "course": "So läuft es ab",
-      "courseText": "Erst stimmst du dich ein, dann erklärt Merlin Schritt für Schritt, mit einem Beispiel. Danach übst du: erst mit Hilfe, am Ende allein.",
       "start": "Los geht’s",
-      "warmup": "Zum Einstimmen"
+      "warmup": "Zum Einstimmen",
+      "about": "Worum geht es?",
+      "question": "Die Frage dazu",
+      "steps": {
+        "activation": "eine Frage zum Einstimmen, Raten ist erlaubt",
+        "theory": "Schritt für Schritt erklärt, mit Bildern zum Ausprobieren",
+        "workedExample": "eine Aufgabe, Zeile für Zeile vorgerechnet",
+        "guidedPractice": "du rechnest selbst, Hilfen sind da",
+        "freePractice": "Aufgaben ohne Hilfe",
+        "finalRecall": "zum Schluss ein kurzer Test ohne Hilfe"
+      }
     },
     "done": {
       "title": "Das hast du gezeigt"
@@ -163,6 +174,13 @@
     "notFound": {
       "title": "Diese Einheit gibt es nicht",
       "text": "Sie ist noch nicht freigegeben, oder die Adresse stimmt nicht."
+    },
+    "steps": {
+      "label": "Schritte der Einheit"
+    },
+    "progress": {
+      "thought": "Gedanke {n} von {total}",
+      "line": "Zeile {n} von {total}"
     }
   },
   "help": {
@@ -415,6 +433,16 @@
         "points": "Merlin zeigt",
         "cheers": "Merlin freut sich",
         "thinks": "Merlin überlegt"
+      }
+    },
+    "hollow": {
+      "title": {
+        "halfpipe": "Half Pipe im Koordinatensystem",
+        "valley": "Tal im Koordinatensystem"
+      },
+      "description": {
+        "halfpipe": "Der Querschnitt einer Half Pipe im Koordinatensystem, gezeichnet als Parabel. Tiefste Punkte: {vertices}.",
+        "valley": "Der Querschnitt eines Tals im Koordinatensystem, gezeichnet als Parabel, mit einer Kugel am Hang. Tiefster Punkt: {vertices}."
       }
     }
   }

@@ -5,6 +5,7 @@ import { parse, type SFCTemplateBlock } from "vue/compiler-sfc";
 import { describe, expect, it } from "vitest";
 import de from "~/i18n/locales/de.json";
 import en from "~/i18n/locales/en.json";
+import { PHASE_KINDS } from "~/lib/lesson/flow";
 
 /**
  * Structure tests of the building blocks of the lesson (DESIGN.md section 4). There is no browser
@@ -17,7 +18,7 @@ const app = join(here, "..", "..");
 const design = readFileSync(join(app, "..", "DESIGN.md"), "utf8");
 
 const COMPONENTS = [
-  "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonPhaseBar", "TheoryStep",
+  "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonSteps", "TheoryStep",
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "MerlinFigure", "Celebration", "TaskPractice", "UnitRunner",
   "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion",
 ] as const;
@@ -113,9 +114,13 @@ describe("what each building block is made of", () => {
     expect(text).toMatch(/text-muted-foreground|text-muted/);
   });
 
-  it("LessonPhaseBar is made of UiProgress and names the phases", () => {
-    expect(uses("LessonPhaseBar", "UiProgress")).toBe(true);
-    expect(source("LessonPhaseBar")).toContain("phaseStates");
+  it("LessonSteps is a row of buttons, one for each phase, that marks the phase the student is in and lets any be chosen", () => {
+    expect(uses("LessonSteps", "ShadcnButton")).toBe(true);
+    const text = source("LessonSteps");
+    expect(text).toContain("phaseStates");
+    expect(text).toContain("PHASE_KINDS");
+    expect(text).toContain("aria-current");
+    expect(text).toContain("emit('select'");
   });
 
   it("TheoryStep shows a thought, may hold the exploration, and uncovers the lines of the worked example one by one", () => {
@@ -161,16 +166,20 @@ describe("what each building block is made of", () => {
     expect(text).not.toMatch(/from ["']three["']/);
   });
 
-  it("UnitRunner shows the phase bar, Merlin, the theory, the task and the celebration in the layout lesson", () => {
+  it("UnitRunner shows the theory, the task and the celebration in the layout lesson, and puts the way back and the phases in the window header", () => {
     expect(uses("UnitRunner", "NuxtLayout")).toBe(true);
-    for (const tag of ["LessonPhaseBar", "MerlinCompanion", "TheoryStep", "TaskPractice", "Celebration", "StarRating"]) expect(uses("UnitRunner", tag), tag).toBe(true);
-    expect(source("UnitRunner")).toContain("useUnitRun");
+    for (const tag of ["LessonSteps", "MerlinCompanion", "TheoryStep", "TaskPractice", "Celebration", "StarRating"]) expect(uses("UnitRunner", tag), tag).toBe(true);
+    const text = source("UnitRunner");
+    expect(text).toContain("useUnitRun");
+    expect(text).toContain("useWindowHeader");
+    expect(text).toContain("lessonHeader");
+    expect(text).not.toContain('#header');
   });
 
   it("UnitIntro greets the student with the reason, the goals, what to know before and the course", () => {
-    for (const field of ["unit.title", "unit.intro.hook", "unit.intro.goals", "unit.intro.prior", "unit.estimatedMinutes"]) expect(source("UnitIntro"), field).toContain(field);
+    for (const field of ["unit.title", "unit.intro.lead", "unit.intro.hook", "unit.intro.goals", "unit.intro.prior", "unit.estimatedMinutes"]) expect(source("UnitIntro"), field).toContain(field);
     expect(uses("UnitIntro", "MathText")).toBe(true);
-    for (const key of ["lesson.intro.goals", "lesson.intro.prior", "lesson.intro.course", "lesson.intro.start"]) {
+    for (const key of ["lesson.intro.about", "lesson.intro.question", "lesson.intro.goals", "lesson.intro.prior", "lesson.intro.course", "lesson.intro.start", ...PHASE_KINDS.map((kind) => `lesson.intro.steps.${kind}`)]) {
       const lookup = (messages: unknown): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
       expect(lookup(de), `de ${key}`).toEqual(expect.any(String));
       expect(lookup(en), `en ${key}`).toEqual(expect.any(String));

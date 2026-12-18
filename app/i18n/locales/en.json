@@ -44,7 +44,12 @@
       "pose": "Pose",
       "face": "Face",
       "faceAuto": "as the pose",
-      "faces": { "calm": "calm", "happy": "happy", "focus": "focused", "thinking": "thinking" },
+      "faces": {
+        "calm": "calm",
+        "happy": "happy",
+        "focus": "focused",
+        "thinking": "thinking"
+      },
       "time": "Time in the pose: {seconds} s",
       "flat": "The flat figure for comparison",
       "companion": "Merlin as the companion (head and chest)",
@@ -122,9 +127,6 @@
       "finalRecall": "Final round",
       "finished": "Finished"
     },
-    "phaseBar": {
-      "label": "Phase: {phase}"
-    },
     "example": {
       "label": "Worked example, line by line",
       "because": "Why:",
@@ -146,9 +148,18 @@
       "goals": "What you can do afterwards",
       "prior": "What you should know already",
       "course": "How it goes",
-      "courseText": "First you warm up, then Merlin explains step by step, with an example. After that you practise: first with help, in the end on your own.",
       "start": "Let’s start",
-      "warmup": "To get started"
+      "warmup": "To get started",
+      "about": "What is this about?",
+      "question": "The question",
+      "steps": {
+        "activation": "a question to get started, guessing is fine",
+        "theory": "explained step by step, with pictures to try out",
+        "workedExample": "one task, worked out line by line",
+        "guidedPractice": "you work it out yourself, help is there",
+        "freePractice": "tasks without help",
+        "finalRecall": "a short test without help at the end"
+      }
     },
     "done": {
       "title": "What you have shown"
@@ -163,6 +174,13 @@
     "notFound": {
       "title": "This unit does not exist",
       "text": "It is not released yet, or the address is wrong."
+    },
+    "steps": {
+      "label": "Steps of the unit"
+    },
+    "progress": {
+      "thought": "Thought {n} of {total}",
+      "line": "Line {n} of {total}"
     }
   },
   "help": {
@@ -415,6 +433,16 @@
         "points": "Merlin points",
         "cheers": "Merlin cheers",
         "thinks": "Merlin thinks"
+      }
+    },
+    "hollow": {
+      "title": {
+        "halfpipe": "Half pipe in the coordinate system",
+        "valley": "Valley in the coordinate system"
+      },
+      "description": {
+        "halfpipe": "The cross-section of a half pipe in the coordinate system, drawn as a parabola. Lowest points: {vertices}.",
+        "valley": "The cross-section of a valley in the coordinate system, drawn as a parabola, with a ball on the slope. Lowest point: {vertices}."
       }
     }
   }

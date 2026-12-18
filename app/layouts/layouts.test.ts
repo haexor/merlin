@@ -26,16 +26,15 @@ describe("layout default (DESIGN.md section 5)", () => {
 describe("layout lesson (DESIGN.md section 5)", () => {
   const html = template("lesson");
 
-  it("has the regions header, main, visual and footer", () => {
-    for (const name of ["header", "visual", "footer"]) expect(html).toContain(`<slot name="${name}"`);
+  it("has the regions toolbar, main, visual and footer, and no permanent header of its own", () => {
+    for (const name of ["toolbar", "visual", "footer"]) expect(html).toContain(`<slot name="${name}"`);
+    expect(html).not.toContain('<slot name="header"');
     expect(html).toMatch(/<slot\s*\/>/);
     for (const element of ["<header", "<main", "<aside", "<footer"]) expect(html).toContain(element);
   });
 
-  it("has a toolbar above the phase bar, for the way out of the unit", () => {
-    expect(html).toContain('<slot name="toolbar"');
-    expect(html.indexOf('<slot name="toolbar"')).toBeLessThan(html.indexOf('<slot name="header"'));
-    expect(html).toMatch(/v-if="\$slots\.toolbar"/);
+  it("shows the toolbar only when a page fills it, for the way out and the phases where the window has no header", () => {
+    expect(html).toMatch(/<header v-if="\$slots\.toolbar"/);
   });
 
   it("keeps the text in a column of its own width, with room above it, when there is no visual", () => {

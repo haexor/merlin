@@ -8,7 +8,7 @@ const goodUnit = () => ({
   goalId: "normalparabel-verschieben",
   title: "Normalparabel verschieben",
   estimatedMinutes: 12,
-  intro: { hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
+  intro: { lead: "Darum geht es.", hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
   application: { question: "Wo siehst du das in deiner Umgebung?", answer: "Zum Beispiel beim Freistoß." },
   contexts: [
     { id: "bruecke", scenario: "Der Bogen einer Brücke wird als Parabel beschrieben.", values: { spannweite: 20 } },
@@ -96,8 +96,8 @@ describe("parseUnit", () => {
   it("needs an intro with a reason and at least one goal, and takes a note on what to know before", () => {
     const { intro: _intro, ...withoutIntro } = goodUnit();
     expect(issuesOf(() => parseUnit(withoutIntro)).some((issue) => issue.startsWith("intro"))).toBe(true);
-    expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { hook: "Warum?", goals: [] } })).some((issue) => issue.startsWith("intro.goals"))).toBe(true);
-    expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { hook: "Warum?", goals: ["Ziel"], prior: "Vorwissen" } }))).toEqual([]);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { lead: "Darum geht es.", hook: "Warum?", goals: [] } })).some((issue) => issue.startsWith("intro.goals"))).toBe(true);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), intro: { lead: "Darum geht es.", hook: "Warum?", goals: ["Ziel"], prior: "Vorwissen" } }))).toEqual([]);
   });
 
   it("needs an application question with an example answer, and takes a scene for it (FR-039)", () => {

@@ -91,6 +91,20 @@ const sceneRefSchema = v.object({
   view: v.optional(id),
 });
 
+/**
+ * A picture of a hollow, so a story about a half pipe or a valley can be seen (FR-049): one hollow for
+ * each shift of the normal parabola, at most three, within the part of the plane the picture can hold.
+ */
+const hollowFigureSchema = v.object({
+  kind: v.literal("hollow"),
+  setting: v.picklist(["halfpipe", "valley"]),
+  shifts: v.pipe(
+    v.array(v.object({ d: v.pipe(v.number(), v.minValue(-6), v.maxValue(6)), e: v.pipe(v.number(), v.minValue(-6), v.maxValue(6)) })),
+    v.minLength(1),
+    v.maxLength(3),
+  ),
+});
+
 /** Where a real size comes from: the rule or the table it was read from, and when it was read. */
 const sourceSchema = v.object({
   title: text,
@@ -106,6 +120,8 @@ const contextSchema = v.object({
   values: v.optional(v.record(v.string(), v.number()), {}),
   /** A scene that shows the situation. With a scene, real sizes in `values` need a `source`. */
   scene: v.optional(sceneRefSchema),
+  /** Or a picture of the hollow the story is about (FR-049); a scene wins when both are given. */
+  figure: v.optional(hollowFigureSchema),
   source: v.optional(sourceSchema),
 });
 
@@ -171,7 +187,9 @@ const phasesSchema = v.strictTuple([
  * can do afterwards, and what they should know already. It is the advance organizer of the unit.
  */
 const introSchema = v.object({
-  /** One or two sentences that tie the topic to something the student knows; no formulas needed. */
+  /** What this is about, from the start, in plain words: what the thing is, where the student meets it, what it is good for (FR-049). Two or three sentences, no formulas needed. */
+  lead: text,
+  /** The question of the unit, in one or two sentences, in a situation the student knows. It comes after the lead, so it does not start in the middle of a story. */
   hook: text,
   /** What the student can do after the unit, each as a "Du kannst …" sentence. */
   goals: v.pipe(v.array(text), v.minLength(1)),
@@ -179,6 +197,8 @@ const introSchema = v.object({
   prior: v.optional(text),
   /** A scene that sets the topic in a situation the student knows. */
   scene: v.optional(sceneRefSchema),
+  /** Or a picture of the hollow the lead and the question talk about (FR-049). */
+  figure: v.optional(hollowFigureSchema),
 });
 
 /**
@@ -225,6 +245,7 @@ export type Unit = v.InferOutput<typeof unitSchema>;
 export type TheoryStep = Unit["phases"][1]["steps"][number];
 export type Phase = Unit["phases"][number];
 export type SceneRef = v.InferOutput<typeof sceneRefSchema>;
+export type Figure = v.InferOutput<typeof hollowFigureSchema>;
 export type Context = Unit["contexts"][number];
 
 // ---------------------------------------------------------------- topic

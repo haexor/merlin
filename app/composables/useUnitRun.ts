@@ -263,6 +263,20 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     await persist();
   }
 
+  /**
+   * Go to the start of a phase, ahead or back (the row of phases in the window header). The student
+   * chooses where to work: a task not yet handed in is simply made when they get there. Not after the
+   * closing screen, where there is nothing left to choose.
+   */
+  async function goToPhase(index: number): Promise<void> {
+    if (finished.value || index < 0 || index >= unit.phases.length) return;
+    judgement.value = null;
+    pathResult.value = null;
+    position.value = { phase: index, step: 0 };
+    event.value = "start";
+    await persist();
+  }
+
   /** Is there a step before this one? Not on the first step, and not on the closing screen. */
   const canGoBack = computed(() => !finished.value && previous(unit, position.value) !== null);
 
@@ -281,5 +295,5 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     }
   });
 
-  return { loaded, position, phase, kind, current, taskDraft, practice, judgement, errorLabel, finished, newStars, event, mood, setAnswer, setPath, submit, askHelp, giveUpTask, advance, back, canGoBack };
+  return { loaded, position, phase, kind, current, taskDraft, practice, judgement, errorLabel, finished, newStars, event, mood, setAnswer, setPath, submit, askHelp, giveUpTask, advance, back, goToPhase, canGoBack };
 }

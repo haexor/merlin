@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 
 /** The one file that defines motion, and the components that are allowed to use it. */
 const MOTION_FILE = "app/assets/css/motion.css";
-const MOTION_COMPONENTS = ["MerlinCompanion.vue", "Celebration.vue", "StarRating.vue", "LessonPhaseBar.vue"];
+const MOTION_COMPONENTS = ["MerlinCompanion.vue", "Celebration.vue", "StarRating.vue"];
 
 /** What counts as motion. A prefix such as `tw-` in `tw-animate-css` does not (no word or hyphen before). */
 const MOTION_PATTERNS: { name: string; pattern: RegExp }[] = [

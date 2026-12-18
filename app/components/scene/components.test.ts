@@ -21,6 +21,7 @@ const FILES = {
   SceneStage: join(here, "SceneStage.vue"),
   ThrowScene: join(here, "ThrowScene.vue"),
   SceneBlock: join(here, "SceneBlock.vue"),
+  HollowFigure: join(here, "HollowFigure.vue"),
   MerlinPuppet: join(app, "components", "merlin", "MerlinPuppet.vue"),
 } as const;
 type Name = keyof typeof FILES;
@@ -197,18 +198,39 @@ describe("MerlinPuppet", () => {
   });
 });
 
+describe("HollowFigure (FR-049)", () => {
+  it("draws on the stage of the scenes with the roles of the tokens, and stands still", () => {
+    const text = source("HollowFigure");
+    expect(text).toContain("<SceneStage");
+    expect(text).toMatch(/stroke-chart-1/);
+    expect(text).toMatch(/fill-muted/);
+    expect(text).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    expect(text).not.toContain("useMotion");
+  });
+
+  it("carries a text alternative that names the lowest points", () => {
+    const text = source("HollowFigure");
+    expect(text).toContain("verticesText");
+    expect(text).toContain('scene.hollow.description');
+  });
+});
+
 describe("scenes in the content", () => {
   const merlin = (name: string): string => readFileSync(join(app, "components", "merlin", `${name}.vue`), "utf8");
 
   it("SceneBlock finds the scene by its id and hands over the view and the values", () => {
     const text = source("SceneBlock");
-    expect(text).toContain("scene.id === 'throw'");
+    expect(text).toContain("scene?.id === 'throw'");
     expect(text).toContain(':view="scene.view"');
     expect(text).toContain(':params="scene.params"');
   });
 
+  it("SceneBlock shows the picture of a hollow when the content gives a figure and no scene", () => {
+    expect(source("SceneBlock")).toMatch(/<HollowFigure v-else-if="figure"/);
+  });
+
   it("UnitIntro and TheoryStep show a scene only when the content sets one", () => {
-    expect(merlin("UnitIntro")).toMatch(/<SceneBlock v-if="unit\.intro\.scene"/);
+    expect(merlin("UnitIntro")).toMatch(/<SceneBlock :scene="unit\.intro\.scene" :figure="unit\.intro\.figure"/);
     expect(merlin("TheoryStep")).toMatch(/<SceneBlock v-if="scene"/);
   });
 

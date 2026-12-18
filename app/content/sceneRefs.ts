@@ -7,7 +7,7 @@
 import { paramProblems } from "~/lib/scene/contract";
 import type { SceneEntry } from "~/lib/scene/contract";
 import { sceneById } from "~/lib/scene/registry";
-import type { SceneRef, Unit } from "./schema";
+import type { Figure, SceneRef, Unit } from "./schema";
 
 /** Finds a scene by its id; the registry of the app by default, a fixture in tests. */
 export type SceneLookup = (id: string) => SceneEntry | undefined;
@@ -43,4 +43,10 @@ export function problemsOfScenes(units: readonly Unit[], find: SceneLookup = sce
 /** The scene to show with a theory step: its own, else the one of its context. */
 export function sceneOfStep(unit: Pick<Unit, "contexts">, step: { scene?: SceneRef; contextId?: string }): SceneRef | undefined {
   return step.scene ?? unit.contexts.find((context) => context.id === step.contextId)?.scene;
+}
+
+/** The picture of a hollow to show with a theory step: the one of its context, when the context has no scene. */
+export function figureOfStep(unit: Pick<Unit, "contexts">, step: { scene?: SceneRef; contextId?: string }): Figure | undefined {
+  if (sceneOfStep(unit, step)) return undefined;
+  return unit.contexts.find((context) => context.id === step.contextId)?.figure;
 }
