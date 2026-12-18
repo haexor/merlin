@@ -1,6 +1,6 @@
 /**
  * The task types of unit 1: read the vertex from a term, name the direction of a shift, and write
- * the term of a shift. Each makes its task from a seed only. The typical errors are the ones the
+ * the term of a shift, and a reason that needs thinking (FR-047). Each makes its task from a seed only. The typical errors are the ones the
  * notes warn about; the sign confusion of the number in the bracket (`+d` against `−d`) is the
  * main one (FR-009). The texts are the unit's own and neutral (FR-011).
  */
@@ -302,4 +302,74 @@ const funktionsterm: TaskType = {
   },
 };
 
-export const taskTypes: readonly TaskType[] = [scheitelpunktAblesen, richtung, funktionsterm];
+// ------------------------------------------------------------------ the reason (FR-047)
+
+/** The answers of the reason task: the right one and three that each miss one step of the thinking. */
+const REASON_OPTIONS = ["richtig", "vorzeichen", "zahl-am-ende", "quadrat-groesst"] as const;
+
+const begruendungErrors = {
+  vorzeichen: {
+    id: "vorzeichen-klammer",
+    label: "Zahl in der Klammer als x-Koordinate übernommen",
+    hint: "Prüfe, wann die Klammer null ist: Nicht bei der Zahl, die in der Klammer steht, sondern bei ihrer Gegenzahl.",
+  },
+  "zahl-am-ende": {
+    id: "zahl-am-ende-seitlich",
+    label: "Zahl am Ende für die Verschiebung zur Seite gehalten",
+    hint: "Prüfe, wofür die Zahl am Ende steht: Sie schiebt nach oben oder unten, nicht zur Seite.",
+  },
+  "quadrat-groesst": {
+    id: "quadrat-groesst",
+    label: "Quadrat dort für am größten gehalten",
+    hint: "Prüfe, wie ein Quadrat sich verhält: Es ist nie kleiner als null, und null ist sein kleinster Wert.",
+  },
+} as const satisfies Record<string, ErrorMatch>;
+
+/** The reason options of a vertex, by option id. */
+function reasonTexts(vertex: Vertex): Record<(typeof REASON_OPTIONS)[number], string> {
+  const { h, k } = vertex;
+  return {
+    richtig: `Bei $x = ${h}$: Die Klammer ist dort null, und ein Quadrat ist nie kleiner als null.`,
+    vorzeichen: `Bei $x = ${-h}$: Die Zahl in der Klammer gibt die x-Koordinate direkt an.`,
+    "zahl-am-ende": `Bei $x = ${h}$: Die Zahl am Ende, $${k}$, schiebt die Parabel zur Seite.`,
+    "quadrat-groesst": `Bei $x = ${h}$: Die Klammer ist dort null, und dort ist das Quadrat am größten.`,
+  };
+}
+
+const begruendung: TaskType = {
+  id: "normalparabel-begruendung",
+  goalId: GOAL,
+  kind: "deepening",
+  aids: "none",
+  answerForm: "choice",
+  parameters: PARAMETERS,
+  hints: [
+    "Frag dich, wann die Klammer null wird. Dort ist das Quadrat am kleinsten.",
+    "Die Klammer ist null, wenn x die Gegenzahl der Zahl in der Klammer ist. Ein Quadrat ist nie kleiner als null.",
+    "Die Musterlösung zeigt die Überlegung: erst die Stelle, an der die Klammer null ist, dann der Grund, warum dort der tiefste Punkt liegt.",
+  ],
+  typicalErrors: [],
+  properties: [wholeAndSmall("h"), wholeAndSmall("k"), sizesDiffer, neitherZero],
+  generate: (seed): Task => {
+    const vertex = drawVertex(createRandom(seed), false);
+    const texts = reasonTexts(vertex);
+    return {
+      typeId: "normalparabel-begruendung",
+      seed,
+      values: { h: vertex.h, k: vertex.k },
+      statement: `Wo liegt der Scheitelpunkt der Parabel $y = ${termText(vertex)}$ in x-Richtung, und warum? Wähle die Begründung, die stimmt.`,
+      options: shuffled(REASON_OPTIONS, seed).map((id) => ({ id, text: texts[id] })),
+    };
+  },
+  solve: (task): Solution => {
+    const vertex = vertexOf(task);
+    return {
+      correct: "richtig",
+      context: { variables: VARIABLES },
+      choiceErrors: { vorzeichen: begruendungErrors.vorzeichen, "zahl-am-ende": begruendungErrors["zahl-am-ende"], "quadrat-groesst": begruendungErrors["quadrat-groesst"] },
+      modelSteps: [vertexSteps(vertex)[0] ?? "", "Ein Quadrat ist nie kleiner als null. Dort, wo die Klammer null ist, liegt also der tiefste Punkt."],
+    };
+  },
+};
+
+export const taskTypes: readonly TaskType[] = [scheitelpunktAblesen, richtung, funktionsterm, begruendung];

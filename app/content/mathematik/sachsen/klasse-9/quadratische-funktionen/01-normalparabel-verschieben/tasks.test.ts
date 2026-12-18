@@ -36,7 +36,7 @@ const tasksOf = (type: TaskType): Task[] => SEEDS.map((seed) => generate(type, s
 
 describe("the task types of Normalparabel verschieben", () => {
   it("keep the content format and the gate's checks, with 25 variants each", () => {
-    expect(taskTypes.map((type) => type.id)).toEqual(["normalparabel-scheitelpunkt-ablesen", "normalparabel-richtung", "normalparabel-funktionsterm"]);
+    expect(taskTypes.map((type) => type.id)).toEqual(["normalparabel-scheitelpunkt-ablesen", "normalparabel-richtung", "normalparabel-funktionsterm", "normalparabel-begruendung"]);
     for (const type of taskTypes) {
       expect(() => parseTaskType(type)).not.toThrow();
       const report = verifyTaskType(type);
@@ -52,10 +52,10 @@ describe("the task types of Normalparabel verschieben", () => {
     expect(taskTypes.map((type) => contentHash(type))).toEqual(hashes);
   });
 
-  it("need no calculator and are recall tasks (the check of a topic is done without aids, FR-013)", () => {
+  it("need no calculator and are recall tasks, but the reason, which asks for thinking (the check of a topic is done without aids, FR-013, FR-047)", () => {
     for (const type of taskTypes) {
       expect(type.aids).toBe("none");
-      expect(type.kind).toBe("recall");
+      expect(type.kind).toBe(type.id === "normalparabel-begruendung" ? "deepening" : "recall");
     }
   });
 
@@ -147,6 +147,43 @@ describe("Richtung der Verschiebung", () => {
         const flippedVertical = (match?.[4] === "unten") !== y < 0;
         const expected = flippedHorizontal && flippedVertical ? "vorzeichen-beide" : flippedHorizontal ? "vorzeichen-klammer" : "vorzeichen-e";
         expect(solution.choiceErrors?.[option.id]?.id, `${task.statement} ${option.text}`).toBe(expected);
+      }
+    }
+  });
+
+  it("shuffles the options with the seed, so the right one is not always in the same place", () => {
+    const places = new Set(tasksOf(type).map((task) => task.options?.findIndex((option) => option.id === type.solve(task).correct)));
+    expect(places.size).toBe(4);
+  });
+});
+
+describe("Begründung für die x-Koordinate (FR-047)", () => {
+  const type = typeOf("normalparabel-begruendung");
+  const CLAIM = /^Bei \$x = (-?\d+)\$:/;
+
+  it("has four different options, and the right one says the x-coordinate the term in the statement has, with the reason (200 seeds)", () => {
+    for (const task of tasksOf(type)) {
+      const { x } = vertexInStatement(task.statement);
+      expect(task.options).toHaveLength(4);
+      expect(new Set(task.options?.map((option) => option.text)).size).toBe(4);
+      const right = task.options?.find((option) => option.id === type.solve(task).correct);
+      expect(Number(CLAIM.exec(right?.text ?? "")?.[1]), task.statement).toBe(x);
+      expect(right?.text).toContain("Die Klammer ist dort null");
+      expect(right?.text).toContain("nie kleiner als null");
+    }
+  });
+
+  it("names, for each wrong option, what its reason misses; the one with the flipped sign is the known sign confusion", () => {
+    for (const task of tasksOf(type)) {
+      const { x } = vertexInStatement(task.statement);
+      const solution = type.solve(task);
+      for (const option of task.options ?? []) {
+        if (option.id === solution.correct) continue;
+        const claimed = Number(CLAIM.exec(option.text)?.[1]);
+        const error = solution.choiceErrors?.[option.id];
+        expect(error, `${task.statement} ${option.text}`).toBeDefined();
+        if (claimed !== x) expect(error?.id).toBe("vorzeichen-klammer");
+        else expect(["zahl-am-ende-seitlich", "quadrat-groesst"]).toContain(error?.id);
       }
     }
   });

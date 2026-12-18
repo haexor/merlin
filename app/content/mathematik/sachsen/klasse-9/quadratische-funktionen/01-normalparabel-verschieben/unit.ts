@@ -3,9 +3,14 @@
  * the vertex S(−d | e) and, the other way round, write the term for a shift. The notation is the one
  * of the student's notes (FR-006); the other common one is named in the last theory step.
  *
- * The context is a hollow in a skatepark; its scale is in skatepark.ts. The scene "throw" is not
- * used here: its parabola opens downwards, this one upwards. A later unit with the factor a and the
- * reflection can take it up (a throw is y = −a·(x − xs)² + ys).
+ * The context is a half pipe in a skatepark (we assume its cross-section is a parabola); its scale
+ * is in skatepark.ts. The scene "throw" is not used here: its parabola opens downwards, this one
+ * upwards. A later unit with the factor a and the reflection can take it up (a throw is
+ * y = −a·(x − xs)² + ys).
+ *
+ * The goal is understanding (FR-047, DESIGN.md section 11): the problem comes first, the bracket's
+ * sign is derived from "when is the bracket zero", the student checks with a test value, and the
+ * limit of the rule (the factor in front of the bracket) is named.
  *
  * The unit stays unreleased until an adult has read the explanations (spec assumption 2).
  */
@@ -16,37 +21,38 @@ export const unit: Unit = {
   id: "normalparabel-verschieben",
   goalId: "normalparabel-verschieben",
   title: "Normalparabel verschieben",
-  estimatedMinutes: 13,
+  estimatedMinutes: 14,
   intro: {
-    hook: "Im Skatepark liegt eine Mulde, in der man Schwung holt: Ihren tiefsten Punkt siehst du auf einen Blick. Wie findest du ihn, wenn du nur die Gleichung der Mulde kennst, ohne Zeichnung?",
+    hook: "Dieselbe Half Pipe steht zweimal im Skatepark, die zweite weiter rechts und tiefer. Wie sagst du das mit einer Gleichung?",
     goals: [
-      "Du liest an einem Term wie $y = (x - 3)^2 + 1$ ab, wo der tiefste Punkt der Parabel liegt.",
-      "Du schreibst zu einer verschobenen Parabel den passenden Term.",
+      "Du liest an $y = (x - 3)^2 + 1$ ab, wo der tiefste Punkt liegt.",
+      "Du schreibst zu einer verschobenen Parabel die Gleichung auf.",
+      "Du erklärst, warum in der Klammer das Gegenteil steht.",
     ],
     prior: "Du kennst die Normalparabel $y = x^2$ und Punkte im Koordinatensystem.",
   },
   application: {
-    question: `Du planst im Skatepark eine neue Mulde mit der Form der Normalparabel (waagerecht 1 Einheit = ${PLAN.metresPerUnitX} m, senkrecht 1 Einheit = ${PLAN.metresPerUnitY} m). Ihr tiefster Punkt soll 6 m weiter rechts und 2 m tiefer liegen als der Ursprung deines Plans. Wie lautet die Gleichung der Mulde?`,
-    answer: `6 m sind waagerecht ${6 / PLAN.metresPerUnitX} Einheiten, 2 m sind senkrecht ${2 / PLAN.metresPerUnitY} Einheiten. Der Scheitelpunkt ist also $S(${6 / PLAN.metresPerUnitX} | -${2 / PLAN.metresPerUnitY})$, und die Gleichung lautet $y = (x - ${6 / PLAN.metresPerUnitX})^2 - ${2 / PLAN.metresPerUnitY}$. Wer den Scheitelpunkt kennt, kennt die Lage der ganzen Mulde.`,
+    question: `Du zeichnest eine dritte Half Pipe in den Plan (ein Kästchen ist ${PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m hoch). Ihr tiefster Punkt soll 6 m weiter rechts und 2 m tiefer liegen als der Ursprung. Wie lautet ihre Gleichung?`,
+    answer: `6 m sind ${6 / PLAN.metresPerUnitX} Kästchen nach rechts, 2 m sind ${2 / PLAN.metresPerUnitY} Kästchen nach unten. Der Scheitelpunkt ist $S(${6 / PLAN.metresPerUnitX} | -${2 / PLAN.metresPerUnitY})$, die Gleichung ist $y = (x - ${6 / PLAN.metresPerUnitX})^2 - ${2 / PLAN.metresPerUnitY}$. Zur Probe: Bei $x = ${6 / PLAN.metresPerUnitX}$ ist die Klammer null.`,
   },
   released: false,
   contexts: [
     {
       id: "kugelbahn",
-      scenario: "In einem Spiel rollt eine Kugel durch ein Tal. Sein Querschnitt ist die Normalparabel $y = x^2$. Eine Einheit ist eine Kachel.",
+      scenario: "In einem Computerspiel rollt eine Kugel durch ein Tal. Sein Querschnitt ist die Normalparabel $y = x^2$, ein Kästchen ist eine Einheit.",
       values: {},
     },
     {
       id: "skatepark",
-      scenario: `Im Plan eines Skateparks ist der Querschnitt einer Mulde die Normalparabel $y = x^2$. Eine Einheit ist waagerecht ${PLAN.metresPerUnitX} m, senkrecht ${PLAN.metresPerUnitY} m. So ist die Mulde ${2 * PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m tief (angenommene Maße).`,
+      scenario: `Im Plan eines Skateparks ist der Querschnitt einer Half Pipe die Normalparabel $y = x^2$. Wir nehmen an: Ein Kästchen ist waagerecht ${PLAN.metresPerUnitX} m, senkrecht ${PLAN.metresPerUnitY} m. Dann ist die Half Pipe ${2 * PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m tief.`,
       values: {},
     },
   ],
   phases: [
     {
       kind: "activation",
-      prompt: "Stell dir die Normalparabel $y = x^2$ als Tal vor. Wo liegt ihr tiefster Punkt, und warum wird kein y-Wert kleiner als 0? Denk kurz nach, dann schau nach.",
-      reveal: "Der tiefste Punkt ist $S(0 | 0)$. Ein Quadrat ist nie negativ, und bei $x = 0$ ist es genau 0. Genau diesen Punkt verschieben wir gleich.",
+      prompt: "Die Normalparabel $y = x^2$ ist wie eine Half Pipe. Wo liegt ihr tiefster Punkt, und warum wird kein y-Wert kleiner als 0? Denk kurz nach, dann schau nach.",
+      reveal: "Bei $x = 0$ ist $x^2 = 0$, und ein Quadrat ist nie negativ. Der tiefste Punkt ist $S(0 | 0)$. Genau den schieben wir gleich.",
     },
     {
       kind: "theory",
@@ -54,20 +60,15 @@ export const unit: Unit = {
         {
           id: "tal",
           contextId: "kugelbahn",
-          text: "Die Kugel rollt in einem Tal, das aussieht wie die Normalparabel $y = x^2$. Der tiefste Punkt heißt Scheitelpunkt, hier ist es $S(0 | 0)$.",
-        },
-        {
-          id: "gleiche-form",
-          contextId: "kugelbahn",
-          text: "Das Tal wird an eine andere Stelle gesetzt, aber nicht verformt. Die Form bleibt, nur der Scheitelpunkt wandert. Wer ihn kennt, kennt die Lage der ganzen Parabel.",
+          text: "Die Kugel rollt in einem Tal mit dem Querschnitt $y = x^2$. Der tiefste Punkt heißt Scheitelpunkt, hier $S(0 | 0)$. Setzt du das Tal woanders hin, bleibt die Form. Nur der Scheitelpunkt wandert.",
         },
         {
           id: "senkrecht",
-          text: "Nach oben oder unten verschieben ändert jeden y-Wert um dieselbe Zahl: $y = x^2 + e$. Bei $e = 2$ liegt der Scheitelpunkt bei $S(0 | 2)$, bei $e = -3$ bei $S(0 | -3)$.",
+          text: "Schieben wir erst nur nach oben oder unten. Dann ändert sich jeder y-Wert um dieselbe Zahl: $y = x^2 + e$. Bei $e = 2$ ist der Scheitelpunkt $S(0 | 2)$, bei $e = -3$ ist er $S(0 | -3)$.",
         },
         {
           id: "erkunden",
-          text: "Jetzt zur Verschiebung nach links und rechts. Sie steckt in der Klammer: $y = (x + d)^2$. Schätze zuerst, dann probiere mit d und e aus.",
+          text: "Jetzt nach links und rechts. Das steckt in der Klammer: $y = (x + d)^2$. Rate zuerst, dann probiere mit d und e aus.",
           exploration: {
             kind: "parabola",
             variant: "shift",
@@ -77,7 +78,12 @@ export const unit: Unit = {
         },
         {
           id: "klammer-warum",
-          text: "Warum zieht das $+3$ in der Klammer nach links? Die Klammer $(x + 3)$ ist null bei $x = -3$, denn $(-3 + 3)^2 = 0$. Dort ist das Quadrat am kleinsten. Das Vorzeichen dreht sich um.",
+          role: "origin",
+          text: "Warum zieht das $+3$ nach links? Frag dich, wann die Klammer null ist: $(x + 3)$ ist null bei $x = -3$. Dort ist das Quadrat am kleinsten, denn unter null geht es nie. Also steht in der Klammer das Gegenteil der Verschiebung.",
+        },
+        {
+          id: "pruefen",
+          text: "Probe: Setz $x = -3$ ein. Dann ist $(-3 + 3)^2 + 1 = 1$. Der tiefste Punkt von $y = (x + 3)^2 + 1$ ist also wirklich $S(-3 | 1)$. Mach diese Probe, wenn du beim Vorzeichen unsicher bist.",
         },
         {
           id: "merksatz",
@@ -86,7 +92,7 @@ export const unit: Unit = {
         {
           id: "skatepark-beispiel",
           contextId: "skatepark",
-          text: `Dieselbe Idee im Skatepark: Eine zweite Mulde liegt 4 Einheiten (${4 * PLAN.metresPerUnitX} m) weiter rechts und 1 Einheit (${PLAN.metresPerUnitY} m) tiefer. Ihr Scheitelpunkt ist $S(4 | -1)$, also $-d = 4$ und $e = -1$. Die Gleichung ist $y = (x - 4)^2 - 1$.`,
+          text: `Dieselbe Idee im Skatepark: Eine zweite Half Pipe liegt 4 Kästchen (${4 * PLAN.metresPerUnitX} m) weiter rechts und 1 Kästchen (${PLAN.metresPerUnitY} m) tiefer. Ihr Scheitelpunkt ist $S(4 | -1)$, also $-d = 4$ und $e = -1$. Die Gleichung ist $y = (x - 4)^2 - 1$.`,
         },
         {
           id: "allgemein",
@@ -94,23 +100,28 @@ export const unit: Unit = {
           text: "Ohne Zusammenhang: Aus $y = x^2$ wird $y = (x + d)^2 + e$. Der Scheitelpunkt wandert von $S(0 | 0)$ nach $S(-d | e)$. In der Klammer steht das Gegenteil der Verschiebung, hinten die Verschiebung selbst.",
         },
         {
+          id: "grenze",
+          role: "limit",
+          text: "Das gilt, solange vor der Klammer keine Zahl steht. Steht dort eine andere Zahl, wird die Parabel zusätzlich gestreckt oder gestaucht. Das kommt in einer späteren Einheit.",
+        },
+        {
           id: "andere-schreibweise",
-          text: "Manche Bücher schreiben $y = (x - d)^2 + e$. Dann ist der Scheitelpunkt $S(d | e)$. Es ist dieselbe Parabel, nur mit umgekehrtem Vorzeichen bei d. Prüfe immer, welche Schreibweise gerade gilt.",
+          text: "Manche Bücher schreiben $y = (x - d)^2 + e$. Dann ist der Scheitelpunkt $S(d | e)$. Es ist dieselbe Parabel, nur steht das Vorzeichen anders. Schau also nach, welche Schreibweise gerade gilt.",
         },
       ],
     },
     {
       kind: "workedExample",
       lines: [
-        { text: "Gegeben: $y = (x + 4)^2 - 1$", reason: "Verglichen mit $y = (x + d)^2 + e$ ist hier $d = 4$ und $e = -1$." },
-        { text: "Die Klammer ist null bei $x + 4 = 0$, also bei $x = -4$", reason: "Dort liegt der tiefste Punkt, also die x-Koordinate des Scheitelpunkts. Sie ist $-d$." },
-        { text: "Dort ist der Wert $(-4 + 4)^2 - 1 = -1$", reason: "Die Klammer ist 0, übrig bleibt nur die Zahl am Ende. Das ist die y-Koordinate und gleich $e$." },
-        { text: "Der Scheitelpunkt ist $S(-4 | -1)$", reason: "Erst die x-Koordinate, dann die y-Koordinate, wie in $S(-d | e)$." },
-        { text: "Die Parabel liegt 4 Einheiten links und 1 Einheit unterhalb der Normalparabel", reason: "Die Koordinaten des Scheitelpunkts zeigen die Verschiebung: $-4$ heißt nach links, $-1$ heißt nach unten." },
+        { text: "Aufgabe: Wo liegt der tiefste Punkt von $y = (x + 4)^2 - 1$?", reason: "Wir vergleichen mit $y = (x + d)^2 + e$. Hier ist $d = 4$ und $e = -1$." },
+        { text: "Wann ist die Klammer null? Bei $x + 4 = 0$, also bei $x = -4$.", reason: "Dort ist das Quadrat am kleinsten. Das ist die x-Koordinate des Scheitelpunkts, also $-d$." },
+        { text: "Wie groß ist y dort? $(-4 + 4)^2 - 1 = -1$.", reason: "Die Klammer ist 0, übrig bleibt die Zahl am Ende. Das ist die y-Koordinate, also $e$." },
+        { text: "Der Scheitelpunkt ist $S(-4 | -1)$.", reason: "Erst x, dann y, so wie in $S(-d | e)$." },
+        { text: "Die Parabel liegt 4 Kästchen links und 1 Kästchen unter der Normalparabel.", reason: "$-4$ heißt nach links, $-1$ heißt nach unten. So liest du die Verschiebung am Scheitelpunkt ab." },
       ],
     },
     { kind: "guidedPractice", taskTypeIds: ["normalparabel-richtung", "normalparabel-scheitelpunkt-ablesen"] },
-    { kind: "freePractice", taskTypeIds: ["normalparabel-scheitelpunkt-ablesen", "normalparabel-funktionsterm"] },
+    { kind: "freePractice", taskTypeIds: ["normalparabel-scheitelpunkt-ablesen", "normalparabel-funktionsterm", "normalparabel-begruendung"] },
     {
       kind: "finalRecall",
       taskTypeIds: ["normalparabel-scheitelpunkt-ablesen", "normalparabel-funktionsterm", "normalparabel-richtung"],

@@ -10,11 +10,14 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
 interface Loaded {
-  index: { content: { allTaskTypes: readonly Type[] } };
+  index: { content: { allTaskTypes: readonly Type[]; allUnits: readonly UnitLike[] } };
+  style: { styleProblemsOfUnit(unit: UnitLike): readonly { where: string; message: string }[] };
+  understanding: { understandingProblemsOfUnit(unit: UnitLike, types: readonly Type[]): readonly string[] };
   hash: { contentHash(type: Type): string };
   verify: { verifyTaskType(type: Type): { typeId: string; variants: number; distinct: number; problems: readonly string[] } };
 }
 type Type = { readonly id: string };
+type UnitLike = { readonly id: string };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const verifiedFile = resolve(root, "app/content/verified.json");
@@ -29,12 +32,14 @@ async function load(): Promise<{ loaded: Loaded; close(): Promise<void> }> {
     optimizeDeps: { noDiscovery: true },
     resolve: { alias: { "~~": root, "~": resolve(root, "app"), "@": resolve(root, "app") } },
   });
-  const [index, hash, verify] = await Promise.all([
+  const [index, hash, verify, style, understanding] = await Promise.all([
     server.ssrLoadModule("/app/content/index.ts"),
     server.ssrLoadModule("/app/content/hash.ts"),
     server.ssrLoadModule("/scripts/verify.ts"),
+    server.ssrLoadModule("/app/content/style.ts"),
+    server.ssrLoadModule("/app/content/understanding.ts"),
   ]);
-  return { loaded: { index, hash, verify } as unknown as Loaded, close: () => server.close() };
+  return { loaded: { index, hash, verify, style, understanding } as unknown as Loaded, close: () => server.close() };
 }
 
 async function main(): Promise<number> {
@@ -47,6 +52,16 @@ async function main(): Promise<number> {
       const state = report.problems.length === 0 ? "ok" : "FAILED";
       console.log(`${state}  ${report.typeId}: ${report.variants} variants, ${report.distinct} different`);
       for (const problem of report.problems) console.log(`      ${problem}`);
+    }
+    // The tone and the understanding of the texts (FR-046, FR-047): a unit that breaks them does not pass the gate either.
+    const textProblems = loaded.index.content.allUnits.flatMap((unit) => [
+      ...loaded.style.styleProblemsOfUnit(unit).map((problem) => `${unit.id} ${problem.where}: ${problem.message}`),
+      ...loaded.understanding.understandingProblemsOfUnit(unit, types),
+    ]);
+    for (const problem of textProblems) console.log(`FAILED  ${problem}`);
+    if (textProblems.length > 0) {
+      console.error(`\n${textProblems.length} problems in the texts. verified.json was not changed.`);
+      return 1;
     }
     if (failed.length > 0) {
       console.error(`\n${failed.length} of ${reports.length} task types failed. verified.json was not changed.`);

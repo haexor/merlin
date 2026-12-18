@@ -9,6 +9,11 @@
  * D = (p/2)² − q, x₁ and x₂, L = {…}; the abc-Formel (Mitternachtsformel) is named where it comes
  * up. There is no plus-minus sign: the two solutions are written as two lines.
  *
+ * The goal is understanding (FR-047, DESIGN.md section 11): the p-q formula is not given but built
+ * in front of the student, from the quadratic completion of one equation; the reason for each case
+ * of D is said; the limit of the formula (a number in front of x²) is named. The model of the kick
+ * (a point, no air resistance) is in `assumptions` of the context, for the review pages only.
+ *
  * The unit stays unreleased until an adult has read the explanations (spec assumption 2). The notes
  * the unit was made from say, in one place, "Ist D ≤ 0, gibt es gar keine Lösung", which contradicts
  * the line before it; this unit teaches D < 0 (task T066, point (1) of the assumptions).
@@ -31,21 +36,22 @@ export const unit: Unit = {
   id: "quadratische-gleichungen-loesen",
   goalId: GOAL,
   title: "Quadratische Gleichungen lösen",
-  estimatedMinutes: 19,
+  estimatedMinutes: 20,
   intro: {
-    hook: `Merlin schießt einen Freistoß aus etwa ${GOAL_DISTANCE} m: Der Ball fliegt in einem Bogen über die Mauer Richtung Tor. Wo landet er, wenn ihn niemand hält, und an welchen Stellen ist er genau ${GOAL_BALL_HEIGHT} m hoch?`,
+    hook: `Merlin schießt einen Freistoß aus etwa ${GOAL_DISTANCE} m Entfernung. Wo landet der Ball, und an welchen Stellen ist er genau ${GOAL_BALL_HEIGHT} m hoch?`,
     goals: [
-      "Du rechnest aus, wo ein geschossener Ball landet und an welchen Stellen er eine bestimmte Höhe hat.",
+      "Du rechnest aus, wo ein geschossener Ball landet und wo er eine bestimmte Höhe hat.",
       "Du löst Gleichungen wie $x^2 = 25$ und $x^2 + 6x = 0$.",
       "Du löst auch Gleichungen wie $x^2 - 4x - 5 = 0$ mit einer festen Lösungsformel.",
-      "Du siehst schon vor dem Rechnen, ob eine solche Gleichung keine, eine oder zwei Lösungen hat.",
+      "Du erklärst, woher diese Formel kommt.",
+      "Du siehst vor dem Rechnen, ob es keine, eine oder zwei Lösungen gibt.",
     ],
-    prior: "Du kannst einfache Gleichungen umformen, zum Beispiel $x + 3 = 5$, und du kennst die Normalparabel $y = x^2$.",
+    prior: "Du kannst Gleichungen umformen, zum Beispiel $x + 3 = 5$, und du kennst die Normalparabel $y = x^2$.",
     scene: KICK_SCENE,
   },
   application: {
     question:
-      "Beim Basketball muss der Ball von oben durch den Ring in 3,05 m Höhe. Setzt man $y = 3,05$ in die Gleichung der Wurfbahn ein, hat sie zwei Lösungen. Welche gehört zum Korb, und woran erkennst du das? Die Szene zeigt einen Freiwurf.",
+      "Beim Basketball muss der Ball von oben durch den Ring in 3,05 m Höhe. Setzt du $y = 3,05$ in die Gleichung der Wurfbahn ein, kommen zwei Lösungen heraus. Welche gehört zum Korb, und woran siehst du das? Die Szene zeigt einen Freiwurf.",
     answer:
       "Der Ball fliegt zweimal durch die Höhe 3,05 m: auf dem Weg nach oben und auf dem Weg nach unten. Beim Freiwurf der Szene sind das etwa $x₁ = 0,7$ und $x₂ = 4,2$. Der Ring ist etwa 4,2 m entfernt, und der Ball muss von oben hineinfallen. Also gehört die größere Lösung zum Korb, die kleinere liegt noch auf dem Weg nach oben.",
     scene: { id: "throw", view: "freethrow", params: { peak: 4, distance: 4.225 } },
@@ -54,7 +60,8 @@ export const unit: Unit = {
   contexts: [
     {
       id: "wurf",
-      scenario: `Merlin schießt einen Freistoß, das Tor ist angenommen etwa ${GOAL_DISTANCE} m entfernt. Die Bahn des Balls ist $y = ${path}$ (x: Weg, y: Höhe, in Metern). Wir rechnen ohne Luftwiderstand, der Ball zählt als Punkt.`,
+      scenario: `Merlin schießt einen Freistoß, das Tor ist etwa ${GOAL_DISTANCE} m entfernt. Die Bahn des Balls ist $y = ${path}$ (x: Weg, y: Höhe, in Metern).`,
+      assumptions: "Der Ball zählt als Punkt, es gibt keinen Luftwiderstand. Der Abstand zum Tor ist angenommen, die Regeln geben für einen Freistoß keinen vor.",
       values: { goalHeight: 2.44, wallDistance: 9.15 },
       scene: KICK_SCENE,
       source: {
@@ -72,8 +79,8 @@ export const unit: Unit = {
   phases: [
     {
       kind: "activation",
-      prompt: `Merlins Freistoß fliegt auf der Bahn $y = ${path}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Überlege, welche Gleichung du dafür lösen musst. Denk kurz nach, dann schau nach.`,
-      reveal: `Am Boden ist $y = 0$, also gilt $${path} = 0$. Gleichungen mit $x^2$ heißen quadratische Gleichungen. Wie du sie löst, hängt von ihrer Form ab.`,
+      prompt: `Merlins Freistoß fliegt auf der Bahn $y = ${path}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Welche Gleichung musst du dafür lösen? Denk kurz nach, dann schau nach.`,
+      reveal: `Am Boden ist $y = 0$, also gilt $${path} = 0$. Eine Gleichung mit $x^2$ heißt quadratische Gleichung. Wie du sie löst, hängt von ihrer Form ab.`,
     },
     {
       kind: "theory",
@@ -81,20 +88,20 @@ export const unit: Unit = {
         {
           id: "ziel",
           contextId: "wurf",
-          text: `Der Ball landet dort, wo $y = 0$ ist. Gesucht sind also die Zahlen $x$ mit $${path} = 0$. Beide Seiten mit ${KICK.m} multipliziert, fallen die Kommazahlen weg: $${landing}$. Die Zahlen, die die Gleichung wahr machen, bilden die Lösungsmenge $L$.`,
+          text: `Der Ball landet dort, wo $y = 0$ ist. Gesucht sind also die Zahlen $x$ mit $${path} = 0$. Mal ${KICK.m} fallen die Kommazahlen weg: $${landing}$. Alle Zahlen, die passen, bilden die Lösungsmenge $L$.`,
         },
         {
           id: "ausklammern",
           contextId: "wurf",
-          text: `In beiden Summanden steckt ein $x$: $x(-x + ${KICK.s}) = 0$. Ein Produkt ist null, wenn ein Faktor null ist. Also gilt $x₁ = 0$ (der Schuss) oder $-x + ${KICK.s} = 0$, das heißt $x₂ = ${KICK.s}$. Der Ball landet nach ${KICK.s} m, die Lösungsmenge ist $L = {0; ${KICK.s}}$.`,
+          text: `In beiden Summanden steckt ein $x$. Klammere es aus: $x(-x + ${KICK.s}) = 0$. Ein Produkt ist null, wenn ein Faktor null ist. Also gilt $x₁ = 0$ (der Schuss) oder $x₂ = ${KICK.s}$. Der Ball landet nach ${KICK.s} m, es ist $L = {0; ${KICK.s}}$.`,
         },
         {
           id: "rein-quadratisch",
-          text: "Fehlt der Summand mit $x$, bleibt $x^2$ und eine Zahl: $x^2 - 16 = 0$ gibt $x^2 = 16$. Zwei Zahlen haben das Quadrat 16: $x₁ = 4$ und $x₂ = -4$. Beim Wurzelziehen gehören immer beide Vorzeichen zur Lösung: $L = {-4; 4}$.",
+          text: "Fehlt der Summand mit $x$, bleibt $x^2$ und eine Zahl: $x^2 - 16 = 0$ gibt $x^2 = 16$. Zwei Zahlen haben das Quadrat 16: $x₁ = 4$ und $x₂ = -4$, denn $(-4)^2 = 16$. Beim Wurzelziehen gehören immer beide Vorzeichen dazu: $L = {-4; 4}$.",
         },
         {
           id: "erkunden",
-          text: "Zu $x^2 + px + q = 0$ gehört die Parabel $y = x^2 + px + q$. Ihre Schnittpunkte mit der x-Achse sind die Lösungen der Gleichung. Schätze zuerst, dann probiere mit d und e aus.",
+          text: "Zu $x^2 + px + q = 0$ gehört die Parabel $y = x^2 + px + q$. Ihre Schnittpunkte mit der x-Achse sind die Lösungen. Rate zuerst, dann probiere mit d und e aus.",
           exploration: {
             kind: "parabola",
             variant: "shift",
@@ -104,27 +111,36 @@ export const unit: Unit = {
           },
         },
         {
+          id: "quadrat-bauen",
+          role: "origin",
+          text: "Und wenn du nichts ausklammern kannst, wie bei $x^2 - 6x + 5 = 0$? Mach aus dem Anfang ein Quadrat: $(x - 3)^2 = x^2 - 6x + 9$. Dir fehlt die 9. Du addierst sie und ziehst sie gleich wieder ab. Das ändert nichts.",
+        },
+        {
+          id: "aufloesen",
+          text: "Dann steht da $(x - 3)^2 - 9 + 5 = 0$, also $(x - 3)^2 = 4$. Wurzelziehen gibt $x - 3 = 2$ oder $x - 3 = -2$, das heißt $x₁ = 5$ und $x₂ = 1$. Diesen Trick nennt man quadratische Ergänzung. Die 9 ist $(-6/2)^2$: die Hälfte von $p$, quadriert.",
+        },
+        {
           id: "p-q-formel",
-          text: "Für $x^2 + px + q = 0$ berechnest du zuerst $D = (p/2)^2 - q$. Die Lösungen sind $x₁ = -p/2 + √D$ und $x₂ = -p/2 - √D$. Beispiel: $x^2 - 6x + 5 = 0$ hat $p = -6$ und $q = 5$, also $D = 4$, $x₁ = 5$ und $x₂ = 1$.",
+          text: "Mit jedem $p$ und $q$ geht das genauso. Daraus entsteht die p-q-Formel für $x^2 + px + q = 0$: erst $D = (p/2)^2 - q$, dann $x₁ = -p/2 + √D$ und $x₂ = -p/2 - √D$. Bei $x^2 - 6x + 5 = 0$ ist $p = -6$ und $q = 5$, also $D = 4$, $x₁ = 5$ und $x₂ = 1$. Wie eben.",
         },
         {
           id: "hoehe",
           contextId: "wurf",
-          text: `Wann ist der Ball genau ${GOAL_BALL_HEIGHT} m hoch? Dann gilt $${path} = ${GOAL_BALL_HEIGHT}$. Mit $-${KICK.m}$ multipliziert und alles auf eine Seite gebracht: $${heightEquation(KICK, GOAL_BALL_HEIGHT)}$. Es ist $p = -${KICK.s}$, $q = ${KICK.m * GOAL_BALL_HEIGHT}$ und $D = ${dAt(GOAL_BALL_HEIGHT)}$, also $x₁ = ${half - spread}$ und $x₂ = ${half + spread}$. Nach ${half - spread} m steigt der Ball durch ${GOAL_BALL_HEIGHT} m Höhe, nach ${half + spread} m sinkt er durch sie: Dort ist das Tor.`,
+          text: `Wann ist der Ball ${GOAL_BALL_HEIGHT} m hoch? Dann gilt $${path} = ${GOAL_BALL_HEIGHT}$. Mal $-${KICK.m}$ und alles auf eine Seite: $${heightEquation(KICK, GOAL_BALL_HEIGHT)}$. Mit $p = -${KICK.s}$, $q = ${KICK.m * GOAL_BALL_HEIGHT}$ und $D = ${dAt(GOAL_BALL_HEIGHT)}$ folgt $x₁ = ${half - spread}$ und $x₂ = ${half + spread}$. Bei ${half - spread} m steigt der Ball durch diese Höhe, bei ${half + spread} m sinkt er hindurch: Dort ist das Tor.`,
         },
         {
           id: "diskriminante",
-          text: "$D$ nennt man die Diskriminante. Bei $D > 0$ gibt es zwei Lösungen, bei $D = 0$ genau eine, nämlich $x = -p/2$, und bei $D < 0$ keine, also $L = {}$. Aus einer negativen Zahl lässt sich keine Wurzel ziehen.",
+          text: "$D$ steht unter der Wurzel und heißt Diskriminante. Bei $D > 0$ gibt es zwei Lösungen, denn $+√D$ und $-√D$ sind verschieden. Bei $D = 0$ gibt es genau eine, nämlich $x = -p/2$. Bei $D < 0$ gibt es keine, denn aus einer negativen Zahl lässt sich keine Wurzel ziehen: $L = {}$.",
         },
         {
           id: "hoechster-punkt",
           contextId: "wurf",
-          text: `Im höchsten Punkt, bei $x = ${half}$, ist der Ball ${peak} m hoch. Zu dieser Höhe gehört $${heightEquation(KICK, peakOf(KICK))}$ mit $D = ${dAt(peakOf(KICK))}$: genau eine Lösung. Höher kommt der Ball nie. Für ${TOO_HIGH} m ist $D = ${dAt(TOO_HIGH)}$, also $D < 0$ und $L = {}$.`,
+          text: `Im höchsten Punkt, bei $x = ${half}$, ist der Ball ${peak} m hoch. Dazu passt $${heightEquation(KICK, peakOf(KICK))}$ mit $D = ${dAt(peakOf(KICK))}$: genau eine Lösung, denn höher kommt der Ball nie. Für ${TOO_HIGH} m ist $D = ${dAt(TOO_HIGH)}$. Wegen $D < 0$ ist $L = {}$.`,
         },
         {
           id: "beet-beispiel",
           contextId: "beet",
-          text: "Mit der Breite $x$ gilt $x(x + 2) = 35$, also $x^2 + 2x - 35 = 0$. Mit $p = 2$ und $q = -35$ ist $D = 36$, und es folgt $x₁ = 5$ und $x₂ = -7$. Eine Breite ist nicht negativ, also ist das Beet 5 m breit.",
+          text: "Aus $x(x + 2) = 35$ wird $x^2 + 2x - 35 = 0$. Mit $p = 2$ und $q = -35$ ist $D = 36$, also $x₁ = 5$ und $x₂ = -7$. Eine Breite ist nicht negativ. Das Beet ist also 5 m breit.",
         },
         {
           id: "allgemein",
@@ -132,25 +148,26 @@ export const unit: Unit = {
           text: "Ohne Zusammenhang: Eine quadratische Gleichung $x^2 + px + q = 0$ hat höchstens zwei Lösungen. Wie viele es sind, zeigt $D = (p/2)^2 - q$. Die Lösungen liegen symmetrisch um $-p/2$.",
         },
         {
-          id: "andere-namen",
-          text: "Für $ax^2 + bx + c = 0$ gibt es die abc-Formel, auch Mitternachtsformel genannt. Sie liefert dieselben Lösungen. Für $a = 1$ gilt $b^2 - 4ac = 4D$. Hier üben wir die p-q-Formel.",
+          id: "grenze",
+          role: "limit",
+          text: "Die p-q-Formel gilt, wenn vor $x^2$ keine Zahl steht. Steht dort eine, teilst du erst durch sie. Es gibt auch die abc-Formel für $ax^2 + bx + c = 0$, die Mitternachtsformel. Sie liefert dieselben Lösungen.",
         },
       ],
     },
     {
       kind: "workedExample",
       lines: [
-        { text: "Gegeben: $x^2 - 6x + 5 = 0$", reason: "Die Gleichung hat die Form $x^2 + px + q = 0$ mit $p = -6$ und $q = 5$. Das Minus gehört zu $p$." },
-        { text: "$D = (-6/2)^2 - 5$", reason: "Erst $p$ halbieren, dann quadrieren, dann $q$ abziehen. Man setzt $p$ und $q$ mit ihrem Vorzeichen ein." },
+        { text: "Aufgabe: Löse $x^2 - 6x + 5 = 0$.", reason: "Die Gleichung hat die Form $x^2 + px + q = 0$ mit $p = -6$ und $q = 5$. Das Minus gehört zu $p$." },
+        { text: "$D = (-6/2)^2 - 5$", reason: "Erst $p$ halbieren, dann quadrieren, dann $q$ abziehen. Du setzt $p$ und $q$ mit ihrem Vorzeichen ein." },
         { text: "$D = 4$", reason: "Es ist $D > 0$, also gibt es zwei Lösungen, und die Wurzel $√4 = 2$ lässt sich ziehen." },
         { text: "$x₁ = 3 + √4$ und $x₂ = 3 - √4$", reason: "Aus $-p/2 + √D$ und $-p/2 - √D$: Wegen $p = -6$ ist $-p/2 = 3$." },
         { text: "$x₁ = 5$ und $x₂ = 1$", reason: "Die Wurzel ist 2, also $3 + 2$ und $3 - 2$. Jedes Vorzeichen gibt eine Lösung." },
         { text: "$L = {1; 5}$", reason: "Beide Lösungen gehören in die Lösungsmenge." },
-        { text: "Probe für $x = 5$: $5^2 - 6 * 5 + 5 = 0$", reason: "Das Einsetzen in die Gleichung zeigt, dass die Zahl wirklich eine Lösung ist: $25 - 30 + 5 = 0$." },
+        { text: "Probe für $x = 5$: $5^2 - 6 * 5 + 5 = 0$", reason: "Das Einsetzen zeigt, dass die Zahl wirklich eine Lösung ist: $25 - 30 + 5 = 0$." },
       ],
     },
     { kind: "guidedPractice", taskTypeIds: ["quadgl-pq-werte", "quadgl-pq-formel"] },
-    { kind: "freePractice", taskTypeIds: ["quadgl-rein", "quadgl-ausklammern", "quadgl-beet", "quadgl-anzahl-loesungen"] },
+    { kind: "freePractice", taskTypeIds: ["quadgl-rein", "quadgl-ausklammern", "quadgl-beet", "quadgl-anzahl-loesungen", "quadgl-warum-keine-loesung"] },
     {
       kind: "finalRecall",
       taskTypeIds: ["quadgl-rein", "quadgl-pq-formel", "quadgl-anzahl-loesungen"],

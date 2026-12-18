@@ -101,6 +101,8 @@ const sourceSchema = v.object({
 const contextSchema = v.object({
   id,
   scenario: text,
+  /** What the model leaves out or assumes (a point instead of a ball, no air). For the review pages; the student does not see it. */
+  assumptions: v.optional(text),
   values: v.optional(v.record(v.string(), v.number()), {}),
   /** A scene that shows the situation. With a scene, real sizes in `values` need a `source`. */
   scene: v.optional(sceneRefSchema),
@@ -123,6 +125,11 @@ const theoryStepSchema = v.object({
   scene: v.optional(sceneRefSchema),
   exploration: v.optional(explorationSchema),
   abstract: v.optional(v.boolean()),
+  /**
+   * What the step is for in the understanding of the unit (FR-047): "origin" shows where the rule comes
+   * from, so the student sees why it holds; "limit" says where it stops and what to do then.
+   */
+  role: v.optional(v.picklist(["origin", "limit"])),
 });
 
 const theoryPhaseSchema = v.pipe(

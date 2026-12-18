@@ -111,11 +111,11 @@ describe("the sizes of the context and where they come from", () => {
     expect(wurf?.values).toEqual({ goalHeight: 2.44, wallDistance: 9.15 });
   });
 
-  it("says in the text what is assumed and what the model leaves out", () => {
-    const scenario = wurf?.scenario ?? "";
-    expect(scenario).toMatch(/angenommen|ungefähr|etwa/);
-    expect(scenario).toMatch(/Luftwiderstand/);
-    expect(scenario).toMatch(/Punkt/);
+  it("says in the text that the distance is a rough one, and keeps what the model leaves out for the review pages (DESIGN.md section 12)", () => {
+    expect(wurf?.scenario).toMatch(/angenommen|ungefähr|etwa/);
+    expect(wurf?.scenario).not.toMatch(/Luftwiderstand|Punkt/);
+    expect(wurf?.assumptions).toMatch(/Luftwiderstand/);
+    expect(wurf?.assumptions).toMatch(/Punkt/);
   });
 
   it("ends the intro with a question the unit answers, and keeps the signs that come later out of it (FR-039)", () => {

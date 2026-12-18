@@ -42,7 +42,7 @@ function elementsOf(set: string): number[] {
 
 describe("the task types of Quadratische Gleichungen", () => {
   it("are the ones the unit uses, and each keeps the content format and the gate's checks, with 25 variants", () => {
-    expect(taskTypes.map((type) => type.id)).toEqual([...PATH_TYPES, "quadgl-pq-werte", "quadgl-anzahl-loesungen"]);
+    expect(taskTypes.map((type) => type.id)).toEqual([...PATH_TYPES, "quadgl-pq-werte", "quadgl-anzahl-loesungen", "quadgl-warum-keine-loesung"]);
     for (const type of taskTypes) {
       expect(() => parseTaskType(type)).not.toThrow();
       const report = verifyTaskType(type);
@@ -215,5 +215,36 @@ describe("the number boxes and the count of solutions", () => {
       expect(task.options?.map((option) => option.id).sort()).toEqual(["eine", "keine", "zwei"]);
     }
     expect([...seen].sort()).toEqual(["eine", "keine", "zwei"]);
+  });
+});
+
+describe("the reason for no solution (FR-047)", () => {
+  const type = typeOf("quadgl-warum-keine-loesung");
+
+  it("is a task of the kind deepening, and every variant is an equation without a solution (200 seeds)", () => {
+    expect(type.kind).toBe("deepening");
+    for (const task of tasksOf(type)) {
+      const equation = mathOf(task.statement)[0] ?? "";
+      expect(rootsOf(equation), task.statement).toEqual([]);
+      expect(task.values.d).toBeLessThan(0);
+    }
+  });
+
+  it("has four different options, and the right one names D, its sign and why that leaves no solution", () => {
+    for (const task of tasksOf(type)) {
+      expect(task.options).toHaveLength(4);
+      expect(new Set(task.options?.map((option) => option.text)).size).toBe(4);
+      const right = task.options?.find((option) => option.id === type.solve(task).correct);
+      expect(right?.text).toContain(`$D = ${task.values.d}$`);
+      expect(right?.text).toContain("kleiner als null");
+      expect(right?.text).toContain("keine Wurzel");
+    }
+  });
+
+  it("names what each wrong reason misses, and shuffles the options with the seed", () => {
+    const errors = Object.values(type.solve(generate(type, 1)).choiceErrors ?? {}).map((error) => error.id);
+    expect(errors).toEqual(["d-negativ-loesung-negativ", "faktor-vor-x-quadrat", "q-positiv-nie"]);
+    const places = new Set(tasksOf(type).map((task) => task.options?.findIndex((option) => option.id === type.solve(task).correct)));
+    expect(places.size).toBe(4);
   });
 });

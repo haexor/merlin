@@ -51,18 +51,18 @@ describe("the context of the skatepark: sizes a hollow can have, and a scale tha
     expect(depth).toBeLessThanOrEqual(2);
   });
 
-  it("says the scale of the plan, the size of the hollow, and that the sizes are assumed", () => {
+  it("says the scale of the plan, the size of the half pipe, and that the sizes are assumed", () => {
     const scenario = skatepark?.scenario ?? "";
     expect(scenario).toContain(`waagerecht ${PLAN.metresPerUnitX} m`);
     expect(scenario).toContain(`senkrecht ${PLAN.metresPerUnitY} m`);
     expect(scenario).toContain(`${width} m breit`);
     expect(scenario).toContain(`${depth} m tief`);
-    expect(scenario).toMatch(/angenommen/);
+    expect(scenario).toMatch(/nehmen an|angenommen/);
   });
 
   it("gives the shift in the example in units and in metres, and the metres agree with the scale", () => {
     const text = unit.phases[1].steps.find((step) => step.id === "skatepark-beispiel")?.text ?? "";
-    const [units, metres] = [/(\d+) Einheiten \((\d+) m\) weiter rechts/.exec(text), /(\d+) Einheit \((\d+) m\) tiefer/.exec(text)];
+    const [units, metres] = [/(\d+) Kästchen \((\d+) m\) weiter rechts/.exec(text), /(\d+) Kästchen \((\d+) m\) tiefer/.exec(text)];
     expect(units).not.toBeNull();
     expect(metres).not.toBeNull();
     expect(Number(units?.[2])).toBe(Number(units?.[1]) * PLAN.metresPerUnitX);
