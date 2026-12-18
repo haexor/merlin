@@ -21,11 +21,11 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
+  <div :class="['mx-auto flex w-full flex-col gap-6', step ? 'max-w-3xl' : 'max-w-2xl']">
     <template v-if="step">
-      <p v-if="scenario" class="rounded-md bg-muted p-3 text-sm text-muted-foreground"><MathText :text="scenario" /></p>
+      <p v-if="scenario" class="rounded-md bg-muted p-4 text-base text-muted-foreground"><MathText :text="scenario" /></p>
       <SceneBlock v-if="scene" :scene="scene" />
-      <p class="text-lg leading-relaxed"><MathText :text="step.text" /></p>
+      <p class="text-xl leading-relaxed split:text-2xl"><MathText :text="step.text" /></p>
       <ParabolaExplorer
         v-if="step.exploration && step.exploration.kind === 'parabola'"
         :target="{ d: step.exploration.initial.d ?? 0, e: step.exploration.initial.e ?? 0 }"

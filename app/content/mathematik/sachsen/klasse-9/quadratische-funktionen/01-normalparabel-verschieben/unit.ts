@@ -41,9 +41,9 @@ export const unit: Unit = {
   released: false,
   contexts: [
     {
-      id: "kugelbahn",
-      scenario: "In einem Computerspiel rollt eine Kugel durch ein Tal. Sein Querschnitt ist die Normalparabel $y = x^2$, ein Kästchen ist eine Einheit.",
-      figure: { kind: "hollow", setting: "valley", shifts: [{ d: 0, e: 0 }] },
+      id: "halfpipe",
+      scenario: "Zurück zur Half Pipe aus dem Einstieg. Ihr Querschnitt ist die Normalparabel $y = x^2$, ein Kästchen ist eine Einheit.",
+      figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }] },
       values: {},
     },
     {
@@ -73,8 +73,8 @@ export const unit: Unit = {
       steps: [
         {
           id: "tal",
-          contextId: "kugelbahn",
-          text: "Die Kugel rollt in einem Tal mit dem Querschnitt $y = x^2$. Der tiefste Punkt heißt Scheitelpunkt, hier $S(0 | 0)$. Setzt du das Tal woanders hin, bleibt die Form. Nur der Scheitelpunkt wandert.",
+          contextId: "halfpipe",
+          text: "Ihr tiefster Punkt heißt Scheitelpunkt, hier $S(0 | 0)$. Stellst du die Half Pipe woanders hin, bleibt die Form. Nur der Scheitelpunkt wandert.",
         },
         {
           id: "senkrecht",

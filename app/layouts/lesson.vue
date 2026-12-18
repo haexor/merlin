@@ -5,12 +5,19 @@
   `footer` (help, check, continue). There is no permanent header: the page is the content.
 
   From `split` the main area and the visual sit side by side, below it one over the other with the
-  visual first; from `wide` the main area gets more room. Below `md` the compact view of haex-ui
+  visual first, both half the width, so the picture is as large as the text; from `wide` the whole area is wider. Below `md` the compact view of haex-ui
   applies, and controls grow for a finger as well (`pointer: coarse`).
+
+  A page can ask for `centered`: then the content sits in the middle of the free height, so a short
+  thought with its picture does not hug the top edge and leave the rest of the screen empty.
 
   A layout gets only its default slot from a page. A page with the regions turns the layout off in
   its meta (`layout: false`) and writes `<NuxtLayout name="lesson">` with the named slots itself.
 -->
+<script setup lang="ts">
+defineProps<{ centered?: boolean }>();
+</script>
+
 <template>
   <div class="flex h-screen w-screen flex-col bg-background text-foreground pointer-coarse:[&_button]:min-h-11" data-testid="lesson-layout">
     <header v-if="$slots.toolbar" class="border-b border-border bg-card px-3 py-1.5">
@@ -20,8 +27,8 @@
     </header>
 
     <div class="min-h-0 flex-1 overflow-y-auto">
-      <div class="mx-auto grid w-full max-w-6xl gap-3 px-4 py-4 split:grid-cols-2 split:py-8 wide:grid-cols-3">
-        <main :class="$slots.visual ? 'wide:col-span-2' : 'split:col-span-full mx-auto w-full max-w-4xl'" class="order-2 flex min-w-0 flex-col gap-6 split:order-1">
+      <div :class="['mx-auto grid w-full max-w-6xl gap-6 px-4 py-4 split:grid-cols-2 split:py-8 wide:max-w-7xl', centered ? 'min-h-full content-center items-center' : '']">
+        <main :class="$slots.visual ? '' : 'split:col-span-full mx-auto w-full max-w-4xl'" class="order-2 flex min-w-0 flex-col gap-6 split:order-1">
           <slot />
         </main>
         <aside v-if="$slots.visual" class="order-1 flex min-w-0 flex-col gap-3 split:order-2">

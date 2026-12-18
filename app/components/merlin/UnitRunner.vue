@@ -84,7 +84,7 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
 </script>
 
 <template>
-  <NuxtLayout name="lesson">
+  <NuxtLayout name="lesson" :centered="theoryStep !== undefined">
     <template v-if="inPage" #toolbar>
       <ShadcnButton as-child variant="ghost" size="sm">
         <NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("lesson.overview") }}</NuxtLink>
