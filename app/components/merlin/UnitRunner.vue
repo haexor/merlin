@@ -142,7 +142,7 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
     </div>
 
     <template v-if="(scene || figure || exploration) && theoryStep" #visual>
-      <ParabolaExplorer v-if="exploration" :key="theoryStep.id" :target="{ d: exploration.initial.d ?? 0, e: exploration.initial.e ?? 0 }" :prompt="exploration.challenge" />
+      <ParabolaExplorer v-if="exploration" :key="theoryStep.id" :target="{ d: exploration.initial.d ?? 0, e: exploration.initial.e ?? 0 }" :prompt="exploration.challenge" :vertical-only="exploration.variant === 'vertical'" />
       <SceneBlock v-else :key="JSON.stringify(scene ?? figure)" :scene="scene" :figure="figure" />
     </template>
 

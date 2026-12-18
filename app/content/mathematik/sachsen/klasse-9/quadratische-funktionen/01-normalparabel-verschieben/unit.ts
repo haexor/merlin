@@ -35,20 +35,20 @@ export const unit: Unit = {
     prior: "Du kennst die Normalparabel $y = x^2$ und Punkte im Koordinatensystem.",
   },
   application: {
-    question: `Du zeichnest eine dritte Half Pipe in den Plan (ein Kästchen ist ${PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m hoch). Ihr tiefster Punkt soll 6 m weiter rechts und 2 m tiefer liegen als der Ursprung. Wie lautet ihre Gleichung?`,
-    answer: `6 m sind ${6 / PLAN.metresPerUnitX} Kästchen nach rechts, 2 m sind ${2 / PLAN.metresPerUnitY} Kästchen nach unten. Der Scheitelpunkt ist $S(${6 / PLAN.metresPerUnitX} | -${2 / PLAN.metresPerUnitY})$, die Gleichung ist $y = (x - ${6 / PLAN.metresPerUnitX})^2 - ${2 / PLAN.metresPerUnitY}$. Zur Probe: Bei $x = ${6 / PLAN.metresPerUnitX}$ ist die Klammer null.`,
+    question: `Du zeichnest eine dritte Half Pipe in den Plan (eine Einheit im Plan ist ${PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m hoch). Ihr tiefster Punkt soll 6 m weiter rechts und 2 m tiefer liegen als der Ursprung. Wie lautet ihre Gleichung?`,
+    answer: `6 m sind ${6 / PLAN.metresPerUnitX} Einheiten nach rechts, 2 m sind ${2 / PLAN.metresPerUnitY} Einheiten nach unten. Der Scheitelpunkt ist $S(${6 / PLAN.metresPerUnitX} | -${2 / PLAN.metresPerUnitY})$, die Gleichung ist $y = (x - ${6 / PLAN.metresPerUnitX})^2 - ${2 / PLAN.metresPerUnitY}$. Zur Probe: Bei $x = ${6 / PLAN.metresPerUnitX}$ ist die Klammer null.`,
   },
   released: false,
   contexts: [
     {
       id: "halfpipe",
-      scenario: "Zurück zur Half Pipe aus dem Einstieg. Ihr Querschnitt ist die Normalparabel $y = x^2$, ein Kästchen ist eine Einheit.",
+      scenario: "Zurück zur Half Pipe aus dem Einstieg. Ihr Querschnitt ist die Normalparabel $y = x^2$.",
       figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }] },
       values: {},
     },
     {
       id: "skatepark",
-      scenario: `Im Plan eines Skateparks ist der Querschnitt einer Half Pipe die Normalparabel $y = x^2$. Wir nehmen an: Ein Kästchen ist waagerecht ${PLAN.metresPerUnitX} m, senkrecht ${PLAN.metresPerUnitY} m. Dann ist die Half Pipe ${2 * PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m tief.`,
+      scenario: `Im Plan eines Skateparks ist der Querschnitt einer Half Pipe die Normalparabel $y = x^2$. Wir nehmen an: Eine Einheit ist waagerecht ${PLAN.metresPerUnitX} m, senkrecht ${PLAN.metresPerUnitY} m. Dann ist die Half Pipe ${2 * PLAN.metresPerUnitX} m breit und ${PLAN.metresPerUnitY} m tief.`,
       figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 4, e: -1 }] },
       values: {},
     },
@@ -78,8 +78,13 @@ export const unit: Unit = {
         },
         {
           id: "senkrecht",
-          figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: 0, e: 0 }, { d: 0, e: 2 }, { d: 0, e: -3 }] },
           text: "Schieben wir erst nur nach oben oder unten. Dann ändert sich jeder y-Wert um dieselbe Zahl: $y = x^2 + e$. Bei $e = 2$ ist der Scheitelpunkt $S(0 | 2)$, bei $e = -3$ ist er $S(0 | -3)$.",
+          exploration: {
+            kind: "parabola",
+            variant: "vertical",
+            initial: { d: 0, e: -3 },
+            challenge: "Schieb den Regler an der y-Achse, bis der tiefste Punkt bei $S(0 | -3)$ liegt. Was fällt dir an der Zahl e auf?",
+          },
         },
         {
           id: "erkunden",
@@ -110,7 +115,7 @@ export const unit: Unit = {
         {
           id: "skatepark-beispiel",
           contextId: "skatepark",
-          text: `Dieselbe Idee im Skatepark: Eine zweite Half Pipe liegt 4 Kästchen (${4 * PLAN.metresPerUnitX} m) weiter rechts und 1 Kästchen (${PLAN.metresPerUnitY} m) tiefer. Ihr Scheitelpunkt ist $S(4 | -1)$, also $-d = 4$ und $e = -1$. Die Gleichung ist $y = (x - 4)^2 - 1$.`,
+          text: `Dieselbe Idee im Skatepark: Eine zweite Half Pipe liegt 4 Einheiten (${4 * PLAN.metresPerUnitX} m) weiter rechts und 1 Einheit (${PLAN.metresPerUnitY} m) tiefer. Ihr Scheitelpunkt ist $S(4 | -1)$, also $-d = 4$ und $e = -1$. Die Gleichung ist $y = (x - 4)^2 - 1$.`,
         },
         {
           id: "allgemein",
@@ -135,7 +140,7 @@ export const unit: Unit = {
         { text: "Wann ist die Klammer null? Bei $x + 4 = 0$, also bei $x = -4$.", reason: "Dort ist das Quadrat am kleinsten. Das ist die x-Koordinate des Scheitelpunkts, also $-d$." },
         { text: "Wie groß ist y dort? $(-4 + 4)^2 - 1 = -1$.", reason: "Die Klammer ist 0, übrig bleibt die Zahl am Ende. Das ist die y-Koordinate, also $e$." },
         { text: "Der Scheitelpunkt ist $S(-4 | -1)$.", reason: "Erst x, dann y, so wie in $S(-d | e)$." },
-        { text: "Die Parabel liegt 4 Kästchen links und 1 Kästchen unter der Normalparabel.", reason: "$-4$ heißt nach links, $-1$ heißt nach unten. So liest du die Verschiebung am Scheitelpunkt ab." },
+        { text: "Die Parabel liegt 4 Einheiten links und 1 Einheit unter der Normalparabel.", reason: "$-4$ heißt nach links, $-1$ heißt nach unten. So liest du die Verschiebung am Scheitelpunkt ab." },
       ],
     },
     { kind: "guidedPractice", taskTypeIds: ["normalparabel-richtung", "normalparabel-scheitelpunkt-ablesen"] },

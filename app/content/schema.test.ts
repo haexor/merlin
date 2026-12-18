@@ -162,7 +162,7 @@ describe("parseUnit", () => {
     expect(issuesOf(() => parseUnit({ ...unit, phases: [unit.phases[0], withoutAbstract, ...unit.phases.slice(2)] }))).not.toEqual([]);
   });
 
-  it("needs exactly one step with the changeable representation (FR-003)", () => {
+  it("needs a step with the changeable representation, and each of its variants once (FR-003)", () => {
     const unit = goodUnit();
     const theory = unit.phases[1] as { kind: string; steps: Record<string, unknown>[] };
     const exploration = theory.steps[1]!.exploration;

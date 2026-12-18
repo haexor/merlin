@@ -162,8 +162,9 @@ const theoryPhaseSchema = v.pipe(
   v.rawCheck(({ dataset, addIssue }) => {
     if (!dataset.typed) return;
     const steps = dataset.value.steps;
-    const explorations = steps.filter((step) => step.exploration !== undefined).length;
-    if (explorations !== 1) addIssue({ message: `needs exactly one step with a changeable representation, has ${explorations}` });
+    const variants = steps.flatMap((step) => (step.exploration ? [`${step.exploration.kind}/${step.exploration.variant}`] : []));
+    if (variants.length === 0) addIssue({ message: "needs a step with a changeable representation" });
+    if (new Set(variants).size !== variants.length) addIssue({ message: "needs each changeable representation once: two steps have the same kind and variant" });
     if (!steps.some((step) => step.abstract === true)) addIssue({ message: "needs a step with the abstract statement" });
     const ids = steps.map((step) => step.id);
     if (new Set(ids).size !== ids.length) addIssue({ message: "step ids must be different" });

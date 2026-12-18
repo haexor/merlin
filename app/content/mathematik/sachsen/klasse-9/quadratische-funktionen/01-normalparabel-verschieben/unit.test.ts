@@ -62,7 +62,7 @@ describe("the context of the skatepark: sizes a hollow can have, and a scale tha
 
   it("gives the shift in the example in units and in metres, and the metres agree with the scale", () => {
     const text = unit.phases[1].steps.find((step) => step.id === "skatepark-beispiel")?.text ?? "";
-    const [units, metres] = [/(\d+) Kästchen \((\d+) m\) weiter rechts/.exec(text), /(\d+) Kästchen \((\d+) m\) tiefer/.exec(text)];
+    const [units, metres] = [/(\d+) Einheiten \((\d+) m\) weiter rechts/.exec(text), /(\d+) Einheit \((\d+) m\) tiefer/.exec(text)];
     expect(units).not.toBeNull();
     expect(metres).not.toBeNull();
     expect(Number(units?.[2])).toBe(Number(units?.[1]) * PLAN.metresPerUnitX);
@@ -114,18 +114,22 @@ describe("the unit Normalparabel verschieben", () => {
     expect(unit.phases.map((phase) => phase.kind)).toEqual(["activation", "theory", "workedExample", "guidedPractice", "freePractice", "finalRecall"]);
   });
 
-  it("has exactly one step with the changeable representation, and it gives a task to try with the two sliders (FR-003)", () => {
+  it("has a step with the changeable representation for e alone and one for d and e, each with a task to try (FR-003)", () => {
     const theory = unit.phases[1];
     const steps = theory.steps.filter((step) => step.exploration !== undefined);
-    expect(steps).toHaveLength(1);
-    expect(steps[0]?.exploration?.kind).toBe("parabola");
-    expect(steps[0]?.exploration?.challenge.length).toBeGreaterThan(20);
+    expect(steps.map((step) => step.exploration?.variant)).toEqual(["vertical", "shift"]);
+    for (const step of steps) {
+      expect(step.exploration?.kind).toBe("parabola");
+      expect(step.exploration?.challenge.length).toBeGreaterThan(20);
+    }
   });
 
-  it("names in the task the vertex that the sliders have to show: with d = 3 and e = 1 the vertex is S(-3 | 1)", () => {
-    const exploration = unit.phases[1].steps.find((step) => step.exploration)?.exploration;
-    const { d, e } = { d: exploration?.initial.d ?? 0, e: exploration?.initial.e ?? 0 };
-    expect(exploration?.challenge).toContain(`$S(${-d} | ${e})$`);
+  it("names in each task the vertex that the sliders have to show: with d = 3 and e = 1 the vertex is S(-3 | 1)", () => {
+    for (const step of unit.phases[1].steps.filter((candidate) => candidate.exploration)) {
+      const exploration = step.exploration;
+      const { d, e } = { d: exploration?.initial.d ?? 0, e: exploration?.initial.e ?? 0 };
+      expect(exploration?.challenge, step.id).toContain(`$S(${-d} | ${e})$`);
+    }
   });
 
   it("shows the same idea in two contexts and in the abstract, and every context is used (FR-004)", () => {

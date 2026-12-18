@@ -1,6 +1,6 @@
 <!--
   The changeable picture of the normal parabola shifted (DESIGN.md section 4, `ParabolaExplorer`;
-  FR-003). The two sliders sit on the axes: the one for d on the x-axis, the one for e on the y-axis,
+  FR-003). The two sliders sit on the axes (with `verticalOnly` only the one for e, and the equation is `y = x² + e`): the one for d on the x-axis, the one for e on the y-axis,
   and each stands where the vertex is on its axis, with a dotted line to the vertex. The parabola and
   the equation follow at once. The equation is big, with the numbers d and e in the colour of their
   slider, so the student sees which number moves what. The task of the step may name a parabola to
@@ -19,6 +19,8 @@ const props = defineProps<{
   target: Shift;
   /** The task of the step: what to try with the sliders. */
   prompt: string;
+  /** Only e can be moved (the vertex stays on the y-axis): the first step, before the shift to the side. */
+  verticalOnly?: boolean;
 }>();
 const { t } = useI18n();
 
@@ -38,7 +40,7 @@ const yTicks = axisTicks(view.yMin, view.yMax, 8);
 const description = computed(() => t("explore.chart", { vertex: speak(`S(${vertex.value.x} | ${vertex.value.y})`) }));
 
 /** Mathematical notation, the same in every language. */
-const notation = { open: "y = (x", d: "d", e: "e" } as const;
+const notation = { open: "y = (x", plain: "y = x", d: "d", e: "e" } as const;
 
 /** The parts of the equation as it is written: the sign and the size of d and of e. */
 const sign = (value: number): string => (value < 0 ? "−" : "+");
@@ -60,7 +62,7 @@ const vertical = {
 };
 
 const moveD = (value: number[] | undefined): void => {
-  if (value?.[0] === undefined) return;
+  if (value?.[0] === undefined || props.verticalOnly) return;
   state.value = setShift(state.value, { d: -value[0], e: state.value.e });
 };
 const moveE = (value: number[] | undefined): void => {
@@ -75,9 +77,12 @@ const moveE = (value: number[] | undefined): void => {
 
     <div class="flex flex-col items-center gap-1" data-testid="explore-equation" :aria-label="t('explore.equation', { term: termOfShift(state) })">
       <p class="flex items-end gap-1 text-4xl font-semibold tabular-nums" aria-hidden="true">
-        <span>{{ notation.open }}</span>
-        <span class="flex flex-col items-center"><span class="rounded-md bg-chart-3/20 px-2 text-chart-3" data-testid="equation-d">{{ equation.d }}</span><span class="text-xs font-normal text-chart-3">{{ notation.d }}</span></span>
-        <span>)<sup class="text-2xl">2</sup></span>
+        <template v-if="verticalOnly"><span>{{ notation.plain }}<sup class="text-2xl">2</sup></span></template>
+        <template v-else>
+          <span>{{ notation.open }}</span>
+          <span class="flex flex-col items-center"><span class="rounded-md bg-chart-3/20 px-2 text-chart-3" data-testid="equation-d">{{ equation.d }}</span><span class="text-xs font-normal text-chart-3">{{ notation.d }}</span></span>
+          <span>)<sup class="text-2xl">2</sup></span>
+        </template>
         <span class="flex flex-col items-center"><span class="rounded-md bg-chart-2/20 px-2 text-chart-2" data-testid="equation-e">{{ equation.e }}</span><span class="text-xs font-normal text-chart-2">{{ notation.e }}</span></span>
       </p>
       <p class="text-sm text-muted-foreground"><MathText :text="vertexText(vertex)" /></p>
@@ -90,12 +95,13 @@ const moveE = (value: number[] | undefined): void => {
         <text v-for="tick in xTicks" :key="`x${tick}`" :x="at({ x: tick, y: 0 }).x" :y="at({ x: tick, y: 0 }).y + 16" text-anchor="middle" class="fill-muted-foreground text-xs">{{ tick }}</text>
         <text v-for="tick in yTicks" :key="`y${tick}`" :x="at({ x: 0, y: tick }).x + 12" :y="Math.max(at({ x: 0, y: tick }).y + 3, 12)" text-anchor="start" class="fill-muted-foreground text-xs">{{ tick }}</text>
         <path :d="normalPath" fill="none" class="stroke-chart-5" stroke-width="1.5" stroke-dasharray="4 3" />
-        <line :x1="at(vertex).x" :y1="at(vertex).y" :x2="at(vertex).x" :y2="at({ x: vertex.x, y: 0 }).y" class="stroke-chart-3" stroke-width="1.5" stroke-dasharray="3 3" />
+        <line v-if="!verticalOnly" :x1="at(vertex).x" :y1="at(vertex).y" :x2="at(vertex).x" :y2="at({ x: vertex.x, y: 0 }).y" class="stroke-chart-3" stroke-width="1.5" stroke-dasharray="3 3" />
         <line :x1="at(vertex).x" :y1="at(vertex).y" :x2="at({ x: 0, y: vertex.y }).x" :y2="at(vertex).y" class="stroke-chart-2" stroke-width="1.5" stroke-dasharray="3 3" />
         <path :d="currentPath" fill="none" class="stroke-chart-1" stroke-width="2.5" />
         <circle :cx="at(vertex).x" :cy="at(vertex).y" r="4" class="fill-chart-1" />
       </svg>
       <ShadcnSlider
+        v-if="!verticalOnly"
         class="absolute -translate-y-1/2 [&_[data-slot=slider-range]]:bg-transparent [&_[data-slot=slider-thumb]]:size-5 [&_[data-slot=slider-thumb]]:border-2 [&_[data-slot=slider-thumb]]:border-chart-3 [&_[data-slot=slider-track]]:bg-chart-3/25"
         :style="horizontal"
         :model-value="[-state.d]"
@@ -121,7 +127,7 @@ const moveE = (value: number[] | undefined): void => {
     </div>
 
     <p class="text-sm text-muted-foreground">
-      <span class="font-semibold text-chart-3">{{ notation.d }}</span>: {{ t("explore.hint.d") }} ·
+      <template v-if="!verticalOnly"><span class="font-semibold text-chart-3">{{ notation.d }}</span>: {{ t("explore.hint.d") }} · </template>
       <span class="font-semibold text-chart-2">{{ notation.e }}</span>: {{ t("explore.hint.e") }}
     </p>
     <p v-if="found" class="rounded-md bg-muted p-3 text-sm" data-testid="explore-found" aria-live="polite">

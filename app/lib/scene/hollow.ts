@@ -51,13 +51,6 @@ export const ballOf = (shift: Shift): Point => {
   return { x, y: (x - shift.d) ** 2 + shift.e };
 };
 
-/** Where a skateboarder stands on the left slope of the hollow, and how the board tilts to lie on it (degrees, clockwise in the picture). */
-export function riderOf(shift: Shift): { point: Point; angleDeg: number } {
-  const x = shift.d - HALF_WIDTH * 0.6;
-  const slope = 2 * (x - shift.d);
-  return { point: { x, y: (x - shift.d) ** 2 + shift.e }, angleDeg: (-Math.atan(slope) * 180) / Math.PI };
-}
-
 /** The lowest point of every hollow, as the text of an alternative to the picture: `S(0 | 0)`. */
 export const verticesText = (figure: HollowFigure): string => figure.shifts.map((shift) => `S(${shift.d} | ${shift.e})`).join(", ");
 
