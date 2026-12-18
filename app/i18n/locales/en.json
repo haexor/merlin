@@ -219,7 +219,12 @@
       "d": "d (the number in the bracket)",
       "e": "e (the number at the end)"
     },
-    "found": "Found it: $y = {term}$ has its vertex at {vertex}."
+    "found": "Found it: $y = {term}$ has its vertex at {vertex}.",
+    "hint": {
+      "d": "the number in the bracket, moves left or right",
+      "e": "the number at the end, moves up or down"
+    },
+    "equation": "Equation: y = {term}"
   },
   "merlin": {
     "alt": {

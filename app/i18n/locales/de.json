@@ -219,7 +219,12 @@
       "d": "d (die Zahl in der Klammer)",
       "e": "e (die Zahl am Ende)"
     },
-    "found": "Geschafft: $y = {term}$ hat den Scheitelpunkt {vertex}."
+    "found": "Geschafft: $y = {term}$ hat den Scheitelpunkt {vertex}.",
+    "hint": {
+      "d": "die Zahl in der Klammer, schiebt nach links oder rechts",
+      "e": "die Zahl am Ende, schiebt nach oben oder unten"
+    },
+    "equation": "Gleichung: y = {term}"
   },
   "merlin": {
     "alt": {

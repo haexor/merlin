@@ -135,8 +135,9 @@ describe("what each building block is made of", () => {
     expect(text).toContain("setShift");
     expect(text).toContain("matchesTarget");
     expect(text).not.toContain("commitPrediction");
-    expect((text.match(/<ShadcnSlider/g) ?? []).length).toBe(1); // one in a loop over d and e: two sliders
-    expect(text).toMatch(/\(\['d', 'e'\] as const\)/);
+    expect((text.match(/<ShadcnSlider/g) ?? []).length).toBe(2); // d on the x-axis, e on the y-axis
+    expect(text).toMatch(/orientation="vertical"/);
+    expect(text).toContain("explore-equation");
     expect(text).toMatch(/stroke-chart-1/);
     expect(text).toMatch(/chart-[2-5]/);
   });

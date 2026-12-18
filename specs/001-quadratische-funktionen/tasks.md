@@ -430,6 +430,7 @@ Anlass: Der Nutzer sah die Einheit im Vault: Sie beginnt mitten in einer Geschic
 - [x] T175 [US1] Das Bild der Geschichte: `HollowFigure` (Half Pipe, Tal im Koordinatensystem, `app/lib/scene/hollow.ts`), Inhaltsfeld `figure` an Einstieg und Kontext, `SceneBlock` zeigt es; Einheit 1 nutzt es im Einstieg und in den Kontexten (FR-049).
 - [ ] T176 [US1] Im Vault ansehen (Nutzer): Kopf mit „Zur Übersicht“ und den Phasen, Einstieg mit Bild, Platz im Hauptbereich. Auffälliges fließt als Beispiel in `DESIGN.md`.
 - [x] T177 [US1] Die veränderbare Darstellung der Parabel nur noch mit zwei Reglern, die sofort wirken, ohne Vorhersage davor; das Inhaltsfeld `predictionPrompt` heißt jetzt `challenge` (Aufgabe zum Ausprobieren); FR-003 angepasst (Nutzerwunsch).
+- [x] T178 [US1] Die zwei Regler sitzen auf den Achsen (d waagerecht auf der x-Achse, e senkrecht auf der y-Achse), die Gleichung steht groß über dem Bild mit d und e in der Farbe ihres Reglers (Nutzerwunsch); `app/components/merlin/ParabolaExplorer.vue`.
 
 **Checkpoint**: Eine Einheit liest sich, als hätte sie ein netter Mensch geschrieben; ein Bild zeigt eine Sache und füllt seine Fläche; die Regeln aus `DESIGN.md` 11 und 12 sind durch Tests gehalten, die den Rückfall fangen.
 
