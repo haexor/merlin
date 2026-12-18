@@ -6,32 +6,32 @@
   geometry is in `~/lib/scene/arcs`.
 -->
 <script setup lang="ts">
+import ballPhoto from "~/assets/photos/ball-strobe.jpg";
 import { angleAt, curveAt, curveOf, dotsOf, GROUND, PANEL, pathOf, type ArcItem } from "~/lib/scene/arcs";
+import { PHOTOS, photoPath } from "~/lib/scene/photos";
 
 defineProps<{ items: readonly ArcItem[] }>();
 const { t } = useI18n();
 
-const arch = pathOf(curveOf("ball"));
+// The ball is a real photograph with its parabola drawn in; the jet and the half pipe are drawings.
+const photo = PHOTOS.ball;
+const photoCurve = photoPath(photo);
+const arch = pathOf(curveOf("jet"));
 const hollow = pathOf(curveOf("halfpipe"));
 const body = `${hollow} L ${curveAt("halfpipe", 1).x} ${PANEL.height} L ${curveAt("halfpipe", 0).x} ${PANEL.height} Z`;
-const trail = dotsOf("ball", 6, 0.34).slice(0, 5);
-const ball = curveAt("ball", 0.34);
 const drops = dotsOf("jet", 10, 1).slice(0, 9);
 const rider = { at: curveAt("halfpipe", 0.2), angle: angleAt("halfpipe", 0.2) };
 </script>
 
 <template>
-  <ul class="grid grid-cols-3 gap-2" data-testid="arc-examples">
+  <ul class="grid grid-cols-3 items-start gap-2" data-testid="arc-examples">
     <li v-for="item in items" :key="item" class="flex min-w-0 flex-col gap-1" :data-testid="`arc-${item}`">
-      <svg :viewBox="`0 0 ${PANEL.width} ${PANEL.height}`" class="w-full rounded-lg border border-border bg-card" role="img" :aria-label="t(`scene.arcs.alt.${item}`)">
-        <template v-if="item === 'ball'">
-          <rect x="0" :y="GROUND" :width="PANEL.width" :height="PANEL.height - GROUND" class="fill-muted-foreground/25" />
-          <path :d="arch" fill="none" class="stroke-chart-1" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" />
-          <circle v-for="(dot, index) in trail" :key="index" :cx="dot.x" :cy="dot.y" :r="2 + index * 0.6" class="fill-chart-2/40" />
-          <circle :cx="ball.x" :cy="ball.y" r="10" class="fill-chart-2 stroke-foreground" stroke-width="1.5" />
-          <path :d="`M ${ball.x - 10} ${ball.y} h 20 M ${ball.x} ${ball.y - 10} v 20`" class="stroke-foreground" stroke-width="1" fill="none" />
-        </template>
-        <template v-else-if="item === 'jet'">
+      <svg v-if="item === 'ball'" :viewBox="`0 0 ${photo.width} ${photo.height}`" class="w-full rounded-lg border border-border bg-card" role="img" :aria-label="t(`scene.arcs.alt.${item}`)">
+        <image :href="ballPhoto" x="0" y="0" :width="photo.width" :height="photo.height" />
+        <path :d="photoCurve" fill="none" class="stroke-chart-1" stroke-width="11" stroke-linecap="round" />
+      </svg>
+      <svg v-else :viewBox="`0 0 ${PANEL.width} ${PANEL.height}`" class="w-full rounded-lg border border-border bg-card" role="img" :aria-label="t(`scene.arcs.alt.${item}`)">
+        <template v-if="item === 'jet'">
           <rect x="0" :y="GROUND" :width="PANEL.width" :height="PANEL.height - GROUND" class="fill-muted-foreground/25" />
           <path :d="arch" fill="none" class="stroke-chart-1" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" />
           <rect x="6" :y="GROUND - 14" width="22" height="14" rx="2" class="fill-foreground/70" />

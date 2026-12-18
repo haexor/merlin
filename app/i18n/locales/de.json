@@ -159,7 +159,8 @@
         "guidedPractice": "du rechnest selbst, Hilfen sind da",
         "freePractice": "Aufgaben ohne Hilfe",
         "finalRecall": "zum Schluss ein kurzer Test ohne Hilfe"
-      }
+      },
+      "credits": "Bildnachweis"
     },
     "done": {
       "title": "Das hast du gezeigt"
@@ -447,7 +448,7 @@
         "halfpipe": "Half Pipe"
       },
       "alt": {
-        "ball": "Ein geworfener Ball fliegt im Bogen nach oben und wieder nach unten. Die Flugbahn ist eine Parabel, nach unten geöffnet.",
+        "ball": "Foto vieler Momentaufnahmen eines Balls, der im Bogen fliegt. Die eingezeichnete Linie ist die Parabel, die durch die Bälle nahe dem höchsten Punkt läuft.",
         "jet": "Ein Wasserstrahl spritzt aus einer Düse im Bogen und fällt wieder herab. Der Bogen ist eine Parabel, nach unten geöffnet.",
         "halfpipe": "Der Querschnitt einer Half Pipe mit einem Skateboarder an der Wand. Die Form ist eine Parabel, nach oben geöffnet."
       }

@@ -5,15 +5,18 @@
   and the six steps of the unit in a few words each. Merlin greets at the top, once.
 -->
 <script setup lang="ts">
+import { computed } from "vue";
 import { PHASE_KINDS } from "~/lib/lesson/flow";
+import { creditLine, photosOfFigure } from "~/lib/scene/photos";
 import type { Unit } from "~/content/schema";
 
-defineProps<{
+const props = defineProps<{
   unit: Pick<Unit, "title" | "estimatedMinutes" | "intro">;
   /** The topic the unit belongs to, shown above the title. */
   topic?: string;
 }>();
 const { t } = useI18n();
+const credits = computed(() => [...photosOfFigure(props.unit.intro.figure), ...photosOfFigure(props.unit.intro.questionFigure)].map(creditLine));
 </script>
 
 <template>
@@ -59,5 +62,7 @@ const { t } = useI18n();
         </li>
       </ol>
     </section>
+
+    <p v-if="credits.length > 0" class="text-xs text-muted-foreground" data-testid="photo-credits">{{ t("lesson.intro.credits") }}: {{ credits.join("; ") }}</p>
   </article>
 </template>
