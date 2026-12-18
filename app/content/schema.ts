@@ -10,7 +10,7 @@ import * as v from "valibot";
 import type { CheckContext } from "~/lib/checker/context";
 import type { ErrorMatch, TypicalError } from "~/lib/checker/errors";
 import type { PathLineInput, PartId } from "~/lib/checker/path";
-import { ARC_ITEMS } from "~/lib/scene/arcs";
+import { ARC_ITEMS } from "~/lib/scene/photos";
 
 // ---------------------------------------------------------------- types a task type works with
 
