@@ -272,6 +272,7 @@
     "title": "Einheiten",
     "none": "Noch keine Einheit freigegeben.",
     "minutes": "etwa {minutes} Minuten",
+    "waiting": "Weitere Einheiten (noch nicht dran)",
     "preview": "Vorschau",
     "open": "Öffnen"
   },

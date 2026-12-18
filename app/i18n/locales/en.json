@@ -272,6 +272,7 @@
     "title": "Units",
     "none": "No unit is released yet.",
     "minutes": "about {minutes} minutes",
+    "waiting": "More units (not up yet)",
     "preview": "Preview",
     "open": "Open"
   },

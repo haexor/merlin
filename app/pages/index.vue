@@ -8,38 +8,35 @@ import { computed } from "vue";
 import { content } from "~/content";
 import { areaOfUnit } from "~/lib/stars/recalls";
 import { useLearningRecord } from "~/composables/useLearningRecord";
-import { useProgressStore } from "~/stores/progress";
 
 const { t } = useI18n();
 const dev = import.meta.dev;
-const progress = useProgressStore();
 useLearningRecord();
 
-const entries = computed(() =>
-  content.units.map((unit) => ({ unit, area: areaOfUnit(content.topics, unit) })),
-);
+/** While the unit under review is looked at in development, only it is in front; the others wait below. */
+const IN_FOCUS = ["normalparabel-verschieben"];
+
+const all = computed(() => content.units.map((unit) => ({ unit, area: areaOfUnit(content.topics, unit) })));
+const entries = computed(() => (dev ? all.value.filter(({ unit }) => IN_FOCUS.includes(unit.id)) : all.value));
+const waiting = computed(() => (dev ? all.value.filter(({ unit }) => !IN_FOCUS.includes(unit.id)) : []));
 </script>
 
 <template>
   <div class="flex flex-col gap-3">
     <h1 class="text-xl font-semibold">{{ t("index.title") }}</h1>
     <p v-if="entries.length === 0" class="text-sm text-muted-foreground">{{ t("index.none") }}</p>
-    <ShadcnCard v-for="{ unit, area } in entries" :key="unit.id">
-      <ShadcnCardHeader>
-        <ShadcnCardTitle>{{ unit.title }}</ShadcnCardTitle>
-        <ShadcnCardDescription>{{ t("index.minutes", { minutes: unit.estimatedMinutes }) }}</ShadcnCardDescription>
-        <ShadcnCardAction v-if="!unit.released"><ShadcnBadge variant="secondary">{{ t("index.preview") }}</ShadcnBadge></ShadcnCardAction>
-      </ShadcnCardHeader>
-      <ShadcnCardContent v-if="area"><StarRating :display="progress.display(area.id)" /></ShadcnCardContent>
-      <ShadcnCardFooter>
-        <ShadcnButton as-child><NuxtLink :to="`/unit/${unit.id}`">{{ t("index.open") }}</NuxtLink></ShadcnButton>
-      </ShadcnCardFooter>
-    </ShadcnCard>
-    <section v-if="dev" data-testid="dev-links" class="mt-6 flex flex-col gap-2 border-t border-border pt-4">
-      <h2 class="text-sm font-medium text-muted-foreground">{{ t("index.dev.title") }}</h2>
+    <UnitCard v-for="{ unit, area } in entries" :key="unit.id" :unit="unit" :area="area" />
+    <details v-if="waiting.length > 0" data-testid="waiting-units" class="mt-4 flex flex-col gap-3">
+      <summary class="cursor-pointer text-sm text-muted-foreground">{{ t("index.waiting") }}</summary>
+      <div class="mt-3 flex flex-col gap-3">
+        <UnitCard v-for="{ unit, area } in waiting" :key="unit.id" :unit="unit" :area="area" />
+      </div>
+    </details>
+    <details v-if="dev" data-testid="dev-links" class="mt-6 flex flex-col gap-2 border-t border-border pt-4">
+      <summary class="cursor-pointer text-sm font-medium text-muted-foreground">{{ t("index.dev.title") }}</summary>
       <ShadcnButton as-child variant="outline" class="justify-start"><NuxtLink to="/dev/scenes">{{ t("index.dev.scenes") }}</NuxtLink></ShadcnButton>
       <ShadcnButton as-child variant="outline" class="justify-start"><NuxtLink to="/dev/units">{{ t("index.dev.units") }}</NuxtLink></ShadcnButton>
       <ShadcnButton as-child variant="outline" class="justify-start"><NuxtLink to="/dev/wasm">{{ t("index.dev.wasm") }}</NuxtLink></ShadcnButton>
-    </section>
+    </details>
   </div>
 </template>
