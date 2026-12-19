@@ -4,6 +4,7 @@
  * vertex S(h | k); written the way the notes do it, a vertex S(−3 | −2) gives `(x + 3)^2 - 2`.
  */
 import type { Random } from "~/lib/tasks/random";
+import { t } from "./texts";
 
 export interface Vertex {
   readonly h: number;
@@ -37,8 +38,12 @@ export function termText({ h, k }: Vertex): string {
 
 export const vertexText = ({ h, k }: Vertex): string => `S(${h} | ${k})`;
 
+/** The direction of a shift as an id (it is part of the ids of answer options, whatever the language); the word for it is `directionWord`. */
 export const horizontal = (h: number): "links" | "rechts" => (h < 0 ? "links" : "rechts");
 export const vertical = (k: number): "oben" | "unten" => (k < 0 ? "unten" : "oben");
+
+/** The word of a direction in the language of the content. */
+export const directionWord = (direction: "links" | "rechts" | "oben" | "unten"): string => t(`direction.${direction}`);
 
 /** The same term for any numbers, with brackets around each, for the wrong lines a typical error makes. */
 export const looseTerm = (h: number, k: number): string => `(x - (${h}))^2 + (${k})`;

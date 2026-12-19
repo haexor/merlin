@@ -10,7 +10,8 @@ import type { ErrorMatch, Line, TypicalError } from "~/lib/checker/errors";
 import { parse, type Expr } from "~/lib/checker/parse";
 import { vertexOfTerm } from "~/lib/parabola/vertexTerm";
 import { createRandom } from "~/lib/tasks/random";
-import { drawVertex, horizontal, looseTerm, termText, vertical, vertexText, type Vertex } from "./shift";
+import { directionWord, drawVertex, horizontal, looseTerm, termText, vertical, vertexText, type Vertex } from "./shift";
+import { t } from "./texts";
 
 const GOAL = "normalparabel-verschieben";
 const VARIABLES = ["x", "y"];
@@ -50,26 +51,26 @@ const negate = (expr: Expr): Expr => ({ kind: "neg", arg: expr });
 const vertexErrors: TypicalError[] = [
   {
     id: "vorzeichen-klammer",
-    label: "Vorzeichen der Zahl in der Klammer nicht umgedreht",
-    hint: "Prüfe die x-Koordinate: Die Klammer ist null, wenn x die Gegenzahl der Zahl in der Klammer ist.",
+    label: t("error.vertex.vorzeichen-klammer.label"),
+    hint: t("error.vertex.vorzeichen-klammer.hint"),
     produce: (correct) => wrongBoxes(correct, ({ h, k }) => ({ h: negate(h), k })),
   },
   {
     id: "vorzeichen-e",
-    label: "Vorzeichen der Zahl am Ende umgedreht",
-    hint: "Prüfe die y-Koordinate: Die Zahl am Ende steht mit ihrem Vorzeichen für y.",
+    label: t("error.vertex.vorzeichen-e.label"),
+    hint: t("error.vertex.vorzeichen-e.hint"),
     produce: (correct) => wrongBoxes(correct, ({ h, k }) => ({ h, k: negate(k) })),
   },
   {
     id: "vertauscht",
-    label: "x- und y-Koordinate vertauscht",
-    hint: "Prüfe die Reihenfolge: Bei $S(x | y)$ steht zuerst die x-Koordinate, dann die y-Koordinate.",
+    label: t("error.vertex.vertauscht.label"),
+    hint: t("error.vertex.vertauscht.hint"),
     produce: (correct) => wrongBoxes(correct, ({ h, k }) => ({ h: k, k: h })),
   },
   {
     id: "vorzeichen-beide",
-    label: "Beide Vorzeichen umgedreht",
-    hint: "Prüfe beide Koordinaten einzeln: Nur die Zahl in der Klammer dreht ihr Vorzeichen, die Zahl am Ende nicht.",
+    label: t("error.vertex.vorzeichen-beide.label"),
+    hint: t("error.vertex.vorzeichen-beide.hint"),
     // With a 0 as one coordinate this would be the same line as one of the single flips, which would then name it: no line then.
     produce: (correct) =>
       wrongBoxes(correct, ({ h, k }) => ({ h: negate(h), k: negate(k) })).filter(
@@ -81,9 +82,9 @@ const vertexErrors: TypicalError[] = [
 /** Model lines for reading the vertex, in the unit's notation. */
 function vertexSteps(vertex: Vertex): readonly string[] {
   const { h, k } = vertex;
-  const first = h === 0 ? "In der Klammer steht keine Zahl, die Parabel ist nicht zur Seite verschoben: $x = 0$." : `Die Klammer ist null bei $x ${h > 0 ? "-" : "+"} ${Math.abs(h)} = 0$, also bei $x = ${h}$.`;
-  const second = k === 0 ? "Hinten steht keine Zahl, also ist $y = 0$." : `Dort bleibt nur die Zahl am Ende übrig: $y = ${k}$.`;
-  return [first, second, `Der Scheitelpunkt ist $${vertexText(vertex)}$.`];
+  const first = h === 0 ? t("task.step.noBracket") : t("task.step.bracketZero", { sign: h > 0 ? "-" : "+", size: Math.abs(h), h });
+  const second = k === 0 ? t("task.step.noEnd") : t("task.step.endLeft", { k });
+  return [first, second, t("task.step.vertex", { vertex: vertexText(vertex) })];
 }
 
 const scheitelpunktAblesen: TaskType = {
@@ -93,11 +94,7 @@ const scheitelpunktAblesen: TaskType = {
   aids: "none",
   answerForm: "numbers",
   parameters: PARAMETERS,
-  hints: [
-    "Die Klammer wird null an genau einer Stelle. Dort liegt der tiefste Punkt der Parabel.",
-    "Für welches x ist die Klammer null? Das ist die x-Koordinate. Die Zahl am Ende gibt die y-Koordinate an.",
-    "Die Musterlösung zeigt die Schritte: erst die Klammer null setzen, dann den Wert dort ablesen.",
-  ],
+  hints: [t("task.ablesen.hint1"), t("task.ablesen.hint2"), t("task.ablesen.hint3")],
   typicalErrors: vertexErrors,
   properties: [wholeAndSmall("h"), wholeAndSmall("k"), sizesDiffer],
   generate: (seed): Task => {
@@ -106,10 +103,10 @@ const scheitelpunktAblesen: TaskType = {
       typeId: "normalparabel-scheitelpunkt-ablesen",
       seed,
       values: { h: vertex.h, k: vertex.k },
-      statement: `Gegeben ist die Parabel $y = ${termText(vertex)}$. Wo liegt ihr Scheitelpunkt $S(x | y)$?`,
+      statement: t("task.ablesen.statement", { term: termText(vertex) }),
       fields: [
-        { id: "xs", label: "x-Koordinate" },
-        { id: "ys", label: "y-Koordinate" },
+        { id: "xs", label: t("task.ablesen.fieldX") },
+        { id: "ys", label: t("task.ablesen.fieldY") },
       ],
     };
   },
@@ -135,7 +132,7 @@ const DIRECTIONS = [
 
 const optionId = (h: number, k: number): string => `${horizontal(h)}-${vertical(k)}`;
 const optionText = (h: number, k: number, size: Vertex): string =>
-  `${Math.abs(size.h)} nach ${horizontal(h)} und ${Math.abs(size.k)} nach ${vertical(k)}`;
+  t("task.richtung.option", { h: Math.abs(size.h), horizontal: directionWord(horizontal(h)), k: Math.abs(size.k), vertical: directionWord(vertical(k)) });
 
 /** The direction options in an order that depends on the seed (a Fisher-Yates shuffle). */
 function shuffled<T>(items: readonly T[], seed: number): T[] {
@@ -151,18 +148,18 @@ function shuffled<T>(items: readonly T[], seed: number): T[] {
 const richtungErrors = {
   horizontal: {
     id: "vorzeichen-klammer",
-    label: "Vorzeichen der Zahl in der Klammer nicht umgedreht",
-    hint: "Prüfe die Richtung nach links oder rechts: Die Klammer ist null, wenn x die Gegenzahl der Zahl in der Klammer ist.",
+    label: t("error.direction.horizontal.label"),
+    hint: t("error.direction.horizontal.hint"),
   },
   vertical: {
     id: "vorzeichen-e",
-    label: "Vorzeichen der Zahl am Ende umgedreht",
-    hint: "Prüfe die Richtung nach oben oder unten: Die Zahl am Ende gibt die Verschiebung nach oben oder unten mit ihrem Vorzeichen an.",
+    label: t("error.direction.vertical.label"),
+    hint: t("error.direction.vertical.hint"),
   },
   both: {
     id: "vorzeichen-beide",
-    label: "Beide Richtungen umgedreht",
-    hint: "Prüfe beide Richtungen einzeln: Nur die Zahl in der Klammer dreht ihr Vorzeichen, die Zahl am Ende nicht.",
+    label: t("error.direction.both.label"),
+    hint: t("error.direction.both.hint"),
   },
 } as const satisfies Record<string, ErrorMatch>;
 
@@ -173,11 +170,7 @@ const richtung: TaskType = {
   aids: "none",
   answerForm: "choice",
   parameters: PARAMETERS,
-  hints: [
-    "Die Zahl in der Klammer verschiebt zur Seite, die Zahl am Ende nach oben oder unten.",
-    "Für welches x ist die Klammer null? Liegt dieses x links oder rechts von 0?",
-    "Der Scheitelpunkt zeigt die Verschiebung: Er liegt bei $S(-d | e)$, die Normalparabel hat $S(0 | 0)$. Die Musterlösung zeigt die Schritte.",
-  ],
+  hints: [t("task.richtung.hint1"), t("task.richtung.hint2"), t("task.richtung.hint3")],
   typicalErrors: [],
   properties: [wholeAndSmall("h"), wholeAndSmall("k"), sizesDiffer, neitherZero],
   generate: (seed): Task => {
@@ -186,7 +179,7 @@ const richtung: TaskType = {
       typeId: "normalparabel-richtung",
       seed,
       values: { h: vertex.h, k: vertex.k },
-      statement: `Die Parabel $y = ${termText(vertex)}$ entsteht aus der Normalparabel $y = x^2$ durch eine Verschiebung. Welche ist es?`,
+      statement: t("task.richtung.statement", { term: termText(vertex) }),
       options: shuffled(DIRECTIONS, seed).map((direction) => ({ id: optionId(direction.h, direction.k), text: optionText(direction.h, direction.k, vertex) })),
     };
   },
@@ -205,7 +198,13 @@ const richtung: TaskType = {
       choiceErrors,
       modelSteps: [
         ...vertexSteps(vertex).slice(0, 2),
-        `Der Scheitelpunkt $${vertexText(vertex)}$ liegt ${Math.abs(vertex.h)} ${horizontal(vertex.h)} und ${Math.abs(vertex.k)} ${vertical(vertex.k)} von $S(0 | 0)$.`,
+        t("task.richtung.model", {
+          vertex: vertexText(vertex),
+          h: Math.abs(vertex.h),
+          horizontal: directionWord(horizontal(vertex.h)),
+          k: Math.abs(vertex.k),
+          vertical: directionWord(vertical(vertex.k)),
+        }),
       ],
     };
   },
@@ -229,38 +228,38 @@ function termLines(correct: Line, make: (vertex: Vertex) => readonly string[]): 
 const termErrors: TypicalError[] = [
   {
     id: "vorzeichen-klammer",
-    label: "Vorzeichen der Zahl in der Klammer nicht umgedreht",
-    hint: "Prüfe die Klammer: Bei einer Verschiebung nach links steht ein Plus in der Klammer, nach rechts ein Minus.",
+    label: t("error.term.vorzeichen-klammer.label"),
+    hint: t("error.term.vorzeichen-klammer.hint"),
     produce: (correct) => termLines(correct, ({ h, k }) => [looseTerm(-h, k)]),
   },
   {
     id: "vorzeichen-e",
-    label: "Vorzeichen der Zahl am Ende umgedreht",
-    hint: "Prüfe die Zahl am Ende: Nach oben ist sie positiv, nach unten negativ.",
+    label: t("error.term.vorzeichen-e.label"),
+    hint: t("error.term.vorzeichen-e.hint"),
     produce: (correct) => termLines(correct, ({ h, k }) => [looseTerm(h, -k)]),
   },
   {
     id: "vorzeichen-beide",
-    label: "Beide Vorzeichen umgedreht",
-    hint: "Prüfe beide Vorzeichen einzeln: Die Zahl in der Klammer dreht ihr Vorzeichen, die Zahl am Ende nicht.",
+    label: t("error.term.vorzeichen-beide.label"),
+    hint: t("error.term.vorzeichen-beide.hint"),
     produce: (correct) => termLines(correct, ({ h, k }) => [looseTerm(-h, -k)]),
   },
   {
     id: "eine-richtung-vergessen",
-    label: "Nur eine der beiden Verschiebungen aufgeschrieben",
-    hint: "Prüfe, ob beide Verschiebungen im Term vorkommen: die zur Seite in der Klammer, die nach oben oder unten am Ende.",
+    label: t("error.term.oneShift.label"),
+    hint: t("error.term.oneShift.hint"),
     produce: (correct) => termLines(correct, ({ h, k }) => [looseTerm(h, 0), looseTerm(0, k)]),
   },
   {
     id: "beides-in-der-klammer",
-    label: "Beide Zahlen in die Klammer geschrieben",
-    hint: "Prüfe, wohin die Zahl für oben oder unten gehört: Sie steht hinter der Klammer, nicht in ihr.",
+    label: t("error.term.bothInBracket.label"),
+    hint: t("error.term.bothInBracket.hint"),
     produce: (correct) => termLines(correct, ({ h, k }) => [`(x - (${h}) + (${k}))^2`, `(x - (${h}) - (${k}))^2`]),
   },
   {
     id: "zahlen-vertauscht",
-    label: "Zahl in der Klammer und Zahl am Ende vertauscht",
-    hint: "Prüfe, welche Zahl wohin gehört: In die Klammer kommt die Verschiebung zur Seite, hinter die Klammer die nach oben oder unten.",
+    label: t("error.term.zahlen-vertauscht.label"),
+    hint: t("error.term.zahlen-vertauscht.hint"),
     produce: (correct) => termLines(correct, ({ h, k }) => [looseTerm(k, h), looseTerm(-k, -h)]),
   },
 ];
@@ -272,11 +271,7 @@ const funktionsterm: TaskType = {
   aids: "none",
   answerForm: "term",
   parameters: PARAMETERS,
-  hints: [
-    "Die Verschiebung zur Seite gehört in die Klammer, die nach oben oder unten hinter die Klammer.",
-    "Der Scheitelpunkt ist nach der Verschiebung $S(-d | e)$. Welche Zahl muss also in die Klammer, damit die Klammer dort null wird?",
-    "Die Musterlösung zeigt die Schritte: erst den neuen Scheitelpunkt, dann den Term in der Form $y = (x + d)^2 + e$.",
-  ],
+  hints: [t("task.funktionsterm.hint1"), t("task.funktionsterm.hint2"), t("task.funktionsterm.hint3")],
   typicalErrors: termErrors,
   properties: [wholeAndSmall("h"), wholeAndSmall("k"), sizesDiffer, neitherZero],
   generate: (seed): Task => {
@@ -285,7 +280,12 @@ const funktionsterm: TaskType = {
       typeId: "normalparabel-funktionsterm",
       seed,
       values: { h: vertex.h, k: vertex.k },
-      statement: `Die Normalparabel $y = x^2$ wird ${Math.abs(vertex.h)} Einheiten nach ${horizontal(vertex.h)} und ${Math.abs(vertex.k)} Einheiten nach ${vertical(vertex.k)} verschoben. Wie lautet die Gleichung der verschobenen Parabel?`,
+      statement: t("task.funktionsterm.statement", {
+        h: Math.abs(vertex.h),
+        horizontal: directionWord(horizontal(vertex.h)),
+        k: Math.abs(vertex.k),
+        vertical: directionWord(vertical(vertex.k)),
+      }),
     };
   },
   solve: (task): Solution => {
@@ -294,9 +294,9 @@ const funktionsterm: TaskType = {
       correct: termText(vertex),
       context: { variables: VARIABLES },
       modelSteps: [
-        `Der Scheitelpunkt wandert nach $${vertexText(vertex)}$.`,
-        `Die Klammer muss bei $x = ${vertex.h}$ null werden: $x ${vertex.h > 0 ? "-" : "+"} ${Math.abs(vertex.h)}$.`,
-        `Die Zahl am Ende ist ${vertex.k}. Die Gleichung ist $y = ${termText(vertex)}$.`,
+        t("task.funktionsterm.model1", { vertex: vertexText(vertex) }),
+        t("task.funktionsterm.model2", { h: vertex.h, sign: vertex.h > 0 ? "-" : "+", size: Math.abs(vertex.h) }),
+        t("task.funktionsterm.model3", { k: vertex.k, term: termText(vertex) }),
       ],
     };
   },
@@ -310,18 +310,18 @@ const REASON_OPTIONS = ["richtig", "vorzeichen", "zahl-am-ende", "quadrat-groess
 const begruendungErrors = {
   vorzeichen: {
     id: "vorzeichen-klammer",
-    label: "Zahl in der Klammer als x-Koordinate übernommen",
-    hint: "Prüfe, wann die Klammer null ist: Nicht bei der Zahl, die in der Klammer steht, sondern bei ihrer Gegenzahl.",
+    label: t("error.reason.vorzeichen.label"),
+    hint: t("error.reason.vorzeichen.hint"),
   },
   "zahl-am-ende": {
     id: "zahl-am-ende-seitlich",
-    label: "Zahl am Ende für die Verschiebung zur Seite gehalten",
-    hint: "Prüfe, wofür die Zahl am Ende steht: Sie schiebt nach oben oder unten, nicht zur Seite.",
+    label: t("error.reason.zahl-am-ende.label"),
+    hint: t("error.reason.zahl-am-ende.hint"),
   },
   "quadrat-groesst": {
     id: "quadrat-groesst",
-    label: "Quadrat dort für am größten gehalten",
-    hint: "Prüfe, wie ein Quadrat sich verhält: Es ist nie kleiner als null, und null ist sein kleinster Wert.",
+    label: t("error.reason.quadrat-groesst.label"),
+    hint: t("error.reason.quadrat-groesst.hint"),
   },
 } as const satisfies Record<string, ErrorMatch>;
 
@@ -329,10 +329,10 @@ const begruendungErrors = {
 function reasonTexts(vertex: Vertex): Record<(typeof REASON_OPTIONS)[number], string> {
   const { h, k } = vertex;
   return {
-    richtig: `Bei $x = ${h}$: Die Klammer ist dort null, und ein Quadrat ist nie kleiner als null.`,
-    vorzeichen: `Bei $x = ${-h}$: Die Zahl in der Klammer gibt die x-Koordinate direkt an.`,
-    "zahl-am-ende": `Bei $x = ${h}$: Die Zahl am Ende, $${k}$, schiebt die Parabel zur Seite.`,
-    "quadrat-groesst": `Bei $x = ${h}$: Die Klammer ist dort null, und dort ist das Quadrat am größten.`,
+    richtig: t("task.begruendung.richtig", { h }),
+    vorzeichen: t("task.begruendung.vorzeichen", { minusH: -h }),
+    "zahl-am-ende": t("task.begruendung.zahl-am-ende", { h, k }),
+    "quadrat-groesst": t("task.begruendung.quadrat-groesst", { h }),
   };
 }
 
@@ -343,11 +343,7 @@ const begruendung: TaskType = {
   aids: "none",
   answerForm: "choice",
   parameters: PARAMETERS,
-  hints: [
-    "Frag dich, wann die Klammer null wird. Dort ist das Quadrat am kleinsten.",
-    "Die Klammer ist null, wenn x die Gegenzahl der Zahl in der Klammer ist. Ein Quadrat ist nie kleiner als null.",
-    "Die Musterlösung zeigt die Überlegung: erst die Stelle, an der die Klammer null ist, dann der Grund, warum dort der tiefste Punkt liegt.",
-  ],
+  hints: [t("task.begruendung.hint1"), t("task.begruendung.hint2"), t("task.begruendung.hint3")],
   typicalErrors: [],
   properties: [wholeAndSmall("h"), wholeAndSmall("k"), sizesDiffer, neitherZero],
   generate: (seed): Task => {
@@ -357,7 +353,7 @@ const begruendung: TaskType = {
       typeId: "normalparabel-begruendung",
       seed,
       values: { h: vertex.h, k: vertex.k },
-      statement: `Wo liegt der Scheitelpunkt der Parabel $y = ${termText(vertex)}$ in x-Richtung, und warum? Wähle die Begründung, die stimmt.`,
+      statement: t("task.begruendung.statement", { term: termText(vertex) }),
       options: shuffled(REASON_OPTIONS, seed).map((id) => ({ id, text: texts[id] })),
     };
   },
@@ -367,7 +363,7 @@ const begruendung: TaskType = {
       correct: "richtig",
       context: { variables: VARIABLES },
       choiceErrors: { vorzeichen: begruendungErrors.vorzeichen, "zahl-am-ende": begruendungErrors["zahl-am-ende"], "quadrat-groesst": begruendungErrors["quadrat-groesst"] },
-      modelSteps: [vertexSteps(vertex)[0] ?? "", "Ein Quadrat ist nie kleiner als null. Dort, wo die Klammer null ist, liegt also der tiefste Punkt."],
+      modelSteps: [vertexSteps(vertex)[0] ?? "", t("task.begruendung.model2")],
     };
   },
 };

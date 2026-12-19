@@ -11,6 +11,7 @@ import { createRandom } from "~/lib/tasks/random";
 import { beetErrors, factorErrors, pqErrors, pureErrors } from "./errors";
 import { bracketed, drawPq, GOAL, lin, modeOf, PQ_VARIABLES, poly, pqOf, setText, valuesOf, type Pq } from "./equations";
 import { isRealistic, KICKS, landingEquation, pathTerm, type Kick } from "./kick";
+import { hintsOf, t } from "./texts";
 
 const FREE_PARTS = ["approach", "transformations", "result", "solutionSet"] as const;
 
@@ -34,11 +35,7 @@ const rein: TaskType = {
   aids: "none",
   answerForm: "path",
   parameters: { a: { min: 1, max: 5, step: 1 }, r: { min: 2, max: 9, step: 1 } },
-  hints: [
-    "Bring die Zahl ohne $x$ auf die andere Seite, sodass $x^2$ allein auf einer Seite steht. Danach hilft die Wurzel.",
-    "Forme um, bis $x^2 =$ eine Zahl dasteht. Dann gibt es zwei Zahlen, deren Quadrat diese Zahl ist: eine positive und eine negative.",
-    "Die Musterlösung zeigt die Zeilen: erst $x^2$ allein, dann die Wurzel mit beiden Vorzeichen, dann die Lösungsmenge $L$.",
-  ],
+  hints: hintsOf("rein"),
   typicalErrors: pureErrors,
   properties: [bounded("a", 1, 5), bounded("r", 2, 9)],
   generate: (seed): Task => {
@@ -49,7 +46,7 @@ const rein: TaskType = {
       typeId: "quadgl-rein",
       seed,
       values: { a, r },
-      statement: `Löse die Gleichung $${poly(a, 0, -a * r * r)} = 0$ und gib die Lösungsmenge an. Schreibe den Lösungsweg Zeile für Zeile auf.`,
+      statement: t("task.rein.statement", { equation: poly(a, 0, -a * r * r) }),
     };
   },
   solve: (task): Solution => {
@@ -60,7 +57,7 @@ const rein: TaskType = {
     if (a > 1) model.push({ text: `${lead} = ${a * radicand}`, note: `: ${a}` });
     model.push({ text: `x^2 = ${radicand}`, note: "√" }, { text: `x₁ = ${r}` }, { text: `x₂ = -${r}` }, { text: setText(r, -r) });
     return {
-      correct: `Die Lösungsmenge ist $${setText(r, -r)}$.`,
+      correct: t("task.set", { set: setText(r, -r) }),
       context: { variables: ["x"] },
       path: { start, goal: setText(r, -r), parts: FREE_PARTS, model, gaps: a === 1 ? [1, 3] : [2, 4] },
     };
@@ -78,11 +75,7 @@ const ausklammern: TaskType = {
   aids: "none",
   answerForm: "path",
   parameters: { m: { min: 20, max: 50, step: 5 }, s: { min: 14, max: 30, step: 2 } },
-  hints: [
-    "In beiden Summanden steckt ein $x$. Klammere es aus, dann steht ein Produkt da, das null sein soll.",
-    "Ein Produkt ist null, wenn ein Faktor null ist. Setze jeden Faktor einzeln gleich null und löse.",
-    "Die Musterlösung zeigt die Zeilen: $x$ ausklammern, jeden Faktor gleich null setzen, beide Lösungen in $L$ schreiben.",
-  ],
+  hints: hintsOf("ausklammern"),
   typicalErrors: factorErrors,
   properties: [
     {
@@ -98,7 +91,7 @@ const ausklammern: TaskType = {
       typeId: "quadgl-ausklammern",
       seed,
       values: { m: kick.m, s: kick.s },
-      statement: `Merlin schießt den Ball. Seine Bahn ist $y = ${pathTerm(kick)}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Dort ist $y = 0$. Mit ${kick.m} multipliziert gilt $${start}$. Löse diese Gleichung und antworte mit einem Satz.`,
+      statement: t("task.ausklammern.statement", { path: pathTerm(kick), m: kick.m, start }),
     };
   },
   solve: (task): Solution => {
@@ -113,7 +106,7 @@ const ausklammern: TaskType = {
       { text: setText(0, kick.s) },
     ];
     return {
-      correct: `Der Ball landet nach ${kick.s} m wieder auf dem Boden. Die Lösung $x = 0$ ist der Schuss.`,
+      correct: t("task.ausklammern.correct", { s: kick.s }),
       context: { variables: ["x"] },
       path: { start, goal: setText(0, kick.s), parts: [...FREE_PARTS, "answerSentence"], model, gaps: [1, 4] },
     };
@@ -142,11 +135,7 @@ const pqFormel: TaskType = {
   aids: "none",
   answerForm: "path",
   parameters: { p: { min: -18, max: 18, step: 2 }, q: { min: -81, max: 81, step: 1 } },
-  hints: [
-    "Lies $p$ und $q$ aus der Gleichung ab, mit ihrem Vorzeichen, und berechne zuerst $D = (p/2)^2 - q$.",
-    "Das Vorzeichen von $D$ sagt, wie viele Lösungen es gibt: bei $D < 0$ keine, bei $D = 0$ genau eine, bei $D > 0$ zwei. Die Lösungen sind $x = -p/2 + √D$ und $x = -p/2 - √D$.",
-    "Die Musterlösung zeigt die Zeilen: $p$ und $q$, dann $D$, dann die Lösungen und die Lösungsmenge $L$.",
-  ],
+  hints: hintsOf("pq-formel"),
   typicalErrors: pqErrors,
   properties: [
     { id: "p-even-and-not-zero", description: "p is even and not 0, so D is a whole number", holds: (task) => (task.values.p ?? 1) % 2 === 0 && task.values.p !== 0 },
@@ -159,7 +148,7 @@ const pqFormel: TaskType = {
       typeId: "quadgl-pq-formel",
       seed,
       values: valuesOf(pq),
-      statement: `Löse die Gleichung $${poly(1, pq.p, pq.q)} = 0$ mit der p-q-Formel und gib die Lösungsmenge an. Du darfst $p$, $q$ und $D$ als Namen benutzen.`,
+      statement: t("task.pq-formel.statement", { equation: poly(1, pq.p, pq.q) }),
     };
   },
   solve: (task): Solution => {
@@ -192,7 +181,7 @@ const pqFormel: TaskType = {
     }
     model.push(...parts, { text: set });
     return {
-      correct: pq.mode === "none" ? "Wegen $D < 0$ gibt es keine Lösung: $L = {}$." : `Die Lösungsmenge ist $${set}$.`,
+      correct: pq.mode === "none" ? t("task.pq-formel.none") : t("task.set", { set }),
       context: PQ_CONTEXT(pq),
       path: { start, goal: set, parts: pq.mode === "none" ? ["approach", "transformations", "solutionSet"] : FREE_PARTS, model, gaps },
     };
@@ -210,11 +199,7 @@ const beet: TaskType = {
   aids: "none",
   answerForm: "path",
   parameters: { w: { ...BEET_WIDTH, step: 1 }, k: { min: 2, max: 6, step: 2 } },
-  hints: [
-    "Multipliziere die Klammer aus und bring alles auf eine Seite, sodass $x^2 + px + q = 0$ dasteht. Dann lies $p$ und $q$ ab.",
-    "Berechne $D = (p/2)^2 - q$ und danach $x = -p/2 + √D$ und $x = -p/2 - √D$. Eine Breite kann nicht negativ sein: Prüfe jede Lösung an der Aufgabe.",
-    "Die Musterlösung zeigt die Zeilen bis zur Lösungsmenge, dann die Probe mit der Breite, die zur Aufgabe passt, und den Antwortsatz.",
-  ],
+  hints: hintsOf("beet"),
   typicalErrors: beetErrors,
   properties: [bounded("w", 2, 9), { id: "k-even", description: "k is 2, 4 or 6, so p is even and D is a whole number", holds: (task) => [2, 4, 6].includes(task.values.k ?? 0) }],
   generate: (seed): Task => {
@@ -226,7 +211,7 @@ const beet: TaskType = {
       typeId: "quadgl-beet",
       seed,
       values: { w, k, area, p: k, q: -area, d: (k / 2) ** 2 + area },
-      statement: `Ein rechteckiges Beet ist ${k} m länger als breit und hat eine Fläche von ${area} m². Mit der Breite $x$ in Metern gilt $x(x + ${k}) = ${area}$. Wie breit ist das Beet? Löse die Gleichung und antworte mit einem Satz.`,
+      statement: t("task.beet.statement", { k, area }),
     };
   },
   solve: (task): Solution => {
@@ -251,7 +236,7 @@ const beet: TaskType = {
       { text: `${w} * (${w} + ${k}) = ${area}` },
     ];
     return {
-      correct: `Das Beet ist ${w} m breit. Die Lösung $x = ${other}$ ist als Breite nicht möglich.`,
+      correct: t("task.beet.correct", { w, other }),
       context: PQ_CONTEXT(pq),
       path: { start, goal: setText(w, other), parts: [...FREE_PARTS, "check", "answerSentence"], model, gaps: [6, 7, 10] },
     };

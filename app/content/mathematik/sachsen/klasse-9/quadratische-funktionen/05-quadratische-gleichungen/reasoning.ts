@@ -8,6 +8,7 @@ import type { Solution, Task, TaskProperty, TaskType } from "~/content/schema";
 import type { ErrorMatch } from "~/lib/checker/errors";
 import { createRandom } from "~/lib/tasks/random";
 import { drawPq, GOAL, poly, pqOf, valuesOf } from "./equations";
+import { errorTexts, hintsOf, t } from "./texts";
 
 const OPTIONS = ["richtig", "loesung-negativ", "kein-faktor", "q-positiv"] as const;
 type OptionId = (typeof OPTIONS)[number];
@@ -18,21 +19,9 @@ const properties: TaskProperty[] = [
 ];
 
 const WRONG: Record<Exclude<OptionId, "richtig">, ErrorMatch> = {
-  "loesung-negativ": {
-    id: "d-negativ-loesung-negativ",
-    label: "D < 0 als negative Lösung gedeutet",
-    hint: "Prüfe, wofür $D$ steht: $D$ steht unter der Wurzel. Aus einer negativen Zahl lässt sich keine Wurzel ziehen, also gibt es keine Lösung, auch keine negative.",
-  },
-  "kein-faktor": {
-    id: "faktor-vor-x-quadrat",
-    label: "Fehlenden Faktor vor $x^2$ als Grund genommen",
-    hint: "Prüfe, was vor $x^2$ steht: Die Zahl 1 braucht man nicht zu schreiben. Die p-q-Formel gilt gerade dann, und der Grund steckt in $D$.",
-  },
-  "q-positiv": {
-    id: "q-positiv-nie",
-    label: "Positives q als Grund genommen",
-    hint: "Prüfe, ob ein positives $q$ immer keine Lösung bedeutet: Bei $x^2 - 6x + 5 = 0$ ist $q = 5$ und es gibt zwei Lösungen. Entscheidend ist das Vorzeichen von $D$.",
-  },
+  "loesung-negativ": errorTexts("reason", "d-negativ-loesung-negativ"),
+  "kein-faktor": errorTexts("reason", "faktor-vor-x-quadrat"),
+  "q-positiv": errorTexts("reason", "q-positiv-nie"),
 };
 
 /** The options in an order that depends on the seed (a Fisher-Yates shuffle). */
@@ -46,18 +35,7 @@ function shuffled<T>(items: readonly T[], seed: number): T[] {
   return result;
 }
 
-const textOf = (id: OptionId, d: number, q: number): string => {
-  switch (id) {
-    case "richtig":
-      return `$D = ${d}$ ist kleiner als null, und aus einer negativen Zahl lässt sich keine Wurzel ziehen.`;
-    case "loesung-negativ":
-      return `$D = ${d}$ ist kleiner als null, also ist die Lösung eine negative Zahl.`;
-    case "kein-faktor":
-      return "Vor dem $x^2$ steht keine Zahl, deshalb gibt es keine Lösung.";
-    case "q-positiv":
-      return `$q = ${q}$ ist positiv, und dann gibt es nie eine Lösung.`;
-  }
-};
+const textOf = (id: OptionId, d: number, q: number): string => t(`task.warum.option.${id}`, { d, q });
 
 export const warum: TaskType = {
   id: "quadgl-warum-keine-loesung",
@@ -66,11 +44,7 @@ export const warum: TaskType = {
   aids: "none",
   answerForm: "choice",
   parameters: { p: { min: -18, max: 18, step: 2 }, q: { min: -81, max: 81, step: 1 } },
-  hints: [
-    "Berechne zuerst $D = (p/2)^2 - q$. Was ist das Besondere an dem Ergebnis?",
-    "$D$ steht in der Formel unter der Wurzel. Welche Zahlen haben eine Wurzel, und welche nicht?",
-    "Die Musterlösung rechnet $D$ aus und sagt, was ein negatives $D$ für die Wurzel und damit für die Lösungen heißt.",
-  ],
+  hints: hintsOf("warum"),
   typicalErrors: [],
   properties,
   generate: (seed): Task => {
@@ -80,7 +54,7 @@ export const warum: TaskType = {
       typeId: "quadgl-warum-keine-loesung",
       seed,
       values: valuesOf(pq),
-      statement: `Die Gleichung $${poly(1, pq.p, pq.q)} = 0$ hat keine Lösung. Welche Begründung stimmt?`,
+      statement: t("task.warum.statement", { equation: poly(1, pq.p, pq.q) }),
       options: shuffled(OPTIONS, seed).map((id) => ({ id, text: textOf(id, d, pq.q) })),
     };
   },
@@ -91,9 +65,9 @@ export const warum: TaskType = {
       context: { variables: [] },
       choiceErrors: { ...WRONG },
       modelSteps: [
-        `Aus $${poly(1, pq.p, pq.q)} = 0$ liest man $p = ${pq.p}$ und $q = ${pq.q}$ ab.`,
-        `$D = (p/2)^2 - q = ${pq.d}$ ist kleiner als null.`,
-        "In der Formel steht $D$ unter der Wurzel. Aus einer negativen Zahl lässt sich keine Wurzel ziehen, also gibt es keine Lösung.",
+        t("task.read-pq", { equation: poly(1, pq.p, pq.q), p: pq.p, q: pq.q }),
+        t("task.warum.step.2", { d: pq.d }),
+        t("task.warum.step.3"),
       ],
     };
   },

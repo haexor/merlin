@@ -9,6 +9,7 @@
 import { compareParsed } from "~/lib/checker/equal";
 import type { Line, TypicalError } from "~/lib/checker/errors";
 import type { NumbersLine } from "~/lib/checker/parse";
+import { errorTexts } from "./texts";
 import { intOf, lineOf, quadraticOf, setText, withoutOverlap, lin, poly } from "./equations";
 
 const lines = (...texts: string[]): Line[] => texts.map(lineOf);
@@ -35,36 +36,28 @@ function pureOf(line: Line): Pure | undefined {
 
 export const pureErrors: TypicalError[] = withoutOverlap([
   {
-    id: "vorzeichen-umstellen",
-    label: "Eine Zahl beim Umstellen mit gleichem Vorzeichen auf die andere Seite gebracht",
-    hint: "Prüfe das Vorzeichen der Zahl, die du auf die andere Seite gebracht hast: Dabei rechnest du auf beiden Seiten das Gegenteil, aus $+$ wird $-$ und aus $-$ wird $+$.",
+    ...errorTexts("pure", "vorzeichen-umstellen"),
     produce: (correct) => {
       const pure = pureOf(correct);
       return pure ? lines(`${poly(pure.a, 0, 0)} = ${pure.c}`) : [];
     },
   },
   {
-    id: "teilen-eine-seite",
-    label: "Beim Teilen nur eine Seite der Gleichung geteilt",
-    hint: "Prüfe, ob du beide Seiten geteilt hast: Was du auf der einen Seite rechnest, rechnest du auch auf der anderen.",
+    ...errorTexts("pure", "teilen-eine-seite"),
     produce: (correct) => {
       const pure = pureOf(correct);
       return pure && Math.abs(pure.a) > 1 ? lines(`x^2 = ${-pure.c}`) : [];
     },
   },
   {
-    id: "fehlendes-plusminus",
-    label: "Beim Wurzelziehen nur eine der beiden Lösungen genommen",
-    hint: "Prüfe, ob beim Wurzelziehen beide Vorzeichen vorkommen: Eine positive und eine negative Zahl haben dasselbe Quadrat.",
+    ...errorTexts("pure", "fehlendes-plusminus"),
     produce: (correct) => {
       const pure = pureOf(correct);
       return pure ? lines(`x = ${pure.root}`, `x = -${pure.root}`, setText(pure.root), setText(-pure.root)) : [];
     },
   },
   {
-    id: "wurzel-vergessen",
-    label: "Die Wurzel nicht gezogen",
-    hint: "Prüfe den Schritt von $x^2$ zu $x$: Um das Quadrat loszuwerden, ziehst du die Wurzel. Die Zahl auf der rechten Seite bleibt dabei nicht gleich.",
+    ...errorTexts("pure", "wurzel-vergessen"),
     produce: (correct) => {
       const pure = pureOf(correct);
       return pure ? lines(`x = ${pure.radicand}`, `x = -${pure.radicand}`, setText(pure.radicand, -pure.radicand)) : [];
@@ -81,27 +74,21 @@ function factorOf(line: Line): { a: number; b: number; s: number } | undefined {
 
 export const factorErrors: TypicalError[] = withoutOverlap([
   {
-    id: "klammer-vorzeichen",
-    label: "Beim Ausklammern das Vorzeichen in der Klammer verändert",
-    hint: "Prüfe die Klammer: Multipliziere sie wieder aus. Kommt wieder der Term heraus, mit dem du angefangen hast?",
+    ...errorTexts("factor", "klammer-vorzeichen"),
     produce: (correct) => {
       const factor = factorOf(correct);
       return factor ? lines(`x(${lin(factor.a, -factor.b)}) = 0`) : [];
     },
   },
   {
-    id: "durch-x-geteilt",
-    label: "Durch x geteilt, dabei geht die Lösung 0 verloren",
-    hint: "Prüfe, ob $x = 0$ eine Lösung ist. Beim Teilen durch $x$ geht sie verloren. Klammere $x$ lieber aus: Ein Produkt ist null, wenn ein Faktor null ist.",
+    ...errorTexts("factor", "durch-x-geteilt"),
     produce: (correct) => {
       const factor = factorOf(correct);
       return factor ? lines(`${lin(factor.a, factor.b)} = 0`) : [];
     },
   },
   {
-    id: "faktor-null-vorzeichen",
-    label: "Beim Auflösen der Gleichung aus der Klammer das Vorzeichen vertauscht",
-    hint: "Prüfe das Vorzeichen beim Umstellen: Setze deine Zahl in die Gleichung aus der Klammer ein. Wird sie null?",
+    ...errorTexts("factor", "faktor-null-vorzeichen"),
     produce: (correct) => {
       const quadratic = quadraticOf(correct);
       if (!quadratic || quadratic.a !== 0 || quadratic.b === 0 || quadratic.c % quadratic.b !== 0 || quadratic.c === 0) return [];
@@ -109,9 +96,7 @@ export const factorErrors: TypicalError[] = withoutOverlap([
     },
   },
   {
-    id: "loesungsmenge-eine",
-    label: "Nur eine der beiden Lösungen in die Lösungsmenge geschrieben",
-    hint: "Prüfe, wie viele Faktoren null werden können: Jeder Faktor liefert eine Lösung. Beide gehören in die Lösungsmenge $L$.",
+    ...errorTexts("factor", "loesungsmenge-eine"),
     produce: (correct) => {
       const factor = factorOf(correct);
       return factor ? lines(setText(factor.s), setText(0)) : [];
@@ -146,9 +131,7 @@ const wrongD = (shape: PqShape, value: number): Line[] => (value === shape.d ? [
 
 export const pqErrors: TypicalError[] = withoutOverlap([
   {
-    id: "p-vorzeichen",
-    label: "Bei -p/2 das Vorzeichen von p nicht umgedreht",
-    hint: "Prüfe die Formel: In $x = -p/2 + √D$ steht vor $p/2$ ein Minus. Ist $p$ negativ, wird aus $-p/2$ eine positive Zahl.",
+    ...errorTexts("pq", "p-vorzeichen"),
     produce: (correct) => {
       const shape = pqOf(correct);
       if (!shape || shape.s === undefined) return [];
@@ -158,9 +141,7 @@ export const pqErrors: TypicalError[] = withoutOverlap([
     },
   },
   {
-    id: "wurzel-vergessen",
-    label: "Die Wurzel aus D nicht gezogen",
-    hint: "Prüfe, ob du in der Formel $√D$ benutzt hast: Erst $D$ ausrechnen, dann daraus die Wurzel ziehen.",
+    ...errorTexts("pq", "wurzel-vergessen"),
     produce: (correct) => {
       const shape = pqOf(correct);
       if (!shape || shape.s === undefined || shape.d === shape.s || shape.d < 0) return [];
@@ -168,9 +149,7 @@ export const pqErrors: TypicalError[] = withoutOverlap([
     },
   },
   {
-    id: "fehlendes-plusminus",
-    label: "Nur eine der beiden Lösungen aus der Formel genommen",
-    hint: "Prüfe die Formel: Vor der Wurzel steht $+$ und $-$. Jedes Vorzeichen gibt eine Lösung.",
+    ...errorTexts("pq", "fehlendes-plusminus"),
     produce: (correct) => {
       const shape = pqOf(correct);
       if (!shape || shape.s === undefined || shape.d <= 0) return [];
@@ -178,45 +157,35 @@ export const pqErrors: TypicalError[] = withoutOverlap([
     },
   },
   {
-    id: "d-vorzeichen-q",
-    label: "Bei D das Vorzeichen von q nicht beachtet",
-    hint: "Prüfe die Formel $D = (p/2)^2 - q$: Vor $q$ steht ein Minus. Ist $q$ selbst negativ, wird daraus ein Plus.",
+    ...errorTexts("pq", "d-vorzeichen-q"),
     produce: (correct) => {
       const shape = pqOf(correct);
       return shape ? wrongD(shape, shape.h * shape.h + shape.q) : [];
     },
   },
   {
-    id: "d-ohne-halbieren",
-    label: "p für D nicht halbiert",
-    hint: "Prüfe den ersten Teil von $D$: In der Formel steht $(p/2)^2$, also erst $p$ halbieren, dann quadrieren.",
+    ...errorTexts("pq", "d-ohne-halbieren"),
     produce: (correct) => {
       const shape = pqOf(correct);
       return shape ? wrongD(shape, shape.p * shape.p - shape.q) : [];
     },
   },
   {
-    id: "d-ohne-quadrat",
-    label: "Die Hälfte von p für D nicht quadriert",
-    hint: "Prüfe, ob du $p/2$ quadriert hast: In $D$ steht $(p/2)^2$, nicht $p/2$.",
+    ...errorTexts("pq", "d-ohne-quadrat"),
     produce: (correct) => {
       const shape = pqOf(correct);
       return shape && Math.abs(shape.p / 2) > 1 ? wrongD(shape, shape.p / 2 - shape.q) : [];
     },
   },
   {
-    id: "d-null-keine-loesung",
-    label: "D = 0 als „keine Lösung“ gedeutet (D ≤ 0 statt D < 0)",
-    hint: "Prüfe, wann es keine Lösung gibt: nur bei $D < 0$. Bei $D = 0$ ist $√D = 0$, und es bleibt genau eine Lösung, $x = -p/2$.",
+    ...errorTexts("pq", "d-null-keine-loesung"),
     produce: (correct) => {
       const shape = pqOf(correct);
       return shape && shape.d === 0 ? lines("L = {}") : [];
     },
   },
   {
-    id: "d-negativ-wurzel",
-    label: "Aus der negativen Zahl D trotzdem die Wurzel gezogen",
-    hint: "Prüfe $D$: Ist $D$ negativ, gibt es keine Zahl, deren Quadrat $D$ ist. Die Gleichung hat dann keine Lösung, $L = {}$.",
+    ...errorTexts("pq", "d-negativ-wurzel"),
     produce: (correct) => {
       const shape = pqOf(correct);
       if (!shape || shape.d >= 0) return [];
@@ -228,9 +197,7 @@ export const pqErrors: TypicalError[] = withoutOverlap([
 /** The errors of the beet: those of the p-q formula for two solutions, and the one of multiplying out the first line. */
 export const beetErrors: TypicalError[] = withoutOverlap([
   {
-    id: "klammer-ausmultiplizieren",
-    label: "Die Klammer nicht vollständig ausmultipliziert",
-    hint: "Prüfe die Klammer: $x$ wird mit jedem Summanden in der Klammer multipliziert, nicht nur mit dem ersten.",
+    ...errorTexts("beet", "klammer-ausmultiplizieren"),
     produce: (correct) => {
       if (correct.kind !== "equation" || correct.left.kind !== "mul" || correct.left.left.kind !== "var" || correct.left.right.kind !== "add") return [];
       const [k, area] = [intOf(correct.left.right.right), intOf(correct.right)];
@@ -263,33 +230,23 @@ function wrongBoxes(correct: Line, make: (boxes: { p: number; q: number; d: numb
 export const boxErrors: TypicalError[] = withoutOverlap(
   [
     {
-      id: "p-vorzeichen",
-      label: "Das Vorzeichen von p nicht beachtet",
-      hint: "Prüfe $p$: Es ist die Zahl vor dem $x$ mit ihrem Vorzeichen, in $x^2 - 6x + 5 = 0$ also $-6$.",
+      ...errorTexts("box", "p-vorzeichen"),
       produce: (correct) => wrongBoxes(correct, ({ p, q, d }) => ({ p: -p, q, d })),
     },
     {
-      id: "q-vorzeichen",
-      label: "Das Vorzeichen von q nicht beachtet",
-      hint: "Prüfe $q$: Es ist die Zahl ohne $x$ am Ende mit ihrem Vorzeichen.",
+      ...errorTexts("box", "q-vorzeichen"),
       produce: (correct) => wrongBoxes(correct, ({ p, q, d }) => ({ p, q: -q, d })),
     },
     {
-      id: "d-vorzeichen-q",
-      label: "Bei D das Vorzeichen von q nicht beachtet",
-      hint: "Prüfe die Formel $D = (p/2)^2 - q$: Vor $q$ steht ein Minus. Ist $q$ selbst negativ, wird daraus ein Plus.",
+      ...errorTexts("pq", "d-vorzeichen-q"),
       produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: (p / 2) ** 2 + q })),
     },
     {
-      id: "d-ohne-halbieren",
-      label: "p für D nicht halbiert",
-      hint: "Prüfe den ersten Teil von $D$: In der Formel steht $(p/2)^2$, also erst $p$ halbieren, dann quadrieren.",
+      ...errorTexts("pq", "d-ohne-halbieren"),
       produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: p * p - q })),
     },
     {
-      id: "d-ohne-quadrat",
-      label: "Die Hälfte von p für D nicht quadriert",
-      hint: "Prüfe, ob du $p/2$ quadriert hast: In $D$ steht $(p/2)^2$, nicht $p/2$.",
+      ...errorTexts("pq", "d-ohne-quadrat"),
       produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: p / 2 - q })),
     },
   ],
