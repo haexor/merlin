@@ -11,6 +11,9 @@
   A page can ask for `centered`: then the content sits in the middle of the free height, so a short
   thought with its picture does not hug the top edge and leave the rest of the screen empty.
 
+  Nothing in a screen may move under the eyes of the person: the scroll area keeps the room of its scrollbar, and what appears later
+  (the message of a check, a line of an input problem) has its room reserved before it appears.
+
   A layout gets only its default slot from a page. A page with the regions turns the layout off in
   its meta (`layout: false`) and writes `<NuxtLayout name="lesson">` with the named slots itself.
 -->
@@ -26,7 +29,7 @@ defineProps<{ centered?: boolean }>();
       </div>
     </header>
 
-    <div class="min-h-0 flex-1 overflow-y-auto">
+    <div class="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
       <div :class="['mx-auto grid w-full max-w-6xl gap-6 px-4 py-4 split:grid-cols-2 split:py-8 wide:max-w-7xl', centered ? 'min-h-full content-center items-center' : '']">
         <main :class="$slots.visual ? '' : 'split:col-span-full mx-auto w-full max-w-4xl'" class="order-2 flex min-w-0 flex-col gap-6 split:order-1">
           <slot />

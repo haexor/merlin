@@ -135,6 +135,7 @@ Eine Seite benutzt eines dieser Layouts und definiert keine eigene äußere Stru
 - Do: Ein Bild füllt seine Fläche und trägt höchstens drei kurze Beschriftungen am Gegenstand (Abschnitt 12).
 - Do: Sterne zeigen nachgewiesenes Verstehen (FR-033).
 - Don't: dekorative Bilder, Figuren oder Animationen in Theorie und Aufgaben ohne mathematische Funktion.
+- Don't: Sprünge. Nichts auf dem Bildschirm verschiebt sich unter den Augen des Schülers, nirgends: Was später erscheint (die Meldung „Geschafft“, die Zeile zu einer nicht lesbaren Eingabe), hat seinen Platz von Anfang an (unsichtbar oder in einem freien Streifen); der Scrollbereich behält den Platz seiner Leiste (`scrollbar-gutter`); Neues kommt unter das Vorhandene, nie dazwischen. Das gilt auch, wenn der Inhalt in der Mitte der Höhe steht.
 - Don't: Serien (Streaks), Leben oder Herzen, Ranglisten, Vergleiche mit anderen, kaufbare Vorteile, Belohnung allein für Teilnahme, Benachrichtigungen von sich aus (FR-018).
 - Don't: Sterne abziehen oder fehlende Sterne als Rückstand zeigen; die Sterne 4 und 5 sind freiwillig (FR-034).
 - Don't: `primary` oder `success` als Schmuck, und keine Markenfarbe für die Oberfläche von Merlin.

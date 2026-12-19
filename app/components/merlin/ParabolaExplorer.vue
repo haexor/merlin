@@ -130,7 +130,8 @@ const moveE = (value: number[] | undefined): void => {
       <template v-if="!verticalOnly"><span class="font-semibold text-chart-3">{{ notation.d }}</span>: {{ t("explore.hint.d") }} · </template>
       <span class="font-semibold text-chart-2">{{ notation.e }}</span>: {{ t("explore.hint.e") }}
     </p>
-    <p v-if="found" class="rounded-md bg-muted p-3 text-sm" data-testid="explore-found" aria-live="polite">
+    <!-- The line that says it worked keeps its room before it does, hidden, so that nothing moves when it appears. -->
+    <p :class="['rounded-md p-3 text-sm', found ? 'bg-muted' : 'invisible']" data-testid="explore-found" aria-live="polite" :aria-hidden="!found">
       <MathText :text="t('explore.found', { term: termOfShift(state), vertex: vertexText(vertex) })" />
     </p>
   </div>

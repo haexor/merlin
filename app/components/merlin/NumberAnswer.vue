@@ -44,21 +44,22 @@ const frameOf = (id: string): string | undefined => {
 
 <template>
   <div class="flex flex-col gap-3">
-    <div class="grid gap-4 sm:grid-cols-2">
-      <UiInput
-        v-for="field in fields"
-        :key="field.id"
-        :model-value="modelValue[field.id] ?? ''"
-        :label="field.label"
-        :error="errorOf(field.id)"
-        :disabled="disabled"
-        :class="frameOf(field.id)"
-        inputmode="text"
-        autocomplete="off"
-        @update:model-value="update(field.id, String($event ?? ''))"
-        @blur="onLeave(field.id)"
-        @keydown.enter="emit('submit')"
-      />
+    <div class="grid gap-x-4 sm:grid-cols-2">
+      <!-- The line of an input problem has its room under the field from the start and lies over it, so that nothing moves when it appears. -->
+      <div v-for="field in fields" :key="field.id" class="relative pb-6 [&_[role=alert]]:absolute [&_[role=alert]]:bottom-0 [&_[role=alert]]:left-0">
+        <UiInput
+          :model-value="modelValue[field.id] ?? ''"
+          :label="field.label"
+          :error="errorOf(field.id)"
+          :disabled="disabled"
+          :class="frameOf(field.id)"
+          inputmode="text"
+          autocomplete="off"
+          @update:model-value="update(field.id, String($event ?? ''))"
+          @blur="onLeave(field.id)"
+          @keydown.enter="emit('submit')"
+        />
+      </div>
     </div>
     <p class="text-sm text-muted-foreground">{{ t("answer.number.format") }}</p>
   </div>
