@@ -374,8 +374,7 @@ class Reader {
   }
 }
 
-/** Read a term, an equation, a point or a solution set. */
-export function parse(text: string, context: ParseContext): ParseResult {
+function parseOnce(text: string, context: ParseContext): ParseResult {
   try {
     if (text.length > MAX_LENGTH) throw new Failure("too-long", { start: 0, end: text.length });
     return new Reader(tokenize(text), text.length, context).read();
@@ -383,4 +382,30 @@ export function parse(text: string, context: ParseContext): ParseResult {
     if (error instanceof Failure) return { kind: "unreadable", reason: error.reason, where: error.where };
     throw error;
   }
+}
+
+const PLUS_MINUS = /±|\+\/-|\+-/g;
+
+/**
+ * `x = ±4` and `x = -p/2 ± √D` stand for the two lines `x = 4` and `x = -4`: read as the solution set of
+ * both. Only one `±`, only in an equation with a single variable alone on the left. A sign at the very
+ * start of the right side has nothing before it, so the first line has no sign there.
+ */
+function readPlusMinus(text: string, context: ParseContext): Parsed | undefined {
+  const found = [...text.matchAll(PLUS_MINUS)];
+  if (found.length !== 1) return undefined;
+  const { index, 0: token } = found[0]!;
+  const before = text.slice(0, index);
+  const after = text.slice(index + token.length);
+  const leading = /=\s*$/.test(before);
+  const [plus, minus] = [parseOnce(`${before}${leading ? "" : "+"}${after}`, context), parseOnce(`${before}-${after}`, context)];
+  if (plus.kind !== "equation" || minus.kind !== "equation") return undefined;
+  if (plus.left.kind !== "var" || minus.left.kind !== "var" || plus.left.name !== minus.left.name) return undefined;
+  return { kind: "solutionSet", elements: [plus.right, minus.right] };
+}
+
+/** Read a term, an equation, a point or a solution set. */
+export function parse(text: string, context: ParseContext): ParseResult {
+  // `+-` is shown as ± in the input (`formulaNotation`), so it is read as ± too.
+  return readPlusMinus(text, context) ?? parseOnce(text, context);
 }
