@@ -84,7 +84,7 @@ const feedback = computed(() => {
       if (props.errorLabel) lines.push(t("feedback.wrong.kind", { label: props.errorLabel }));
       lines.push(judgement.hint ?? t("feedback.wrong.generic"));
     }
-    if (props.kind === "finalRecall") lines.push(t("feedback.final.wrong"));
+    if (props.kind === "finalRecall") lines.push(t(props.finished ? "feedback.final.wrong" : "feedback.final.retry"));
     return { kind: "hint" as const, title: t("feedback.wrong.title"), lines };
   }
   return { kind: "input" as const, title: t("feedback.input.title"), lines: [t(judgement.status === "unreadable" ? "feedback.input.unreadable" : "feedback.input.unverifiable")] };

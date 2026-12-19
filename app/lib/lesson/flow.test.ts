@@ -136,9 +136,10 @@ describe("the help ladder (FR-010, FR-012)", () => {
     expect(requestHelp(submitted(FRESH_TASK), "finalRecall").helpLevel).toBe(0);
   });
 
-  it("shows the solution of the final recall only after the attempt or after giving up, and gives up without counting it as help", () => {
+  it("shows the solution of the final recall only after the last try or after giving up, and gives up without counting it as help", () => {
     expect(modelSolutionVisible(FRESH_TASK, "finalRecall")).toBe(false);
-    expect(modelSolutionVisible(submitted(FRESH_TASK), "finalRecall")).toBe(true);
+    expect(modelSolutionVisible(submitted(FRESH_TASK), "finalRecall")).toBe(false);
+    expect(modelSolutionVisible(submitted(submitted(FRESH_TASK)), "finalRecall")).toBe(true);
     const gaveUp = giveUp(FRESH_TASK, "finalRecall");
     expect(modelSolutionVisible(gaveUp, "finalRecall")).toBe(true);
     expect(gaveUp.helpLevel).toBe(0);

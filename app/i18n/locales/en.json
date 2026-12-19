@@ -199,7 +199,7 @@
       "3": "Model solution"
     },
     "modelLocked": "The model solution comes after an attempt.",
-    "none": "There is no help here. Show what you can do on your own. If it does not work out, you see the solution afterwards.",
+    "none": "There is no help here. Show what you can do on your own. You have two tries. If it does not work out, you see the solution afterwards.",
     "giveUp": "Give up the task and see the model solution"
   },
   "feedback": {
@@ -214,7 +214,8 @@
       "generic": "Check the answer again, step by step."
     },
     "final": {
-      "wrong": "The final recall has only one try. The model solution is below."
+      "wrong": "That was your last try. The model solution is below.",
+      "retry": "You have one more try. Improve your answer and check it again."
     },
     "input": {
       "title": "I cannot read this yet",

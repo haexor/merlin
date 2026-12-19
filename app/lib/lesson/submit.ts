@@ -11,7 +11,7 @@ import type { PathLineInput } from "~/lib/checker/line";
 import type { Span } from "~/lib/checker/parse";
 import type { AttemptRow } from "~/lib/progress/validators";
 import type { AttemptPhase, HelpLevel } from "~/lib/progress/vocabulary";
-import { submitted, type PhaseKind, type TaskProgress } from "./flow";
+import { FINAL_RECALL_TRIES, submitted, type PhaseKind, type TaskProgress } from "./flow";
 
 /** What the student typed: one text, or the text of each named box. */
 export type Answer = string | Readonly<Record<string, string>>;
@@ -64,12 +64,13 @@ export function judge(type: TaskType, task: Task, answer: Answer): Judgement {
 
 /**
  * What a judgement does to a task: a right or wrong answer is a submission, an input problem is not.
- * A task is finished by a right answer; in the final recall also by a wrong one, because there is only
- * one try (FR-012). A wrong answer in a practice phase can be corrected and handed in again.
+ * A task is finished by a right answer. A wrong answer can be corrected and handed in again; in the
+ * final recall there is one correction, and a wrong second answer finishes the task (FR-012).
  */
 export function settle(kind: PhaseKind, progress: TaskProgress, judgement: Judgement): { progress: TaskProgress; finished: boolean } {
   if (judgement.status === "unreadable" || judgement.status === "unverifiable") return { progress, finished: false };
-  return { progress: submitted(progress), finished: judgement.status === "correct" || kind === "finalRecall" };
+  const counted = submitted(progress);
+  return { progress: counted, finished: judgement.status === "correct" || (kind === "finalRecall" && counted.submissions >= FINAL_RECALL_TRIES) };
 }
 
 export interface AttemptContext {

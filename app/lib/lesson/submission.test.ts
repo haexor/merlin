@@ -134,8 +134,10 @@ describe("settlePath and canResubmit: what handing in does to the task", () => {
     expect(settlePath("guidedPractice", FRESH_TASK, wrong).finished).toBe(false);
   });
 
-  it("finishes the final recall by the first submission, right or wrong (FR-012)", () => {
-    expect(settlePath("finalRecall", FRESH_TASK, wrong).finished).toBe(true);
+  it("lets the final recall be corrected once, and finishes it by the second submission (FR-012)", () => {
+    const first = settlePath("finalRecall", FRESH_TASK, wrong);
+    expect(first.finished).toBe(false);
+    expect(settlePath("finalRecall", first.progress, wrong).finished).toBe(true);
   });
 
   it("counts nothing for an input problem, an empty path or an undecided path", () => {
@@ -148,7 +150,9 @@ describe("settlePath and canResubmit: what handing in does to the task", () => {
     expect(canResubmit("freePractice", settlePath("freePractice", FRESH_TASK, wrong))).toBe(true);
     expect(canResubmit("guidedPractice", settlePath("guidedPractice", FRESH_TASK, wrong))).toBe(true);
     expect(canResubmit("freePractice", settlePath("freePractice", FRESH_TASK, correct))).toBe(false);
-    expect(canResubmit("finalRecall", settlePath("finalRecall", FRESH_TASK, wrong))).toBe(false);
+    const first = settlePath("finalRecall", FRESH_TASK, wrong);
+    expect(canResubmit("finalRecall", first)).toBe(true);
+    expect(canResubmit("finalRecall", settlePath("finalRecall", first.progress, wrong))).toBe(false);
   });
 
   it("offers the model solution only after the first evaluation (FR-010)", () => {
@@ -156,7 +160,9 @@ describe("settlePath and canResubmit: what handing in does to the task", () => {
     expect(nextHelpLevel(afterTwo, "freePractice")).toBeNull();
     const evaluated = settlePath("freePractice", afterTwo, wrong).progress;
     expect(nextHelpLevel(evaluated, "freePractice")).toBe(3);
-    expect(modelSolutionVisible(settlePath("finalRecall", FRESH_TASK, wrong).progress, "finalRecall")).toBe(true);
+    const first = settlePath("finalRecall", FRESH_TASK, wrong);
+    expect(modelSolutionVisible(first.progress, "finalRecall")).toBe(false);
+    expect(modelSolutionVisible(settlePath("finalRecall", first.progress, wrong).progress, "finalRecall")).toBe(true);
     expect(modelSolutionVisible(FRESH_TASK, "finalRecall")).toBe(false);
   });
 });

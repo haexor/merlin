@@ -199,7 +199,7 @@
       "3": "Musterlösung"
     },
     "modelLocked": "Die Musterlösung gibt es nach einem Versuch.",
-    "none": "Hier gibt es keine Hilfen. Zeig, was du allein kannst. Klappt es nicht, siehst du danach die Lösung.",
+    "none": "Hier gibt es keine Hilfen. Zeig, was du allein kannst. Du hast zwei Versuche. Klappt es nicht, siehst du danach die Lösung.",
     "giveUp": "Aufgabe aufgeben und Musterlösung ansehen"
   },
   "feedback": {
@@ -214,7 +214,8 @@
       "generic": "Prüfe die Antwort Schritt für Schritt noch einmal."
     },
     "final": {
-      "wrong": "Im Abschluss gibt es nur einen Versuch. Die Musterlösung steht unten."
+      "wrong": "Das war dein letzter Versuch. Die Musterlösung steht unten.",
+      "retry": "Du hast noch einen Versuch. Verbessere deine Antwort und prüfe sie noch einmal."
     },
     "input": {
       "title": "Das kann ich so noch nicht lesen",

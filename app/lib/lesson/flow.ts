@@ -79,6 +79,9 @@ export interface TaskProgress {
 
 export const FRESH_TASK: TaskProgress = { helpLevel: 0, submissions: 0, gaveUp: false };
 
+/** The final recall allows one correction: the second handing in is the last (FR-012). Only the first counts for the stars (FR-037). */
+export const FINAL_RECALL_TRIES = 2;
+
 /** The final recall is without help (FR-012). */
 export const helpAllowed = (kind: PhaseKind): boolean => kind !== "finalRecall";
 
@@ -108,7 +111,7 @@ export function giveUp(progress: TaskProgress, kind: PhaseKind): TaskProgress {
 /** May the student see the model solution of this task now? */
 export function modelSolutionVisible(progress: TaskProgress, kind: PhaseKind): boolean {
   if (progress.gaveUp) return true;
-  return helpAllowed(kind) ? progress.helpLevel >= 3 : progress.submissions > 0;
+  return helpAllowed(kind) ? progress.helpLevel >= 3 : progress.submissions >= FINAL_RECALL_TRIES;
 }
 
 export type PhaseState = "done" | "current" | "upcoming";

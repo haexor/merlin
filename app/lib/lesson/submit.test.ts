@@ -80,8 +80,12 @@ describe("settle: what a judgement does to the progress of a task", () => {
     expect(settle("freePractice", FRESH_TASK, wrong).finished).toBe(false);
   });
 
-  it("finishes the final recall with the first judged answer, right or wrong (FR-012)", () => {
-    expect(settle("finalRecall", FRESH_TASK, wrong)).toEqual({ progress: { ...FRESH_TASK, submissions: 1 }, finished: true });
+  it("lets the final recall be corrected once: the first wrong answer does not finish it, the second does (FR-012)", () => {
+    const first = settle("finalRecall", FRESH_TASK, wrong);
+    expect(first).toEqual({ progress: { ...FRESH_TASK, submissions: 1 }, finished: false });
+    expect(settle("finalRecall", first.progress, wrong)).toEqual({ progress: { ...FRESH_TASK, submissions: 2 }, finished: true });
+    expect(settle("finalRecall", first.progress, { status: "correct" }).finished).toBe(true);
+    expect(settle("finalRecall", FRESH_TASK, { status: "correct" }).finished).toBe(true);
   });
 
   it("does not count an input problem as a submission", () => {

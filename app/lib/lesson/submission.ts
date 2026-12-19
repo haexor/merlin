@@ -95,7 +95,7 @@ export function settlePath(kind: PhaseKind, progress: TaskProgress, judgement: P
   return settle(kind, progress, judgement);
 }
 
-/** May the student improve the path and hand it in again? Until the task is finished: a right path finishes it, and so does the one try of the final recall. */
+/** May the student improve the path and hand it in again? Until the task is finished: a right path finishes it, and so does the last try of the final recall. */
 export const canResubmit = (_kind: PhaseKind, settled: { readonly finished: boolean }): boolean => !settled.finished;
 
 /** The row for a handed-in path: `first_error_line` is counted from 1, `null` if no line was wrong. */
