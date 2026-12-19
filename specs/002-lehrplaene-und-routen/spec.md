@@ -15,6 +15,7 @@
 - Q: Ersetzen Stufen je Fertigkeit (Neu, Angefangen, Sicher, Gefestigt) die Sterne aus 001? → A: Das ist nur eine andere Darstellung derselben Sache. Es bleibt bei den bis zu fünf goldenen Sternen aus FR-033/FR-034 von 001. Neu ist, dass sie je Fertigkeit geführt werden; eigene Stufennamen gibt es nicht.
 - Q: Wie wird der Schlüssel einer Schule vertrauenswürdig? → A: Merlin braucht keine eigenen Schlüssel. haex-vault hat eine Identität je Vault, Kontakte mit bestätigter Herkunft und Weitergabe an Kontakte. Eine Lehrkraft gibt ihren Plan über die Vault an ihre Kontakte weiter; welcher Kontakt einen Plan geschickt hat, sagt die Vault. Eigene Signaturen, Prüfsummen und Schulschlüssel entfallen.
 - Q: Gehört ein Werkzeug für eigene Module von Lehrkräften in dieses Feature? → A: Nein. Lehrkräfte bauen in 002 nur Pläne aus Modulen der Bibliothek; eigene Module kommen später.
+- Q: Muss ein Modul 10 bis 15 Minuten dauern? → A: Nein. 10 bis 15 Minuten sind ein Richtwert. Es kann kürzere und längere Module und Übungen geben.
 
 ## Verhältnis zu Spec 001
 
@@ -138,7 +139,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 
 #### Bibliothek und Fertigkeiten
 
-- **FR-001**: Der Stoff MUSS in einer Bibliothek aus Modulen liegen. Ein Modul hat genau ein Lernziel, dauert 10 bis 15 Minuten und trägt kein Bundesland, keine Schulform und keine Klassenstufe.
+- **FR-001**: Der Stoff MUSS in einer Bibliothek aus Modulen liegen. Ein Modul hat genau ein Lernziel und eine geschätzte Dauer (Richtwert 10 bis 15 Minuten; kürzere und längere sind erlaubt) und trägt kein Bundesland, keine Schulform und keine Klassenstufe.
 - **FR-002**: Jedes Modul MUSS angeben, welche Fertigkeiten es lehrt und welche es voraussetzt.
 - **FR-003**: Fertigkeiten MÜSSEN durch Beziehungen „kommt vorher“ verbunden sein. Diese Beziehungen DÜRFEN KEINEN Kreis bilden.
 - **FR-004**: Die vorhandenen Einheiten aus 001 MÜSSEN als Module in der Bibliothek stehen; jedes Lernziel aus 001 MUSS einer Fertigkeit entsprechen.
@@ -210,7 +211,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 
 - **Fertigkeit**: etwas, das der Schüler kann oder lernt (zum Beispiel „Scheitelpunkt aus der Scheitelpunktform ablesen“); entspricht dem Lernziel aus 001. Hat eine stabile Kennung und Beziehungen „kommt vorher“ zu anderen Fertigkeiten.
 - **Fertigkeiten-Graph**: alle Fertigkeiten mit ihren „kommt vorher“-Beziehungen, ohne Kreis. Prüft Pläne und Stationen, bestimmt aber keine Reihenfolge.
-- **Modul**: eine Lerneinheit von 10 bis 15 Minuten zu genau einem Lernziel; Art Begriff oder Verfahren; folgt dem Ablauf aus FR-030; lehrt und setzt Fertigkeiten voraus; hat Kennung, Version, Herausgeber, Lizenz und optional einen Vorgänger. Entspricht der Einheit aus 001.
+- **Modul**: eine Lerneinheit zu genau einem Lernziel mit geschätzter Dauer (Richtwert 10 bis 15 Minuten); Art Begriff oder Verfahren; folgt dem Ablauf aus FR-030; lehrt und setzt Fertigkeiten voraus; hat Kennung, Version, Herausgeber, Lizenz und optional einen Vorgänger. Entspricht der Einheit aus 001.
 - **Bibliothek**: alle vorhandenen Module mit ihrem Graphen, unabhängig von Bundesland und Klasse.
 - **Lehrplan**: geordnete Auswahl von Modulen in Etappen, mit Herkunft, Kennung, Version, Lizenz, optional Datum und Bezug zum amtlichen Lehrplan.
 - **Etappe**: Abschnitt eines Lehrplans mit Name, Reihenfolge, optional Zeitrichtwert und Wahlteilen.

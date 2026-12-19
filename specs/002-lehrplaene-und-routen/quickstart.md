@@ -28,7 +28,7 @@ Erwartet: alles grün. Diese Tests decken die Spec ab:
 | `app/lib/schedule/repetition.test.ts` | Fälligkeit nach den Abständen, Neubeginn nach Fehler, „Auffrischen“ |
 | `app/lib/progress/vaultStorage.test.ts` | Lernstand aus 001 wird nach der Migration unverändert gelesen (SC-008) |
 | `app/lib/plan/share.test.ts` | Nutzlast senden und empfangen über ein nachgebautes `peers`; falsche Nutzlast wird ignoriert; ältere Version fragt nach |
-| `app/content/modules.test.ts` | jedes ausgelieferte Modul hat `kind`, genau einen Merksatz (`role: "rule"`) und 10 bis 15 Minuten (SC-011) |
+| `app/content/modules.test.ts` | jedes ausgelieferte Modul hat `kind` und genau einen Merksatz (`role: "rule"`) (SC-011) |
 
 ## B. Im Vault, ein Gerät
 

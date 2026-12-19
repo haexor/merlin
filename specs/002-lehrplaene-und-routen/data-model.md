@@ -42,7 +42,7 @@ Entfernt: `region` und `grade`; sie stehen jetzt im Lehrplan (übernimmt T146 au
 | `replaces` | Modul-Kennung, optional | Vorgänger (FR-005) |
 | `publisher` | `merlin` | in 002 nur Merlin (FR-045) |
 | `license` | SPDX-Kennung | zum Beispiel `CC-BY-SA-4.0` (FR-049) |
-| `estimatedMinutes` | 10 bis 15 | enger als in 001 (5 bis 20), FR-001 |
+| `estimatedMinutes` | ganze Zahl | Richtwert 10 bis 15, keine Grenze (FR-001); die Spanne des Schemas aus 001 bleibt |
 | Theorie-Schritt `role` | `origin` \| `limit` \| `rule` | genau ein Schritt mit `rule` je Modul (Ordnen, FR-030) |
 
 Welche Fertigkeiten ein Modul voraussetzt, folgt aus `requires` seiner Fertigkeit. Ein eigenes Feld am Modul gibt es nicht: Das wäre eine zweite Quelle für dieselbe Aussage.
