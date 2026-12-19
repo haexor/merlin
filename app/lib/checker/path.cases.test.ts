@@ -33,3 +33,27 @@ describe("solutions written one under the other", () => {
     expect(verdict(["x^2 = 16", "x = 4", "x = 4"]).lines).toEqual(["valid", "invalid", "followUp"]);
   });
 });
+
+describe("a solution written with ±", () => {
+  it("stands for both solutions in one line", () => {
+    const result = verdict(["x^2 = 16", "x = ±4"]);
+    expect(result.lines).toEqual(["valid", "valid"]);
+    expect(result.complete).toBe(true);
+    expect(verdict(["x^2 = 16", "x = +-4"]).lines).toEqual(["valid", "valid"]);
+    expect(verdict(["x^2 = 16", "x = +/-4"]).lines).toEqual(["valid", "valid"]);
+  });
+
+  it("is wrong when the numbers are not the solutions", () => {
+    expect(verdict(["x^2 = 16", "x = ±3"]).lines).toEqual(["valid", "invalid"]);
+  });
+
+  it("works with a number before the sign", () => {
+    const quadratic: PathTask = { ...square, start: "x^2 - 6x + 5 = 0", goal: { kind: "solutionSet", set: "L = {1; 5}" } };
+    expect(verdict(["x^2 - 6x + 5 = 0", "(x - 3)^2 = 4", "x = 3 ± 2"], quadratic).complete).toBe(true);
+  });
+
+  it("is unreadable with two signs or none of an unknown on the left", () => {
+    expect(verdict(["x^2 = 16", "x = ±4 ± 1"]).lines[1]).toBe("unreadable");
+    expect(verdict(["x^2 = 16", "x + 1 = ±4"]).lines[1]).toBe("unreadable");
+  });
+});
