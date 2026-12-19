@@ -312,6 +312,7 @@
         "name": "Zweig {name}"
       },
       "add": "Zeile hinzufügen",
+      "several": "Hat die Gleichung zwei Lösungen? Schreib jede in eine eigene Zeile, {first} und {second}, oder beide zusammen als {both}.",
       "remove": "Zeile entfernen"
     },
     "state": {

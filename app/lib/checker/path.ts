@@ -20,7 +20,7 @@ import type { CheckContext } from "./context";
 import { compareSets } from "./equation";
 import { normalForm } from "./equal";
 import { matchTypicalError, type TypicalError } from "./errors";
-import { noteMatches, prepareContext, readLine, readNote, withGivens, type LineRole, type PathContext, type PathLineInput } from "./line";
+import { noteMatches, prepareContext, readLine, readNote, withGivens, type LineRole, type PathContext, type PathLineInput, type ReadLine } from "./line";
 import { Unverifiable, type Num } from "./number";
 import { parse, type Expr, type Parsed, type Span, type UnreadableReason } from "./parse";
 import { constantValue } from "./polynomial";
@@ -184,9 +184,45 @@ function statusOf(verdicts: readonly LineVerdict[]): PartStatus {
   return verdicts.every((verdict) => verdict === "unverifiable") ? "unchecked" : "ok";
 }
 
+/**
+ * Several solutions written one under the other (`x = 4`, then `x = -4`) are the cases of the line
+ * before them, as if each stood in its own branch (`x₁`, `x₂`): the student does not have to know the
+ * branch button. It takes a run of two or more lines `unknown = number` with no branch and different
+ * numbers; equal numbers share a branch. A single such line stays on the main path and is still
+ * wrong when it drops a solution. Lines that cannot be read do not break a run.
+ */
+function withCases(read: readonly ReadLine[], context: PathContext): ReadLine[] {
+  const result = [...read];
+  let run: { index: number; name: string; value: Num }[] = [];
+  const close = (): void => {
+    const values: Num[] = [];
+    for (const member of run) if (!values.some((known) => compareSets({ kind: "finite", roots: [known] }, { kind: "finite", roots: [member.value] }) === "equal")) values.push(member.value);
+    if (values.length >= 2) {
+      for (const member of run) {
+        const at = values.findIndex((known) => compareSets({ kind: "finite", roots: [known] }, { kind: "finite", roots: [member.value] }) === "equal");
+        const item = result[member.index]!;
+        if (item.ok) result[member.index] = { ...item, branch: `${member.name}${at + 1}` };
+      }
+    }
+    run = [];
+  };
+  read.forEach((item, index) => {
+    if (!item.ok) return;
+    const value = item.role === "chain" && item.branch === undefined ? valueOf(item.line, context) : undefined;
+    const name = item.line.kind === "equation" && item.line.left.kind === "var" ? item.line.left.name : undefined;
+    if (value && name && (run.length === 0 || run[0]!.name === name)) run.push({ index, name, value });
+    else {
+      close();
+      if (value && name) run.push({ index, name, value });
+    }
+  });
+  close();
+  return result;
+}
+
 export function checkPath(task: PathTask, input: readonly PathLineInput[], answerSentence = ""): PathVerdict {
   const { context, start, goal } = prepare(task);
-  const read = input.map((entry) => readLine(entry, context));
+  const read = withCases(input.map((entry) => readLine(entry, context)), context);
   const verdicts: LineVerdict[] = [];
   const problems: (LineProblem | undefined)[] = [];
   const entries: Entry[] = [];
