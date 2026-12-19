@@ -76,14 +76,14 @@ const moveE = (value: number[] | undefined): void => {
     <p class="text-base font-medium"><MathText :text="prompt" /></p>
 
     <div class="flex flex-col items-center gap-1" data-testid="explore-equation" :aria-label="t('explore.equation', { term: termOfShift(state) })">
-      <p class="flex items-end gap-1 text-4xl font-semibold tabular-nums" aria-hidden="true">
+      <p class="mb-5 flex items-baseline gap-2 text-4xl font-semibold tabular-nums" aria-hidden="true">
         <template v-if="verticalOnly"><span>{{ notation.plain }}<sup class="text-2xl">2</sup></span></template>
         <template v-else>
           <span>{{ notation.open }}</span>
-          <span class="flex flex-col items-center"><span class="rounded-md bg-chart-3/20 px-2 text-chart-3" data-testid="equation-d">{{ equation.d }}</span><span class="text-xs font-normal text-chart-3">{{ notation.d }}</span></span>
+          <span class="relative"><span class="rounded-md bg-chart-3/20 px-2 text-chart-3" data-testid="equation-d">{{ equation.d }}</span><span class="absolute left-1/2 top-full -translate-x-1/2 text-xs font-normal text-chart-3">{{ notation.d }}</span></span>
           <span>)<sup class="text-2xl">2</sup></span>
         </template>
-        <span class="flex flex-col items-center"><span class="rounded-md bg-chart-2/20 px-2 text-chart-2" data-testid="equation-e">{{ equation.e }}</span><span class="text-xs font-normal text-chart-2">{{ notation.e }}</span></span>
+        <span class="relative"><span class="rounded-md bg-chart-2/20 px-2 text-chart-2" data-testid="equation-e">{{ equation.e }}</span><span class="absolute left-1/2 top-full -translate-x-1/2 text-xs font-normal text-chart-2">{{ notation.e }}</span></span>
       </p>
       <p class="text-sm text-muted-foreground"><MathText :text="vertexText(vertex)" /></p>
     </div>
