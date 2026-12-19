@@ -5,6 +5,7 @@
  * main one (FR-009). The texts are the unit's own and neutral (FR-011).
  */
 import type { Solution, Task, TaskProperty, TaskType } from "~/content/schema";
+import { localized } from "~/content/text";
 import { compareParsed } from "~/lib/checker/equal";
 import type { ErrorMatch, Line, TypicalError } from "~/lib/checker/errors";
 import { parse, type Expr } from "~/lib/checker/parse";
@@ -48,7 +49,7 @@ function wrongBoxes(correct: Line, make: (box: { h: Expr; k: Expr }) => { h: Exp
 
 const negate = (expr: Expr): Expr => ({ kind: "neg", arg: expr });
 
-const vertexErrors: TypicalError[] = [
+const vertexErrors: TypicalError[] = localized(() => [
   {
     id: "vorzeichen-klammer",
     label: t("error.vertex.vorzeichen-klammer.label"),
@@ -77,7 +78,7 @@ const vertexErrors: TypicalError[] = [
         (wrong) => [vertexErrors[0], vertexErrors[1]].every((single) => single?.produce(correct).every((other) => compareParsed(wrong, other) === "different")),
       ),
   },
-];
+]);
 
 /** Model lines for reading the vertex, in the unit's notation. */
 function vertexSteps(vertex: Vertex): readonly string[] {
@@ -87,7 +88,7 @@ function vertexSteps(vertex: Vertex): readonly string[] {
   return [first, second, t("task.step.vertex", { vertex: vertexText(vertex) })];
 }
 
-const scheitelpunktAblesen: TaskType = {
+const scheitelpunktAblesen: TaskType = localized(() => ({
   id: "normalparabel-scheitelpunkt-ablesen",
   goalId: GOAL,
   kind: "recall",
@@ -119,7 +120,7 @@ const scheitelpunktAblesen: TaskType = {
       modelSteps: vertexSteps(vertex),
     };
   },
-};
+}));
 
 // ------------------------------------------------------------------ the direction of the shift
 
@@ -145,7 +146,7 @@ function shuffled<T>(items: readonly T[], seed: number): T[] {
   return result;
 }
 
-const richtungErrors = {
+const richtungErrors = localized(() => ({
   horizontal: {
     id: "vorzeichen-klammer",
     label: t("error.direction.horizontal.label"),
@@ -161,9 +162,9 @@ const richtungErrors = {
     label: t("error.direction.both.label"),
     hint: t("error.direction.both.hint"),
   },
-} as const satisfies Record<string, ErrorMatch>;
+} as const satisfies Record<string, ErrorMatch>));
 
-const richtung: TaskType = {
+const richtung: TaskType = localized(() => ({
   id: "normalparabel-richtung",
   goalId: GOAL,
   kind: "recall",
@@ -208,7 +209,7 @@ const richtung: TaskType = {
       ],
     };
   },
-};
+}));
 
 // ------------------------------------------------------------------ the term of a shift
 
@@ -225,7 +226,7 @@ function termLines(correct: Line, make: (vertex: Vertex) => readonly string[]): 
   return lines;
 }
 
-const termErrors: TypicalError[] = [
+const termErrors: TypicalError[] = localized(() => [
   {
     id: "vorzeichen-klammer",
     label: t("error.term.vorzeichen-klammer.label"),
@@ -262,9 +263,9 @@ const termErrors: TypicalError[] = [
     hint: t("error.term.zahlen-vertauscht.hint"),
     produce: (correct) => termLines(correct, ({ h, k }) => [looseTerm(k, h), looseTerm(-k, -h)]),
   },
-];
+]);
 
-const funktionsterm: TaskType = {
+const funktionsterm: TaskType = localized(() => ({
   id: "normalparabel-funktionsterm",
   goalId: GOAL,
   kind: "recall",
@@ -300,14 +301,14 @@ const funktionsterm: TaskType = {
       ],
     };
   },
-};
+}));
 
 // ------------------------------------------------------------------ the reason (FR-047)
 
 /** The answers of the reason task: the right one and three that each miss one step of the thinking. */
 const REASON_OPTIONS = ["richtig", "vorzeichen", "zahl-am-ende", "quadrat-groesst"] as const;
 
-const begruendungErrors = {
+const begruendungErrors = localized(() => ({
   vorzeichen: {
     id: "vorzeichen-klammer",
     label: t("error.reason.vorzeichen.label"),
@@ -323,7 +324,7 @@ const begruendungErrors = {
     label: t("error.reason.quadrat-groesst.label"),
     hint: t("error.reason.quadrat-groesst.hint"),
   },
-} as const satisfies Record<string, ErrorMatch>;
+} as const satisfies Record<string, ErrorMatch>));
 
 /** The reason options of a vertex, by option id. */
 function reasonTexts(vertex: Vertex): Record<(typeof REASON_OPTIONS)[number], string> {
@@ -336,7 +337,7 @@ function reasonTexts(vertex: Vertex): Record<(typeof REASON_OPTIONS)[number], st
   };
 }
 
-const begruendung: TaskType = {
+const begruendung: TaskType = localized(() => ({
   id: "normalparabel-begruendung",
   goalId: GOAL,
   kind: "deepening",
@@ -366,6 +367,6 @@ const begruendung: TaskType = {
       modelSteps: [vertexSteps(vertex)[0] ?? "", t("task.begruendung.model2")],
     };
   },
-};
+}));
 
-export const taskTypes: readonly TaskType[] = [scheitelpunktAblesen, richtung, funktionsterm, begruendung];
+export const taskTypes: readonly TaskType[] = localized(() => [scheitelpunktAblesen, richtung, funktionsterm, begruendung]);

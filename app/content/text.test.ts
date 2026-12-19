@@ -3,7 +3,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { SOURCE_LANGUAGE, defineTexts, fill, keysOf, placesOf, setContentLanguage, type MessageTree } from "./text";
+import { SOURCE_LANGUAGE, defineTexts, fill, keysOf, localized, placesOf, setContentLanguage, withLanguage, type MessageTree } from "./text";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MATH = join(HERE, "mathematik");
@@ -113,5 +113,27 @@ describe("the content files", () => {
         .map(({ text, line }) => `${relative(HERE, file)}:${line}: ${text.slice(0, 60)}`),
     );
     expect(found).toEqual([]);
+  });
+});
+
+describe("localized", () => {
+  const de: MessageTree = { word: "Wort", list: { a: "eins", b: "zwei" } };
+  const en: MessageTree = { word: "word", list: { a: "one", b: "two" } };
+  const t = defineTexts({ de, en });
+  const thing = localized(() => ({ id: "x", word: t("word"), items: [t("list.a"), t("list.b")] }));
+  const list = localized(() => [t("list.a"), t("list.b")]);
+
+  it("stands in for the object built for the language in effect", () => {
+    expect(thing.word).toBe("Wort");
+    expect(thing.items).toEqual(["eins", "zwei"]);
+    expect(withLanguage("en", () => ({ ...thing }))).toEqual({ id: "x", word: "word", items: ["one", "two"] });
+    expect(thing.word).toBe("Wort");
+  });
+
+  it("stands in for a list: it is one, it spreads and it maps", () => {
+    expect(Array.isArray(list)).toBe(true);
+    expect([...list]).toEqual(["eins", "zwei"]);
+    expect(withLanguage("en", () => list.map((word) => word.toUpperCase()))).toEqual(["ONE", "TWO"]);
+    expect(withLanguage("en", () => JSON.stringify(thing))).toBe('{"id":"x","word":"word","items":["one","two"]}');
   });
 });

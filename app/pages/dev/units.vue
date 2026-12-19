@@ -8,17 +8,18 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
 import { sceneOfStep } from "~/content/sceneRefs";
-import { content } from "~/content";
+import type { Unit } from "~/content/schema";
 
 definePageMeta({ layout: false });
 const { t } = useI18n();
 const dev = import.meta.dev;
+const content = useContent();
 
 /**
  * The thoughts of a unit that show a scene, in the order of the unit. The situation stands at the first thought
  * of a context only, and a scene is drawn once, at the first thought that names it, as in `UnitRunner`.
  */
-const sceneSteps = (unit: (typeof content.allUnits)[number]) => {
+const sceneSteps = (unit: Unit) => {
   const steps = unit.phases[1].steps;
   const shown = new Set<string>();
   return steps

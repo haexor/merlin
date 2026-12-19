@@ -12,6 +12,7 @@
 import { ContentError, parseTaskType, parseTopic, parseUnit, type TaskType, type Topic, type Unit } from "./schema";
 import { isVerified, taskTypeIdsOf, type Verified } from "./gate";
 import { problemsOfScenes } from "./sceneRefs";
+import { SOURCE_LANGUAGE, withLanguage } from "./text";
 import verifiedJson from "./verified.json";
 
 /** The files found, by path. Shaped like the result of `import.meta.glob` with `eager`. */
@@ -25,6 +26,8 @@ export interface LoadOptions {
   readonly verified: Verified;
   /** In development, the units that are not released are offered too. Task types without a valid hash never are. */
   readonly devMode: boolean;
+  /** The language the texts are read in; German, the language the content is written in, when left out. */
+  readonly language?: string;
 }
 
 export interface Content {
@@ -57,12 +60,21 @@ function assertDifferent(what: string, ids: readonly string[]): void {
   }
 }
 
+/** Reads and checks all files in one language. */
+function parseAll(modules: ContentModules, language: string) {
+  return withLanguage(language, () => ({
+    topics: Object.entries(modules.topics).map(([file, module]) => parseFile(file, parseTopic, module.topic)),
+    allUnits: Object.entries(modules.units).map(([file, module]) => parseFile(file, parseUnit, module.unit)),
+    allTaskTypes: Object.entries(modules.taskTypes).flatMap(([file, module]) => module.taskTypes.map((type) => parseFile(file, parseTaskType, type))),
+  }));
+}
+
 export function loadContent(modules: ContentModules, options: LoadOptions): Content {
-  const topics = Object.entries(modules.topics).map(([file, module]) => parseFile(file, parseTopic, module.topic));
-  const allUnits = Object.entries(modules.units).map(([file, module]) => parseFile(file, parseUnit, module.unit));
-  const allTaskTypes = Object.entries(modules.taskTypes).flatMap(([file, module]) =>
-    module.taskTypes.map((type) => parseFile(file, parseTaskType, type)),
-  );
+  const language = options.language ?? SOURCE_LANGUAGE;
+  // What is offered is decided on the content in the language it was written in and verified in: the hashes of verified.json are those of its words.
+  const source = parseAll(modules, SOURCE_LANGUAGE);
+  const { topics, allUnits, allTaskTypes } = language === SOURCE_LANGUAGE ? source : parseAll(modules, language);
+  const gate = (type: TaskType): boolean => isVerified(source.allTaskTypes.find((candidate) => candidate.id === type.id) ?? type, options.verified);
 
   assertDifferent("topics", topics.map((topic) => topic.id));
   assertDifferent("units", allUnits.map((unit) => unit.id));
@@ -85,7 +97,7 @@ export function loadContent(modules: ContentModules, options: LoadOptions): Cont
 
   const problems: string[] = [];
   const taskTypes = allTaskTypes.filter((type) => {
-    if (isVerified(type, options.verified)) return true;
+    if (gate(type)) return true;
     problems.push(`task type ${type.id} is not offered: it has no valid entry in verified.json`);
     return false;
   });
@@ -99,12 +111,22 @@ export function loadContent(modules: ContentModules, options: LoadOptions): Cont
   return { topics, units, taskTypes, allUnits, allTaskTypes, problems };
 }
 
-/** The content of this repository, loaded when the app starts. */
-export const content: Content = loadContent(
-  {
-    topics: import.meta.glob("./**/topic.ts", { eager: true }),
-    units: import.meta.glob("./**/unit.ts", { eager: true }),
-    taskTypes: import.meta.glob("./**/tasks.ts", { eager: true }),
-  },
-  { verified: verifiedJson as Verified, devMode: import.meta.dev === true },
-);
+const repoModules: ContentModules = {
+  topics: import.meta.glob("./**/topic.ts", { eager: true }),
+  units: import.meta.glob("./**/unit.ts", { eager: true }),
+  taskTypes: import.meta.glob("./**/tasks.ts", { eager: true }),
+};
+const byLanguage = new Map<string, Content>();
+
+/** The content of this repository with its texts in `language`, loaded once for each language. */
+export function contentIn(language: string): Content {
+  let loaded = byLanguage.get(language);
+  if (loaded === undefined) {
+    loaded = loadContent(repoModules, { verified: verifiedJson as Verified, devMode: import.meta.dev === true, language });
+    byLanguage.set(language, loaded);
+  }
+  return loaded;
+}
+
+/** The content in German, the language it is written in; what the tests and the scripts read. The app reads `useContent()`. */
+export const content: Content = contentIn(SOURCE_LANGUAGE);

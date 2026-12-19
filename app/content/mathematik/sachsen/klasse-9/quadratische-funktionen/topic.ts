@@ -4,9 +4,10 @@
  * have a unit so far; the others follow with their units (FR-005).
  */
 import type { Topic } from "~/content/schema";
+import { localized } from "~/content/text";
 import { t } from "./texts";
 
-export const topic: Topic = {
+export const topic: Topic = localized(() => ({
   id: "quadratische-funktionen",
   title: t("title"),
   subject: "mathematik",
@@ -30,4 +31,4 @@ export const topic: Topic = {
       goals: [{ id: "quadratische-gleichungen-loesen", title: t("area.quadratische-gleichungen.goal") }],
     },
   ],
-};
+}));

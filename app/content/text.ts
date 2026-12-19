@@ -81,3 +81,39 @@ export function defineTexts(catalogs: { readonly de: MessageTree; readonly [code
     return fill(key, message, params);
   };
 }
+
+/** Runs `work` with the content read in `code`, then puts the language back. */
+export function withLanguage<T>(code: string, work: () => T): T {
+  const before = language;
+  language = code;
+  try {
+    return work();
+  } finally {
+    language = before;
+  }
+}
+
+/**
+ * Content that holds words and is built once for each language: `export const unit: Unit = localized(() => ({ ... t("intro.lead") ... }))`.
+ * What comes back stands in for the object (or the list) built for the language in effect, so a
+ * module that is loaded once still gives the words of the language asked for. Every top-level piece
+ * of content that holds a message belongs in one; a piece that does not is left as it is.
+ */
+export function localized<T extends object>(build: () => T): T {
+  const built = new Map<string, T>();
+  const current = (): T => {
+    let value = built.get(language);
+    if (value === undefined) {
+      value = build();
+      built.set(language, value);
+    }
+    return value;
+  };
+  // The first build fixes what the stand-in is, an object or a list; the traps then answer from the one built for the language in effect.
+  return new Proxy(current(), {
+    get: (_target, key) => Reflect.get(current(), key),
+    has: (_target, key) => Reflect.has(current(), key),
+    ownKeys: () => Reflect.ownKeys(current()),
+    getOwnPropertyDescriptor: (_target, key) => Reflect.getOwnPropertyDescriptor(current(), key),
+  });
+}

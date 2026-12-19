@@ -5,18 +5,18 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { content } from "~/content";
 import { areaOfUnit } from "~/lib/stars/recalls";
 import { useLearningRecord } from "~/composables/useLearningRecord";
 
 const { t } = useI18n();
 const dev = import.meta.dev;
 useLearningRecord();
+const content = useContent();
 
 /** While the unit under review is looked at in development, only it is in front; the others wait below. */
 const IN_FOCUS = ["normalparabel-verschieben"];
 
-const all = computed(() => content.units.map((unit) => ({ unit, area: areaOfUnit(content.topics, unit) })));
+const all = computed(() => content.value.units.map((unit) => ({ unit, area: areaOfUnit(content.value.topics, unit) })));
 const entries = computed(() => (dev ? all.value.filter(({ unit }) => IN_FOCUS.includes(unit.id)) : all.value));
 const waiting = computed(() => (dev ? all.value.filter(({ unit }) => !IN_FOCUS.includes(unit.id)) : []));
 </script>

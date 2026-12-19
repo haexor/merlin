@@ -9,6 +9,7 @@
 import { compareParsed } from "~/lib/checker/equal";
 import type { Line, TypicalError } from "~/lib/checker/errors";
 import type { NumbersLine } from "~/lib/checker/parse";
+import { localized } from "~/content/text";
 import { errorTexts } from "./texts";
 import { intOf, lineOf, quadraticOf, setText, withoutOverlap, lin, poly } from "./equations";
 
@@ -34,36 +35,38 @@ function pureOf(line: Line): Pure | undefined {
   return radicand > 0 && root >= 2 && root * root === radicand ? { a: quadratic.a, c: quadratic.c, radicand, root } : undefined;
 }
 
-export const pureErrors: TypicalError[] = withoutOverlap([
-  {
-    ...errorTexts("pure", "vorzeichen-umstellen"),
-    produce: (correct) => {
-      const pure = pureOf(correct);
-      return pure ? lines(`${poly(pure.a, 0, 0)} = ${pure.c}`) : [];
+export const pureErrors: TypicalError[] = localized(() =>
+  withoutOverlap([
+    {
+      ...errorTexts("pure", "vorzeichen-umstellen"),
+      produce: (correct) => {
+        const pure = pureOf(correct);
+        return pure ? lines(`${poly(pure.a, 0, 0)} = ${pure.c}`) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("pure", "teilen-eine-seite"),
-    produce: (correct) => {
-      const pure = pureOf(correct);
-      return pure && Math.abs(pure.a) > 1 ? lines(`x^2 = ${-pure.c}`) : [];
+    {
+      ...errorTexts("pure", "teilen-eine-seite"),
+      produce: (correct) => {
+        const pure = pureOf(correct);
+        return pure && Math.abs(pure.a) > 1 ? lines(`x^2 = ${-pure.c}`) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("pure", "fehlendes-plusminus"),
-    produce: (correct) => {
-      const pure = pureOf(correct);
-      return pure ? lines(`x = ${pure.root}`, `x = -${pure.root}`, setText(pure.root), setText(-pure.root)) : [];
+    {
+      ...errorTexts("pure", "fehlendes-plusminus"),
+      produce: (correct) => {
+        const pure = pureOf(correct);
+        return pure ? lines(`x = ${pure.root}`, `x = -${pure.root}`, setText(pure.root), setText(-pure.root)) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("pure", "wurzel-vergessen"),
-    produce: (correct) => {
-      const pure = pureOf(correct);
-      return pure ? lines(`x = ${pure.radicand}`, `x = -${pure.radicand}`, setText(pure.radicand, -pure.radicand)) : [];
+    {
+      ...errorTexts("pure", "wurzel-vergessen"),
+      produce: (correct) => {
+        const pure = pureOf(correct);
+        return pure ? lines(`x = ${pure.radicand}`, `x = -${pure.radicand}`, setText(pure.radicand, -pure.radicand)) : [];
+      },
     },
-  },
-]);
+  ]),
+);
 
 /** `a x² + b x = 0` with b a multiple of a: the solutions are 0 and s = -b/a. */
 function factorOf(line: Line): { a: number; b: number; s: number } | undefined {
@@ -72,37 +75,39 @@ function factorOf(line: Line): { a: number; b: number; s: number } | undefined {
   return { a: quadratic.a, b: quadratic.b, s: -quadratic.b / quadratic.a };
 }
 
-export const factorErrors: TypicalError[] = withoutOverlap([
-  {
-    ...errorTexts("factor", "klammer-vorzeichen"),
-    produce: (correct) => {
-      const factor = factorOf(correct);
-      return factor ? lines(`x(${lin(factor.a, -factor.b)}) = 0`) : [];
+export const factorErrors: TypicalError[] = localized(() =>
+  withoutOverlap([
+    {
+      ...errorTexts("factor", "klammer-vorzeichen"),
+      produce: (correct) => {
+        const factor = factorOf(correct);
+        return factor ? lines(`x(${lin(factor.a, -factor.b)}) = 0`) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("factor", "durch-x-geteilt"),
-    produce: (correct) => {
-      const factor = factorOf(correct);
-      return factor ? lines(`${lin(factor.a, factor.b)} = 0`) : [];
+    {
+      ...errorTexts("factor", "durch-x-geteilt"),
+      produce: (correct) => {
+        const factor = factorOf(correct);
+        return factor ? lines(`${lin(factor.a, factor.b)} = 0`) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("factor", "faktor-null-vorzeichen"),
-    produce: (correct) => {
-      const quadratic = quadraticOf(correct);
-      if (!quadratic || quadratic.a !== 0 || quadratic.b === 0 || quadratic.c % quadratic.b !== 0 || quadratic.c === 0) return [];
-      return lines(`x = ${quadratic.c / quadratic.b}`);
+    {
+      ...errorTexts("factor", "faktor-null-vorzeichen"),
+      produce: (correct) => {
+        const quadratic = quadraticOf(correct);
+        if (!quadratic || quadratic.a !== 0 || quadratic.b === 0 || quadratic.c % quadratic.b !== 0 || quadratic.c === 0) return [];
+        return lines(`x = ${quadratic.c / quadratic.b}`);
+      },
     },
-  },
-  {
-    ...errorTexts("factor", "loesungsmenge-eine"),
-    produce: (correct) => {
-      const factor = factorOf(correct);
-      return factor ? lines(setText(factor.s), setText(0)) : [];
+    {
+      ...errorTexts("factor", "loesungsmenge-eine"),
+      produce: (correct) => {
+        const factor = factorOf(correct);
+        return factor ? lines(setText(factor.s), setText(0)) : [];
+      },
     },
-  },
-]);
+  ]),
+);
 
 // ---------------------------------------------------------------- the p-q formula
 
@@ -129,83 +134,87 @@ function pqOf(line: Line): PqShape | undefined {
 /** The wrong value of D, written as the equation a student's line becomes once D is put in: the right D on the left. */
 const wrongD = (shape: PqShape, value: number): Line[] => (value === shape.d ? [] : lines(`${shape.d} = ${value}`));
 
-export const pqErrors: TypicalError[] = withoutOverlap([
-  {
-    ...errorTexts("pq", "p-vorzeichen"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      if (!shape || shape.s === undefined) return [];
-      const values = [...new Set([-shape.h + shape.s, -shape.h - shape.s])];
-      const roots = [shape.h + shape.s, shape.h - shape.s];
-      return lines(...values.filter((value) => !roots.includes(value)).map((value) => `x = ${value}`));
+export const pqErrors: TypicalError[] = localized(() =>
+  withoutOverlap([
+    {
+      ...errorTexts("pq", "p-vorzeichen"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        if (!shape || shape.s === undefined) return [];
+        const values = [...new Set([-shape.h + shape.s, -shape.h - shape.s])];
+        const roots = [shape.h + shape.s, shape.h - shape.s];
+        return lines(...values.filter((value) => !roots.includes(value)).map((value) => `x = ${value}`));
+      },
     },
-  },
-  {
-    ...errorTexts("pq", "wurzel-vergessen"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      if (!shape || shape.s === undefined || shape.d === shape.s || shape.d < 0) return [];
-      return lines(`x = ${shape.h + shape.d}`, `x = ${shape.h - shape.d}`);
+    {
+      ...errorTexts("pq", "wurzel-vergessen"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        if (!shape || shape.s === undefined || shape.d === shape.s || shape.d < 0) return [];
+        return lines(`x = ${shape.h + shape.d}`, `x = ${shape.h - shape.d}`);
+      },
     },
-  },
-  {
-    ...errorTexts("pq", "fehlendes-plusminus"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      if (!shape || shape.s === undefined || shape.d <= 0) return [];
-      return lines(`x = ${shape.h + shape.s}`, `x = ${shape.h - shape.s}`, setText(shape.h + shape.s), setText(shape.h - shape.s));
+    {
+      ...errorTexts("pq", "fehlendes-plusminus"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        if (!shape || shape.s === undefined || shape.d <= 0) return [];
+        return lines(`x = ${shape.h + shape.s}`, `x = ${shape.h - shape.s}`, setText(shape.h + shape.s), setText(shape.h - shape.s));
+      },
     },
-  },
-  {
-    ...errorTexts("pq", "d-vorzeichen-q"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      return shape ? wrongD(shape, shape.h * shape.h + shape.q) : [];
+    {
+      ...errorTexts("pq", "d-vorzeichen-q"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        return shape ? wrongD(shape, shape.h * shape.h + shape.q) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("pq", "d-ohne-halbieren"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      return shape ? wrongD(shape, shape.p * shape.p - shape.q) : [];
+    {
+      ...errorTexts("pq", "d-ohne-halbieren"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        return shape ? wrongD(shape, shape.p * shape.p - shape.q) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("pq", "d-ohne-quadrat"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      return shape && Math.abs(shape.p / 2) > 1 ? wrongD(shape, shape.p / 2 - shape.q) : [];
+    {
+      ...errorTexts("pq", "d-ohne-quadrat"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        return shape && Math.abs(shape.p / 2) > 1 ? wrongD(shape, shape.p / 2 - shape.q) : [];
+      },
     },
-  },
-  {
-    ...errorTexts("pq", "d-null-keine-loesung"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      return shape && shape.d === 0 ? lines("L = {}") : [];
+    {
+      ...errorTexts("pq", "d-null-keine-loesung"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        return shape && shape.d === 0 ? lines("L = {}") : [];
+      },
     },
-  },
-  {
-    ...errorTexts("pq", "d-negativ-wurzel"),
-    produce: (correct) => {
-      const shape = pqOf(correct);
-      if (!shape || shape.d >= 0) return [];
-      return lines(`x = ${shape.h} + √${-shape.d}`, `x = ${shape.h} - √${-shape.d}`, `L = {${shape.h} + √${-shape.d}; ${shape.h} - √${-shape.d}}`);
+    {
+      ...errorTexts("pq", "d-negativ-wurzel"),
+      produce: (correct) => {
+        const shape = pqOf(correct);
+        if (!shape || shape.d >= 0) return [];
+        return lines(`x = ${shape.h} + √${-shape.d}`, `x = ${shape.h} - √${-shape.d}`, `L = {${shape.h} + √${-shape.d}; ${shape.h} - √${-shape.d}}`);
+      },
     },
-  },
-]);
+  ]),
+);
 
 /** The errors of the beet: those of the p-q formula for two solutions, and the one of multiplying out the first line. */
-export const beetErrors: TypicalError[] = withoutOverlap([
-  {
-    ...errorTexts("beet", "klammer-ausmultiplizieren"),
-    produce: (correct) => {
-      if (correct.kind !== "equation" || correct.left.kind !== "mul" || correct.left.left.kind !== "var" || correct.left.right.kind !== "add") return [];
-      const [k, area] = [intOf(correct.left.right.right), intOf(correct.right)];
-      return k === undefined || area === undefined ? [] : lines(`x^2 + ${k} = ${area}`);
+export const beetErrors: TypicalError[] = localized(() =>
+  withoutOverlap([
+    {
+      ...errorTexts("beet", "klammer-ausmultiplizieren"),
+      produce: (correct) => {
+        if (correct.kind !== "equation" || correct.left.kind !== "mul" || correct.left.left.kind !== "var" || correct.left.right.kind !== "add") return [];
+        const [k, area] = [intOf(correct.left.right.right), intOf(correct.right)];
+        return k === undefined || area === undefined ? [] : lines(`x^2 + ${k} = ${area}`);
+      },
     },
-  },
-  ...pqErrors.filter((error) => error.id !== "d-null-keine-loesung" && error.id !== "d-negativ-wurzel"),
-]);
+    ...pqErrors.filter((error) => error.id !== "d-null-keine-loesung" && error.id !== "d-negativ-wurzel"),
+  ]),
+);
 
 // ---------------------------------------------------------------- the boxes p, q and D
 
@@ -227,29 +236,31 @@ function wrongBoxes(correct: Line, make: (boxes: { p: number; q: number; d: numb
   return compareParsed(wrong, correct) === "different" ? [wrong] : [];
 }
 
-export const boxErrors: TypicalError[] = withoutOverlap(
-  [
-    {
-      ...errorTexts("box", "p-vorzeichen"),
-      produce: (correct) => wrongBoxes(correct, ({ p, q, d }) => ({ p: -p, q, d })),
-    },
-    {
-      ...errorTexts("box", "q-vorzeichen"),
-      produce: (correct) => wrongBoxes(correct, ({ p, q, d }) => ({ p, q: -q, d })),
-    },
-    {
-      ...errorTexts("pq", "d-vorzeichen-q"),
-      produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: (p / 2) ** 2 + q })),
-    },
-    {
-      ...errorTexts("pq", "d-ohne-halbieren"),
-      produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: p * p - q })),
-    },
-    {
-      ...errorTexts("pq", "d-ohne-quadrat"),
-      produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: p / 2 - q })),
-    },
-  ],
-  compareParsed,
+export const boxErrors: TypicalError[] = localized(() =>
+  withoutOverlap(
+    [
+      {
+        ...errorTexts("box", "p-vorzeichen"),
+        produce: (correct) => wrongBoxes(correct, ({ p, q, d }) => ({ p: -p, q, d })),
+      },
+      {
+        ...errorTexts("box", "q-vorzeichen"),
+        produce: (correct) => wrongBoxes(correct, ({ p, q, d }) => ({ p, q: -q, d })),
+      },
+      {
+        ...errorTexts("pq", "d-vorzeichen-q"),
+        produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: (p / 2) ** 2 + q })),
+      },
+      {
+        ...errorTexts("pq", "d-ohne-halbieren"),
+        produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: p * p - q })),
+      },
+      {
+        ...errorTexts("pq", "d-ohne-quadrat"),
+        produce: (correct) => wrongBoxes(correct, ({ p, q }) => ({ p, q, d: p / 2 - q })),
+      },
+    ],
+    compareParsed,
+  ),
 );
 

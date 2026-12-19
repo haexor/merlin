@@ -6,16 +6,16 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { content } from "~/content";
 import { areaOfUnit, recallsOf } from "~/lib/stars/recalls";
 
 definePageMeta({ layout: false });
 const route = useRoute();
 const { t } = useI18n();
+const content = useContent();
 
-const unit = computed(() => content.units.find((candidate) => candidate.id === route.params.id));
-const area = computed(() => (unit.value ? areaOfUnit(content.topics, unit.value) : undefined));
-const recalls = computed(() => (area.value ? recallsOf(content.allUnits, area.value) : []));
+const unit = computed(() => content.value.units.find((candidate) => candidate.id === route.params.id));
+const area = computed(() => (unit.value ? areaOfUnit(content.value.topics, unit.value) : undefined));
+const recalls = computed(() => (area.value ? recallsOf(content.value.allUnits, area.value) : []));
 </script>
 
 <template>

@@ -5,8 +5,9 @@
 import { defineTexts } from "~/content/text";
 import type { ErrorMatch } from "~/lib/checker/errors";
 import de from "./de.json";
+import en from "./en.json";
 
-export const t = defineTexts({ de });
+export const t = defineTexts({ de, en });
 
 /** The three hints of a task type, `task.<id>.hint.1` to `.3`. */
 export const hintsOf = (id: string): [string, string, string] => [t(`task.${id}.hint.1`), t(`task.${id}.hint.2`), t(`task.${id}.hint.3`)];

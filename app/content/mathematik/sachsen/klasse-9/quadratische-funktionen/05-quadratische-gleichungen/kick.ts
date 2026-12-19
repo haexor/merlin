@@ -7,6 +7,7 @@
  * goal and the height at the goal; `unit.scene.test.ts` holds the two against each other.
  */
 import type { SceneRef } from "~/content/schema";
+import { contentLanguage, SOURCE_LANGUAGE } from "~/content/text";
 import { poly } from "./equations";
 
 export interface Kick {
@@ -40,8 +41,11 @@ export const KICKS: readonly Kick[] = [
   { m: 50, s: 24 }, { m: 50, s: 26 }, { m: 50, s: 28 }, { m: 50, s: 30 },
 ];
 
-/** A number the way the students write it, with a decimal comma. */
-export const decimal = (value: number): string => String(Number(value.toFixed(4))).replace(".", ",");
+/** A number the way the students write it: with a decimal comma in German, with a point in the other languages. */
+export const decimal = (value: number): string => {
+  const text = String(Number(value.toFixed(4)));
+  return contentLanguage() === SOURCE_LANGUAGE ? text.replace(".", ",") : text;
+};
 
 /** The path as a term in the notation of the content: `-0,025x^2 + 0,6x`. */
 export const pathTerm = ({ m, s }: Kick): string => `-${decimal(1 / m)}x^2 + ${decimal(s / m)}x`;

@@ -8,7 +8,6 @@
 import { useDebounceFn } from "@vueuse/core";
 import { toast } from "vue-sonner";
 import { computed, ref, watch } from "vue";
-import { content } from "~/content";
 import type { Area, Task, TaskType, Unit } from "~/content/schema";
 import type { AttemptRow } from "~/lib/progress/validators";
 import { emptyDraft, parseDraft, seedOf, serializeDraft, taskKey, withTask, type RunDraft, type TaskDraft } from "~/lib/lesson/draft";
@@ -37,6 +36,7 @@ const freshSeed = (): number => (Date.now() % 1_000_000) * 100;
 
 export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequirement[]) {
   const { t } = useI18n();
+  const content = useContent();
   const record = useLearningRecord();
   const progress = useProgressStore();
 
@@ -104,7 +104,7 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
   const current = computed(() => {
     const here = phase.value;
     if (!here || (here.kind !== "guidedPractice" && here.kind !== "freePractice" && here.kind !== "finalRecall")) return null;
-    const type = content.taskTypes.find((candidate) => candidate.id === here.taskTypeIds[position.value.step]);
+    const type = content.value.taskTypes.find((candidate) => candidate.id === here.taskTypeIds[position.value.step]);
     if (!type) return null;
     const task = generate(type, seedOf(draft.value.baseSeed, position.value.phase, position.value.step));
     const solution = solutionOf(type, task);

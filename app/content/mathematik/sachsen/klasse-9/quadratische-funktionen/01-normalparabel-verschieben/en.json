@@ -1,0 +1,223 @@
+{
+  "title": "Shifting the standard parabola",
+  "intro": {
+    "lead": "A thrown ball and a jet of water both fly in an arc, and that arc is called a parabola. The cross-section of a half-pipe has the same shape, just open at the top. A short equation describes a curve like this exactly, for example where its lowest point is.",
+    "hook": "In a skate park there are two identical half-pipes, the second one further right and lower. How do you say that with an equation?",
+    "goal1": "From $y = (x - 3)^2 + 1$ you read off where the lowest point is.",
+    "goal2": "For a shifted parabola you write down the equation.",
+    "goal3": "You explain why the bracket holds the opposite number.",
+    "prior": "You know the standard parabola $y = x^2$ and points in a coordinate system."
+  },
+  "application": {
+    "question": "You draw a third half-pipe into the plan (one unit in the plan is {{mx}} m wide and {{my}} m high). Its lowest point should be 6 m further right and 2 m lower than the origin. What is its equation?",
+    "answer": "6 m is {{right}} units to the right, 2 m is {{down}} units down. The vertex is $S({{right}} | -{{down}})$, and the equation is $y = (x - {{right}})^2 - {{down}}$. To check: at $x = {{right}}$ the bracket is zero."
+  },
+  "context": {
+    "halfpipe": {
+      "scenario": "Back to the half-pipe from the start. Its cross-section is the standard parabola $y = x^2$."
+    },
+    "skatepark": {
+      "scenario": "In the plan of a skate park, the cross-section of a half-pipe is the standard parabola $y = x^2$. We assume: one unit is {{mx}} m across and {{my}} m up. Then the half-pipe is {{width}} m wide and {{depth}} m deep."
+    }
+  },
+  "activation": {
+    "prompt": "The standard parabola $y = x^2$ is like a half-pipe. Where is its lowest point? Put in a few x-values in your head, then choose.",
+    "ursprung": {
+      "text": "$S(0 | 0)$"
+    },
+    "below": {
+      "text": "$S(0 | -1)$",
+      "why": "For that, $x^2$ would have to give $-1$ somewhere. But a square is never negative."
+    },
+    "seite": {
+      "text": "$S(1 | 0)$",
+      "why": "At $x = 1$, $x^2 = 1$, not $0$. The $0$ comes out at $x = 0$."
+    },
+    "keiner": {
+      "text": "It has no lowest point",
+      "why": "It never goes further down, because $y$ is always $0$ or more. Only upwards it keeps getting steeper."
+    },
+    "reveal": "At $x = 0$, $x^2 = 0$, and a square is never negative. So no y-value is smaller than 0, and the lowest point is $S(0 | 0)$. That is exactly the point we are about to shift."
+  },
+  "theory": {
+    "tal": {
+      "text": "Its lowest point is called the vertex, here $S(0 | 0)$. If you put the half-pipe somewhere else, the shape stays. Only the vertex moves."
+    },
+    "senkrecht": {
+      "text": "Let's first shift only up or down. Then every y-value changes by the same number: $y = x^2 + e$. For $e = 2$ the vertex is $S(0 | 2)$, for $e = -3$ it is $S(0 | -3)$.",
+      "challenge": "Move the slider on the y-axis until the lowest point is at $S(0 | -3)$."
+    },
+    "erkunden": {
+      "text": "Now left and right. That is what the bracket does: $y = (x + d)^2$. Move the sliders and watch what happens to the parabola.",
+      "challenge": "Set the sliders so that the lowest point is at $S(-3 | 1)$."
+    },
+    "klammer-warum": {
+      "text": "For $S(-3 | 1)$ you need $d = 3$, the opposite of $-3$. The reason: the bracket $(x + 3)$ is zero at $x = -3$. There the square is smallest, because it never goes below zero. So the bracket holds the opposite of the shift."
+    },
+    "pruefen": {
+      "text": "Check: put in $x = -3$. Then $(-3 + 3)^2 + 1 = 1$. So the lowest point of $y = (x + 3)^2 + 1$ really is $S(-3 | 1)$. Do this check whenever you are unsure about the sign."
+    },
+    "merksatz": {
+      "text": "Remember: the parabola $y = (x + d)^2 + e$ is the standard parabola shifted by $-d$ in the x-direction and by $e$ in the y-direction. Its vertex is $S(-d | e)$. This is called the vertex form."
+    },
+    "skatepark-beispiel": {
+      "text": "The same idea in the skate park: a second half-pipe is 4 units ({{metresRight}} m) further right and 1 unit ({{metresDown}} m) lower. Its vertex is $S(4 | -1)$, so $-d = 4$ and $e = -1$. The equation is $y = (x - 4)^2 - 1$."
+    },
+    "allgemein": {
+      "text": "Without a setting: $y = x^2$ becomes $y = (x + d)^2 + e$. The vertex moves from $S(0 | 0)$ to $S(-d | e)$. In the bracket is the opposite of the shift, at the end is the shift itself."
+    },
+    "grenze": {
+      "text": "This holds as long as there is no number in front of the bracket. If there is another number, the parabola is also stretched or compressed. That comes in a later unit."
+    },
+    "andere-schreibweise": {
+      "text": "Some books write $y = (x - d)^2 + e$. Then the vertex is $S(d | e)$. It is the same parabola, only the sign is written differently. So check which notation applies."
+    }
+  },
+  "workedExample": {
+    "line1": {
+      "text": "Task: find the lowest point of $y = (x + 4)^2 - 1$.",
+      "reason": "We compare with $y = (x + d)^2 + e$. Here $d = 4$ and $e = -1$."
+    },
+    "line2": {
+      "text": "The bracket is zero when $x + 4 = 0$, so at $x = -4$.",
+      "reason": "There the square is smallest. That is the x-coordinate of the vertex, so $-d$."
+    },
+    "line3": {
+      "text": "There we get $(-4 + 4)^2 - 1 = -1$.",
+      "reason": "The bracket is 0, and what is left is the number at the end. That is the y-coordinate, so $e$."
+    },
+    "line4": {
+      "text": "The vertex is $S(-4 | -1)$.",
+      "reason": "x first, then y, just like in $S(-d | e)$."
+    },
+    "line5": {
+      "text": "The parabola lies 4 units to the left of and 1 unit below the standard parabola.",
+      "reason": "$-4$ means to the left, $-1$ means down. That is how you read the shift off the vertex."
+    }
+  },
+  "direction": {
+    "links": "left",
+    "rechts": "right",
+    "oben": "up",
+    "unten": "down"
+  },
+  "task": {
+    "ablesen": {
+      "statement": "You are given the parabola $y = {{term}}$. Where is its vertex $S(x | y)$?",
+      "fieldX": "x-coordinate",
+      "fieldY": "y-coordinate",
+      "hint1": "The bracket becomes zero at exactly one place. That is where the lowest point of the parabola is.",
+      "hint2": "For which x is the bracket zero? That is the x-coordinate. The number at the end gives the y-coordinate.",
+      "hint3": "The model solution shows the steps: first set the bracket to zero, then read off the value there."
+    },
+    "step": {
+      "noBracket": "There is no number in the bracket, so the parabola is not shifted sideways: $x = 0$.",
+      "bracketZero": "The bracket is zero when $x {{sign}} {{size}} = 0$, so at $x = {{h}}$.",
+      "noEnd": "There is no number at the end, so $y = 0$.",
+      "endLeft": "There only the number at the end is left: $y = {{k}}$.",
+      "vertex": "The vertex is ${{vertex}}$."
+    },
+    "richtung": {
+      "statement": "The parabola $y = {{term}}$ comes from the standard parabola $y = x^2$ by a shift. Which one is it?",
+      "option": "{{h}} {{horizontal}} and {{k}} {{vertical}}",
+      "hint1": "The number in the bracket shifts sideways, the number at the end shifts up or down.",
+      "hint2": "For which x is the bracket zero? Is this x to the left or to the right of 0?",
+      "hint3": "The vertex shows the shift: it is at $S(-d | e)$, the standard parabola has $S(0 | 0)$. The model solution shows the steps.",
+      "model": "The vertex ${{vertex}}$ is {{h}} {{horizontal}} and {{k}} {{vertical}} from $S(0 | 0)$."
+    },
+    "funktionsterm": {
+      "statement": "The standard parabola $y = x^2$ is shifted {{h}} units {{horizontal}} and {{k}} units {{vertical}}. What is the equation of the shifted parabola?",
+      "hint1": "The sideways shift goes in the bracket, the shift up or down goes after the bracket.",
+      "hint2": "After the shift the vertex is $S(-d | e)$. So which number must go in the bracket for the bracket to be zero there?",
+      "hint3": "The model solution shows the steps: first the new vertex, then the term in the form $y = (x + d)^2 + e$.",
+      "model1": "The vertex moves to ${{vertex}}$.",
+      "model2": "The bracket must become zero at $x = {{h}}$: $x {{sign}} {{size}}$.",
+      "model3": "The number at the end is {{k}}. The equation is $y = {{term}}$."
+    },
+    "begruendung": {
+      "statement": "Where is the vertex of the parabola $y = {{term}}$ in the x-direction, and why? Choose the reason that is right.",
+      "hint1": "Ask yourself when the bracket is zero. There the square is smallest.",
+      "hint2": "The bracket is zero when x is the opposite of the number in the bracket. A square is never smaller than zero.",
+      "hint3": "The model solution shows the thinking: first the place where the bracket is zero, then the reason why the lowest point is there.",
+      "richtig": "At $x = {{h}}$: the bracket is zero there, and a square is never smaller than zero.",
+      "vorzeichen": "At $x = {{minusH}}$: the number in the bracket gives the x-coordinate directly.",
+      "zahl-am-ende": "At $x = {{h}}$: the number at the end, ${{k}}$, shifts the parabola sideways.",
+      "quadrat-groesst": "At $x = {{h}}$: the bracket is zero there, and there the square is largest.",
+      "model2": "A square is never smaller than zero. So the lowest point is where the bracket is zero."
+    }
+  },
+  "error": {
+    "vertex": {
+      "vorzeichen-klammer": {
+        "label": "Did not flip the sign of the number in the bracket",
+        "hint": "Check the x-coordinate: the bracket is zero when x is the opposite of the number in the bracket."
+      },
+      "vorzeichen-e": {
+        "label": "Flipped the sign of the number at the end",
+        "hint": "Check the y-coordinate: the number at the end stands for y with its own sign."
+      },
+      "vertauscht": {
+        "label": "Swapped the x- and y-coordinate",
+        "hint": "Check the order: in $S(x | y)$ the x-coordinate comes first, then the y-coordinate."
+      },
+      "vorzeichen-beide": {
+        "label": "Flipped both signs",
+        "hint": "Check both coordinates one at a time: only the number in the bracket flips its sign, the number at the end does not."
+      }
+    },
+    "direction": {
+      "horizontal": {
+        "label": "Did not flip the sign of the number in the bracket",
+        "hint": "Check the direction, left or right: the bracket is zero when x is the opposite of the number in the bracket."
+      },
+      "vertical": {
+        "label": "Flipped the sign of the number at the end",
+        "hint": "Check the direction, up or down: the number at the end gives the shift up or down with its own sign."
+      },
+      "both": {
+        "label": "Flipped both directions",
+        "hint": "Check both directions one at a time: only the number in the bracket flips its sign, the number at the end does not."
+      }
+    },
+    "term": {
+      "vorzeichen-klammer": {
+        "label": "Did not flip the sign of the number in the bracket",
+        "hint": "Check the bracket: for a shift to the left there is a plus in the bracket, for a shift to the right a minus."
+      },
+      "vorzeichen-e": {
+        "label": "Flipped the sign of the number at the end",
+        "hint": "Check the number at the end: for up it is positive, for down it is negative."
+      },
+      "vorzeichen-beide": {
+        "label": "Flipped both signs",
+        "hint": "Check both signs one at a time: the number in the bracket flips its sign, the number at the end does not."
+      },
+      "oneShift": {
+        "label": "Wrote down only one of the two shifts",
+        "hint": "Check that both shifts are in the term: the sideways one in the bracket, the one up or down at the end."
+      },
+      "bothInBracket": {
+        "label": "Put both numbers in the bracket",
+        "hint": "Check where the number for up or down belongs: it goes after the bracket, not in it."
+      },
+      "zahlen-vertauscht": {
+        "label": "Swapped the number in the bracket and the number at the end",
+        "hint": "Check which number goes where: the sideways shift goes in the bracket, the shift up or down goes after it."
+      }
+    },
+    "reason": {
+      "vorzeichen": {
+        "label": "Took the number in the bracket as the x-coordinate",
+        "hint": "Check when the bracket is zero: not at the number that stands in the bracket, but at its opposite."
+      },
+      "zahl-am-ende": {
+        "label": "Thought the number at the end shifts sideways",
+        "hint": "Check what the number at the end stands for: it shifts up or down, not sideways."
+      },
+      "quadrat-groesst": {
+        "label": "Thought the square is largest there",
+        "hint": "Check how a square behaves: it is never smaller than zero, and zero is its smallest value."
+      }
+    }
+  }
+}

@@ -15,10 +15,11 @@
  * The unit stays unreleased until an adult has read the explanations (spec assumption 2).
  */
 import type { Unit } from "~/content/schema";
+import { localized } from "~/content/text";
 import { PLAN } from "./skatepark";
 import { t } from "./texts";
 
-export const unit: Unit = {
+export const unit: Unit = localized(() => ({
   id: "normalparabel-verschieben",
   goalId: "normalparabel-verschieben",
   title: t("title"),
@@ -117,4 +118,4 @@ export const unit: Unit = {
       requiredCorrect: 2,
     },
   ],
-};
+}));

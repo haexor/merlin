@@ -21,133 +21,137 @@
  * the line before it; this unit teaches D < 0 (task T066, point (1) of the assumptions).
  */
 import type { Unit } from "~/content/schema";
+import { localized } from "~/content/text";
 import { GOAL } from "./equations";
 import { decimal, GOAL_BALL_HEIGHT, GOAL_DISTANCE, heightEquation, KICK, KICK_SCENE, landingEquation, pathTerm, peakOf } from "./kick";
 import { t } from "./texts";
 
-const path = pathTerm(KICK);
 const landing = landingEquation(KICK);
 const half = KICK.s / 2;
 /** The solutions of the equation for the height of the ball at the goal: on the way up and on the way down. */
 const spread = Math.sqrt(half ** 2 - KICK.m * GOAL_BALL_HEIGHT);
-const peak = decimal(peakOf(KICK));
 /** A height above the highest point, to show D < 0. */
 const TOO_HIGH = 4;
 const dAt = (height: number): number => half ** 2 - KICK.m * height;
 
-export const unit: Unit = {
-  id: "quadratische-gleichungen-loesen",
-  goalId: GOAL,
-  title: t("unit.title"),
-  estimatedMinutes: 20,
-  intro: {
-    lead: t("unit.intro.lead"),
-    hook: t("unit.intro.hook", { distance: GOAL_DISTANCE, height: GOAL_BALL_HEIGHT }),
-    goals: [1, 2, 3, 4, 5].map((number) => t(`unit.intro.goal.${number}`)),
-    prior: t("unit.intro.prior"),
-    scene: KICK_SCENE,
-  },
-  application: {
-    question: t("unit.application.question"),
-    answer: t("unit.application.answer"),
-    scene: { id: "throw", view: "freethrow", params: { peak: 4, distance: 4.225 } },
-  },
-  released: false,
-  contexts: [
-    {
-      id: "wurf",
-      scenario: t("unit.context.wurf.scenario", { distance: GOAL_DISTANCE, path }),
-      assumptions: t("unit.context.wurf.assumptions"),
-      values: { goalHeight: 2.44, wallDistance: 9.15 },
+export const unit: Unit = localized((): Unit => {
+  // The path and its highest point are written with the decimal sign of the language.
+  const path = pathTerm(KICK);
+  const peak = decimal(peakOf(KICK));
+  return {
+    id: "quadratische-gleichungen-loesen",
+    goalId: GOAL,
+    title: t("unit.title"),
+    estimatedMinutes: 20,
+    intro: {
+      lead: t("unit.intro.lead"),
+      hook: t("unit.intro.hook", { distance: GOAL_DISTANCE, height: GOAL_BALL_HEIGHT }),
+      goals: [1, 2, 3, 4, 5].map((number) => t(`unit.intro.goal.${number}`)),
+      prior: t("unit.intro.prior"),
       scene: KICK_SCENE,
-      source: {
-        title: "IFAB, Laws of the Game: Law 1 The Field of Play (goal 2.44 m high) and Law 13 Free Kicks (wall at least 9.15 m from the ball)",
-        url: "https://www.theifab.com/laws/latest/the-field-of-play/",
-        retrieved: "2026-12-17",
+    },
+    application: {
+      question: t("unit.application.question"),
+      answer: t("unit.application.answer"),
+      scene: { id: "throw", view: "freethrow", params: { peak: 4, distance: 4.225 } },
+    },
+    released: false,
+    contexts: [
+      {
+        id: "wurf",
+        scenario: t("unit.context.wurf.scenario", { distance: GOAL_DISTANCE, path }),
+        assumptions: t("unit.context.wurf.assumptions"),
+        values: { goalHeight: 2.44, wallDistance: 9.15 },
+        scene: KICK_SCENE,
+        source: {
+          title: "IFAB, Laws of the Game: Law 1 The Field of Play (goal 2.44 m high) and Law 13 Free Kicks (wall at least 9.15 m from the ball)",
+          url: "https://www.theifab.com/laws/latest/the-field-of-play/",
+          retrieved: "2026-12-17",
+        },
       },
-    },
-    {
-      id: "beet",
-      scenario: t("unit.context.beet.scenario"),
-      values: {},
-    },
-  ],
-  phases: [
-    {
-      kind: "activation",
-      prompt: t("unit.activation.prompt", { path }),
-      choice: {
-        correctId: "boden",
-        options: [
-          { id: "boden", text: `$${path} = 0$` },
-          { id: "start", text: "$x = 0$", why: t("unit.activation.start") },
-          { id: "spitze", text: `$${path} = ${peak}$`, why: t("unit.activation.peak", { peak }) },
+      {
+        id: "beet",
+        scenario: t("unit.context.beet.scenario"),
+        values: {},
+      },
+    ],
+    phases: [
+      {
+        kind: "activation",
+        prompt: t("unit.activation.prompt", { path }),
+        choice: {
+          correctId: "boden",
+          options: [
+            { id: "boden", text: `$${path} = 0$` },
+            { id: "start", text: "$x = 0$", why: t("unit.activation.start") },
+            { id: "spitze", text: `$${path} = ${peak}$`, why: t("unit.activation.peak", { peak }) },
+          ],
+        },
+        reveal: t("unit.activation.reveal", { path }),
+      },
+      {
+        kind: "theory",
+        steps: [
+          { id: "ziel", contextId: "wurf", text: t("unit.theory.ziel", { path, m: KICK.m, landing }) },
+          { id: "ausklammern", contextId: "wurf", text: t("unit.theory.ausklammern", { s: KICK.s }) },
+          { id: "rein-quadratisch", text: t("unit.theory.rein-quadratisch") },
+          {
+            id: "erkunden",
+            text: t("unit.theory.erkunden.text"),
+            exploration: {
+              kind: "parabola",
+              variant: "shift",
+              initial: { d: -3, e: -4 },
+              challenge: t("unit.theory.erkunden.challenge"),
+            },
+          },
+          { id: "quadrat-bauen", role: "origin", text: t("unit.theory.quadrat-bauen") },
+          { id: "aufloesen", text: t("unit.theory.aufloesen") },
+          { id: "p-q-formel", text: t("unit.theory.p-q-formel") },
+          {
+            id: "hoehe",
+            contextId: "wurf",
+            text: t("unit.theory.hoehe", {
+              height: GOAL_BALL_HEIGHT,
+              path,
+              m: KICK.m,
+              equation: heightEquation(KICK, GOAL_BALL_HEIGHT),
+              s: KICK.s,
+              q: KICK.m * GOAL_BALL_HEIGHT,
+              d: dAt(GOAL_BALL_HEIGHT),
+              x1: half - spread,
+              x2: half + spread,
+            }),
+          },
+          { id: "diskriminante", text: t("unit.theory.diskriminante") },
+          {
+            id: "hoechster-punkt",
+            contextId: "wurf",
+            text: t("unit.theory.hoechster-punkt", {
+              half,
+              peak,
+              equation: heightEquation(KICK, peakOf(KICK)),
+              d: dAt(peakOf(KICK)),
+              tooHigh: TOO_HIGH,
+              dTooHigh: dAt(TOO_HIGH),
+            }),
+          },
+          { id: "beet-beispiel", contextId: "beet", text: t("unit.theory.beet-beispiel") },
+          { id: "allgemein", abstract: true, text: t("unit.theory.allgemein") },
+          { id: "grenze", role: "limit", text: t("unit.theory.grenze") },
         ],
       },
-      reveal: t("unit.activation.reveal", { path }),
-    },
-    {
-      kind: "theory",
-      steps: [
-        { id: "ziel", contextId: "wurf", text: t("unit.theory.ziel", { path, m: KICK.m, landing }) },
-        { id: "ausklammern", contextId: "wurf", text: t("unit.theory.ausklammern", { s: KICK.s }) },
-        { id: "rein-quadratisch", text: t("unit.theory.rein-quadratisch") },
-        {
-          id: "erkunden",
-          text: t("unit.theory.erkunden.text"),
-          exploration: {
-            kind: "parabola",
-            variant: "shift",
-            initial: { d: -3, e: -4 },
-            challenge: t("unit.theory.erkunden.challenge"),
-          },
-        },
-        { id: "quadrat-bauen", role: "origin", text: t("unit.theory.quadrat-bauen") },
-        { id: "aufloesen", text: t("unit.theory.aufloesen") },
-        { id: "p-q-formel", text: t("unit.theory.p-q-formel") },
-        {
-          id: "hoehe",
-          contextId: "wurf",
-          text: t("unit.theory.hoehe", {
-            height: GOAL_BALL_HEIGHT,
-            path,
-            m: KICK.m,
-            equation: heightEquation(KICK, GOAL_BALL_HEIGHT),
-            s: KICK.s,
-            q: KICK.m * GOAL_BALL_HEIGHT,
-            d: dAt(GOAL_BALL_HEIGHT),
-            x1: half - spread,
-            x2: half + spread,
-          }),
-        },
-        { id: "diskriminante", text: t("unit.theory.diskriminante") },
-        {
-          id: "hoechster-punkt",
-          contextId: "wurf",
-          text: t("unit.theory.hoechster-punkt", {
-            half,
-            peak,
-            equation: heightEquation(KICK, peakOf(KICK)),
-            d: dAt(peakOf(KICK)),
-            tooHigh: TOO_HIGH,
-            dTooHigh: dAt(TOO_HIGH),
-          }),
-        },
-        { id: "beet-beispiel", contextId: "beet", text: t("unit.theory.beet-beispiel") },
-        { id: "allgemein", abstract: true, text: t("unit.theory.allgemein") },
-        { id: "grenze", role: "limit", text: t("unit.theory.grenze") },
-      ],
-    },
-    {
-      kind: "workedExample",
-      lines: [1, 2, 3, 4, 5, 6, 7].map((number) => ({ text: t(`unit.example.${number}.text`), reason: t(`unit.example.${number}.reason`) })),
-    },
-    { kind: "guidedPractice", taskTypeIds: ["quadgl-pq-werte", "quadgl-pq-formel"] },
-    { kind: "freePractice", taskTypeIds: ["quadgl-rein", "quadgl-ausklammern", "quadgl-beet", "quadgl-anzahl-loesungen", "quadgl-warum-keine-loesung"] },
-    {
-      kind: "finalRecall",
-      taskTypeIds: ["quadgl-rein", "quadgl-pq-formel", "quadgl-anzahl-loesungen"],
-      requiredCorrect: 2,
-    },
-  ],
-};
+      {
+        kind: "workedExample",
+        lines: [1, 2, 3, 4, 5, 6, 7].map((number) => ({ text: t(`unit.example.${number}.text`), reason: t(`unit.example.${number}.reason`) })),
+      },
+      { kind: "guidedPractice", taskTypeIds: ["quadgl-pq-werte", "quadgl-pq-formel"] },
+      { kind: "freePractice", taskTypeIds: ["quadgl-rein", "quadgl-ausklammern", "quadgl-beet", "quadgl-anzahl-loesungen", "quadgl-warum-keine-loesung"] },
+      {
+        kind: "finalRecall",
+        taskTypeIds: ["quadgl-rein", "quadgl-pq-formel", "quadgl-anzahl-loesungen"],
+        requiredCorrect: 2,
+      },
+    ],
+  };
+});
