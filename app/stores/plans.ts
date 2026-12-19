@@ -74,7 +74,7 @@ export const usePlansStore = defineStore("plans", () => {
   ]);
   const active = computed(() => entries.value.filter((entry) => entry.archivedAt === null));
   const archived = computed(() => entries.value.filter((entry) => entry.archivedAt !== null));
-  const current = computed(() => entries.value.find((entry) => entry.plan.id === settings.value.currentPlanId) ?? null);
+  const current = computed(() => entries.value.find((entry) => entry.plan.id === settings.value.currentPlanId && entry.archivedAt === null) ?? null);
 
   async function select(planId: string): Promise<void> {
     await writeSettings(connected().settings, { currentPlanId: planId });
@@ -92,6 +92,7 @@ export const usePlansStore = defineStore("plans", () => {
   async function archive(planId: string, now: number): Promise<void> {
     if (!stored.value.some((entry) => entry.plan.id === planId)) throw new Error(`there is no plan of the student with the id ${planId}; a plan of Merlin cannot be archived`);
     await archivePlan(connected().plans, planId, now);
+    if (settings.value.currentPlanId === planId) await writeSettings(connected().settings, { currentPlanId: null });
     await reload();
   }
 
