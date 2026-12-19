@@ -95,6 +95,8 @@ describe("what each building block is made of", () => {
     expect(uses("WarmUp", "ChoiceAnswer")).toBe(true);
     expect(uses("WarmUp", "MathText")).toBe(true);
     expect(source("WarmUp")).toContain("warmup-feedback");
+    expect(source("WarmUp")).toContain(":right-id=");
+    expect(source("TaskPractice")).not.toContain("right-id");
   });
 
   it("ChoiceAnswer is made of ShadcnRadioGroup and UiRadioGroupTile", () => {

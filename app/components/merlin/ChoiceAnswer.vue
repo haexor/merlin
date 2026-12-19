@@ -9,6 +9,8 @@ defineProps<{
   disabled?: boolean;
   /** The option the student chose that was not right, marked after handing in. */
   wrongId?: string;
+  /** The right option, marked when the unit shows it (the warm-up question after checking); a practice task never shows it. */
+  rightId?: string;
 }>();
 const emit = defineEmits<{ "update:modelValue": [value: string]; submit: [] }>();
 const { t } = useI18n();
@@ -23,7 +25,7 @@ const { t } = useI18n();
       :disabled="disabled"
       :class="[
         'flex items-center gap-3 rounded-lg border bg-card p-3 text-left data-[state=checked]:border-primary data-[state=checked]:bg-primary/10',
-        wrongId === option.id ? 'border-tertiary' : 'border-border',
+        wrongId === option.id ? 'border-tertiary' : rightId === option.id ? 'border-success bg-success/10' : 'border-border',
       ]"
     >
       <MathText :text="option.text" />

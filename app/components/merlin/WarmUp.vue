@@ -1,7 +1,7 @@
 <!--
   The question that opens a unit after the intro: a question, and where the unit gives options, one to
   pick (DESIGN.md section 4, `WarmUp`). After checking, a wrong pick says what is wrong with it, and
-  the explanation of the unit follows either way. It is not graded and gives no stars. The choice and
+  the right option is marked, and the explanation of the unit follows either way. It is not graded and gives no stars. The choice and
   the check are kept by the unit runner, whose footer holds the main button.
 -->
 <script setup lang="ts">
@@ -30,6 +30,7 @@ const wrongId = computed(() => (props.checked && !right.value ? props.picked : u
       :model-value="picked"
       :disabled="checked"
       :wrong-id="wrongId"
+      :right-id="checked ? choice.correctId : undefined"
       @update:model-value="emit('update:picked', $event)"
       @submit="picked !== '' && !checked ? emit('check') : undefined"
     />
