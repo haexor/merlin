@@ -291,11 +291,11 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 ## Phase 8: Abschluss und übergreifende Prüfungen
 
-- [ ] T079 [P] Test `tests/perf/route.perf.test.ts` neu: `route()` mit 12 Etappen, 200 Modulen und 5000 Versuchen unter 50 ms (plan.md, Performance Goals).
-- [ ] T080 [P] `pnpm check`, `pnpm content:verify`, `pnpm build` grün; `.code-checks/check.py` ohne Befund (Dateigröße, Agenten-Verweise).
+- [x] T079 [P] Test `tests/perf/route.perf.test.ts` neu: `route()` mit 12 Etappen, 200 Modulen und 5000 Versuchen unter 50 ms (plan.md, Performance Goals).
+- [x] T080 [P] `pnpm check`, `pnpm content:verify`, `pnpm build` grün; `.code-checks/check.py` ohne Befund (Dateigröße, Agenten-Verweise).
 - [ ] T081 quickstart.md B1 bis B8 im Vault durchgehen; Befunde als Aufgaben nachtragen. Am Bild prüfen, ob der Sachsen-Plan mit fünf leeren Etappen nach unfertiger App aussieht (plan.md, Risiken).
 - [ ] T082 quickstart.md C1 bis C5 mit zwei Vaults durchgehen.
-- [ ] T083 [P] `graphify` für Merlin aufbauen oder nachführen, wenn `graphify-out/` existiert; `DESIGN.md` „Stand“ abschließend nachführen.
+- [x] T083 [P] `graphify` für Merlin aufbauen oder nachführen, wenn `graphify-out/` existiert; `DESIGN.md` „Stand“ abschließend nachführen.
 
 ### Von Menschen
 
