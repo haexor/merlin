@@ -93,7 +93,8 @@
   },
   "answer": {
     "choice": {
-      "label": "Wähle eine Antwort"
+      "label": "Wähle eine Antwort",
+      "right": "Richtige Antwort"
     },
     "term": {
       "label": "Dein Term oder deine Gleichung",

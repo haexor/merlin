@@ -98,6 +98,8 @@ const ladder = computed(() => ({
 /** The final recall has no ladder: its solution comes after the attempt, if it was not right. */
 const finalSolution = computed(() => props.kind === "finalRecall" && props.finished && props.judgement?.status === "wrong");
 const wrongChoice = computed(() => (props.judgement?.status === "wrong" ? text.value : undefined));
+/** A right choice is marked as right; a wrong one never shows which is right. */
+const rightChoice = computed(() => (props.judgement?.status === "correct" ? text.value : undefined));
 </script>
 
 <template>
@@ -135,7 +137,7 @@ const wrongChoice = computed(() => (props.judgement?.status === "wrong" ? text.v
       </ShadcnCardHeader>
       <ShadcnCardContent>
         <NumberAnswer v-if="answerForm === 'numbers'" :model-value="boxes" :fields="fields" :disabled="finished" :problems="problems" :verdicts="verdicts" @update:model-value="emit('update:answer', $event)" @submit="emit('submit')" />
-        <ChoiceAnswer v-else-if="answerForm === 'choice'" :model-value="text" :options="task.options ?? []" :disabled="finished" :wrong-id="wrongChoice" @update:model-value="emit('update:answer', $event)" @submit="emit('submit')" />
+        <ChoiceAnswer v-else-if="answerForm === 'choice'" :model-value="text" :options="task.options ?? []" :disabled="finished" :wrong-id="wrongChoice" :right-id="rightChoice" @update:model-value="emit('update:answer', $event)" @submit="emit('submit')" />
         <TermAnswer v-else :model-value="text" :variables="variables" :disabled="finished" :problem="problems[SINGLE_ANSWER]" @update:model-value="emit('update:answer', $event)" @submit="emit('submit')" />
       </ShadcnCardContent>
     </ShadcnCard>
