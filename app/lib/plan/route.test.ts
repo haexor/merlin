@@ -156,4 +156,13 @@ describe("route", () => {
     const done = route(planOf(stage("A", ["m1", "m3"])), library, progress({ s1: known(3, { checked: true }), s3: known(3, { checked: true }) }), [], {});
     expect(done.finished).toBe(true);
   });
+
+  it("shows the station done in every plan that has the module, because the stars hang on the skill (SC-009)", () => {
+    const stars = progress({ s1: known(2) });
+    const planA = planOf(stage("A", ["m1", "m3"]));
+    const planB: Plan = { ...planOf(stage("Anderes", ["m4", "m1"])), id: "b" };
+    const inA = route(planA, library, stars, [], {}).stages[0]!.stations.find((entry) => entry.moduleId === "m1");
+    const inB = route(planB, library, stars, [], {}).stages[0]!.stations.find((entry) => entry.moduleId === "m1");
+    expect([inA?.state, inB?.state]).toEqual(["done", "done"]);
+  });
 });

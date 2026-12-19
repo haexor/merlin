@@ -280,10 +280,10 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 **Prüfbar**: quickstart.md B6. Eine in Plan A erledigte Station ist in Plan B erledigt (SC-009).
 
-- [ ] T075 [P] [US5] Test `app/lib/plan/route.test.ts` erweitern: Zwei Pläne mit demselben Modul zeigen nach einem Abschluss beide die Station erledigt (SC-009). Test `components.test.ts` für `SkillList` (Sterne, „Auffrischen“ als neutrales Badge, nie ein Mangel).
-- [ ] T076 [US5] `DESIGN.md`: Zeile `SkillList`.
-- [ ] T077 [US5] `app/components/merlin/SkillList.vue`: Fertigkeiten nach Thema, `StarRating compact`, „Auffrischen“.
-- [ ] T078 [US5] `app/pages/progress.vue` neu (Layout `default`), erreichbar von der Route; Texte in `de.json`/`en.json`.
+- [x] T075 [P] [US5] Test `app/lib/plan/route.test.ts` erweitern: Zwei Pläne mit demselben Modul zeigen nach einem Abschluss beide die Station erledigt (SC-009). Test `components.test.ts` für `SkillList` (Sterne, „Auffrischen“ als neutrales Badge, nie ein Mangel).
+- [x] T076 [US5] `DESIGN.md`: Zeile `SkillList`.
+- [x] T077 [US5] `app/components/merlin/SkillList.vue`: Fertigkeiten nach Thema, `StarRating compact`, „Auffrischen“.
+- [x] T078 [US5] `app/pages/progress.vue` neu (Layout `default`), erreichbar von der Route; Texte in `de.json`/`en.json`.
 
 **Checkpoint**: Alle Nutzergeschichten für sich prüfbar.
 

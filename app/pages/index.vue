@@ -122,7 +122,10 @@ async function takeGoal(next: DailyGoal): Promise<void> {
         <ShadcnCardTitle>{{ t("route.noPlanTitle") }}</ShadcnCardTitle>
         <ShadcnCardDescription>{{ t("route.noPlan") }}</ShadcnCardDescription>
       </ShadcnCardHeader>
-      <ShadcnCardFooter><ShadcnButton as-child><NuxtLink to="/plans">{{ t("route.toPlans") }}</NuxtLink></ShadcnButton></ShadcnCardFooter>
+      <ShadcnCardFooter class="flex flex-wrap gap-2">
+        <ShadcnButton as-child><NuxtLink to="/plans">{{ t("route.toPlans") }}</NuxtLink></ShadcnButton>
+        <ShadcnButton as-child variant="ghost"><NuxtLink to="/progress">{{ t("route.progress") }}</NuxtLink></ShadcnButton>
+      </ShadcnCardFooter>
     </ShadcnCard>
 
     <template v-else>
@@ -131,7 +134,10 @@ async function takeGoal(next: DailyGoal): Promise<void> {
           <h1 class="text-xl font-semibold">{{ current.plan.title }}</h1>
           <OriginBadge :origin="current.origin" :sender-name="current.senderName" class="self-start" />
         </div>
-        <ShadcnButton as-child variant="ghost" size="sm" data-testid="change-plan"><NuxtLink to="/plans">{{ t("route.changePlan") }}</NuxtLink></ShadcnButton>
+        <span class="flex flex-wrap gap-1">
+          <ShadcnButton as-child variant="ghost" size="sm" data-testid="to-progress"><NuxtLink to="/progress">{{ t("route.progress") }}</NuxtLink></ShadcnButton>
+          <ShadcnButton as-child variant="ghost" size="sm" data-testid="change-plan"><NuxtLink to="/plans">{{ t("route.changePlan") }}</NuxtLink></ShadcnButton>
+        </span>
       </div>
 
       <ShadcnAlert v-if="dateOver" data-testid="date-over">

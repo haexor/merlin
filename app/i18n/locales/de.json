@@ -532,7 +532,8 @@
     "dateOver": "Das Datum von „{title}“ ist vorbei. Willst du den Plan archivieren? Dein Lernstand bleibt.",
     "archive": "Archivieren",
     "notYet": "Noch nicht",
-    "dayPlan": "Tagesplan"
+    "dayPlan": "Tagesplan",
+    "progress": "Dein Lernstand"
   },
   "today": {
     "next": "Als Nächstes",
@@ -674,5 +675,11 @@
     },
     "accepted": "Plan übernommen",
     "failed": "Der Plan konnte nicht übernommen werden"
+  },
+  "skills": {
+    "title": "Dein Lernstand",
+    "intro": "Das kannst du schon. Die Sterne gelten in jedem Plan, es geht nichts verloren.",
+    "refresh": "Auffrischen",
+    "toRoute": "Zur Route"
   }
 }

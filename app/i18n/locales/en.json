@@ -532,7 +532,8 @@
     "dateOver": "The date of “{title}” is over. Do you want to archive the plan? Your progress stays.",
     "archive": "Archive",
     "notYet": "Not yet",
-    "dayPlan": "Daily plan"
+    "dayPlan": "Daily plan",
+    "progress": "What you can do"
   },
   "today": {
     "next": "Next up",
@@ -674,5 +675,11 @@
     },
     "accepted": "Plan taken over",
     "failed": "The plan could not be taken over"
+  },
+  "skills": {
+    "title": "What you can do",
+    "intro": "This is what you can already do. The stars count in every plan, nothing gets lost.",
+    "refresh": "Refresh",
+    "toRoute": "Back to the route"
   }
 }
