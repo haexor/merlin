@@ -91,6 +91,7 @@ Zeilenarten (nach dem Einsetzen der Beziehungen aus `context`):
 - **Zeile über die Unbekannte** (`chain`): folgt aus der Zeile davor, siehe Regeln.
 - **Zeile mit Zahlen allein** (`auxiliary`, zum Beispiel `D = 4` oder `p = -6`) und **Probe** (`probe`, keine Variable geschrieben, zum Beispiel `4^2 - 16 = 0`): wahr oder falsch. Eine wahre Zeile ist `valid`, eine falsche `invalid` (nach einer ersten ungültigen Zeile `followUp`). Die nächste Zeile folgt **nicht** aus ihr, sondern aus der letzten Zeile über die Unbekannte.
 - `x₁ = Wert` (Index an der Unbekannten, rechts nur Zahlen) gilt als Zeile `x = Wert` im Ast `x1`, auch ohne ausdrückliche Verzweigung.
+- Mehrere Zeilen `x = Zahl` mit verschiedenen Zahlen, ohne Verzweigung unmittelbar nacheinander (nicht lesbare Zeilen unterbrechen die Folge nicht), gelten als Äste `x1`, `x2`, …: `x² = 16`, dann `x = 4` und `x = -4` ist dasselbe wie `x₁ = 4` und `x₂ = -4`. Eine einzelne solche Zeile bleibt ohne Ast und folgt nicht (siehe Schritt 2).
 
 Regeln:
 

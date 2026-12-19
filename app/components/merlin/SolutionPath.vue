@@ -115,6 +115,10 @@ async function onEnter(item: PageItem): Promise<void> {
       </ShadcnButton>
     </div>
 
+    <p v-if="free" class="text-sm text-muted-foreground" data-testid="several-hint">
+      <MathText :text="t('path.line.several', { first: '$x₁ = a$', second: '$x₂ = b$', both: '$L = {a; b}$' })" />
+    </p>
+
     <UiInput v-if="sentence !== undefined" :model-value="sentence" :label="t('path.sentence.label')" :disabled="disabled" autocomplete="off" @update:model-value="emit('update:sentence', String($event ?? ''))" />
   </div>
 </template>

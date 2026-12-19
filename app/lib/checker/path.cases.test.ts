@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { checkPath, type PathTask } from "./path";
+
+const square: PathTask = { start: "x^2 - 16 = 0", goal: { kind: "solutionSet", set: "L = {4; -4}" }, parts: [], context: { variables: ["x"] }, typicalErrors: [] };
+const verdict = (lines: string[], task: PathTask = square) => checkPath(task, lines.map((text) => ({ text })));
+
+describe("solutions written one under the other", () => {
+  it("are the cases of the line before, without a branch set", () => {
+    const result = verdict(["x^2 = 16", "x = 4", "x = -4"]);
+    expect(result.lines).toEqual(["valid", "valid", "valid"]);
+    expect(result.complete).toBe(true);
+  });
+
+  it("let a solution set follow from the line before the cases", () => {
+    expect(verdict(["x^2 = 16", "x = 4", "x = -4", "L = {4; -4}"]).lines).toEqual(["valid", "valid", "valid", "valid"]);
+  });
+
+  it("are not interrupted by a line that cannot be read", () => {
+    expect(verdict(["x^2 = 16", "x = 4", "", "x = -4"]).lines).toEqual(["valid", "valid", "unreadable", "valid"]);
+  });
+
+  it("still call a single solution wrong when the other one is left out", () => {
+    const result = verdict(["x^2 = 16", "x = 4"]);
+    expect(result.lines).toEqual(["valid", "invalid"]);
+    expect(result.firstInvalid).toBe(1);
+  });
+
+  it("still call a line wrong that is no solution", () => {
+    expect(verdict(["x^2 = 16", "x = 4", "x = 3"]).lines).toEqual(["valid", "valid", "invalid"]);
+  });
+
+  it("do not make a repeated solution a second case", () => {
+    expect(verdict(["x^2 = 16", "x = 4", "x = 4"]).lines).toEqual(["valid", "invalid", "followUp"]);
+  });
+});
