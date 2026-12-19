@@ -22,7 +22,7 @@ const COMPONENTS = [
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "MerlinFigure", "Celebration", "TaskPractice", "UnitRunner",
   "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion", "WarmUp",
   "OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice",
-  "ModulePicker", "PrerequisiteHint", "DayPlan", "PlanEditor",
+  "ModulePicker", "PrerequisiteHint", "DayPlan", "PlanEditor", "PlanPreview", "ContactPicker",
 ] as const;
 
 const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
@@ -352,7 +352,7 @@ function staticKeys(name: string): string[] {
 const lookup = (messages: unknown, key: string): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
 
 describe("the building blocks of the route", () => {
-  const ROUTE = ["OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice", "ModulePicker", "PrerequisiteHint", "DayPlan", "PlanEditor"] as const;
+  const ROUTE = ["OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice", "ModulePicker", "PrerequisiteHint", "DayPlan", "PlanEditor", "PlanPreview", "ContactPicker"] as const;
 
   for (const name of ROUTE) {
     it(`${name} finds all its plain texts in German and English`, () => {

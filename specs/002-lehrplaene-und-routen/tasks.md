@@ -247,7 +247,7 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 ### Tests
 
-- [ ] T064 [P] [US4] Test `app/lib/plan/share.test.ts` gegen einen Nachbau von `client.peers` und `client.contacts`:
+- [x] T064 [P] [US4] Test `app/lib/plan/share.test.ts` gegen einen Nachbau von `client.peers` und `client.contacts`:
   - `sendPlan` ruft `inviteAsync(contactId, { kind: "merlin-plan", plan })` je Empfänger und meldet jeden Status aus contracts/share.md §1.
   - `receive(channelOpened)`:
     - ignoriert eine fremde `kind` und schließt den Kanal;
@@ -256,19 +256,19 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
     - schließt den Kanal.
   - `accept(preview)` speichert mit `origin: "contact"`. Eine ältere Version liefert `needsConfirmation`.
   - Es gibt keinen Rückkanal.
-- [ ] T065 [P] [US4] Test `haextension/manifest.test.ts` neu: Das Manifest enthält genau die Berechtigungen aus contracts/share.md §4, nicht mehr.
-- [ ] T066 [P] [US4] Test `app/components/merlin/components.test.ts` erweitern für `PlanPreview` (Herkunft, Lizenz, Version, Module, fehlende Module; bei Prüffehler nur Grund und „Schließen“) und `ContactPicker`.
+- [x] T065 [P] [US4] Test `haextension/manifest.test.ts` neu: Das Manifest enthält genau die Berechtigungen aus contracts/share.md §4, nicht mehr.
+- [x] T066 [P] [US4] Test `app/components/merlin/components.test.ts` erweitern für `PlanPreview` (Herkunft, Lizenz, Version, Module, fehlende Module; bei Prüffehler nur Grund und „Schließen“) und `ContactPicker`.
 
 ### Umsetzung
 
-- [ ] T067 [US4] `package.json`: `@haex-space/vault-sdk` auf `^6.6.0` anheben, `pnpm install`, `pnpm check`. `haextension/manifest.json`: Berechtigungen `peers` (`connect`, `*`) und `contacts` (`read`, `*`) in der Schreibweise der SDK am gepinnten Stand (research.md).
-- [ ] T068 [US4] `DESIGN.md`: Zeilen für `PlanPreview` und `ContactPicker`.
-- [ ] T069 [US4] `app/lib/plan/share.ts` neu nach T064 und contracts/share.md (`sendPlan`, `receive`, `accept`, `exportFile`, `importFile`). Die Nutzlast ist fremde Eingabe. Fehler kommen als `PeerError` mit Text für den Toast.
-- [ ] T070 [P] [US4] `app/components/merlin/ContactPicker.vue`: `ShadcnCommand` über `contacts.searchAsync`, Mehrfachauswahl; ohne Kontaktberechtigung der Hinweis aus contracts/share.md §4.
-- [ ] T071 [P] [US4] `app/components/merlin/PlanPreview.vue`: Inhalt eines `UiDrawerModal`, Aktionen „Übernehmen“ und „Nicht übernehmen“. Weicht die Lizenz eines enthaltenen Moduls von der des Plans ab, nennt die Vorschau sie je Modul (FR-049).
-- [ ] T072 [US4] `app/plugins/planInbox.client.ts` neu: hört nach dem Start der Vault auf `peers:channel-opened` und zeigt `PlanPreview`. Eine Rückfrage zur Version erscheint vor dem Speichern.
-- [ ] T073 [US4] `app/pages/plans/build.vue`: Schalter „Für meine Klasse“ (setzt `forClass`; nur dann erscheinen „Weitergeben“ und „Als Datei speichern“, FR-019), Aktion „Weitergeben“ mit `ContactPicker` und Status je Empfänger, „Als Datei speichern“. In `app/pages/plans/index.vue` „Aus Datei übernehmen“ (Herkunft „Absender unbekannt“).
-- [ ] T074 [US4] Texte dieser Phase in `app/i18n/locales/de.json` und `en.json`.
+- [x] T067 [US4] `package.json`: `@haex-space/vault-sdk` auf `^6.6.0` anheben, `pnpm install`, `pnpm check`. `haextension/manifest.json`: Berechtigungen `peers` (`connect`, `*`) und `contacts` (`read`, `*`) in der Schreibweise der SDK am gepinnten Stand (research.md).
+- [x] T068 [US4] `DESIGN.md`: Zeilen für `PlanPreview` und `ContactPicker`.
+- [x] T069 [US4] `app/lib/plan/share.ts` neu nach T064 und contracts/share.md (`sendPlan`, `receive`, `accept`, `exportFile`, `importFile`). Die Nutzlast ist fremde Eingabe. Fehler kommen als `PeerError` mit Text für den Toast.
+- [x] T070 [P] [US4] `app/components/merlin/ContactPicker.vue`: `ShadcnCommand` über `contacts.searchAsync`, Mehrfachauswahl; ohne Kontaktberechtigung der Hinweis aus contracts/share.md §4.
+- [x] T071 [P] [US4] `app/components/merlin/PlanPreview.vue`: Inhalt eines `UiDrawerModal`, Aktionen „Übernehmen“ und „Nicht übernehmen“. Weicht die Lizenz eines enthaltenen Moduls von der des Plans ab, nennt die Vorschau sie je Modul (FR-049).
+- [x] T072 [US4] `app/plugins/planInbox.client.ts` neu: hört nach dem Start der Vault auf `peers:channel-opened` und zeigt `PlanPreview`. Eine Rückfrage zur Version erscheint vor dem Speichern.
+- [x] T073 [US4] `app/pages/plans/build.vue`: Schalter „Für meine Klasse“ (setzt `forClass`; nur dann erscheinen „Weitergeben“ und „Als Datei speichern“, FR-019), Aktion „Weitergeben“ mit `ContactPicker` und Status je Empfänger, „Als Datei speichern“. In `app/pages/plans/index.vue` „Aus Datei übernehmen“ (Herkunft „Absender unbekannt“).
+- [x] T074 [US4] Texte dieser Phase in `app/i18n/locales/de.json` und `en.json`.
 
 **Checkpoint**: Ein Klassenplan erreicht einen Kontakt mit bestätigtem Absender. Eine Datei kommt mit „Absender unbekannt“ an.
 

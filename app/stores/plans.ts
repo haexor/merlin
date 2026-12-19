@@ -9,6 +9,7 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { toPlan, toRow, type Plan, type RowInfo } from "~/content/curriculum";
 import { archivePlan, listPlans, savePlan, type PlanRow, type PlanStorage } from "~/lib/plan/storage";
+import { accept, type Preview, type Received } from "~/lib/plan/share";
 import type { DailyGoal } from "~/lib/progress/vocabulary";
 import { readSettings, writeSettings, type PlanChoices, type Settings, type SettingsStorage } from "~/lib/progress/settings";
 
@@ -94,6 +95,28 @@ export const usePlansStore = defineStore("plans", () => {
     await reload();
   }
 
+  /** A plan that came in and waits for the student to take it or not; a message that is not a plan never gets here. */
+  const incoming = ref<Exclude<Received, { kind: "ignored" }> | null>(null);
+  function offer(received: Received): void {
+    if (received.kind !== "ignored") incoming.value = received;
+  }
+  const dismissIncoming = (): void => {
+    incoming.value = null;
+  };
+  /** Take the incoming plan over; `needsConfirmation` when it is older than the one stored. */
+  async function acceptIncoming(now: number, options: { confirmed?: boolean } = {}): Promise<"saved" | "needsConfirmation"> {
+    const waiting = incoming.value;
+    if (waiting?.kind !== "preview") throw new Error("there is no incoming plan to take over");
+    const preview: Preview = waiting.preview;
+    if (merlin.value.some((candidate) => candidate.id === preview.plan.id)) throw new Error(`the id ${preview.plan.id} belongs to a plan of Merlin`);
+    const result = await accept(connected().plans, preview, now, options);
+    if (result === "saved") {
+      await reload();
+      incoming.value = null;
+    }
+    return result;
+  }
+
   const choicesOf = (planId: string): Readonly<Record<number, number>> => settings.value.planChoices[planId] ?? {};
 
   /** Choose a group of a stage; the choice is the same in every view of the plan. */
@@ -109,5 +132,5 @@ export const usePlansStore = defineStore("plans", () => {
     await reload();
   }
 
-  return { setDailyGoal, merlin, entries, active, archived, current, settings, isLoaded, connect, reload, select, save, archive, choose, choicesOf };
+  return { incoming, offer, dismissIncoming, acceptIncoming, setDailyGoal, merlin, entries, active, archived, current, settings, isLoaded, connect, reload, select, save, archive, choose, choicesOf };
 });

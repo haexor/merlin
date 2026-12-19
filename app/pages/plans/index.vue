@@ -1,10 +1,12 @@
 <!--
   The choice of plans (DESIGN.md section 4, `PlanCard`): the plans of Merlin first, then the student's
   own and the received ones, the archived ones folded away below. "Wählen" makes a plan the current one
-  and leads to the route; a plan of the student's own can be edited or archived. Nothing here deletes a plan.
+  and leads to the route; a plan of the student's own can be edited or archived. A plan file can be taken
+  over (origin "Absender unbekannt"); it is looked at in `PlanPreview` first. Nothing here deletes a plan.
 -->
 <script setup lang="ts">
 import { computed } from "vue";
+import { toast } from "vue-sonner";
 import { usePlansStore } from "~/stores/plans";
 
 const { t } = useI18n();
@@ -19,6 +21,14 @@ const ofMerlin = computed(() => plans.active.filter((entry) => entry.origin === 
 async function choose(planId: string): Promise<void> {
   await plans.select(planId);
   await push("/");
+}
+const { openFile } = useSharing();
+async function importFile(): Promise<void> {
+  try {
+    await openFile();
+  } catch (error) {
+    toast.error(t("preview.failed"), { description: error instanceof Error ? error.message : String(error) });
+  }
 }
 const edit = (planId: string) => push({ path: "/plans/build", query: { id: planId } });
 const archive = (planId: string): Promise<void> => plans.archive(planId, Date.now());
@@ -40,7 +50,10 @@ const archive = (planId: string): Promise<void> => plans.archive(planId, Date.no
       <section class="flex flex-col gap-3" data-testid="plans-own">
         <h2 class="text-base font-semibold">{{ t("plans.mine") }}</h2>
         <p v-if="own.length === 0" class="text-sm text-muted-foreground">{{ t("plans.none") }}</p>
-        <ShadcnButton as-child variant="secondary" class="self-start" data-testid="plan-build"><NuxtLink to="/plans/build">{{ t("plans.build") }}</NuxtLink></ShadcnButton>
+        <div class="flex flex-wrap gap-2">
+          <ShadcnButton as-child variant="secondary" data-testid="plan-build"><NuxtLink to="/plans/build">{{ t("plans.build") }}</NuxtLink></ShadcnButton>
+          <ShadcnButton type="button" variant="ghost" data-testid="plan-import" @click="importFile()">{{ t("plans.import") }}</ShadcnButton>
+        </div>
         <PlanCard v-for="entry in own" :key="entry.plan.id" :entry="entry" :current="plans.current?.plan.id === entry.plan.id" v-bind="summaryOf(entry.plan)" @choose="choose" @edit="edit" @archive="archive" />
       </section>
       <ShadcnCollapsible v-if="plans.archived.length > 0" data-testid="plans-archived">

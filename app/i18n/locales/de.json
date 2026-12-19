@@ -520,7 +520,8 @@
     "current": "Aktueller Plan",
     "build": "Plan bauen",
     "edit": "Bearbeiten",
-    "archive": "Archivieren"
+    "archive": "Archivieren",
+    "import": "Aus Datei übernehmen"
   },
   "route": {
     "noPlanTitle": "Noch kein Plan",
@@ -616,12 +617,62 @@
     "saved": "Gespeichert",
     "newPlanTitle": "Mein Plan",
     "back": "Zu den Plänen",
-    "error": "Der Plan lässt sich so noch nicht speichern."
+    "error": "Der Plan lässt sich so noch nicht speichern.",
+    "forClass": "Für meine Klasse",
+    "forClassHint": "Nur so kannst du den Plan weitergeben.",
+    "saveFirst": "Speichere den Plan, dann kannst du ihn weitergeben."
   },
   "placement": {
     "title": "Sprungtest: {stage}",
     "intro": "Zeig, was du schon kannst: {n} Fertigkeiten ohne Hilfe, etwa {minutes} Minuten. Was du schaffst, ist abgehakt. Klappt etwas nicht, hörst du dort auf, und es geht dort los. Es geht dabei nichts verloren.",
     "begin": "Los",
     "noTasks": "Für diese Etappe gibt es noch keinen Sprungtest."
+  },
+  "share": {
+    "send": "Weitergeben",
+    "title": "Plan weitergeben",
+    "text": "Wähle die Kontakte, die den Plan bekommen sollen. Sie sehen ihn erst, wenn sie ihn annehmen.",
+    "search": "Kontakt suchen",
+    "noContact": "Niemanden gefunden.",
+    "chosen": "Gewählt",
+    "contactsDenied": "Merlin darf deine Kontakte nicht lesen. Das kannst du in den Einstellungen der Vault ändern.",
+    "sendTo": "An {n} Kontakt senden | An {n} Kontakte senden",
+    "file": "Als Datei speichern",
+    "fileSaved": "Datei gespeichert",
+    "fileFailed": "Das Speichern hat nicht geklappt",
+    "sendFailed": "Das Senden hat nicht geklappt",
+    "resend": "Nochmal senden",
+    "status": {
+      "accepted": "Angekommen",
+      "declined": "Abgelehnt",
+      "notInstalled": "Merlin ist bei diesem Kontakt nicht installiert",
+      "unreachable": "Gerade nicht erreichbar, versuch es später noch einmal",
+      "expired": "Nicht angenommen",
+      "contact_unknown": "Diesen Kontakt gibt es nicht mehr",
+      "network_unavailable": "Gerade kein Netz",
+      "limit": "Das waren zu viele Einladungen auf einmal",
+      "failed": "Hat nicht geklappt"
+    }
+  },
+  "preview": {
+    "text": "Sieh dir den Plan an. Übernehmen kannst du ihn, wenn er dir gefällt.",
+    "version": "Version {n}",
+    "license": "Lizenz {license}",
+    "unknownModule": "Modul, das es in deiner Merlin-Version nicht gibt",
+    "missing": "Ein Modul davon hast du nicht. | {n} Module davon hast du nicht.",
+    "moduleLicense": "{module}: Lizenz {license}",
+    "take": "Übernehmen",
+    "decline": "Nicht übernehmen",
+    "close": "Schließen",
+    "older": "Du hast von diesem Plan schon Version {have}. Diese hier ist älter (Version {n}). Willst du sie trotzdem übernehmen?",
+    "confirm": "Ja, übernehmen",
+    "invalidTitle": "Mit dem Plan stimmt etwas nicht",
+    "invalid": {
+      "invalid": "Dieser Plan ist kaputt oder hält das Format nicht ein. Merlin übernimmt nichts davon.",
+      "newer_format": "Dieser Plan ist aus einer neueren Merlin-Version. Aktualisiere Merlin, dann klappt es.",
+      "too_large": "Dieser Plan ist zu groß."
+    },
+    "accepted": "Plan übernommen",
+    "failed": "Der Plan konnte nicht übernommen werden"
   }
 }

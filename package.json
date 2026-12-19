@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@haex-space/ui": "^0.4.0",
-    "@haex-space/vault-sdk": "^6.4.0",
+    "@haex-space/vault-sdk": "^6.6.0",
     "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.89.0",
     "@nuxt/eslint": "^1.17.0",

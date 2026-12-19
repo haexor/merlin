@@ -520,7 +520,8 @@
     "current": "Current plan",
     "build": "Build a plan",
     "edit": "Edit",
-    "archive": "Archive"
+    "archive": "Archive",
+    "import": "Take over from a file"
   },
   "route": {
     "noPlanTitle": "No plan yet",
@@ -616,12 +617,62 @@
     "saved": "Saved",
     "newPlanTitle": "My plan",
     "back": "Back to the plans",
-    "error": "The plan cannot be saved like this yet."
+    "error": "The plan cannot be saved like this yet.",
+    "forClass": "For my class",
+    "forClassHint": "Only then you can pass the plan on.",
+    "saveFirst": "Save the plan, then you can pass it on."
   },
   "placement": {
     "title": "Placement test: {stage}",
     "intro": "Show what you can already do: {n} skills without help, about {minutes} minutes. What you get right is ticked off. If something does not work, you stop there, and that is where you start. Nothing is lost.",
     "begin": "Go",
     "noTasks": "This stage has no placement test yet."
+  },
+  "share": {
+    "send": "Share",
+    "title": "Share the plan",
+    "text": "Choose the contacts who should get the plan. They only see it once they accept.",
+    "search": "Search for a contact",
+    "noContact": "Nobody found.",
+    "chosen": "Chosen",
+    "contactsDenied": "Merlin is not allowed to read your contacts. You can change that in the settings of the vault.",
+    "sendTo": "Send to {n} contact | Send to {n} contacts",
+    "file": "Save as file",
+    "fileSaved": "File saved",
+    "fileFailed": "Saving did not work",
+    "sendFailed": "Sending did not work",
+    "resend": "Send again",
+    "status": {
+      "accepted": "Arrived",
+      "declined": "Declined",
+      "notInstalled": "Merlin is not installed for this contact",
+      "unreachable": "Not reachable right now, try again later",
+      "expired": "Not accepted",
+      "contact_unknown": "This contact is gone",
+      "network_unavailable": "No network right now",
+      "limit": "That was too many invitations at once",
+      "failed": "Did not work"
+    }
+  },
+  "preview": {
+    "text": "Have a look at the plan. You can take it over if you like it.",
+    "version": "Version {n}",
+    "license": "License {license}",
+    "unknownModule": "Module that your version of Merlin does not have",
+    "missing": "You do not have one of its modules. | You do not have {n} of its modules.",
+    "moduleLicense": "{module}: license {license}",
+    "take": "Take over",
+    "decline": "Do not take over",
+    "close": "Close",
+    "older": "You already have version {have} of this plan. This one is older (version {n}). Do you want to take it over anyway?",
+    "confirm": "Yes, take over",
+    "invalidTitle": "Something is wrong with the plan",
+    "invalid": {
+      "invalid": "This plan is broken or does not keep the format. Merlin takes nothing from it.",
+      "newer_format": "This plan is from a newer version of Merlin. Update Merlin and it will work.",
+      "too_large": "This plan is too large."
+    },
+    "accepted": "Plan taken over",
+    "failed": "The plan could not be taken over"
   }
 }

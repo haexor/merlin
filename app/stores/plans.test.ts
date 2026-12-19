@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
 import { memoryPlans, memorySettings } from "~~/tests/helpers/progressStorage";
 import { PLAN_FORMAT, type Plan } from "~/content/curriculum";
+import { previewOf } from "~/lib/plan/share";
 import { usePlansStore } from "./plans";
 
 const plan = (id: string, version = 1, title = id): Plan => ({ format: PLAN_FORMAT, id, version, title, license: "CC0-1.0", stages: [{ title: "E", modules: ["a"] }] });
@@ -85,5 +86,36 @@ describe("plans store", () => {
     await store.setDailyGoal("two_units");
     expect(store.settings.defaultDailyGoal).toBe("two_units");
     expect(settings.row?.defaultDailyGoal).toBe("two_units");
+  });
+  describe("an incoming plan", () => {
+    const preview = (id: string, version = 1) => previewOf(plan(id, version), { units: [] }, { origin: "contact", from: { name: "Frau X", contactId: "c-1" } });
+
+    it("waits for the decision, and is taken over with its sender", async () => {
+      const { store } = await connected();
+      store.offer({ kind: "preview", preview: preview("klasse") });
+      expect(store.incoming?.kind).toBe("preview");
+      expect(await store.acceptIncoming(5)).toBe("saved");
+      expect(store.incoming).toBeNull();
+      expect(store.entries.find((entry) => entry.plan.id === "klasse")).toMatchObject({ origin: "contact", senderName: "Frau X" });
+    });
+
+    it("keeps waiting when an older version needs a yes, and takes it with one", async () => {
+      const { store } = await connected([plan("klasse", 3)]);
+      store.offer({ kind: "preview", preview: preview("klasse", 2) });
+      expect(await store.acceptIncoming(5)).toBe("needsConfirmation");
+      expect(store.incoming).not.toBeNull();
+      expect(await store.acceptIncoming(5, { confirmed: true })).toBe("saved");
+    });
+
+    it("can be dropped, takes nothing that is ignored, and never overwrites a plan of Merlin", async () => {
+      const { store } = await connected();
+      store.offer({ kind: "ignored" });
+      expect(store.incoming).toBeNull();
+      store.offer({ kind: "invalid", code: "invalid", reason: "x" });
+      store.dismissIncoming();
+      expect(store.incoming).toBeNull();
+      store.offer({ kind: "preview", preview: preview("merlin-plan") });
+      await expect(store.acceptIncoming(5)).rejects.toThrow(/belongs to a plan of Merlin/);
+    });
   });
 });

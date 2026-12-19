@@ -12,6 +12,9 @@ import { useHaexVaultStore } from "~/stores/haexvault";
 import { usePlansStore } from "~/stores/plans";
 import { useProgressStore } from "~/stores/progress";
 
+/** The vault is connected once, however many places ask for the record. */
+let connecting = false;
+
 export function useLearningRecord() {
   const vault = useHaexVaultStore();
   const progress = useProgressStore();
@@ -21,13 +24,16 @@ export function useLearningRecord() {
   watch(
     () => vault.isReady,
     async (isReady) => {
-      if (!isReady || progress.isLoaded || !vault.orm) return;
+      if (!isReady || progress.isLoaded || connecting || !vault.orm) return;
       const orm = vault.orm;
+      connecting = true;
       try {
         await progress.connect({ attempts: vaultAttempts(orm), starAwards: vaultStarAwards(orm), unitRuns: vaultUnitRuns(orm) });
         await plans.connect({ plans: vaultPlans(orm), settings: vaultSettings(orm) }, content.plans);
       } catch (error) {
         failure.value = error instanceof Error ? error.message : String(error);
+      } finally {
+        connecting = false;
       }
     },
     { immediate: true },
