@@ -13,7 +13,18 @@ import { speak } from "~/lib/formula/speak";
 
 const props = withDefaults(defineProps<{ text: string; block?: boolean }>(), { block: false });
 
-const parts = computed(() => splitMath(props.text).map((part) => ({ ...part, spoken: part.kind === "math" ? speak(part.value) : "" })));
+/** A full stop or a comma right after a formula stays with it: the line is never broken between the two. */
+const PUNCTUATION = /^[.,;:!?)]+/u;
+
+const parts = computed(() => {
+  const split = splitMath(props.text);
+  return split.map((part, index) => {
+    const next = split[index + 1];
+    const tail = part.kind === "math" && next?.kind === "text" ? (PUNCTUATION.exec(next.value)?.[0] ?? "") : "";
+    const value = part.kind === "text" && index > 0 && split[index - 1]?.kind === "math" ? part.value.replace(PUNCTUATION, "") : part.value;
+    return { ...part, value, tail, spoken: part.kind === "math" ? speak(part.value) : "" };
+  });
+});
 /** The set formula (an SVG) of each formula in the text, by its source. */
 const set = ref<Record<string, string>>({});
 
@@ -31,14 +42,16 @@ watch(
 </script>
 
 <template>
-  <component :is="block ? 'div' : 'span'" :class="block ? 'my-2 text-center text-lg' : undefined">
+  <component :is="block ? 'div' : 'span'" :class="block ? 'my-2 text-center' : undefined">
     <template v-for="(part, index) in parts" :key="index">
       <template v-if="part.kind === 'text'">{{ part.value }}</template>
-      <span v-else class="inline-block align-middle tabular-nums">
-        <!-- eslint-disable-next-line vue/no-v-html -- the SVG is made by MathJax from our own content, never from user input -->
-        <span v-if="set[part.value]" aria-hidden="true" v-html="set[part.value]" />
-        <span v-else aria-hidden="true" class="font-mono">{{ part.value }}</span>
-        <span class="sr-only">{{ part.spoken }}</span>
+      <span v-else class="whitespace-nowrap">
+        <span class="inline-block align-middle tabular-nums">
+          <!-- eslint-disable-next-line vue/no-v-html -- the SVG is made by MathJax from our own content, never from user input -->
+          <span v-if="set[part.value]" aria-hidden="true" v-html="set[part.value]" />
+          <span v-else aria-hidden="true" class="font-mono">{{ part.value }}</span>
+          <span class="sr-only">{{ part.spoken }}</span>
+        </span>{{ part.tail }}
       </span>
     </template>
   </component>

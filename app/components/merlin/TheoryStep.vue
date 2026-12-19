@@ -1,6 +1,6 @@
 <!--
   One thought of the theory, or the worked example (DESIGN.md section 4, `TheoryStep`). A thought is a
-  short text; its picture, and the changeable picture of an exploration, stand beside it in the layout. The worked example shows its lines
+  short text, with the formula it is about on a line of its own above it; its picture, and the changeable picture of an exploration, stand beside it in the layout. The worked example shows its lines
   one at a time, each with its reason in a quiet colour. No decorative pictures (FR-004).
 -->
 <script setup lang="ts">
@@ -8,7 +8,7 @@ import type { SceneRef, TheoryStep } from "~/content/schema";
 
 defineProps<{
   /** A thought of the theory. */
-  step?: Pick<TheoryStep, "text">;
+  step?: Pick<TheoryStep, "text" | "formula">;
   /** The situation a thought is set in, when it names one. */
   scenario?: string;
   /** A scene that shows the situation, when the content names one. */
@@ -27,6 +27,7 @@ const { t } = useI18n();
     <template v-if="step">
       <p v-if="scenario" class="rounded-md bg-muted p-4 text-base text-muted-foreground"><MathText :text="scenario" /></p>
       <SceneBlock v-if="scene" :scene="scene" />
+      <div v-if="step.formula" class="text-3xl font-medium split:text-4xl" data-testid="theory-formula"><MathText block :text="step.formula" /></div>
       <p :class="alone ? 'text-2xl leading-relaxed split:text-3xl' : 'text-xl leading-relaxed split:text-2xl'"><MathText :text="step.text" /></p>
     </template>
     <ol v-if="lines" class="flex flex-col gap-3" :aria-label="t('lesson.example.label')">

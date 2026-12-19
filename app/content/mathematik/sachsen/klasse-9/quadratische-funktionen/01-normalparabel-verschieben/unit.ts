@@ -69,7 +69,7 @@ export const unit: Unit = localized(() => ({
     {
       kind: "theory",
       steps: [
-        { id: "tal", contextId: "halfpipe", text: t("theory.tal.text") },
+        { id: "tal", contextId: "halfpipe", formula: "$y = x^2$", text: t("theory.tal.text") },
         {
           id: "senkrecht",
           text: t("theory.senkrecht.text"),
@@ -82,17 +82,20 @@ export const unit: Unit = localized(() => ({
         },
         {
           id: "klammer-warum",
+          formula: "$y = (x + 3)^2 + 1$",
           figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           role: "origin",
           text: t("theory.klammer-warum.text"),
         },
         {
           id: "pruefen",
+          formula: "$y = (x + 3)^2 + 1$",
           figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           text: t("theory.pruefen.text"),
         },
         {
           id: "merksatz",
+          formula: "$y = (x + d)^2 + e$",
           figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           text: t("theory.merksatz.text"),
         },
@@ -101,7 +104,7 @@ export const unit: Unit = localized(() => ({
           contextId: "skatepark",
           text: t("theory.skatepark-beispiel.text", { metresRight: 4 * PLAN.metresPerUnitX, metresDown: PLAN.metresPerUnitY }),
         },
-        { id: "allgemein", abstract: true, text: t("theory.allgemein.text") },
+        { id: "allgemein", abstract: true, formula: "$y = (x + d)^2 + e$", text: t("theory.allgemein.text") },
         { id: "grenze", role: "limit", text: t("theory.grenze.text") },
         { id: "andere-schreibweise", text: t("theory.andere-schreibweise.text") },
       ],

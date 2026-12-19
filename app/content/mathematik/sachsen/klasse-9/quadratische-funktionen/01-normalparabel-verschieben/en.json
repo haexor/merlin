@@ -5,7 +5,7 @@
     "hook": "In a skate park there are two identical half-pipes, the second one further right and lower. How do you say that with an equation?",
     "goal1": "From $y = (x - 3)^2 + 1$ you read off where the lowest point is.",
     "goal2": "For a shifted parabola you write down the equation.",
-    "goal3": "You explain why the bracket holds the opposite number.",
+    "goal3": "You explain why the parabola moves left, not right, for $(x + 3)$.",
     "prior": "You know the standard parabola $y = x^2$ and points in a coordinate system."
   },
   "application": {
@@ -21,7 +21,7 @@
     }
   },
   "activation": {
-    "prompt": "The standard parabola $y = x^2$ is like a half-pipe. Where is its lowest point? Put in a few x-values in your head, then choose.",
+    "prompt": "The standard parabola $y = x^2$ is like a half-pipe. Where is its lowest point? You write a point as $S(x | y)$: first how far right it is, then how high. Plug in a few x-values in your head, then choose.",
     "ursprung": {
       "text": "$S(0 | 0)$"
     },
@@ -41,58 +41,58 @@
   },
   "theory": {
     "tal": {
-      "text": "Its lowest point is called the vertex, here $S(0 | 0)$. If you put the half-pipe somewhere else, the shape stays. Only the vertex moves."
+      "text": "This is the standard parabola. It looks like the cross-section of a half-pipe. Its lowest point is called the vertex, S for short. Here it is $S(0 | 0)$, exactly the origin. Move the half-pipe somewhere else and the shape stays the same. Only the vertex moves."
     },
     "senkrecht": {
-      "text": "Let's first shift only up or down. Then every y-value changes by the same number: $y = x^2 + e$. For $e = 2$ the vertex is $S(0 | 2)$, for $e = -3$ it is $S(0 | -3)$.",
-      "challenge": "Move the slider on the y-axis until the lowest point is at $S(0 | -3)$."
+      "text": "Let's shift only upwards first. For $y = x^2 + 2$, every y-value is 2 bigger than for $y = x^2$. The whole parabola rises by 2, and the vertex moves to $S(0 | 2)$. For $y = x^2 - 3$ it sinks by 3, so the vertex is $S(0 | -3)$. We call the number at the end $e$. You set $e$ with the slider.",
+      "challenge": "Move the slider on the y-axis until the vertex is at $S(0 | -3)$."
     },
     "erkunden": {
-      "text": "Now left and right. That is what the bracket does: $y = (x + d)^2$. Move the sliders and watch what happens to the parabola.",
-      "challenge": "Set the sliders so that the lowest point is at $S(-3 | 1)$."
+      "text": "Now left and right. For that we put x in a bracket and square the whole bracket: $y = (x + d)^2$. You set the number $d$ with the slider on the x-axis. Try it and watch where the parabola slides.",
+      "challenge": "Set the sliders so that the vertex is at $S(-3 | 1)$."
     },
     "klammer-warum": {
-      "text": "For $S(-3 | 1)$ you need $d = 3$, the opposite of $-3$. The reason: the bracket $(x + 3)$ is zero at $x = -3$. There the square is smallest, because it never goes below zero. So the bracket holds the opposite of the shift."
+      "text": "This parabola has its vertex at $S(-3 | 1)$, so 3 units to the left. But there is a plus in the bracket. That fits: the lowest point is where the bracket is 0. A square is never smaller than 0. $x + 3$ is 0 when $x = -3$. The number in the bracket is called $d$, here $d = 3$. The vertex is at $x = -3$, which is $-d$."
     },
     "pruefen": {
-      "text": "Check: put in $x = -3$. Then $(-3 + 3)^2 + 1 = 1$. So the lowest point of $y = (x + 3)^2 + 1$ really is $S(-3 | 1)$. Do this check whenever you are unsure about the sign."
+      "text": "This is how you check $S(-3 | 1)$: put $x = -3$ into the equation and work out $(-3 + 3)^2 + 1 = 1$. The bracket is 0, and the 1 at the end is what is left. So at $x = -3$ we get $y = 1$. Do this check when you are unsure about the sign."
     },
     "merksatz": {
-      "text": "Remember: the parabola $y = (x + d)^2 + e$ is the standard parabola shifted by $-d$ in the x-direction and by $e$ in the y-direction. Its vertex is $S(-d | e)$. This is called the vertex form."
+      "text": "Remember the vertex form: it is the standard parabola, shifted. $d$ and $e$ are numbers you read off the equation. The vertex is $S(-d | e)$. Its x-coordinate is the opposite of $d$, its y-coordinate is $e$. Example: $y = (x + 3)^2 + 1$ has $d = 3$ and $e = 1$, so $S(-3 | 1)$."
     },
     "skatepark-beispiel": {
-      "text": "The same idea in the skate park: a second half-pipe is 4 units ({{metresRight}} m) further right and 1 unit ({{metresDown}} m) lower. Its vertex is $S(4 | -1)$, so $-d = 4$ and $e = -1$. The equation is $y = (x - 4)^2 - 1$."
+      "text": "Now the other way round: from the picture to the equation. The second half-pipe is 4 units ({{metresRight}} m) further right and 1 unit ({{metresDown}} m) lower. Its vertex is $S(4 | -1)$. The bracket must be zero at $x = 4$, so it says $x - 4$. The vertex is 1 lower, so the number at the end is $-1$. The equation is $y = (x - 4)^2 - 1$."
     },
     "allgemein": {
-      "text": "Without a setting: $y = x^2$ becomes $y = (x + d)^2 + e$. The vertex moves from $S(0 | 0)$ to $S(-d | e)$. In the bracket is the opposite of the shift, at the end is the shift itself."
+      "text": "Without a half-pipe and without numbers: the standard parabola $y = x^2$ turns into this equation. The vertex moves from $S(0 | 0)$ to $S(-d | e)$. At the end stands $e$, the shift upwards. In the bracket stands $d$, the opposite of the shift to the right."
     },
     "grenze": {
-      "text": "This holds as long as there is no number in front of the bracket. If there is another number, the parabola is also stretched or compressed. That comes in a later unit."
+      "text": "This only holds when there is no number in front of the bracket, as in $y = 2(x + 3)^2$. With a number there, the parabola is also narrower or wider. That comes in a later unit."
     },
     "andere-schreibweise": {
-      "text": "Some books write $y = (x - d)^2 + e$. Then the vertex is $S(d | e)$. It is the same parabola, only the sign is written differently. So check which notation applies."
+      "text": "Some books write $y = (x - d)^2 + e$. Then $d$ is already the shift to the right, and the vertex is $S(d | e)$. It is the same parabola, only the sign of $d$ is different. Check which notation your notebook uses."
     }
   },
   "workedExample": {
     "line1": {
-      "text": "Task: find the lowest point of $y = (x + 4)^2 - 1$.",
-      "reason": "We compare with $y = (x + d)^2 + e$. Here $d = 4$ and $e = -1$."
+      "text": "Task: find the vertex of $y = (x + 4)^2 - 1$.",
+      "reason": "In the bracket there is $+4$, at the end $-1$. So $d = 4$ and $e = -1$ in $y = (x + d)^2 + e$."
     },
     "line2": {
-      "text": "The bracket is zero when $x + 4 = 0$, so at $x = -4$.",
-      "reason": "There the square is smallest. That is the x-coordinate of the vertex, so $-d$."
+      "text": "x-coordinate: the bracket is 0 when $x + 4 = 0$, so at $x = -4$.",
+      "reason": "There the square is smallest, namely 0. That is the x-coordinate of the vertex, so $-d$."
     },
     "line3": {
-      "text": "There we get $(-4 + 4)^2 - 1 = -1$.",
-      "reason": "The bracket is 0, and what is left is the number at the end. That is the y-coordinate, so $e$."
+      "text": "y-coordinate: we put in $x = -4$ and work out $(-4 + 4)^2 - 1 = -1$.",
+      "reason": "The bracket is 0, and the number at the end is what is left. That is the y-coordinate, so $e$."
     },
     "line4": {
       "text": "The vertex is $S(-4 | -1)$.",
-      "reason": "x first, then y, just like in $S(-d | e)$."
+      "reason": "In $S(x | y)$ the x-coordinate comes first, then the y-coordinate."
     },
     "line5": {
-      "text": "The parabola lies 4 units to the left of and 1 unit below the standard parabola.",
-      "reason": "$-4$ means to the left, $-1$ means down. That is how you read the shift off the vertex."
+      "text": "The parabola is 4 units to the left and 1 unit below the standard parabola.",
+      "reason": "$-4$ means left, $-1$ means down. This is how you read the shift off the vertex."
     }
   },
   "direction": {

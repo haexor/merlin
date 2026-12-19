@@ -24,6 +24,7 @@ function texts(): { where: string; text: string }[] {
     { where: "activation.reveal", text: activation.reveal ?? "" },
     ...theory.steps.flatMap((step) => [
       { where: `theory.${step.id}`, text: step.text },
+      { where: `theory.${step.id}.formula`, text: step.formula ?? "" },
       { where: `theory.${step.id}.challenge`, text: step.exploration?.challenge ?? "" },
     ]),
     ...example.lines.flatMap((line, index) => [

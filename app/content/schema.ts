@@ -143,6 +143,8 @@ const explorationSchema = v.object({
 const theoryStepSchema = v.object({
   id,
   text,
+  /** The equation or the term the thought is about, shown large on a line of its own above the text, between dollar signs. */
+  formula: v.optional(text),
   contextId: v.optional(id),
   /** A scene of this thought; without one, the scene of its context is shown, if it has one. */
   scene: v.optional(sceneRefSchema),
