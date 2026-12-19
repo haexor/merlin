@@ -169,7 +169,8 @@
       "credits": "Picture credits"
     },
     "done": {
-      "title": "What you have shown"
+      "title": "What you have shown",
+      "again": "Go through it again"
     },
     "application": {
       "title": "And now you",

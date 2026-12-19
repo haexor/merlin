@@ -152,6 +152,10 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
       </div>
       <p v-if="place" class="text-sm text-muted-foreground" data-testid="place">{{ place }}</p>
       <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" :disabled="main.disabled" @click="main.act()">{{ main.label }}</ShadcnButton>
+      <div v-else-if="run.loaded.value" class="flex gap-2">
+        <ShadcnButton type="button" variant="secondary" data-testid="again" @click="run.goToPhase(0)">{{ t("lesson.done.again") }}</ShadcnButton>
+        <ShadcnButton as-child data-testid="to-overview"><NuxtLink to="/">{{ t("lesson.overview") }}</NuxtLink></ShadcnButton>
+      </div>
     </template>
   </NuxtLayout>
 </template>

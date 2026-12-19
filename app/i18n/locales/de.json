@@ -169,7 +169,8 @@
       "credits": "Bildnachweis"
     },
     "done": {
-      "title": "Das hast du gezeigt"
+      "title": "Das hast du gezeigt",
+      "again": "Noch einmal durchgehen"
     },
     "application": {
       "title": "Und jetzt du",

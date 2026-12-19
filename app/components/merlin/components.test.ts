@@ -99,6 +99,11 @@ describe("what each building block is made of", () => {
     expect(source("TaskPractice")).not.toContain("right-id");
   });
 
+  it("the closing screen of a unit leads on: to the overview, or through the unit once more", () => {
+    expect(source("UnitRunner")).toContain('data-testid="to-overview"');
+    expect(source("UnitRunner")).toContain('data-testid="again"');
+  });
+
   it("ChoiceAnswer is made of ShadcnRadioGroup and UiRadioGroupTile", () => {
     expect(uses("ChoiceAnswer", "ShadcnRadioGroup")).toBe(true);
     expect(uses("ChoiceAnswer", "UiRadioGroupTile")).toBe(true);

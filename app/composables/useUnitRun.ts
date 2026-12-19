@@ -264,12 +264,18 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
   }
 
   /**
-   * Go to the start of a phase, ahead or back (the row of phases in the window header). The student
-   * chooses where to work: a task not yet handed in is simply made when they get there. Not after the
-   * closing screen, where there is nothing left to choose.
+   * Go to the start of a phase, ahead or back (the row of phases in the window header, and "once more"
+   * on the closing screen). The student chooses where to work: a task not yet handed in is simply made
+   * when they get there. From the closing screen it begins a new run with new tasks; the stars earned
+   * stay, nothing is taken away.
    */
   async function goToPhase(index: number): Promise<void> {
-    if (finished.value || index < 0 || index >= unit.phases.length) return;
+    if (index < 0 || index >= unit.phases.length) return;
+    if (finished.value) {
+      draft.value = emptyDraft(freshSeed());
+      finished.value = false;
+      newStars.value = [];
+    }
     judgement.value = null;
     pathResult.value = null;
     position.value = { phase: index, step: 0 };
