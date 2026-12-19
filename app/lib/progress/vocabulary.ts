@@ -2,7 +2,8 @@
  * The words the learning record uses (data-model.md section 2). The schema types its columns with
  * them and the validators check against them, so a value in the database is always one of these.
  */
-export const ATTEMPT_PHASES = ["guided", "free", "final", "check", "repetition", "deepening"] as const;
+/** `placement` is the Sprungtest of feature 002; its attempts can give the stars 1 and 2 together (research.md R7). */
+export const ATTEMPT_PHASES = ["guided", "free", "final", "check", "repetition", "deepening", "placement"] as const;
 export type AttemptPhase = (typeof ATTEMPT_PHASES)[number];
 
 export const ATTEMPT_OUTCOMES = ["solved", "wrong", "skipped", "gave_up"] as const;
@@ -20,3 +21,7 @@ export type DailyGoal = (typeof DAILY_GOALS)[number];
 
 /** The one row of the settings table. */
 export const SETTINGS_ID = "me";
+
+/** Where a stored plan comes from: built by the student or teacher, received from a contact, read from a file. Plans of Merlin are never stored (data-model.md section 2). */
+export const PLAN_ORIGINS = ["self", "contact", "file"] as const;
+export type PlanOrigin = (typeof PLAN_ORIGINS)[number];

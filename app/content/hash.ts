@@ -80,7 +80,7 @@ function describeVariant(type: TaskType, seed: number): unknown {
 export function contentHash(type: TaskType): string {
   const description = {
     id: type.id,
-    goalId: type.goalId,
+    skillId: type.skillId,
     kind: type.kind,
     aids: type.aids,
     answerForm: type.answerForm,

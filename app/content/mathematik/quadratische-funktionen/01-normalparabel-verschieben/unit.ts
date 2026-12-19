@@ -21,7 +21,11 @@ import { t } from "./texts";
 
 export const unit: Unit = localized(() => ({
   id: "normalparabel-verschieben",
-  goalId: "normalparabel-verschieben",
+  skillId: "normalparabel-verschieben",
+  kind: "concept",
+  version: 1,
+  publisher: "merlin",
+  license: "CC-BY-SA-4.0",
   title: t("title"),
   estimatedMinutes: 14,
   intro: {
@@ -95,6 +99,7 @@ export const unit: Unit = localized(() => ({
         },
         {
           id: "merksatz",
+          role: "rule",
           formula: "$y = (x + d)^2 + e$",
           figure: { kind: "hollow", setting: "halfpipe", shifts: [{ d: -3, e: 1 }] },
           text: t("theory.merksatz.text"),

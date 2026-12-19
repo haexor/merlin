@@ -2,7 +2,7 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { getTableName } from "@haex-space/vault-sdk";
 import manifest from "../../../haextension/manifest.json";
 import packageJson from "../../../package.json";
-import type { AttemptOutcome, AttemptPhase, DailyGoal, HelpLevel, Star } from "~/lib/progress/vocabulary";
+import type { AttemptOutcome, AttemptPhase, DailyGoal, HelpLevel, PlanOrigin, Star } from "~/lib/progress/vocabulary";
 
 /**
  * Tables of the learning record (data-model.md section 2). Every field that can change on its own
@@ -74,6 +74,36 @@ export const settings = sqliteTable(tableName("settings"), {
   animationsEnabled: integer("animations_enabled", { mode: "boolean" }).notNull().default(true),
   defaultDailyGoal: text("default_daily_goal").$type<DailyGoal>().notNull().default("one_unit"),
   repetitionIntervalsJson: text("repetition_intervals_json"),
+  /** The plan the route follows; a plan of Merlin by its id (FR-008). */
+  currentPlanId: text("current_plan_id"),
+  /** The groups chosen in the stages with a choice: plan id, stage index, group index. */
+  planChoicesJson: text("plan_choices_json"),
 });
 
-export const tables = { attempts, starAwards, sessions, unitRuns, settings };
+/**
+ * The plans of the student: built by themselves, received from a contact or read from a file (R4). A
+ * row is written over when a plan changes, and a plan is archived, never deleted. The stages are one
+ * JSON column that is replaced as a whole. No column says anything about a student: `sender_name` is
+ * the name on the card of the sender in the vault.
+ */
+export const plans = sqliteTable(tableName("plans"), {
+  id: text().primaryKey(),
+  version: integer().notNull(),
+  title: text().notNull(),
+  origin: text().$type<PlanOrigin>().notNull(),
+  /** From the card of the sender, only for `contact`. */
+  senderName: text("sender_name"),
+  senderContactId: text("sender_contact_id"),
+  license: text().notNull(),
+  /** The day the plan is for, `YYYY-MM-DD`. */
+  date: text(),
+  /** `context` and `stages` of the plan format. */
+  entriesJson: text("entries_json").notNull(),
+  createdAt: integer("created_at").notNull(),
+  updatedAt: integer("updated_at").notNull(),
+  /** "Für meine Klasse": only such a plan can be passed on; only for `self`. */
+  forClass: integer("for_class", { mode: "boolean" }).notNull(),
+  archivedAt: integer("archived_at"),
+});
+
+export const tables = { attempts, starAwards, sessions, unitRuns, settings, plans };

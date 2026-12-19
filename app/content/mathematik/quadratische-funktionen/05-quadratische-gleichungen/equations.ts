@@ -13,7 +13,7 @@ import { compareParsed, normalForm } from "~/lib/checker/equal";
 import { sameLine } from "~/lib/checker/relate";
 import { createRandom, type Random } from "~/lib/tasks/random";
 
-export const GOAL = "quadratische-gleichungen-loesen";
+export const SKILL = "quadratische-gleichungen";
 /** The names a path of the p-q formula may use; `p`, `q` and `D` are given by relations. */
 export const PQ_VARIABLES = ["x", "p", "q", "D"];
 

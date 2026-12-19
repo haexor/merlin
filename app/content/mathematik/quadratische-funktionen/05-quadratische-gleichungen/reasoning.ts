@@ -8,7 +8,7 @@ import type { Solution, Task, TaskProperty, TaskType } from "~/content/schema";
 import type { ErrorMatch } from "~/lib/checker/errors";
 import { localized } from "~/content/text";
 import { createRandom } from "~/lib/tasks/random";
-import { drawPq, GOAL, poly, pqOf, valuesOf } from "./equations";
+import { drawPq, SKILL, poly, pqOf, valuesOf } from "./equations";
 import { errorTexts, hintsOf, t } from "./texts";
 
 const OPTIONS = ["richtig", "loesung-negativ", "kein-faktor", "q-positiv"] as const;
@@ -40,7 +40,7 @@ const textOf = (id: OptionId, d: number, q: number): string => t(`task.warum.opt
 
 export const warum: TaskType = localized((): TaskType => ({
     id: "quadgl-warum-keine-loesung",
-    goalId: GOAL,
+    skillId: SKILL,
     kind: "deepening",
     aids: "none",
     answerForm: "choice",

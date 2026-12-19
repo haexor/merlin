@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { generate } from "~/lib/tasks/generate";
-import { taskTypes } from "~/content/mathematik/sachsen/klasse-9/quadratische-funktionen/01-normalparabel-verschieben/tasks";
+import { taskTypes } from "~/content/mathematik/quadratische-funktionen/01-normalparabel-verschieben/tasks";
 import { FRESH_TASK, giveUp } from "./flow";
 import { attemptRow, judge, settle, solutionOf } from "./submit";
 

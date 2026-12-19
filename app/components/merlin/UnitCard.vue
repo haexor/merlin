@@ -1,12 +1,12 @@
 <!--
-  One unit on the overview: its title, how long it takes, the stars of its area and the way in. The
+  One unit on the overview: its title, how long it takes, the stars of its skill and the way in. The
   overview shows one for each unit it offers.
 -->
 <script setup lang="ts">
-import type { Area, Unit } from "~/content/schema";
+import type { Skill, Unit } from "~/content/schema";
 import { useProgressStore } from "~/stores/progress";
 
-defineProps<{ unit: Unit; area: Area | undefined }>();
+defineProps<{ unit: Unit; skill: Skill | undefined }>();
 
 const { t } = useI18n();
 const progress = useProgressStore();
@@ -19,7 +19,7 @@ const progress = useProgressStore();
       <ShadcnCardDescription>{{ t("index.minutes", { minutes: unit.estimatedMinutes }) }}</ShadcnCardDescription>
       <ShadcnCardAction v-if="!unit.released"><ShadcnBadge variant="secondary">{{ t("index.preview") }}</ShadcnBadge></ShadcnCardAction>
     </ShadcnCardHeader>
-    <ShadcnCardContent v-if="area"><StarRating :display="progress.display(area.id)" /></ShadcnCardContent>
+    <ShadcnCardContent v-if="skill"><StarRating :display="progress.display(skill.id)" /></ShadcnCardContent>
     <ShadcnCardFooter>
       <ShadcnButton as-child><NuxtLink :to="`/unit/${unit.id}`">{{ t("index.open") }}</NuxtLink></ShadcnButton>
     </ShadcnCardFooter>

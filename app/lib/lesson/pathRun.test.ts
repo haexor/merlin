@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { taskTypes } from "~/content/mathematik/sachsen/klasse-9/quadratische-funktionen/05-quadratische-gleichungen/tasks";
+import { taskTypes } from "~/content/mathematik/quadratische-funktionen/05-quadratische-gleichungen/tasks";
 import { wrongPathLines } from "~/content/pathTask";
 import type { Solution, Task, TaskType } from "~/content/schema";
 import { blankLine, initialPathDraft, setLine, setSentence, type DraftLine, type PathDraft } from "./pathDraft";

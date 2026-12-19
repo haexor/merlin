@@ -15,9 +15,10 @@ function statements(): string[] {
     .flatMap((file) => readFileSync(join(DIR, file), "utf8").split("--> statement-breakpoint"));
 }
 
-function migrated(): DatabaseSync {
+function migrated(upTo?: string): DatabaseSync {
   const db = new DatabaseSync(":memory:");
-  for (const statement of statements()) db.exec(statement);
+  const files = readdirSync(DIR).filter((file) => file.endsWith(".sql")).sort().filter((file) => upTo === undefined || file <= upTo);
+  for (const file of files) for (const statement of readFileSync(join(DIR, file), "utf8").split("--> statement-breakpoint")) db.exec(statement);
   return db;
 }
 
@@ -65,5 +66,24 @@ describe("migration of the learning record", () => {
     expect(db.prepare(`SELECT animations_enabled, default_daily_goal, repetition_intervals_json FROM "${settings}"`).all()).toEqual([
       { animations_enabled: 1, default_daily_goal: "one_unit", repetition_intervals_json: null },
     ]);
+  });
+
+  it("keeps the rows that were there before migration 0001, and gives the new columns no value", () => {
+    const db = migrated("0000_learning_record.sql");
+    const settings = getTableName(tables.settings);
+    const attempts = getTableName(tables.attempts);
+    db.exec(`INSERT INTO "${settings}" (id, animations_enabled, default_daily_goal, repetition_intervals_json) VALUES ('me', 0, 'two_units', '[1,2]')`);
+    db.exec(`INSERT INTO "${attempts}" VALUES ('a1','t',1,'u','area','free',0,'solved','"x"',NULL,NULL,1,1000)`);
+    const upgrade = readFileSync(join(DIR, readdirSync(DIR).filter((file) => file.endsWith(".sql") && file > "0000_learning_record.sql").sort()[0]!), "utf8");
+    for (const statement of upgrade.split("--> statement-breakpoint")) db.exec(statement);
+    expect(db.prepare(`SELECT * FROM "${settings}"`).all()).toEqual([
+      { id: "me", animations_enabled: 0, default_daily_goal: "two_units", repetition_intervals_json: "[1,2]", current_plan_id: null, plan_choices_json: null },
+    ]);
+    expect(db.prepare(`SELECT id, area_id, attempted_at FROM "${attempts}"`).all()).toEqual([{ id: "a1", area_id: "area", attempted_at: 1000 }]);
+  });
+
+  it("is named 0001_plans and journaled", () => {
+    expect(readdirSync(DIR)).toContain("0001_plans.sql");
+    expect(readFileSync(join(DIR, "meta/_journal.json"), "utf8")).toContain("0001_plans");
   });
 });

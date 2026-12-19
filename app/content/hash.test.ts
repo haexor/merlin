@@ -7,7 +7,7 @@ function type(overrides: Partial<TaskType> = {}): TaskType {
   const wrongOf = (shift: number) => () => [lineOf(`x + ${shift}`)];
   return {
     id: "t",
-    goalId: "g",
+    skillId: "g",
     kind: "recall",
     aids: "none",
     answerForm: "term",
@@ -30,7 +30,7 @@ describe("contentHash", () => {
   it("changes when a hint, a label or a property description changes", () => {
     const base = contentHash(type());
     expect(contentHash(type({ hints: ["eins", "zwei", "vier"] }))).not.toBe(base);
-    expect(contentHash(type({ goalId: "h" }))).not.toBe(base);
+    expect(contentHash(type({ skillId: "h" }))).not.toBe(base);
     expect(contentHash(type({ parameters: { d: { min: 1, max: 4 } } }))).not.toBe(base);
     expect(contentHash(type({ aids: "calculator" }))).not.toBe(base);
   });

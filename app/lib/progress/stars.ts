@@ -1,6 +1,6 @@
 /**
  * What the display of stars shows, derived from the awards (data-model.md section 3): nothing is
- * stored. The stars 4 and 5 are the group "Vertiefung" and appear only when the area has star 3;
+ * stored. The stars 4 and 5 are the group "Vertiefung" and appear only when the skill has star 3;
  * a missing star is never shown as a lack (DESIGN.md section 4, FR-034).
  */
 import type { StarAwardRow } from "./validators";
@@ -13,9 +13,10 @@ export interface StarDisplay {
   readonly deepeningVisible: boolean;
 }
 
-export function starDisplay(awards: readonly StarAwardRow[], areaId: string): StarDisplay {
+/** The stars of a skill. `area_id` of the rows holds the id of the skill (research.md R1). */
+export function starDisplay(awards: readonly StarAwardRow[], skillId: string): StarDisplay {
   const earned = awards
-    .filter((award) => award.areaId === areaId)
+    .filter((award) => award.areaId === skillId)
     .map((award) => award.star)
     .sort((left, right) => left - right);
   return { earned: [...new Set(earned)], deepeningVisible: earned.includes(3) };

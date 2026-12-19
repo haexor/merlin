@@ -8,7 +8,7 @@
 import { useDebounceFn } from "@vueuse/core";
 import { toast } from "vue-sonner";
 import { computed, ref, watch } from "vue";
-import type { Area, Task, TaskType, Unit } from "~/content/schema";
+import type { Skill, Task, TaskType, Unit } from "~/content/schema";
 import type { AttemptRow } from "~/lib/progress/validators";
 import { emptyDraft, parseDraft, seedOf, serializeDraft, taskKey, withTask, type RunDraft, type TaskDraft } from "~/lib/lesson/draft";
 import { FRESH_TASK, attemptPhaseOf, giveUp, next, previous, requestHelp, START, type PhaseKind, type Position } from "~/lib/lesson/flow";
@@ -34,7 +34,7 @@ const initialAnswer = (type: TaskType, task: Task): Answer =>
 /** A base seed for a new run. Tasks are made from it and from their place in the run. */
 const freshSeed = (): number => (Date.now() % 1_000_000) * 100;
 
-export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequirement[]) {
+export function useUnitRun(unit: Unit, skill: Skill, recalls: readonly RecallRequirement[]) {
   const { t } = useI18n();
   const content = useContent();
   const record = useLearningRecord();
@@ -163,7 +163,7 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
         make({
           id: crypto.randomUUID(),
           unitId: unit.id,
-          areaId: area.id,
+          areaId: skill.id,
           phase: attemptPhase,
           helpLevel: taskProgress.helpLevel,
           submissionNo: gaveUp ? taskProgress.submissions + 1 : taskProgress.submissions,
@@ -228,7 +228,7 @@ export function useUnitRun(unit: Unit, area: Area, recalls: readonly RecallRequi
     position.value = { phase: FINISHED_PHASE, step: 0 };
     try {
       const database = record.database();
-      const result = await reconcileStars(vaultStarAwards(database), { areaId: area.id, criteria: area.starCriteria, recalls, attempts: progress.attempts });
+      const result = await reconcileStars(vaultStarAwards(database), { areaId: skill.id, criteria: skill.starCriteria, recalls, attempts: progress.attempts });
       await progress.reload();
       newStars.value = result.awarded;
       await finishRun(vaultUnitRuns(database), unit.id, Date.now());

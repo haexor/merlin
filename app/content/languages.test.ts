@@ -20,6 +20,7 @@ function textsIn(language: string): { where: string; text: string }[] {
   const content = contentIn(language);
   return withLanguage(language, () => [
     ...strings(content.topics, "topics"),
+    ...strings(content.plans, "plans"),
     ...strings(content.allUnits, "units"),
     ...content.allTaskTypes.flatMap((type) => [
       ...strings({ hints: type.hints, errors: type.typicalErrors.map(({ id, label, hint }) => ({ id, label, hint })) }, type.id),

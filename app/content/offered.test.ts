@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaOfUnit, recallsOf } from "~/lib/stars/recalls";
+import { skillOfUnit, recallsOf } from "~/lib/stars/recalls";
 import { loadContent } from "./index";
 import type { Verified } from "./gate";
 import verifiedJson from "./verified.json";
@@ -29,9 +29,9 @@ describe("the unit Quadratische Gleichungen lösen", () => {
     expect(loadContent(modules, { verified, devMode: false }).units.map((unit) => unit.id)).not.toContain(EQUATIONS);
   });
 
-  it("has an area and a final recall for the stars, and uses only task types that are offered", () => {
+  it("has a skill and a final recall for the stars, and uses only task types that are offered", () => {
     const unit = development.allUnits.find((candidate) => candidate.id === EQUATIONS)!;
-    const area = areaOfUnit(development.topics, unit);
+    const area = skillOfUnit(development.topics, unit);
     expect(area?.id).toBe("quadratische-gleichungen");
     expect(recallsOf(development.allUnits, area!).map((recall) => recall.unitId)).toContain(EQUATIONS);
     expect(development.problems).toEqual([]);

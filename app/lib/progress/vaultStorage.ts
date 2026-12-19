@@ -52,6 +52,7 @@ export function vaultSessions(orm: VaultDatabase): SessionStorage {
 
 export function vaultUnitRuns(orm: VaultDatabase): UnitRunStorage {
   return {
+    all: () => orm.select().from(schema.unitRuns),
     get: async (unitId) => {
       const rows = await orm.select().from(schema.unitRuns).where(eq(schema.unitRuns.unitId, unitId)).limit(1);
       return rows[0];

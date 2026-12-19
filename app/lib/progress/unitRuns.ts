@@ -15,6 +15,8 @@ export const FINISHED_PHASE = 6;
 
 export interface UnitRunStorage {
   get(unitId: string): Promise<UnitRunRow | undefined>;
+  /** Every run, for the route: a skill whose module was begun counts as begun (data-model.md section 3). */
+  all(): Promise<readonly UnitRunRow[]>;
   /** Write the row of the unit, over the one that is there. */
   put(row: UnitRunRow): Promise<void>;
 }

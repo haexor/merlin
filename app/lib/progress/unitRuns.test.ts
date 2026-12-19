@@ -9,6 +9,7 @@ function memory(): UnitRunStorage & { rows: Map<string, UnitRunRow> } {
   return {
     rows,
     get: async (unitId) => rows.get(unitId),
+    all: async () => [...rows.values()],
     put: async (row) => {
       rows.set(row.unitId, { ...row });
     },

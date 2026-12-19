@@ -14,7 +14,7 @@ import { createRandom } from "~/lib/tasks/random";
 import { directionWord, drawVertex, horizontal, looseTerm, termText, vertical, vertexText, type Vertex } from "./shift";
 import { t } from "./texts";
 
-const GOAL = "normalparabel-verschieben";
+const SKILL = "normalparabel-verschieben";
 const VARIABLES = ["x", "y"];
 
 const vertexOf = (task: Task): Vertex => ({ h: task.values.h ?? 0, k: task.values.k ?? 0 });
@@ -90,7 +90,7 @@ function vertexSteps(vertex: Vertex): readonly string[] {
 
 const scheitelpunktAblesen: TaskType = localized(() => ({
   id: "normalparabel-scheitelpunkt-ablesen",
-  goalId: GOAL,
+  skillId: SKILL,
   kind: "recall",
   aids: "none",
   answerForm: "numbers",
@@ -166,7 +166,7 @@ const richtungErrors = localized(() => ({
 
 const richtung: TaskType = localized(() => ({
   id: "normalparabel-richtung",
-  goalId: GOAL,
+  skillId: SKILL,
   kind: "recall",
   aids: "none",
   answerForm: "choice",
@@ -267,7 +267,7 @@ const termErrors: TypicalError[] = localized(() => [
 
 const funktionsterm: TaskType = localized(() => ({
   id: "normalparabel-funktionsterm",
-  goalId: GOAL,
+  skillId: SKILL,
   kind: "recall",
   aids: "none",
   answerForm: "term",
@@ -339,7 +339,7 @@ function reasonTexts(vertex: Vertex): Record<(typeof REASON_OPTIONS)[number], st
 
 const begruendung: TaskType = localized(() => ({
   id: "normalparabel-begruendung",
-  goalId: GOAL,
+  skillId: SKILL,
   kind: "deepening",
   aids: "none",
   answerForm: "choice",

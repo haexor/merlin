@@ -16,7 +16,7 @@ function quadraticType(overrides: Partial<Pick<TaskType, "properties" | "generat
   };
   return {
     id: "nullstellen",
-    goalId: "nullstellen",
+    skillId: "nullstellen",
     kind: "procedure",
     aids: "none",
     answerForm: "solutionSet",

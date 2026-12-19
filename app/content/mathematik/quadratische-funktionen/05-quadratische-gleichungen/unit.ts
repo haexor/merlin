@@ -22,7 +22,7 @@
  */
 import type { Unit } from "~/content/schema";
 import { localized } from "~/content/text";
-import { GOAL } from "./equations";
+import { SKILL } from "./equations";
 import { decimal, GOAL_BALL_HEIGHT, GOAL_DISTANCE, heightEquation, KICK, KICK_SCENE, landingEquation, pathTerm, peakOf } from "./kick";
 import { t } from "./texts";
 
@@ -40,7 +40,11 @@ export const unit: Unit = localized((): Unit => {
   const peak = decimal(peakOf(KICK));
   return {
     id: "quadratische-gleichungen-loesen",
-    goalId: GOAL,
+    skillId: SKILL,
+    kind: "procedure",
+    version: 1,
+    publisher: "merlin",
+    license: "CC-BY-SA-4.0",
     title: t("unit.title"),
     estimatedMinutes: 20,
     intro: {
@@ -125,6 +129,7 @@ export const unit: Unit = localized((): Unit => {
             }),
           },
           { id: "diskriminante", text: t("unit.theory.diskriminante") },
+          { id: "merksatz", role: "rule", formula: "$x^2 + px + q = 0$", text: t("unit.theory.merksatz") },
           {
             id: "hoechster-punkt",
             contextId: "wurf",

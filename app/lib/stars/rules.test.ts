@@ -163,3 +163,83 @@ describe("star 2 with procedure tasks (solution paths, FR-033, FR-037)", () => {
     expect(stars([...passedRecall(), spoiled, handedIn(2, right, 1)])).toEqual([1]);
   });
 });
+
+// ---------------------------------------------------------------- placement test and star 3 (R6, R7)
+
+/** A local time on a day, so the tests hold in every time zone. */
+const at = (month: number, day: number, hour = 10): number => new Date(2027, month - 1, day, hour).getTime();
+const placed = () => [attempt({ phase: "placement", taskTypeId: "type-a" }), attempt({ phase: "placement", taskTypeId: "type-b" })];
+
+describe("the placement test gives the stars 1 and 2 with the same evidence (R7)", () => {
+  it("gives star 1 and star 2 when the required task types are solved without help", () => {
+    const earned = starsEarned(input(placed()));
+    expect(earned.map((evidence) => evidence.star)).toEqual([1, 2]);
+    expect(earned[0]!.attempt.id).toBe(earned[1]!.attempt.id);
+  });
+
+  it("takes the attempt that completed the skill as the evidence", () => {
+    const attempts = placed();
+    expect(starsEarned(input(attempts))[0]!.attempt.id).toBe(attempts[1]!.id);
+  });
+
+  it("gives nothing for a failed placement test, and keeps what was earned before", () => {
+    const failed = [attempt({ phase: "placement", taskTypeId: "type-a" }), attempt({ phase: "placement", taskTypeId: "type-b", outcome: "wrong" })];
+    expect(stars(failed)).toEqual([]);
+    expect(stars([...passedRecall(), ...freeSolved(2), ...failed])).toEqual([1, 2]);
+  });
+
+  it("does not count help, a resubmission, or too few task types", () => {
+    expect(stars([attempt({ phase: "placement", taskTypeId: "type-a" })])).toEqual([]);
+    expect(stars([attempt({ phase: "placement", taskTypeId: "type-a", helpLevel: 1 }), attempt({ phase: "placement", taskTypeId: "type-b" })])).toEqual([]);
+    expect(stars([attempt({ phase: "placement", taskTypeId: "type-a", submissionNo: 2 }), attempt({ phase: "placement", taskTypeId: "type-b" })])).toEqual([]);
+  });
+
+  it("does not count task types that are not in the final recall of the unit", () => {
+    expect(stars([attempt({ phase: "placement", taskTypeId: "other-1" }), attempt({ phase: "placement", taskTypeId: "other-2" })])).toEqual([]);
+  });
+
+  it("keeps the earlier evidence when the regular way was faster", () => {
+    const early = [...passedRecall(), ...freeSolved(2)];
+    const earned = starsEarned(input([...early, ...placed()]));
+    expect(earned.map((evidence) => evidence.star)).toEqual([1, 2]);
+    expect(earned.every((evidence) => early.some((row) => row.id === evidence.attempt.id))).toBe(true);
+  });
+});
+
+describe("star 3: a repetition without help, after repetitionAfterDays days (R6)", () => {
+  const twoStars = () => [
+    attempt({ phase: "final", taskTypeId: "type-a", attemptedAt: at(1, 5, 9) }),
+    attempt({ phase: "final", taskTypeId: "type-b", attemptedAt: at(1, 5, 9) + 1 }),
+    attempt({ phase: "free", taskTypeId: "type-a", taskSeed: 101, attemptedAt: at(1, 5, 10) }),
+    attempt({ phase: "free", taskTypeId: "type-c", taskSeed: 102, attemptedAt: at(1, 5, 11) }),
+  ];
+  const repeat = (when: number, overrides: Partial<Parameters<typeof attempt>[0]> = {}) => attempt({ phase: "repetition", taskTypeId: "type-a", attemptedAt: when, ...overrides });
+
+  it("is earned by an unaided repetition on a later day", () => {
+    const rep = repeat(at(1, 6, 8));
+    const earned = starsEarned(input([...twoStars(), rep]));
+    expect(earned.map((evidence) => evidence.star)).toEqual([1, 2, 3]);
+    expect(earned[2]!.attempt.id).toBe(rep.id);
+  });
+
+  it("is not earned on the same day, by help, by a wrong answer or without star 2", () => {
+    expect(stars([...twoStars(), repeat(at(1, 5, 23))])).toEqual([1, 2]);
+    expect(stars([...twoStars(), repeat(at(1, 6, 8), { helpLevel: 1 })])).toEqual([1, 2]);
+    expect(stars([...twoStars(), repeat(at(1, 6, 8), { outcome: "wrong" })])).toEqual([1, 2]);
+    expect(stars([...passedRecall().map((row) => ({ ...row, attemptedAt: at(1, 5) })), repeat(at(1, 9))])).toEqual([1]);
+  });
+
+  it("waits for repetitionAfterDays days when the criteria say more than one", () => {
+    const later = { criteria: { ...criteria, repetitionAfterDays: 3 } };
+    expect(stars([...twoStars(), repeat(at(1, 7))], later)).toEqual([1, 2]);
+    expect(stars([...twoStars(), repeat(at(1, 8, 0))], later)).toEqual([1, 2, 3]);
+  });
+
+  it("is kept when a later repetition fails (no star is ever taken away)", () => {
+    expect(stars([...twoStars(), repeat(at(1, 6, 8)), repeat(at(1, 20), { outcome: "wrong" })])).toEqual([1, 2, 3]);
+  });
+
+  it("is not earned by the other phases", () => {
+    expect(stars([...twoStars(), attempt({ phase: "check", taskTypeId: "type-a", attemptedAt: at(1, 9) })])).toEqual([1, 2]);
+  });
+});

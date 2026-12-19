@@ -8,7 +8,7 @@ import { verifyTaskType } from "./verify";
 function good(overrides: Partial<TaskType> = {}): TaskType {
   return {
     id: "shift",
-    goalId: "g",
+    skillId: "g",
     kind: "recall",
     aids: "none",
     answerForm: "term",

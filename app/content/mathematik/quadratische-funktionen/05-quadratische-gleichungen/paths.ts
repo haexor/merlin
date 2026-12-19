@@ -10,7 +10,7 @@ import type { PathLineInput } from "~/lib/checker/path";
 import { localized } from "~/content/text";
 import { createRandom } from "~/lib/tasks/random";
 import { beetErrors, factorErrors, pqErrors, pureErrors } from "./errors";
-import { bracketed, drawPq, GOAL, lin, modeOf, PQ_VARIABLES, poly, pqOf, setText, valuesOf, type Pq } from "./equations";
+import { bracketed, drawPq, SKILL, lin, modeOf, PQ_VARIABLES, poly, pqOf, setText, valuesOf, type Pq } from "./equations";
 import { isRealistic, KICKS, landingEquation, pathTerm, type Kick } from "./kick";
 import { hintsOf, t } from "./texts";
 
@@ -31,7 +31,7 @@ const reinOf = (task: Task): { a: number; r: number; radicand: number } => {
 
 const rein: TaskType = localized((): TaskType => ({
     id: "quadgl-rein",
-    goalId: GOAL,
+    skillId: SKILL,
     kind: "procedure",
     aids: "none",
     answerForm: "path",
@@ -71,7 +71,7 @@ const kickOf = (task: Task): Kick => ({ m: task.values.m ?? 40, s: task.values.s
 
 const ausklammern: TaskType = localized((): TaskType => ({
     id: "quadgl-ausklammern",
-    goalId: GOAL,
+    skillId: SKILL,
     kind: "procedure",
     aids: "none",
     answerForm: "path",
@@ -131,7 +131,7 @@ const PQ_CONTEXT = (pq: Pq) => ({ variables: PQ_VARIABLES, relations: [`p = ${pq
 
 const pqFormel: TaskType = localized((): TaskType => ({
     id: "quadgl-pq-formel",
-    goalId: GOAL,
+    skillId: SKILL,
     kind: "procedure",
     aids: "none",
     answerForm: "path",
@@ -195,7 +195,7 @@ const BEET_WIDTH = { min: 2, max: 9 };
 
 const beet: TaskType = localized((): TaskType => ({
     id: "quadgl-beet",
-    goalId: GOAL,
+    skillId: SKILL,
     kind: "procedure",
     aids: "none",
     answerForm: "path",

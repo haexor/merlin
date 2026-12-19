@@ -1,0 +1,16 @@
+{
+  "title": "Sachsen · Gymnasium · Klasse 9 · Mathematik",
+  "stage": {
+    "functions": "Funktionen und Potenzen",
+    "circles": "Kreise, Kreiszylinder, Kugeln",
+    "triangles": "Rechtwinklige Dreiecke",
+    "data": "Auswerten von Daten",
+    "connect": "Vernetzung",
+    "choice": "Wahlbereich"
+  },
+  "choice": {
+    "golden": "Goldener Schnitt",
+    "pythagoras": "Pythagoras",
+    "blueprints": "Baupläne"
+  }
+}

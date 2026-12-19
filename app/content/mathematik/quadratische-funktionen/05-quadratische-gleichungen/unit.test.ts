@@ -44,9 +44,9 @@ describe("the unit Quadratische Gleichungen", () => {
     expect(() => parseTopic(topic)).not.toThrow();
   });
 
-  it("has one learning goal that the topic knows, in the fifth area, and a duration of 10 to 20 minutes (FR-001)", () => {
-    const area = topic.areas.find((candidate) => candidate.goals.some((goal) => goal.id === unit.goalId));
-    expect(area?.order).toBe(5);
+  it("teaches one skill that the topic knows, as a procedure, and takes about 10 to 20 minutes (FR-001)", () => {
+    expect(topic.skills.map((skill) => skill.id)).toContain(unit.skillId);
+    expect(unit.kind).toBe("procedure");
     expect(unit.estimatedMinutes).toBeGreaterThanOrEqual(10);
     expect(unit.estimatedMinutes).toBeLessThanOrEqual(20);
   });
@@ -161,7 +161,7 @@ describe("the unit Quadratische Gleichungen", () => {
   it("uses only task types that exist, of its own goal, and the final recall needs fewer than all of them", () => {
     const existing = new Set(taskTypes.map((type) => type.id));
     for (const id of taskTypeIdsOf(unit)) expect(existing.has(id), id).toBe(true);
-    for (const type of taskTypes) expect(type.goalId).toBe(unit.goalId);
+    for (const type of taskTypes) expect(type.skillId).toBe(unit.skillId);
     const recall = unit.phases[5];
     expect(recall.requiredCorrect).toBeLessThan(recall.taskTypeIds.length);
   });

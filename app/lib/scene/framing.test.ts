@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { KICK_SCENE } from "~/content/mathematik/sachsen/klasse-9/quadratische-funktionen/05-quadratische-gleichungen/kick";
+import { KICK_SCENE } from "~/content/mathematik/quadratische-funktionen/05-quadratische-gleichungen/kick";
 import { axisTicks } from "./stage";
 import { contentOf, FIGURE_BOX, frameOf, modelOf, throwContract, type ThrowParams } from "./throwScene";
 

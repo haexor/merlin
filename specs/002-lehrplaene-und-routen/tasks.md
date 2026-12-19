@@ -55,12 +55,12 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 ### Tests (zuerst, schlagen fehl)
 
-- [ ] T003 [P] Test `app/content/schema.test.ts`:
+- [x] T003 [P] Test `app/content/schema.test.ts`:
   - `Topic` hat `id`, `title`, `subject`, `skills` und kein `region`/`grade` mehr.
   - Ein Skill hat `id`, `title`, `requires` („jede Kennung muss existieren“) und `starCriteria` wie in 001.
   - `Unit` hat `skillId` statt `goalId`, `kind` (`concept` | `procedure`), `version` („ganze Zahl ≥ 1“), `replaces?`, `publisher` (`merlin`), `license` (SPDX-Kennung).
   - Theorie-Schritte erlauben `role: "rule"`. Eine Einheit mit null oder zwei `rule`-Schritten wird abgelehnt.
-- [ ] T004 [P] Test `app/content/curriculum.test.ts` nach contracts/plan-format.md:
+- [x] T004 [P] Test `app/content/curriculum.test.ts` nach contracts/plan-format.md:
   - `format` „genau `merlin-plan/1`“;
   - `id` „Kleinbuchstaben, Ziffern, Bindestrich; 1 bis 64 Zeichen“;
   - `title` „1 bis 120 Zeichen“;
@@ -70,43 +70,43 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
   - `parsePlan` wirft mit allen Gründen;
   - `serializePlan` eines Plans mit sechs Etappen, 60 Modulen (Kennungen mit 32 Zeichen, Titel mit 40 Zeichen) ergibt höchstens 4096 Byte, ein größerer wirft „Der Plan ist zu groß zum Weitergeben (höchstens etwa 60 Module)“;
   - Rundweg `toRow`/`toPlan` verlustfrei.
-- [ ] T005 [P] Test `app/lib/plan/graph.test.ts`:
+- [x] T005 [P] Test `app/lib/plan/graph.test.ts`:
   - `findCycle` meldet einen Kreis in `requires` mit den beteiligten Kennungen;
   - `missingPrerequisites(plan, skills, progress)` meldet eine Voraussetzung genau dann, wenn sie in keinem Modul vor der Stelle im Plan steht und weniger als zwei Sterne hat (FR-018, SC-005), mit Grund und dem Modul, das sie lehrt.
-- [ ] T006 [P] Test `app/content/index.test.ts`:
+- [x] T006 [P] Test `app/content/index.test.ts`:
   - Der Lader findet Themen unter `app/content/<fach>/<thema>/` und Lehrpläne unter `app/content/lehrplaene/`.
   - Ein Kreis in den Fertigkeiten stoppt das Laden mit Dateiname und Kennungen.
   - Eine Einheit mit unbekannter `skillId` stoppt das Laden.
   - Weiter gilt: nur Aufgabentypen mit gültigem Hash, nur freigegebene Einheiten (SC-002 aus 001).
-- [ ] T007 [P] Test `app/content/modules.test.ts`: Jede freigegebene Einheit hat `kind` und genau einen `rule`-Schritt (SC-011). Die Dauer ist nur ein Richtwert und wird nicht begrenzt (FR-001). Jede Fertigkeit aus 001 hat genau ein Modul, und ihre Kennung ist die alte Kennung des Stoffgebiets (R1). Jedes freigegebene `procedure`-Modul hat ein gelöstes Beispiel und eine geführte Übung vor der freien Übung (FR-031).
-- [ ] T008 [P] Test `app/lib/stars/rules.test.ts` erweitern:
+- [x] T007 [P] Test `app/content/modules.test.ts`: Jede freigegebene Einheit hat `kind` und genau einen `rule`-Schritt (SC-011). Die Dauer ist nur ein Richtwert und wird nicht begrenzt (FR-001). Jede Fertigkeit aus 001 hat genau ein Modul, und ihre Kennung ist die alte Kennung des Stoffgebiets (R1). Jedes freigegebene `procedure`-Modul hat ein gelöstes Beispiel und eine geführte Übung vor der freien Übung (FR-031).
+- [x] T008 [P] Test `app/lib/stars/rules.test.ts` erweitern:
   - Phase `placement`: `requiredCorrect` Aufgabentypen einer Fertigkeit ohne Hilfe gelöst ergibt Stern 1 und Stern 2 mit demselben Beleg; misslungen ergibt keinen Stern, und vorhandene bleiben.
   - Stern 3: eine Wiederholung (Phase `repetition`), ohne Hilfe gelöst, frühestens `repetitionAfterDays` Tage nach dem Beleg für Stern 2.
   - Bestehende Fälle unverändert.
-- [ ] T009 [P] Test `app/lib/schedule/repetition.test.ts`:
+- [x] T009 [P] Test `app/lib/schedule/repetition.test.ts`:
   - `dueSkills(progress, attempts, intervals, today)`: fällig erst ab zwei Sternen; Abstände Folgetag, 3, 10, 28 Tage; nach einer misslungenen Wiederholung beginnt die Folge von vorn;
   - `refresh` ist wahr, solange die letzte Wiederholung misslungen ist;
   - Intervalle aus den Einstellungen überschreiben die Startwerte.
-- [ ] T010 [P] Tests `app/database/schemas/schema.test.ts` und `app/database/migrations/migration.test.ts`:
+- [x] T010 [P] Tests `app/database/schemas/schema.test.ts` und `app/database/migrations/migration.test.ts`:
   - Die Tabelle `plans` hat die Spalten aus data-model.md §2 („`origin` `self` | `contact` | `file`“, „`sender_name` nur bei `contact`“, „`for_class` Wahrheitswert … nur bei `self`“, `archived_at` optional, keine Spalte für einen Schüler).
   - `settings.current_plan_id` und `settings.plan_choices_json` sind optional.
   - Migration `0001` lässt bestehende Zeilen unberührt.
-- [ ] T011 [P] Test `app/lib/plan/storage.test.ts`:
+- [x] T011 [P] Test `app/lib/plan/storage.test.ts`:
   - Speichern, Lesen, Überschreiben mit höherer Version, `archive` setzt `archived_at`.
   - Es gibt keine Löschfunktion.
   - Die Rückfrage-Regel für ältere Versionen liefert `needsConfirmation`.
-- [ ] T012 [P] Test `app/lib/progress/vaultStorage.test.ts` erweitern (SC-008): Versuche und Sternvergaben im Stand von 001 werden nach der Umstellung mit gleicher Zahl gelesen. `starDisplay(awards, skillId)` zeigt für `normalparabel-verschieben` und `quadratische-gleichungen` dieselben Sterne wie vorher `areaId`.
+- [x] T012 [P] Test `app/lib/progress/vaultStorage.test.ts` erweitern (SC-008): Versuche und Sternvergaben im Stand von 001 werden nach der Umstellung mit gleicher Zahl gelesen. `starDisplay(awards, skillId)` zeigt für `normalparabel-verschieben` und `quadratische-gleichungen` dieselben Sterne wie vorher `areaId`.
 
 ### Umsetzung
 
-- [ ] T013 `app/content/schema.ts` nach T003 umbauen:
+- [x] T013 `app/content/schema.ts` nach T003 umbauen:
   - `areaSchema` wird `skillSchema` mit `requires`; `topicSchema` ohne `region`/`grade` mit `skills`;
   - `unitSchema` mit `skillId`, `kind`, `version`, `replaces?`, `publisher`, `license`, Prüfung „genau ein `rule`-Schritt“; `estimatedMinutes` bleibt, wie es ist;
   - `taskTypeSchema` mit `skillId` statt `goalId`; Typen `Skill` statt `Area` exportieren;
   - Die Datei bleibt unter 500 Zeilen.
-- [ ] T014 [P] `app/content/curriculum.ts` neu nach contracts/plan-format.md: Schema (valibot), `parsePlan`, `serializePlan` mit der 4096-Byte-Grenze, `toRow`/`toPlan`, Typ `Plan`, `Stage`.
-- [ ] T015 [P] `app/lib/plan/graph.ts` neu: `findCycle(skills)`, `missingPrerequisites(plan, skills, progress)`.
-- [ ] T016 Inhalte umziehen und anpassen:
+- [x] T014 [P] `app/content/curriculum.ts` neu nach contracts/plan-format.md: Schema (valibot), `parsePlan`, `serializePlan` mit der 4096-Byte-Grenze, `toRow`/`toPlan`, Typ `Plan`, `Stage`.
+- [x] T015 [P] `app/lib/plan/graph.ts` neu: `findCycle(skills)`, `missingPrerequisites(plan, skills, progress)`.
+- [x] T016 Inhalte umziehen und anpassen:
   - `git mv app/content/mathematik/sachsen/klasse-9/quadratische-funktionen app/content/mathematik/quadratische-funktionen`;
   - `topic.ts` mit `skills` (Kennungen `normalparabel-verschieben` und `quadratische-gleichungen`, `requires` von „quadratische-gleichungen“ auf „normalparabel-verschieben“ nur, wenn der Inhalt es braucht, sonst leer);
   - Einheiten mit `skillId`, `kind` (Einheit 1 `concept`, Einheit 5 `procedure`), `version: 1`, `publisher: "merlin"`, `license: "CC-BY-SA-4.0"`;
@@ -115,17 +115,17 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
   - Importe auf den alten Pfad `~/content/mathematik/sachsen/klasse-9/…` umstellen, mindestens in `app/lib/lesson/pathRun.test.ts`, `app/lib/lesson/submit.test.ts`, `app/lib/scene/framing.test.ts` und `app/lib/stars/recalls.test.ts`; `region`/`grade` aus den Testdaten von `app/content/index.test.ts` und `app/content/schema.test.ts` entfernen. Danach darf `grep -rn "sachsen/klasse-9" app tests scripts` nichts mehr finden.
   
   Danach `pnpm content:verify` laufen lassen. In `verified.json` dürfen sich nur die Hashes der Aufgabentypen ändern, deren `goalId` zu `skillId` wurde. Abhängig von T013.
-- [ ] T017 `app/content/index.ts`: lädt `./**/topic.ts`, `./**/unit.ts`, `./**/tasks.ts` und `./lehrplaene/*.ts` (Export `plan`). Es prüft `skillId`-Verweise, ruft `findCycle` auf und gibt `content.plans` aus. Abhängig von T013, T014, T015.
-- [ ] T018 [P] `app/content/lehrplaene/sn-gym-9-mathe.ts` neu: Plan nach contracts/plan-format.md §1.
+- [x] T017 `app/content/index.ts`: lädt `./**/topic.ts`, `./**/unit.ts`, `./**/tasks.ts` und `./lehrplaene/*.ts` (Export `plan`). Es prüft `skillId`-Verweise, ruft `findCycle` auf und gibt `content.plans` aus. Abhängig von T013, T014, T015.
+- [x] T018 [P] `app/content/lehrplaene/sn-gym-9-mathe.ts` neu: Plan nach contracts/plan-format.md §1.
   - Etappen: Funktionen und Potenzen (48 Std.; Module `normalparabel-verschieben`, `quadratische-gleichungen`), Kreise, Kreiszylinder, Kugeln (8), Rechtwinklige Dreiecke (32), Auswerten von Daten (12), Vernetzung (4), Wahlbereich (Wahlteile Goldener Schnitt, Pythagoras, Baupläne, je leer).
   - `context` mit `curriculumRef` auf den amtlichen Lehrplan; `license` `CC-BY-SA-4.0`; Titel aus den Inhaltstexten (de/en).
-- [ ] T019 `app/lib/stars/recalls.ts`: `areaOfUnit` wird `skillOfUnit`, `recallsOf(units, skill)`. Aufrufer anpassen: `app/pages/unit/[id].vue`, `app/pages/index.vue`, `app/composables/useUnitRun.ts`. Das Feld `areaId` in `app/lib/lesson/submit.ts` bekommt die Kennung der Fertigkeit (R1). Abhängig von T013.
-- [ ] T020 [P] `app/lib/progress/vocabulary.ts`: `placement` in `ATTEMPT_PHASES`; `app/lib/progress/validators.ts` akzeptiert es.
-- [ ] T021 `app/lib/stars/rules.ts`: Regel für `placement` (Stern 1 und 2) und Stern 3 nach R6; `app/lib/stars/reconcile.ts` vergibt sie. Die Datei bleibt unter 500 Zeilen; Stern 3 bei Bedarf in `app/lib/stars/repetitionRule.ts`. Abhängig von T020.
-- [ ] T022 [P] `app/lib/schedule/repetition.ts` neu: `dueSkills`, `refreshSkills`, Startintervalle `[1, 3, 10, 28]` Tage, überschreibbar aus `settings.repetition_intervals_json`.
-- [ ] T023 `app/database/schemas/index.ts`: Tabelle `plans` nach data-model.md §2 (mit `forClass`) und `settings.currentPlanId`, `settings.planChoicesJson`. Dann `drizzle-kit generate` für `app/database/migrations/0001_plans.sql` mit Snapshot und Journal. Keine Fremdschlüssel, keine CHECK-Bedingungen (wie 001).
-- [ ] T024 `app/lib/plan/storage.ts` neu (`PlanStorage` mit `all`, `put`, `archive`; Vault-Umsetzung über drizzle) und `app/lib/progress/settings.ts` neu (Lesen und Schreiben der Zeile `me`: `currentPlanId`, `planChoices`, `repetitionIntervals`, `defaultDailyGoal`). Abhängig von T023.
-- [ ] T025 `app/stores/plans.ts` neu: Merlin-Pläne aus `content.plans` und eigene/empfangene Pläne aus der Vault in einer Liste mit Herkunft; `current`, `select(id)`, `save`, `archive`, `choose(planId, stage, choice)`. `app/composables/useLearningRecord.ts` verbindet den Store und lädt zusätzlich die `unit_runs` (über `app/lib/progress/unitRuns.ts`), damit die Route „begonnen“ kennt (data-model.md §3, `SkillProgress.started`). Abhängig von T017, T024.
+- [x] T019 `app/lib/stars/recalls.ts`: `areaOfUnit` wird `skillOfUnit`, `recallsOf(units, skill)`. Aufrufer anpassen: `app/pages/unit/[id].vue`, `app/pages/index.vue`, `app/composables/useUnitRun.ts`. Das Feld `areaId` in `app/lib/lesson/submit.ts` bekommt die Kennung der Fertigkeit (R1). Abhängig von T013.
+- [x] T020 [P] `app/lib/progress/vocabulary.ts`: `placement` in `ATTEMPT_PHASES`; `app/lib/progress/validators.ts` akzeptiert es.
+- [x] T021 `app/lib/stars/rules.ts`: Regel für `placement` (Stern 1 und 2) und Stern 3 nach R6; `app/lib/stars/reconcile.ts` vergibt sie. Die Datei bleibt unter 500 Zeilen; Stern 3 bei Bedarf in `app/lib/stars/repetitionRule.ts`. Abhängig von T020.
+- [x] T022 [P] `app/lib/schedule/repetition.ts` neu: `dueSkills`, `refreshSkills`, Startintervalle `[1, 3, 10, 28]` Tage, überschreibbar aus `settings.repetition_intervals_json`.
+- [x] T023 `app/database/schemas/index.ts`: Tabelle `plans` nach data-model.md §2 (mit `forClass`) und `settings.currentPlanId`, `settings.planChoicesJson`. Dann `drizzle-kit generate` für `app/database/migrations/0001_plans.sql` mit Snapshot und Journal. Keine Fremdschlüssel, keine CHECK-Bedingungen (wie 001).
+- [x] T024 `app/lib/plan/storage.ts` neu (`PlanStorage` mit `all`, `put`, `archive`; Vault-Umsetzung über drizzle) und `app/lib/progress/settings.ts` neu (Lesen und Schreiben der Zeile `me`: `currentPlanId`, `planChoices`, `repetitionIntervals`, `defaultDailyGoal`). Abhängig von T023.
+- [x] T025 `app/stores/plans.ts` neu: Merlin-Pläne aus `content.plans` und eigene/empfangene Pläne aus der Vault in einer Liste mit Herkunft; `current`, `select(id)`, `save`, `archive`, `choose(planId, stage, choice)`. `app/composables/useLearningRecord.ts` verbindet den Store und lädt zusätzlich die `unit_runs` (über `app/lib/progress/unitRuns.ts`), damit die Route „begonnen“ kennt (data-model.md §3, `SkillProgress.started`). Abhängig von T017, T024.
 
 **Checkpoint**: Grundlage steht, die alte Übersicht läuft weiter, der Lernstand ist unverändert.
 

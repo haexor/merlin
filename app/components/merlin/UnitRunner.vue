@@ -14,16 +14,16 @@
 import { ArrowLeft } from "@lucide/vue";
 import { computed, ref } from "vue";
 import { figureOfStep, sceneOfStep } from "~/content/sceneRefs";
-import type { Area, Unit } from "~/content/schema";
+import type { Skill, Unit } from "~/content/schema";
 import { PHASE_KINDS } from "~/lib/lesson/flow";
 import { lessonHeader } from "~/lib/lesson/header";
 import type { RecallRequirement } from "~/lib/stars/rules";
 import type { Star } from "~/lib/progress/vocabulary";
 import { useProgressStore } from "~/stores/progress";
 
-const props = defineProps<{ unit: Unit; area: Area; recalls: readonly RecallRequirement[] }>();
+const props = defineProps<{ unit: Unit; skill: Skill; topic?: string; recalls: readonly RecallRequirement[] }>();
 const { t } = useI18n();
-const run = useUnitRun(props.unit, props.area, props.recalls);
+const run = useUnitRun(props.unit, props.skill, props.recalls);
 const progress = useProgressStore();
 
 const thought = ref(false);
@@ -32,7 +32,7 @@ const seen = ref<Set<string>>(new Set());
 
 const phase = computed(() => run.phase.value);
 const step = computed(() => run.position.value.step);
-const stars = computed(() => progress.display(props.area.id));
+const stars = computed(() => progress.display(props.skill.id));
 const atIntro = computed(() => run.kind.value === "activation" && step.value === 0);
 const { push } = useRouter();
 
@@ -101,7 +101,7 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
       <ShadcnSkeleton class="h-24 w-full" />
     </div>
 
-    <UnitIntro v-else-if="atIntro" :unit="unit" :topic="area.title" />
+    <UnitIntro v-else-if="atIntro" :unit="unit" :topic="topic" />
     <WarmUp v-else-if="phase?.kind === 'activation'" v-model:picked="picked" :phase="phase" :checked="thought" @check="main.act()" />
 
     <TheoryStep v-else-if="theoryStep" :step="theoryStep" :scenario="scenario" :alone="!scene && !figure && !exploration" />

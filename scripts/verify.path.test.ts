@@ -19,7 +19,7 @@ function pathSolution(c: number, over: Partial<NonNullable<Solution["path"]>> = 
 function good(overrides: Partial<TaskType> = {}): TaskType {
   return {
     id: "root",
-    goalId: "g",
+    skillId: "g",
     kind: "procedure",
     aids: "none",
     answerForm: "path",

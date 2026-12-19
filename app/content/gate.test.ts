@@ -6,7 +6,7 @@ import { isVerified, problemsOfReleasedUnits, taskTypeIdsOf, type Verified } fro
 function type(id: string, hint = "drei"): TaskType {
   return {
     id,
-    goalId: "g",
+    skillId: "g",
     kind: "recall",
     aids: "none",
     answerForm: "number",
@@ -22,7 +22,11 @@ function type(id: string, hint = "drei"): TaskType {
 function unit(id: string, released: boolean, ids: { guided: string[]; free: string[]; recall: string[] }): Unit {
   return parseUnit({
     id,
-    goalId: "g",
+    skillId: "g",
+    kind: "concept",
+    version: 1,
+    publisher: "merlin",
+    license: "CC0-1.0",
     title: "Einheit",
     estimatedMinutes: 10,
     intro: { lead: "Darum geht es.", hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
@@ -35,7 +39,7 @@ function unit(id: string, released: boolean, ids: { guided: string[]; free: stri
         kind: "theory",
         steps: [
           { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
-          { id: "s2", text: "zwei", abstract: true },
+          { id: "s2", text: "zwei", abstract: true, role: "rule" },
         ],
       },
       { kind: "workedExample", lines: [{ text: "x", reason: "weil" }] },

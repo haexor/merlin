@@ -100,9 +100,9 @@ describe("the unit Normalparabel verschieben", () => {
     expect(() => parseTopic(topic)).not.toThrow();
   });
 
-  it("has one learning goal that the topic knows, and a duration of 10 to 15 minutes (FR-001)", () => {
-    const goals = topic.areas.flatMap((area) => area.goals.map((goal) => goal.id));
-    expect(goals).toContain(unit.goalId);
+  it("teaches one skill that the topic knows, as a concept, and takes about 10 to 15 minutes (FR-001)", () => {
+    expect(topic.skills.map((skill) => skill.id)).toContain(unit.skillId);
+    expect(unit.kind).toBe("concept");
     expect(unit.estimatedMinutes).toBeGreaterThanOrEqual(10);
     expect(unit.estimatedMinutes).toBeLessThanOrEqual(15);
   });
@@ -187,7 +187,7 @@ describe("the unit Normalparabel verschieben", () => {
   it("uses only task types that exist, and the final recall needs fewer than all of them", () => {
     const existing = new Set(taskTypes.map((type) => type.id));
     for (const id of taskTypeIdsOf(unit)) expect(existing.has(id), id).toBe(true);
-    for (const type of taskTypes) expect(type.goalId).toBe(unit.goalId);
+    for (const type of taskTypes) expect(type.skillId).toBe(unit.skillId);
     const recall = unit.phases[5];
     expect(recall.requiredCorrect).toBeLessThan(recall.taskTypeIds.length);
   });

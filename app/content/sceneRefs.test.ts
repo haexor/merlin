@@ -15,7 +15,11 @@ type Overrides = {
 function unit(overrides: Overrides = {}): Unit {
   return parseUnit({
     id: "u",
-    goalId: "g",
+    skillId: "g",
+    kind: "concept",
+    version: 1,
+    publisher: "merlin",
+    license: "CC0-1.0",
     title: "Einheit",
     estimatedMinutes: 10,
     intro: { lead: "Darum geht es.", hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."], ...overrides.intro },
@@ -27,7 +31,7 @@ function unit(overrides: Overrides = {}): Unit {
         kind: "theory",
         steps: overrides.steps ?? [
           { id: "s1", text: "eins", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
-          { id: "s2", text: "zwei", abstract: true },
+          { id: "s2", text: "zwei", abstract: true, role: "rule" },
         ],
       },
       { kind: "workedExample", lines: [{ text: "x", reason: "weil" }] },
@@ -51,7 +55,7 @@ describe("the format of a scene in content", () => {
     const parsed = unit({
       intro: { scene: freethrow },
       contexts: [{ id: "a", scenario: "A", scene: freethrow, values: { ring: 3.05 }, source }, { id: "b", scenario: "B" }],
-      steps: [{ id: "s1", text: "eins", scene: freethrow, exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } }, { id: "s2", text: "zwei", abstract: true }],
+      steps: [{ id: "s1", text: "eins", scene: freethrow, exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } }, { id: "s2", text: "zwei", abstract: true, role: "rule" }],
     });
     expect(parsed.intro.scene?.id).toBe("throw");
     expect(parsed.contexts[0]?.scene?.params).toEqual({ peak: 4, distance: 4.225 });
@@ -68,7 +72,7 @@ describe("the format of a scene in content", () => {
       contexts: [{ id: "a", scenario: "A", scene: { id: "throw", params: {} } }, { id: "b", scenario: "B" }],
       steps: [
         { id: "s1", text: "eins", contextId: "a", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
-        { id: "s2", text: "zwei", abstract: true, scene: freethrow, contextId: "a" },
+        { id: "s2", text: "zwei", abstract: true, role: "rule", scene: freethrow, contextId: "a" },
       ],
     });
     const [first, second] = parsed.phases[1].steps;
@@ -94,7 +98,7 @@ describe("the picture of a theory step", () => {
   });
 
   it("is accepted on a step by the format", () => {
-    const steps = unit({ steps: [{ id: "t1", text: "Text.", figure: own, exploration: { kind: "parabola", variant: "shift", challenge: "Ziel?" } }, { id: "t2", text: "Abstrakt.", abstract: true }] }).phases[1].steps;
+    const steps = unit({ steps: [{ id: "t1", text: "Text.", figure: own, exploration: { kind: "parabola", variant: "shift", challenge: "Ziel?" } }, { id: "t2", text: "Abstrakt.", abstract: true, role: "rule" }] }).phases[1].steps;
     expect(steps[0]!.figure).toEqual(own);
   });
 });
@@ -127,7 +131,7 @@ describe("the gate for scenes in content", () => {
   it("names where in the unit the problem is", () => {
     const problems = problemsOfScenes([unit({
       contexts: [{ id: "a", scenario: "A", scene: { id: "gone", params: {} } }, { id: "b", scenario: "B" }],
-      steps: [{ id: "s1", text: "eins", scene: { id: "gone", params: {} }, exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } }, { id: "s2", text: "zwei", abstract: true }],
+      steps: [{ id: "s1", text: "eins", scene: { id: "gone", params: {} }, exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } }, { id: "s2", text: "zwei", abstract: true, role: "rule" }],
     })]);
     expect(problems).toEqual(["unit u, context a: there is no scene gone", "unit u, step s1: there is no scene gone"]);
   });

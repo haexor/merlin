@@ -5,7 +5,11 @@ import { ContentError, parseTaskType, parseTopic, parseUnit } from "./schema";
 
 const goodUnit = () => ({
   id: "normalparabel-verschieben",
-  goalId: "normalparabel-verschieben",
+  skillId: "normalparabel-verschieben",
+  kind: "concept",
+  version: 1,
+  publisher: "merlin",
+  license: "CC-BY-SA-4.0",
   title: "Normalparabel verschieben",
   estimatedMinutes: 12,
   intro: { lead: "Darum geht es.", hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
@@ -27,6 +31,7 @@ const goodUnit = () => ({
           exploration: { kind: "parabola", variant: "shift", initial: { d: 0, e: 0 }, challenge: "Wohin wandert der Scheitelpunkt?" },
         },
         { id: "t3", text: "Allgemein gilt: y = (x − d)² + e hat den Scheitelpunkt S(d | e).", abstract: true },
+        { id: "t4", text: "Merk dir: der Scheitelpunkt liegt bei S(d | e).", role: "rule" },
       ],
     },
     { kind: "workedExample", lines: [{ text: "y = (x - 2)^2 + 1", reason: "gegeben" }, { text: "S(2 | 1)", reason: "d = 2, e = 1 ablesen" }] },
@@ -36,12 +41,11 @@ const goodUnit = () => ({
   ],
 });
 
-const area = (overrides: Record<string, unknown> = {}) => ({
+const skill = (overrides: Record<string, unknown> = {}) => ({
   id: "normalparabel-verschieben",
-  title: "Normalparabel verschieben",
-  order: 1,
+  title: "Du verschiebst die Normalparabel",
+  requires: [],
   starCriteria: { recallUnits: 1, freeTasks: 3, repetitionAfterDays: 1, deepeningTasks: { star4: 3, star5: 3 } },
-  goals: [{ id: "normalparabel-verschieben", title: "Die Normalparabel verschieben" }],
   ...overrides,
 });
 
@@ -49,15 +53,13 @@ const goodTopic = () => ({
   id: "quadratische-funktionen",
   title: "Quadratische Funktionen",
   subject: "mathematik",
-  region: "sachsen",
-  grade: 9,
-  areas: [area(), area({ id: "strecken-stauchen-spiegeln", order: 2, goals: [{ id: "faktor-a", title: "Der Faktor a" }] })],
+  skills: [skill(), skill({ id: "strecken-stauchen-spiegeln", requires: ["normalparabel-verschieben"] })],
 });
 
 const hint = (text: string) => text;
 const goodTaskType = () => ({
   id: "scheitelpunkt-ablesen",
-  goalId: "normalparabel-verschieben",
+  skillId: "normalparabel-verschieben",
   kind: "recall",
   aids: "none",
   answerForm: "number",
@@ -185,9 +187,9 @@ describe("parseUnit", () => {
     expect(issuesOf(() => parseUnit({ ...unit, phases: [...unit.phases.slice(0, 5), recall] }))).not.toEqual([]);
   });
 
-  it("rejects an empty id, a missing goal and unknown fields of the wrong type", () => {
+  it("rejects an empty id, a missing skill and unknown fields of the wrong type", () => {
     expect(issuesOf(() => parseUnit({ ...goodUnit(), id: "" }))).not.toEqual([]);
-    expect(issuesOf(() => parseUnit({ ...goodUnit(), goalId: undefined }))).not.toEqual([]);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), skillId: undefined }))).not.toEqual([]);
     expect(issuesOf(() => parseUnit({ ...goodUnit(), released: "yes" }))).not.toEqual([]);
     expect(issuesOf(() => parseUnit("not an object"))).not.toEqual([]);
   });
@@ -256,27 +258,67 @@ describe("parseTaskType", () => {
 // ---------------------------------------------------------------- topics
 
 describe("parseTopic", () => {
-  it("accepts a topic with areas and goals", () => {
+  it("accepts a topic with skills, without a region and a grade", () => {
     const topic = parseTopic(goodTopic());
-    expect(topic.areas.map((a) => a.id)).toEqual(["normalparabel-verschieben", "strecken-stauchen-spiegeln"]);
+    expect(topic.skills.map((a) => a.id)).toEqual(["normalparabel-verschieben", "strecken-stauchen-spiegeln"]);
+    expect(topic).not.toHaveProperty("region");
+    expect(topic).not.toHaveProperty("grade");
   });
 
-  it("rejects two areas with one id, and two goals with one id", () => {
+  it("takes requires as a list of ids and gives none when it is left out", () => {
+    const { requires: _requires, ...without } = skill();
+    expect(parseTopic({ ...goodTopic(), skills: [without] }).skills[0]!.requires).toEqual([]);
+    expect(issuesOf(() => parseTopic({ ...goodTopic(), skills: [skill({ requires: [""] })] }))).not.toEqual([]);
+    expect(issuesOf(() => parseTopic({ ...goodTopic(), skills: [skill({ requires: "x" })] }))).not.toEqual([]);
+  });
+
+  it("rejects two skills with one id and a skill that requires itself", () => {
     const topic = goodTopic();
-    expect(issuesOf(() => parseTopic({ ...topic, areas: [topic.areas[0], topic.areas[0]] }))).not.toEqual([]);
-    const goals = [{ id: "g", title: "a" }, { id: "g", title: "b" }];
-    expect(issuesOf(() => parseTopic({ ...topic, areas: [area({ goals })] }))).not.toEqual([]);
+    expect(issuesOf(() => parseTopic({ ...topic, skills: [topic.skills[0], topic.skills[0]] })).join("\n")).toContain("must be different");
+    expect(issuesOf(() => parseTopic({ ...topic, skills: [skill({ requires: ["normalparabel-verschieben"] })] })).join("\n")).toContain("itself");
   });
 
-  it("rejects a topic without an area", () => {
-    expect(issuesOf(() => parseTopic({ ...goodTopic(), areas: [] }))).not.toEqual([]);
+  it("rejects a topic without a skill", () => {
+    expect(issuesOf(() => parseTopic({ ...goodTopic(), skills: [] }))).not.toEqual([]);
   });
 
   it("rejects star criteria that are zero, negative or not whole", () => {
-    const criteria = area().starCriteria;
+    const criteria = skill().starCriteria;
     for (const broken of [{ ...criteria, recallUnits: 0 }, { ...criteria, freeTasks: -1 }, { ...criteria, repetitionAfterDays: 0.5 }, { ...criteria, deepeningTasks: { star4: 0, star5: 1 } }]) {
-      expect(issuesOf(() => parseTopic({ ...goodTopic(), areas: [area({ starCriteria: broken })] }))).not.toEqual([]);
+      expect(issuesOf(() => parseTopic({ ...goodTopic(), skills: [skill({ starCriteria: broken })] }))).not.toEqual([]);
     }
+  });
+});
+
+describe("the module fields of a unit (FR-001, FR-005, FR-030, FR-031, FR-049)", () => {
+  it("takes kind concept and procedure and nothing else", () => {
+    for (const kind of ["concept", "procedure"]) expect(issuesOf(() => parseUnit({ ...goodUnit(), kind }))).toEqual([]);
+    for (const kind of ["", "exam", undefined]) expect(issuesOf(() => parseUnit({ ...goodUnit(), kind }))).not.toEqual([]);
+  });
+
+  it.each([0, -1, 1.5, "1", undefined])("rejects the version %j", (version) => {
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), version }))).not.toEqual([]);
+  });
+
+  it("takes a predecessor id, the publisher merlin and an SPDX license", () => {
+    expect(parseUnit({ ...goodUnit(), replaces: "old-unit" }).replaces).toBe("old-unit");
+    expect(parseUnit(goodUnit()).replaces).toBeUndefined();
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), replaces: "" }))).not.toEqual([]);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), publisher: "someone" }))).not.toEqual([]);
+    expect(issuesOf(() => parseUnit({ ...goodUnit(), publisher: undefined }))).not.toEqual([]);
+    for (const license of ["CC-BY-SA-4.0", "MIT", "CC0-1.0", "MIT OR Apache-2.0"]) expect(issuesOf(() => parseUnit({ ...goodUnit(), license }))).toEqual([]);
+    for (const license of ["", "all rights reserved!", " ", undefined]) expect(issuesOf(() => parseUnit({ ...goodUnit(), license }))).not.toEqual([]);
+  });
+
+  it("needs exactly one theory step with the role rule (Ordnen)", () => {
+    const unit = goodUnit();
+    const theory = unit.phases[1] as { kind: string; steps: { id: string; text: string; role?: string }[] };
+    const withSteps = (steps: unknown[]) => ({ ...unit, phases: [unit.phases[0], { ...theory, steps }, ...unit.phases.slice(2)] });
+    const withoutRule = theory.steps.filter((step) => step.role !== "rule");
+    const second = { id: "t5", text: "Noch ein Merksatz.", role: "rule" };
+    expect(issuesOf(() => parseUnit(withSteps(theory.steps)))).toEqual([]);
+    expect(issuesOf(() => parseUnit(withSteps(withoutRule))).join("\n")).toContain("exactly one step with the role rule");
+    expect(issuesOf(() => parseUnit(withSteps([...theory.steps, second]))).join("\n")).toContain("exactly one step with the role rule");
   });
 });
 
@@ -294,7 +336,7 @@ describe("the validation library works without a network (FR-019)", () => {
     vi.stubGlobal("WebSocket", blocked);
     vi.stubGlobal("EventSource", blocked);
     expect(parseUnit(goodUnit()).id).toBe("normalparabel-verschieben");
-    expect(parseTopic(goodTopic()).areas).toHaveLength(2);
+    expect(parseTopic(goodTopic()).skills).toHaveLength(2);
     expect(parseTaskType(goodTaskType()).id).toBe("scheitelpunkt-ablesen");
     expect(issuesOf(() => parseUnit({ ...goodUnit(), phases: [] }))).not.toEqual([]);
   });

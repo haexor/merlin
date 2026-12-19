@@ -1,7 +1,7 @@
 /**
  * Star awards (data-model.md section 2). A star is earned once and kept: this module and the storage
  * interface have no way to delete a row or to clear `earned_at` (FR-033, SC-014). The key is
- * `<area>:<star>`, so two devices that earn the same star write the same row and the rows collapse;
+ * `<skill>:<star>`, so two devices that earn the same star write the same row and the rows collapse;
  * the first one written stays.
  */
 import { RecordError } from "./recordError";
@@ -30,7 +30,7 @@ export async function listStarAwards(storage: StarAwardStorage): Promise<readonl
   return storage.all();
 }
 
-/** The stars of one area, in order. */
+/** The stars of one skill, in order. */
 export function starsOf(awards: readonly StarAwardRow[], areaId: string): Star[] {
   return awards
     .filter((award) => award.areaId === areaId)

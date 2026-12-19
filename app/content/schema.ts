@@ -74,6 +74,7 @@ const text = v.pipe(v.string(), v.check((value) => !blank(value), "must not be b
 const id = text;
 const wholeNumber = v.pipe(v.number(), v.integer());
 const positiveWhole = v.pipe(wholeNumber, v.minValue(1));
+const SPDX = /^[A-Za-z0-9][A-Za-z0-9.+-]*( (AND|OR|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$/;
 
 function fn<F extends (...args: never[]) => unknown>() {
   return v.custom<F>((value) => typeof value === "function", "must be a function");
@@ -154,9 +155,10 @@ const theoryStepSchema = v.object({
   abstract: v.optional(v.boolean()),
   /**
    * What the step is for in the understanding of the unit (FR-047): "origin" shows where the rule comes
-   * from, so the student sees why it holds; "limit" says where it stops and what to do then.
+   * from, so the student sees why it holds; "limit" says where it stops and what to do then; "rule" is
+   * the Merksatz of the module ("Ordnen"): exactly one step of a unit has it (FR-030).
    */
-  role: v.optional(v.picklist(["origin", "limit"])),
+  role: v.optional(v.picklist(["origin", "limit", "rule"])),
 });
 
 const theoryPhaseSchema = v.pipe(
@@ -168,6 +170,7 @@ const theoryPhaseSchema = v.pipe(
     if (variants.length === 0) addIssue({ message: "needs a step with a changeable representation" });
     if (new Set(variants).size !== variants.length) addIssue({ message: "needs each changeable representation once: two steps have the same kind and variant" });
     if (!steps.some((step) => step.abstract === true)) addIssue({ message: "needs a step with the abstract statement" });
+    if (steps.filter((step) => step.role === "rule").length !== 1) addIssue({ message: "needs exactly one step with the role rule (the Merksatz)" });
     const ids = steps.map((step) => step.id);
     if (new Set(ids).size !== ids.length) addIssue({ message: "step ids must be different" });
   }),
@@ -261,9 +264,20 @@ const applicationSchema = v.object({
 const unitSchema = v.pipe(
   v.object({
     id,
-    goalId: id,
+    /** The one skill this module teaches (FR-001). A skill is what used to be an area (research.md R1). */
+    skillId: id,
+    /** "concept": understanding an idea; "procedure": a way of solving that is shown, guided and then practised (FR-031). */
+    kind: v.picklist(["concept", "procedure"]),
+    /** Rises when the module is revised in substance. */
+    version: positiveWhole,
+    /** The module this one replaces (FR-005). */
+    replaces: v.optional(id),
+    /** Only Merlin in feature 002 (FR-045). */
+    publisher: v.literal("merlin"),
+    /** An SPDX identifier or expression, such as `CC-BY-SA-4.0` (FR-049). */
+    license: v.pipe(v.string(), v.regex(SPDX, "must be an SPDX license identifier such as CC-BY-SA-4.0")),
     title: text,
-    /** A unit takes five to twenty minutes (FR-001). */
+    /** A guideline of five to twenty minutes, not a limit a module is held to (FR-001). */
     estimatedMinutes: v.pipe(wholeNumber, v.minValue(5), v.maxValue(20)),
     /** A person sets this after reading the explanations; without it the unit is for development only. */
     released: v.optional(v.boolean(), false),
@@ -302,12 +316,12 @@ const starCriteriaSchema = v.object({
   deepeningTasks: v.object({ star4: positiveWhole, star5: positiveWhole }),
 });
 
-const areaSchema = v.object({
+const skillSchema = v.object({
   id,
   title: text,
-  order: positiveWhole,
+  /** The skills that come before this one. An id here must exist in the library; the loader checks it and that there is no cycle (FR-003). */
+  requires: v.optional(v.array(id), []),
   starCriteria: starCriteriaSchema,
-  goals: v.pipe(v.array(v.object({ id, title: text })), v.minLength(1)),
 });
 
 const topicSchema = v.pipe(
@@ -315,21 +329,20 @@ const topicSchema = v.pipe(
     id,
     title: text,
     subject: id,
-    region: id,
-    grade: positiveWhole,
-    areas: v.pipe(v.array(areaSchema), v.minLength(1)),
+    skills: v.pipe(v.array(skillSchema), v.minLength(1)),
   }),
   v.rawCheck(({ dataset, addIssue }) => {
     if (!dataset.typed) return;
-    const areaIds = dataset.value.areas.map((area) => area.id);
-    if (new Set(areaIds).size !== areaIds.length) addIssue({ message: "area ids must be different" });
-    const goalIds = dataset.value.areas.flatMap((area) => area.goals.map((goal) => goal.id));
-    if (new Set(goalIds).size !== goalIds.length) addIssue({ message: "goal ids must be different" });
+    const ids = dataset.value.skills.map((skill) => skill.id);
+    if (new Set(ids).size !== ids.length) addIssue({ message: "skill ids must be different" });
+    for (const skill of dataset.value.skills) {
+      if (skill.requires.includes(skill.id)) addIssue({ message: `skill ${skill.id} requires itself` });
+    }
   }),
 );
 
 export type Topic = v.InferOutput<typeof topicSchema>;
-export type Area = Topic["areas"][number];
+export type Skill = Topic["skills"][number];
 
 // ---------------------------------------------------------------- task type
 
@@ -353,7 +366,7 @@ const hintsSchema = v.strictTuple([text, text, text]);
 const taskTypeSchema = v.pipe(
   v.object({
     id,
-    goalId: id,
+    skillId: id,
     kind: v.picklist(["recall", "procedure", "deepening"]),
     /** "none": solvable without a calculator (the check of a topic, FR-013). */
     aids: v.picklist(["none", "calculator"]),

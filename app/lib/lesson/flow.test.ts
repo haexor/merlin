@@ -20,7 +20,11 @@ import {
 
 const unit: Unit = parseUnit({
   id: "u",
-  goalId: "g",
+  skillId: "g",
+  kind: "concept",
+  version: 1,
+  publisher: "merlin",
+  license: "CC0-1.0",
   title: "Einheit",
   estimatedMinutes: 12,
   intro: { lead: "Darum geht es.", hook: "Warum das wichtig ist.", goals: ["Du kannst etwas Neues."] },
@@ -33,7 +37,7 @@ const unit: Unit = parseUnit({
       steps: [
         { id: "s1", text: "eins" },
         { id: "s2", text: "zwei", exploration: { kind: "parabola", variant: "shift", challenge: "Was?" } },
-        { id: "s3", text: "drei", abstract: true },
+        { id: "s3", text: "drei", abstract: true, role: "rule" },
       ],
     },
     { kind: "workedExample", lines: [{ text: "a", reason: "weil" }, { text: "b", reason: "weil" }] },

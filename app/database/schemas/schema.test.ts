@@ -13,7 +13,7 @@ const PERSONAL = /(^|_)(name|email|mail|age|alter|birth|birthday|geburt\w*|first
 
 describe("schema of the learning record", () => {
   it("has exactly these tables", () => {
-    expect(Object.keys(tables).sort()).toEqual(["attempts", "settings", "sessions", "starAwards", "unitRuns"].sort());
+    expect(Object.keys(tables).sort()).toEqual(["attempts", "plans", "settings", "sessions", "starAwards", "unitRuns"].sort());
   });
 
   it("prefixes every table with the public key and the package name", () => {
@@ -40,11 +40,34 @@ describe("schema of the learning record", () => {
     }
   });
 
-  it("has no column for credentials or for personal data (FR-020)", () => {
+  /**
+   * `plans.sender_name` is the name from the card of the sender in the vault (a teacher who sent a plan),
+   * `plans.for_class` is a switch of the author of a plan. Neither says anything about a student (FR-044).
+   */
+  const NOT_ABOUT_A_STUDENT = new Set(["plans.sender_name", "plans.for_class"]);
+
+  it("has no column for credentials or for personal data of a student (FR-020)", () => {
     for (const table of Object.values(tables)) {
-      const names = [getTableName(table).split("__").pop()!, ...columnNames(table)];
-      expect(names.filter((name) => CREDENTIALS.test(name) || PERSONAL.test(name)), getTableName(table)).toEqual([]);
+      const tableId = getTableName(table).split("__").pop()!;
+      const names = [tableId, ...columnNames(table).map((name) => `${tableId}.${name}`)];
+      expect(names.filter((name) => !NOT_ABOUT_A_STUDENT.has(name) && (CREDENTIALS.test(name.split(".").pop()!) || PERSONAL.test(name.split(".").pop()!))), getTableName(table)).toEqual([]);
     }
+  });
+
+  it("has a table of plans, one column for each field that can change on its own (data-model.md section 2)", () => {
+    expect(columnNames(tables.plans)).toEqual([
+      "id", "version", "title", "origin", "sender_name", "sender_contact_id", "license", "date", "entries_json", "created_at", "updated_at", "for_class", "archived_at",
+    ]);
+    const nullable = Object.values(getTableColumns(tables.plans)).filter((column) => !column.notNull && !column.primary).map((column) => column.name);
+    expect(nullable).toEqual(["sender_name", "sender_contact_id", "date", "archived_at"]);
+    expect(Object.values(getTableColumns(tables.plans)).find((column) => column.name === "for_class")!.dataType).toBe("boolean");
+    expect(columnNames(tables.plans).filter((name) => /student|schueler|learner|pupil/.test(name))).toEqual([]);
+  });
+
+  it("has the current plan and the choices of the plans, both optional, in the settings", () => {
+    expect(columnNames(tables.settings)).toEqual(["id", "animations_enabled", "default_daily_goal", "repetition_intervals_json", "current_plan_id", "plan_choices_json"]);
+    const nullable = Object.values(getTableColumns(tables.settings)).filter((column) => !column.notNull && !column.primary).map((column) => column.name);
+    expect(nullable).toEqual(["repetition_intervals_json", "current_plan_id", "plan_choices_json"]);
   });
 
   it("keeps every field that can change on its own in a column of its own", () => {
@@ -55,7 +78,6 @@ describe("schema of the learning record", () => {
     expect(columnNames(tables.starAwards)).toEqual(["id", "area_id", "star", "earned_at", "evidence_attempt_id"]);
     expect(columnNames(tables.sessions)).toEqual(["id", "day", "goal", "started_at", "goal_reached_at"]);
     expect(columnNames(tables.unitRuns)).toEqual(["unit_id", "phase_index", "step_index", "draft_json", "updated_at"]);
-    expect(columnNames(tables.settings)).toEqual(["id", "animations_enabled", "default_daily_goal", "repetition_intervals_json"]);
   });
 
   it("allows a null only where the data model says null", () => {
@@ -63,7 +85,7 @@ describe("schema of the learning record", () => {
       Object.values(getTableColumns(table)).filter((column) => !column.notNull && !column.primary).map((column) => column.name);
     expect(nullable(tables.attempts)).toEqual(["first_error_line", "error_kind"]);
     expect(nullable(tables.sessions)).toEqual(["goal_reached_at"]);
-    expect(nullable(tables.settings)).toEqual(["repetition_intervals_json"]);
+    expect(nullable(tables.settings)).toEqual(["repetition_intervals_json", "current_plan_id", "plan_choices_json"]);
     expect(nullable(tables.starAwards)).toEqual([]);
     expect(nullable(tables.unitRuns)).toEqual([]);
   });

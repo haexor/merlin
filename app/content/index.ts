@@ -3,12 +3,15 @@
  * types only from here and knows no content itself (FR-022).
  *
  * Content files are found by their name: `topic.ts` exports `topic`, `unit.ts` exports `unit` and
- * `tasks.ts` exports `taskTypes`. Everything is checked with the schema at load time, and a file that
+ * `tasks.ts` exports `taskTypes`; the curricula of Merlin are the files `lehrplaene/*.ts`, each
+ * exporting `plan`. Everything is checked with the schema at load time, and a file that
  * does not keep the format stops the load with the name of the file. The app offers only task types
  * whose hash is in `verified.json`, in development as well: a task type without a valid hash is never
  * offered (SC-002). Only released units are offered; in development the units that are not released are
  * offered in addition, so that they can be tried before a person releases them.
  */
+import { findCycle } from "~/lib/plan/graph";
+import { PlanError, parsePlan, type Plan } from "./curriculum";
 import { ContentError, parseTaskType, parseTopic, parseUnit, type TaskType, type Topic, type Unit } from "./schema";
 import { isVerified, taskTypeIdsOf, type Verified } from "./gate";
 import { problemsOfScenes } from "./sceneRefs";
@@ -20,6 +23,8 @@ export interface ContentModules {
   readonly topics: Readonly<Record<string, { readonly topic: unknown }>>;
   readonly units: Readonly<Record<string, { readonly unit: unknown }>>;
   readonly taskTypes: Readonly<Record<string, { readonly taskTypes: readonly unknown[] }>>;
+  /** The curricula of Merlin; none when left out. */
+  readonly plans?: Readonly<Record<string, { readonly plan: unknown }>>;
 }
 
 export interface LoadOptions {
@@ -35,6 +40,8 @@ export interface Content {
   /** What the app offers. */
   readonly units: readonly Unit[];
   readonly taskTypes: readonly TaskType[];
+  /** The curricula of Merlin. A module in a plan that the library does not offer is not a mistake: the route shows it as missing. */
+  readonly plans: readonly Plan[];
   /** Everything that was loaded, offered or not; the release gate's test looks at these. */
   readonly allUnits: readonly Unit[];
   readonly allTaskTypes: readonly TaskType[];
@@ -48,6 +55,16 @@ function parseFile<T>(file: string, parse: (value: unknown) => T, value: unknown
     return parse(value);
   } catch (error) {
     if (error instanceof ContentError) throw new ContentError(file, error.issues);
+    throw error;
+  }
+}
+
+/** A plan file's own check; a `PlanError` becomes the `ContentError` that `parseFile` names the file in. */
+function parsePlanOrThrow(value: unknown): Plan {
+  try {
+    return parsePlan(value);
+  } catch (error) {
+    if (error instanceof PlanError) throw new ContentError("plan", error.issues);
     throw error;
   }
 }
@@ -66,6 +83,7 @@ function parseAll(modules: ContentModules, language: string) {
     topics: Object.entries(modules.topics).map(([file, module]) => parseFile(file, parseTopic, module.topic)),
     allUnits: Object.entries(modules.units).map(([file, module]) => parseFile(file, parseUnit, module.unit)),
     allTaskTypes: Object.entries(modules.taskTypes).flatMap(([file, module]) => module.taskTypes.map((type) => parseFile(file, parseTaskType, type))),
+    plans: Object.entries(modules.plans ?? {}).map(([file, module]) => parseFile(file, parsePlanOrThrow, module.plan)),
   }));
 }
 
@@ -73,24 +91,38 @@ export function loadContent(modules: ContentModules, options: LoadOptions): Cont
   const language = options.language ?? SOURCE_LANGUAGE;
   // What is offered is decided on the content in the language it was written in and verified in: the hashes of verified.json are those of its words.
   const source = parseAll(modules, SOURCE_LANGUAGE);
-  const { topics, allUnits, allTaskTypes } = language === SOURCE_LANGUAGE ? source : parseAll(modules, language);
+  const { topics, allUnits, allTaskTypes, plans } = language === SOURCE_LANGUAGE ? source : parseAll(modules, language);
   const gate = (type: TaskType): boolean => isVerified(source.allTaskTypes.find((candidate) => candidate.id === type.id) ?? type, options.verified);
 
   assertDifferent("topics", topics.map((topic) => topic.id));
   assertDifferent("units", allUnits.map((unit) => unit.id));
   assertDifferent("task types", allTaskTypes.map((type) => type.id));
 
-  const goalIds = new Set(topics.flatMap((topic) => topic.areas.flatMap((area) => area.goals.map((goal) => goal.id))));
+  assertDifferent("skills", topics.flatMap((topic) => topic.skills.map((skill) => skill.id)));
+  assertDifferent("plans", plans.map((plan) => plan.id));
+
+  const skills = topics.flatMap((topic) => topic.skills);
+  const skillIds = new Set(skills.map((skill) => skill.id));
   const typeIds = new Set(allTaskTypes.map((type) => type.id));
   const references: string[] = [];
+  for (const skill of skills) {
+    for (const required of skill.requires) {
+      if (!skillIds.has(required)) references.push(`skill ${skill.id} requires ${required}, which no topic has`);
+    }
+  }
+  const cycle = findCycle(skills);
+  if (cycle) {
+    const files = Object.entries(modules.topics).filter(([, module]) => cycle.some((id) => (module.topic as Topic).skills?.some((skill) => skill.id === id))).map(([file]) => file);
+    throw new ContentError("content", [`skills in a cycle: ${cycle.join(", ")} require each other (see ${files.join(", ")})`]);
+  }
   for (const unit of allUnits) {
-    if (!goalIds.has(unit.goalId)) references.push(`unit ${unit.id} has the goal ${unit.goalId}, which no topic has`);
+    if (!skillIds.has(unit.skillId)) references.push(`unit ${unit.id} has the skill ${unit.skillId}, which no topic has`);
     for (const typeId of taskTypeIdsOf(unit)) {
       if (!typeIds.has(typeId)) references.push(`unit ${unit.id} uses the task type ${typeId}, which does not exist`);
     }
   }
   for (const type of allTaskTypes) {
-    if (!goalIds.has(type.goalId)) references.push(`task type ${type.id} has the goal ${type.goalId}, which no topic has`);
+    if (!skillIds.has(type.skillId)) references.push(`task type ${type.id} has the skill ${type.skillId}, which no topic has`);
   }
   references.push(...problemsOfScenes(allUnits));
   if (references.length > 0) throw new ContentError("content", references);
@@ -108,13 +140,14 @@ export function loadContent(modules: ContentModules, options: LoadOptions): Cont
     problems.push(`unit ${unit.id} is not offered: a task type it uses is not offered`);
     return false;
   });
-  return { topics, units, taskTypes, allUnits, allTaskTypes, problems };
+  return { topics, units, taskTypes, plans, allUnits, allTaskTypes, problems };
 }
 
 const repoModules: ContentModules = {
   topics: import.meta.glob("./**/topic.ts", { eager: true }),
   units: import.meta.glob("./**/unit.ts", { eager: true }),
   taskTypes: import.meta.glob("./**/tasks.ts", { eager: true }),
+  plans: import.meta.glob(["./lehrplaene/*.ts", "!./lehrplaene/*.test.ts"], { eager: true }),
 };
 const byLanguage = new Map<string, Content>();
 

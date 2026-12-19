@@ -8,7 +8,7 @@ import type { ErrorMatch } from "~/lib/checker/errors";
 import { localized } from "~/content/text";
 import { createRandom } from "~/lib/tasks/random";
 import { boxErrors } from "./errors";
-import { bracketed, drawPq, GOAL, modeOf, poly, pqOf, valuesOf, type Mode } from "./equations";
+import { bracketed, drawPq, SKILL, modeOf, poly, pqOf, valuesOf, type Mode } from "./equations";
 import { errorTexts, hintsOf, t } from "./texts";
 
 const properties: TaskProperty[] = [
@@ -23,7 +23,7 @@ const PARAMETERS = { p: { min: -18, max: 18, step: 2 }, q: { min: -81, max: 81, 
 
 const pqWerte: TaskType = localized((): TaskType => ({
     id: "quadgl-pq-werte",
-    goalId: GOAL,
+    skillId: SKILL,
     kind: "recall",
     aids: "none",
     answerForm: "numbers",
@@ -95,7 +95,7 @@ const WRONG: Record<Mode, Partial<Record<OptionId, ErrorMatch>>> = localized(() 
 
 const anzahl: TaskType = localized((): TaskType => ({
     id: "quadgl-anzahl-loesungen",
-    goalId: GOAL,
+    skillId: SKILL,
     kind: "recall",
     aids: "none",
     answerForm: "choice",
