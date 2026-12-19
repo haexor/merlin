@@ -92,8 +92,8 @@ export const unit: Unit = localized((): Unit => {
       {
         kind: "theory",
         steps: [
-          { id: "ziel", contextId: "wurf", text: t("unit.theory.ziel", { path, m: KICK.m, landing }) },
-          { id: "ausklammern", contextId: "wurf", text: t("unit.theory.ausklammern", { s: KICK.s }) },
+          { id: "ziel", contextId: "wurf", formula: `$${landing}$`, text: t("unit.theory.ziel", { path, m: KICK.m }) },
+          { id: "ausklammern", contextId: "wurf", formula: `$x(-x + ${KICK.s}) = 0$`, text: t("unit.theory.ausklammern", { s: KICK.s }) },
           { id: "rein-quadratisch", text: t("unit.theory.rein-quadratisch") },
           {
             id: "erkunden",
@@ -107,15 +107,16 @@ export const unit: Unit = localized((): Unit => {
           },
           { id: "quadrat-bauen", role: "origin", text: t("unit.theory.quadrat-bauen") },
           { id: "aufloesen", text: t("unit.theory.aufloesen") },
-          { id: "p-q-formel", text: t("unit.theory.p-q-formel") },
+          { id: "p-und-q", formula: "$x^2 + px + q = 0$", text: t("unit.theory.p-und-q") },
+          { id: "p-q-formel", formula: "$D = (p/2)^2 - q$", text: t("unit.theory.p-q-formel") },
           {
             id: "hoehe",
             contextId: "wurf",
+            formula: `$${heightEquation(KICK, GOAL_BALL_HEIGHT)}$`,
             text: t("unit.theory.hoehe", {
               height: GOAL_BALL_HEIGHT,
               path,
               m: KICK.m,
-              equation: heightEquation(KICK, GOAL_BALL_HEIGHT),
               s: KICK.s,
               q: KICK.m * GOAL_BALL_HEIGHT,
               d: dAt(GOAL_BALL_HEIGHT),
@@ -136,7 +137,7 @@ export const unit: Unit = localized((): Unit => {
               dTooHigh: dAt(TOO_HIGH),
             }),
           },
-          { id: "beet-beispiel", contextId: "beet", text: t("unit.theory.beet-beispiel") },
+          { id: "beet-beispiel", contextId: "beet", formula: "$x^2 + 2x - 35 = 0$", text: t("unit.theory.beet-beispiel") },
           { id: "allgemein", abstract: true, text: t("unit.theory.allgemein") },
           { id: "grenze", role: "limit", text: t("unit.theory.grenze") },
         ],
