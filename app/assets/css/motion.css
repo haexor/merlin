@@ -1,0 +1,27 @@
+/*
+ * Motion tokens (DESIGN.md section 6). A component takes a duration and an easing from here and
+ * never writes a number of its own. Both ways of switching motion off work by setting the durations
+ * to zero: the system setting "reduce motion" and the switch in the settings (class `motion-off` on
+ * the root element). A result then appears at once (FR-036).
+ */
+:root {
+  --motion-duration-short: 120ms;
+  --motion-duration-medium: 240ms;
+  --motion-duration-long: 480ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-short: 0s;
+    --motion-duration-medium: 0s;
+    --motion-duration-long: 0s;
+  }
+}
+
+.motion-off {
+  --motion-duration-short: 0s;
+  --motion-duration-medium: 0s;
+  --motion-duration-long: 0s;
+}

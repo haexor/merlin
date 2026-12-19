@@ -1,0 +1,16 @@
+{
+  "title": "Saxony · Gymnasium · Grade 9 · Mathematics",
+  "stage": {
+    "functions": "Functions and powers",
+    "circles": "Circles, cylinders, spheres",
+    "triangles": "Right-angled triangles",
+    "data": "Evaluating data",
+    "connect": "Connecting topics",
+    "choice": "Elective"
+  },
+  "choice": {
+    "golden": "Golden ratio",
+    "pythagoras": "Pythagoras",
+    "blueprints": "Blueprints"
+  }
+}

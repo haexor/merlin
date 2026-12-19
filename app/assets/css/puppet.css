@@ -1,0 +1,31 @@
+/*
+ * The colours of Merlin the figure (DESIGN.md section 8): the one place where the figure has colours
+ * of its own. The companion and the celebration draw the same figure. Everything else
+ * in the scenes takes the roles of the tokens of haex-ui. The art that replaces the first version of
+ * the figure keeps to these names, so a colour changes here and nowhere else.
+ */
+:root {
+  --merlin-robe: #5b4bb7;
+  --merlin-robe-dark: #4a3c9c;
+  --merlin-light: #e8e3ff;
+  --merlin-beard: #f4f1ea;
+  --merlin-skin: #f2c9a5;
+  --merlin-skin-dark: #e6a982;
+  --merlin-cheek: #e9867f;
+  --merlin-ink: #2b2540;
+  --merlin-gold: #f2c230;
+  --merlin-wood: #8a5a2b;
+}
+
+@theme inline {
+  --color-merlin-robe: var(--merlin-robe);
+  --color-merlin-robe-dark: var(--merlin-robe-dark);
+  --color-merlin-light: var(--merlin-light);
+  --color-merlin-beard: var(--merlin-beard);
+  --color-merlin-skin: var(--merlin-skin);
+  --color-merlin-skin-dark: var(--merlin-skin-dark);
+  --color-merlin-cheek: var(--merlin-cheek);
+  --color-merlin-ink: var(--merlin-ink);
+  --color-merlin-gold: var(--merlin-gold);
+  --color-merlin-wood: var(--merlin-wood);
+}

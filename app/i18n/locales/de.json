@@ -1,0 +1,685 @@
+{
+  "app": {
+    "name": "Merlin"
+  },
+  "common": {
+    "back": "Zurück",
+    "continue": "Weiter",
+    "loading": "Lädt …"
+  },
+  "dev": {
+    "back": "Zur Übersicht",
+    "wasm": {
+      "title": "Probe: WebAssembly und 3D-Grafik",
+      "hint": "Öffne diese Seite im Vault. Jede Zeile sagt, ob es dort funktioniert, und warum nicht, wenn nicht.",
+      "frame": "In einem Frame (dem Vault)",
+      "frameYes": "ja, es gibt ein übergeordnetes Fenster",
+      "frameNo": "nein: das ist der normale Browser, das Ergebnis sagt nichts über den Vault",
+      "window": "WebAssembly im Fenster",
+      "worker": "Web Worker aus einem Blob, mit WebAssembly darin",
+      "noAnswer": "keine Antwort innerhalb von 4 s",
+      "workerFailed": "der Worker ließ sich nicht starten",
+      "webgl2": "WebGL 2 (3D-Grafik)",
+      "webglNone": "kein WebGL-Kontext: 3D-Grafik ist hier nicht möglich",
+      "textureSize": "größte Textur {size} px",
+      "antialiasOn": "Kantenglättung an",
+      "antialiasOff": "Kantenglättung aus",
+      "webglDraw": "WebGL zeichnet wirklich",
+      "pixel": "gelesener Bildpunkt",
+      "webglRenderer": "Grafikkarte oder Software",
+      "rendererHidden": "der Name ist verborgen",
+      "rendererSoftware": "Software-Rendering, langsam",
+      "webglFrames": "Bilder pro Sekunde (nur Löschen, kein Modell)",
+      "framesPerSecond": "{frames} Bilder in einer Sekunde",
+      "webglMany": "Mehrere 3D-Flächen gleichzeitig",
+      "contextsAlive": "{alive} von {total} Kontexten leben"
+    },
+    "scenes": {
+      "title": "Szenengalerie",
+      "hint": "Nur für die Entwicklung. Jede Szene und jede Pose von Merlin in Hell und Dunkel, mit Bewegung an und aus, in Tablet- und Handybreite. Diese Seite läuft auch ohne Vault.",
+      "scenes": "Szenen",
+      "poses": "Posen von Merlin",
+      "figure3d": "Merlin in 3D",
+      "figure3dHint": "Dieselbe Figur wie die flache, mit Eigenbewegung (Blinzeln, Atmen) bei erlaubter Bewegung. Wähle Pose, Gesicht und Zeit.",
+      "pose": "Pose",
+      "face": "Gesicht",
+      "faceAuto": "wie die Pose",
+      "faces": {
+        "calm": "ruhig",
+        "happy": "froh",
+        "focus": "konzentriert",
+        "thinking": "überlegt"
+      },
+      "time": "Zeit in der Pose: {seconds} s",
+      "flat": "Die flache Figur zum Vergleich",
+      "companion": "Merlin als Begleiter (Kopf und Brust)",
+      "purpose": "Zweck laut Vertrag (englisch)",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "motionOn": "Bewegung an",
+      "motionOff": "Bewegung aus",
+      "tablet": "Tablet",
+      "phone": "Handy",
+      "view": "Ansicht",
+      "figure": "Figur"
+    },
+    "units": {
+      "title": "Einheiten ohne Vault",
+      "hint": "Nur für die Entwicklung. Der Einstieg, die Gedanken mit Szene und die Anwendungsfrage jeder Einheit, auch der nicht freigegebenen, so wie ein Schüler sie liest. Aufgaben gibt es hier nicht.",
+      "steps": "Gedanken mit Szene"
+    }
+  },
+  "errors": {
+    "vaultStart": "Merlin konnte keine Verbindung zum Vault herstellen.",
+    "save": "Das konnte nicht gespeichert werden."
+  },
+  "input": {
+    "problem": {
+      "empty": "Hier fehlt noch eine Eingabe.",
+      "too-long": "Die Eingabe ist zu lang.",
+      "unexpected-character": "Ein Zeichen kann ich nicht lesen.",
+      "unbalanced-parenthesis": "Eine Klammer wird nicht geöffnet oder nicht geschlossen.",
+      "missing-operand": "Hier fehlt eine Zahl oder ein Term.",
+      "missing-operator": "Zwischen zwei Zahlen fehlt ein Rechenzeichen.",
+      "unknown-variable": "Diese Variable kommt in der Aufgabe nicht vor.",
+      "bad-exponent": "Der Exponent ist nicht lesbar.",
+      "bad-index": "Der Index ist nicht lesbar.",
+      "multiple-equals": "Es steht mehr als ein Gleichheitszeichen da.",
+      "bad-set": "Die Mengenschreibweise ist nicht lesbar.",
+      "bad-point": "Die Punktschreibweise ist nicht lesbar.",
+      "wrong-form": "Das ist nicht die Art Antwort, nach der gefragt ist.",
+      "number-unexpected-character": "In ein Feld passt nur eine Zahl, zum Beispiel -3 oder 2,5. Schreib x und y jeweils in ihr eigenes Feld."
+    }
+  },
+  "answer": {
+    "choice": {
+      "label": "Wähle eine Antwort"
+    },
+    "term": {
+      "label": "Dein Term oder deine Gleichung",
+      "keys": "Hilfstasten",
+      "preview": "So lese ich deine Eingabe:",
+      "key": {
+        "power": "Potenz",
+        "root": "Wurzel",
+        "divide": "Geteilt",
+        "times": "Mal"
+      }
+    },
+    "number": {
+      "format": "Ein Feld, eine Zahl: zum Beispiel -3, 2,5 oder 1/2."
+    }
+  },
+  "stars": {
+    "summary": "{count} Sterne erreicht",
+    "deepening": "Vertiefung",
+    "meaning": {
+      "1": "Stern 1: die Einheit ohne Hilfe abgerufen",
+      "2": "Stern 2: freie Aufgaben ohne Hilfe gelöst",
+      "3": "Stern 3: nach einigen Tagen noch gewusst",
+      "4": "Stern 4: vertiefende Aufgaben gelöst",
+      "5": "Stern 5: weitere vertiefende Aufgaben gelöst"
+    }
+  },
+  "lesson": {
+    "example": {
+      "label": "Gelöstes Beispiel, Zeile für Zeile",
+      "because": "Warum:",
+      "next": "Nächste Zeile"
+    },
+    "task": {
+      "number": "Aufgabe {n} von {total}",
+      "check": "Prüfen",
+      "handIn": "Abgeben"
+    },
+    "activation": {
+      "thought": "Ich habe überlegt",
+      "right": "Richtig!",
+      "wrong": "Das passt nicht ganz."
+    },
+    "finish": "Abschließen",
+    "connecting": "Merlin verbindet sich mit dem Vault …",
+    "minutes": "etwa {n} Minuten",
+    "intro": {
+      "goals": "Das kannst du danach",
+      "prior": "Das solltest du schon kennen",
+      "course": "So läuft es ab",
+      "start": "Los geht’s",
+      "warmup": "Zum Einstimmen",
+      "about": "Worum geht es?",
+      "question": "Die Frage dazu",
+      "credits": "Bildnachweis",
+      "stepText": {
+        "goal": "worum es geht und was du danach kannst",
+        "connect": "eine Frage zum Einstimmen, Raten ist erlaubt",
+        "explore": "Schritt für Schritt erklärt, mit Bildern zum Ausprobieren",
+        "order": "der Merksatz, kurz und auf den Punkt",
+        "practice": "Aufgaben, erst mit Hilfe, dann allein, zum Schluss ein kurzer Test",
+        "think": "eine offene Frage zum Weiterdenken"
+      }
+    },
+    "done": {
+      "title": "Das hast du gezeigt",
+      "again": "Noch einmal durchgehen"
+    },
+    "application": {
+      "title": "Und jetzt du",
+      "hint": "Zum Weiterdenken. Diese Frage gibt keine Sterne.",
+      "show": "Beispielantwort zeigen",
+      "hide": "Beispielantwort verbergen",
+      "answerLabel": "Eine mögliche Antwort"
+    },
+    "notFound": {
+      "title": "Diese Einheit gibt es nicht",
+      "text": "Sie ist noch nicht freigegeben, oder die Adresse stimmt nicht."
+    },
+    "steps": {
+      "label": "Schritte des Moduls"
+    },
+    "progress": {
+      "thought": "Gedanke {n} von {total}",
+      "line": "Zeile {n} von {total}"
+    },
+    "toRoute": "Zur Route",
+    "step": {
+      "goal": "Frage und Ziel",
+      "connect": "Anknüpfen",
+      "explore": "Erkunden",
+      "order": "Ordnen",
+      "practice": "Üben",
+      "think": "Weiterdenken"
+    }
+  },
+  "help": {
+    "title": "Hilfe",
+    "rung": {
+      "1": "Hinweis",
+      "2": "Teilschritt",
+      "3": "Musterlösung"
+    },
+    "modelLocked": "Die Musterlösung gibt es nach einem Versuch.",
+    "none": "Hier gibt es keine Hilfen. Zeig, was du allein kannst. Du hast zwei Versuche. Klappt es nicht, siehst du danach die Lösung.",
+    "giveUp": "Aufgabe aufgeben und Musterlösung ansehen"
+  },
+  "feedback": {
+    "correct": {
+      "title": "Stimmt",
+      "text": "Die Antwort passt."
+    },
+    "wrong": {
+      "title": "Noch nicht ganz",
+      "boxes": "Prüfe noch einmal: {boxes}.",
+      "kind": "Das sieht nach diesem Fall aus: {label}.",
+      "generic": "Prüfe die Antwort Schritt für Schritt noch einmal."
+    },
+    "final": {
+      "wrong": "Das war dein letzter Versuch. Die Musterlösung steht unten.",
+      "retry": "Du hast noch einen Versuch. Verbessere deine Antwort und prüfe sie noch einmal."
+    },
+    "input": {
+      "title": "Das kann ich so noch nicht lesen",
+      "unreadable": "Prüfe die Eingabe an den markierten Feldern. Das zählt noch nicht als Antwort.",
+      "unverifiable": "Diese Eingabe kann ich nicht sicher prüfen. Schreib sie bitte anders auf."
+    }
+  },
+  "explore": {
+    "chart": "Parabel mit dem Scheitelpunkt {vertex}",
+    "shift": {
+      "d": "d (die Zahl in der Klammer)",
+      "e": "e (die Zahl am Ende)"
+    },
+    "found": "Geschafft: $y = {term}$ hat den Scheitelpunkt {vertex}.",
+    "hint": {
+      "d": "die Zahl in der Klammer, schiebt nach links oder rechts",
+      "e": "die Zahl am Ende, schiebt nach oben oder unten"
+    },
+    "equation": "Gleichung: y = {term}"
+  },
+  "merlin": {
+    "alt": {
+      "calm": "Merlin, ruhig",
+      "happy": "Merlin freut sich",
+      "thinking": "Merlin überlegt",
+      "helping": "Merlin hilft"
+    },
+    "say": {
+      "intro": "Hallo! Ich bin Merlin. Schau dir in Ruhe an, worum es geht.",
+      "activation": "Erst mal nachdenken, dann schauen wir nach.",
+      "theory": "Ein Gedanke nach dem anderen.",
+      "workedExample": "Schau zu, wie es Zeile für Zeile klappt.",
+      "guidedPractice": "Jetzt probierst du es, ich schaue mit.",
+      "freePractice": "Jetzt allein. Ich halte mich zurück.",
+      "finalRecall": "Letzte Runde, ohne Hilfe.",
+      "finished": "Die Einheit ist durch.",
+      "correct": "Abrakadabra, das passt!",
+      "wrong": "Noch nicht ganz. Schau dir den Hinweis an.",
+      "help": "Hilfe kommt Stufe für Stufe.",
+      "input": "Das kann ich noch nicht lesen. Schau an den Feldern nach.",
+      "gaveUp": "Auch das gehört dazu. Schau dir die Lösung in Ruhe an.",
+      "done": "Geschafft. Zauberhaft gearbeitet."
+    }
+  },
+  "celebration": {
+    "star": {
+      "title": "Stern {star} ist da",
+      "text": "Der Stern zeigt, was ohne Hilfe gezeigt wurde."
+    },
+    "unit": {
+      "title": "Einheit geschafft",
+      "text": "Alle sechs Phasen sind durch."
+    },
+    "skip": "Weiter"
+  },
+  "index": {
+    "dev": {
+      "title": "Zum Ausprobieren (nur in der Entwicklung)",
+      "scenes": "Szenen ansehen: Wurf, Merlin, Ansichten",
+      "units": "Einheiten ansehen: Einstieg, Szenen und Anwendungsfrage",
+      "wasm": "WebAssembly und 3D-Grafik im Vault prüfen"
+    }
+  },
+  "path": {
+    "tab": {
+      "label": "Aufgabe und Lösung",
+      "task": "Aufgabe",
+      "solution": "Lösung",
+      "toSolution": "Zeige deinen Weg im Tab „Lösung“. Deine Eingaben bleiben erhalten, wenn du hin und her wechselst."
+    },
+    "header": {
+      "label": "Aufgabenstellung"
+    },
+    "pages": {
+      "label": "Seiten des Lösungswegs",
+      "list": "Seiten",
+      "page": "Seite {n}",
+      "of": "Seite {n} von {total}",
+      "new": "Neue Seite",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "paper": "Papier",
+      "grid": "Kariert",
+      "ruled": "Liniert",
+      "lines": "{n} Zeilen"
+    },
+    "line": {
+      "label": "Zeile {n}",
+      "note": "Umformung, z. B. | − 3",
+      "given": "Vorgegeben",
+      "gap": "Hier fehlt die Zeile",
+      "branch": {
+        "main": "Hauptweg",
+        "change": "Zweig dieser Zeile ändern, jetzt: {branch}",
+        "name": "Zweig {name}"
+      },
+      "add": "Zeile hinzufügen",
+      "remove": "Zeile entfernen"
+    },
+    "state": {
+      "valid": "Passt",
+      "firstFault": "Hier passt der Schritt nicht zur Zeile davor.",
+      "fault": "Auch hier passt der Schritt nicht zur Zeile davor.",
+      "followUp": "Folgt aus der Zeile davor, die nicht gestimmt hat.",
+      "unverifiable": "Diese Zeile kann ich nicht sicher prüfen.",
+      "noteMismatch": "Die Umformung passt nicht zur nächsten Zeile.",
+      "kind": "Das sieht nach diesem Fall aus: {label}."
+    },
+    "sentence": {
+      "label": "Antwortsatz"
+    },
+    "evaluation": {
+      "title": "Auswertung deines Wegs",
+      "outdated": "Das ist die Auswertung deiner letzten Abgabe. Seitdem hast du etwas geändert; gib den Weg erneut ab.",
+      "complete": "Der Weg ist vollständig und stimmt.",
+      "parts": "Bestandteile",
+      "part": {
+        "approach": "Ansatz",
+        "transformations": "Umformungen",
+        "result": "Ergebnis",
+        "solutionSet": "Lösungsmenge",
+        "check": "Probe",
+        "answerSentence": "Antwortsatz"
+      },
+      "status": {
+        "ok": "stimmt",
+        "faulty": "ein Schritt passt nicht",
+        "missing": "fehlt noch",
+        "unchecked": "nicht geprüft"
+      }
+    },
+    "feedback": {
+      "firstFault": "Die erste Zeile, die nicht passt, ist Zeile {n}. Sie ist markiert.",
+      "unfinished": "Bis hierhin gibt es keinen falschen Schritt, aber der Weg ist noch nicht bei der Lösungsmenge angekommen."
+    }
+  },
+  "scene": {
+    "throw": {
+      "title": "Wurf wird Parabel",
+      "summary": "Merlin wirft oder schießt einen Ball. Die Flugbahn wächst als Parabel mit einem höchsten Punkt und läuft durch das Ziel.",
+      "view": {
+        "freethrow": "Basketball: Freiwurf",
+        "freekick": "Fußball: Freistoß"
+      },
+      "param": {
+        "h0": "Abwurfhöhe",
+        "peak": "Höchster Punkt",
+        "distance": "Entfernung",
+        "targetHeight": "Zielhöhe"
+      },
+      "step": {
+        "windup": "Merlin holt aus",
+        "release": "Der Ball fliegt los",
+        "flight": "Die Bahn wächst als Parabel",
+        "result": "Das Ergebnis"
+      },
+      "a11y": {
+        "windup": "Merlin holt aus. Der Ball ist noch bei ihm.",
+        "release": "Der Ball verlässt Hand oder Fuß und folgt von hier an einer Parabel.",
+        "flight": "Der Ball fliegt. Seine Bahn bis hierher ist ein Stück der Parabel.",
+        "result": "Die Bahn ist fertig gezeichnet, das Ergebnis steht unter dem Bild."
+      },
+      "angle": "Abwurfwinkel",
+      "speed": "Abwurfgeschwindigkeit",
+      "more": "Mehr Zahlen",
+      "fixed": "fest",
+      "invalid": "Mit diesem höchsten Punkt gibt es keine Bahn zum Ziel. Er muss über der Abwurfhöhe und über dem Ziel liegen.",
+      "model": "Vereinfacht: ohne Luftwiderstand und Drehung, mit g = 9,81 m/s². Der Ball zählt als Scheibe.",
+      "outcome": {
+        "hit": "Treffer!",
+        "short": "Zu kurz: Der Ball landet vor dem Ziel.",
+        "long": "Zu weit: Der Ball fliegt am Ziel vorbei.",
+        "over": "Darüber: Der Ball fliegt über das Ziel.",
+        "blocked": "Der Ball bleibt in der Mauer hängen.",
+        "flying": "Der Ball ist unterwegs."
+      },
+      "facts": {
+        "freethrow": "Maße nach den FIBA-Regeln 2024: Ring 3,05 m hoch und 45 cm weit, Freiwurflinie 4,225 m vom Ringmittelpunkt, Ball der Größe 7. Die Abwurfhöhe von 2,2 m ist ungeprüft.",
+        "freekick": "Maße nach den Regeln der IFAB: Tor 7,32 m breit und 2,44 m hoch, Mauer 9,15 m vom Ball, Ball mit 68 bis 70 cm Umfang. Die Mauerhöhe von 1,8 m und die 20 m bis zum Tor sind ungeprüft; der Ball ist größer gezeichnet, als er ist."
+      },
+      "metres": "{n} m",
+      "metresPerSecond": "{n} m/s",
+      "vertex": "Scheitelpunkt S({x}; {y})",
+      "zeros": "Nullstellen x₁ ≈ {x1} und x₂ ≈ {x2}",
+      "parabola": "y = {a}·(x − {h})² + {k}"
+    },
+    "player": {
+      "label": "Steuerung der Szene",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "replay": "Noch einmal",
+      "stepPrev": "Schritt zurück",
+      "stepNext": "Schritt vor",
+      "time": "Zeit",
+      "unit": {
+        "s": "{t} s",
+        "year": "Jahr {t}",
+        "step": "Schritt {t}"
+      },
+      "still": "Bewegung ist aus. Du siehst das Ergebnis; mit dem Regler bewegst du die Zeit selbst.",
+      "keys": "Tasten: Leertaste spielt oder hält an, Pfeil links und rechts gehen einen Schritt, Pos1 und Ende springen an den Anfang und ans Ende.",
+      "announce": "Schritt {n} von {total}: {text}",
+      "state": {
+        "playing": "Wiedergabe läuft",
+        "paused": "Angehalten",
+        "start": "Am Anfang",
+        "end": "Am Ende"
+      }
+    },
+    "puppet": {
+      "alt": {
+        "stands": "Merlin steht",
+        "throws": "Merlin wirft",
+        "kicks": "Merlin schießt",
+        "points": "Merlin zeigt",
+        "cheers": "Merlin freut sich",
+        "thinks": "Merlin überlegt"
+      }
+    },
+    "hollow": {
+      "title": {
+        "halfpipe": "Half Pipe im Koordinatensystem",
+        "valley": "Tal im Koordinatensystem"
+      },
+      "description": {
+        "halfpipe": "Der Querschnitt einer Half Pipe im Koordinatensystem, gezeichnet als Parabel. Tiefste Punkte: {vertices}.",
+        "valley": "Der Querschnitt eines Tals im Koordinatensystem, gezeichnet als Parabel, mit einer Kugel am Hang. Tiefster Punkt: {vertices}."
+      }
+    },
+    "arcs": {
+      "caption": {
+        "ball": "Geworfener Ball",
+        "jet": "Wasserstrahl",
+        "halfpipe": "Half Pipe"
+      },
+      "alt": {
+        "ball": "Foto vieler Momentaufnahmen eines Balls, der im Bogen fliegt. Die eingezeichnete Linie ist die Parabel, die durch die Bälle nahe dem höchsten Punkt läuft.",
+        "jet": "Foto eines Springbrunnens bei Nacht, dessen Wasserstrahlen im Bogen fliegen. Die eingezeichnete Linie ist die Parabel durch einen der Strahlen.",
+        "halfpipe": "Foto einer Half Pipe von schräg vorn. Die eingezeichnete Linie ist die Parabel, die dem Querschnitt der Mulde folgt."
+      }
+    }
+  },
+  "layout": {
+    "aside": "Etappen anzeigen"
+  },
+  "origin": {
+    "merlin": "Von Merlin",
+    "contact": "Von {name}",
+    "self": "Selbst gebaut",
+    "file": "Absender unbekannt"
+  },
+  "station": {
+    "kind": {
+      "module": "Modul",
+      "detour": "Abstecher",
+      "repetition": "Wiederholung",
+      "check": "Etappen-Check",
+      "placement": "Sprungtest",
+      "choice": "Wahl"
+    },
+    "state": {
+      "open": "Offen",
+      "current": "Du bist hier",
+      "done": "Erledigt",
+      "locked": "Gesperrt",
+      "missing": "Kommt noch"
+    },
+    "open": "Öffnen",
+    "again": "Nochmal ansehen",
+    "openAnyway": "Trotzdem ansehen",
+    "lockedBy": "Dafür solltest du erst „{module}“ gemacht haben.",
+    "lockedNoModule": "Dafür fehlt dir noch eine Grundlage, und dazu gibt es noch kein Modul.",
+    "missing": "Dieses Modul gibt es noch nicht.",
+    "repetition": "Kurz wiederholen",
+    "check": "Etappen-Check",
+    "checkSkills": "{n} Fertigkeiten ohne Hilfe zeigen",
+    "placement": "Sprungtest",
+    "choice": "Such dir einen Teil aus",
+    "placementInfo": "Zeig, was du schon kannst: {n} Fertigkeiten, etwa {minutes} Minuten"
+  },
+  "stage": {
+    "title": "Etappen",
+    "comingSoon": "Kommt noch",
+    "worked": "{worked} von {total} erarbeitet",
+    "choose": "Such dir einen Teil aus",
+    "modules": "{n} Module",
+    "show": "Anzeigen",
+    "detours": "Abstecher, kein Muss",
+    "otherPart": "Anderer Teil: {title}"
+  },
+  "plans": {
+    "title": "Pläne",
+    "intro": "Such dir einen Plan aus. Er zeigt dir, was als Nächstes dran ist.",
+    "merlin": "Pläne von Merlin",
+    "mine": "Deine Pläne",
+    "none": "Du hast noch keinen eigenen Plan.",
+    "archived": "Archiviert",
+    "archivedMark": "Archiviert",
+    "stages": "{n} Etappen",
+    "worked": "{worked} von {total} Fertigkeiten erarbeitet",
+    "until": "bis {date}",
+    "choose": "Wählen",
+    "current": "Aktueller Plan",
+    "build": "Plan bauen",
+    "edit": "Bearbeiten",
+    "archive": "Archivieren",
+    "import": "Aus Datei übernehmen"
+  },
+  "route": {
+    "noPlanTitle": "Noch kein Plan",
+    "noPlan": "Such dir erst einen Plan aus, dann zeigt Merlin dir die Route.",
+    "toPlans": "Zur Planwahl",
+    "changePlan": "Plan wechseln",
+    "finished": "Du bist durch den ganzen Plan. Stark!",
+    "dateOver": "Das Datum von „{title}“ ist vorbei. Willst du den Plan archivieren? Dein Lernstand bleibt.",
+    "archive": "Archivieren",
+    "notYet": "Noch nicht",
+    "dayPlan": "Tagesplan",
+    "progress": "Dein Lernstand"
+  },
+  "today": {
+    "next": "Als Nächstes",
+    "finished": "Alles geschafft",
+    "start": "Starten",
+    "go": "Weitermachen",
+    "repeat": "Wiederholen",
+    "check": "Check starten",
+    "choose": "Auswählen",
+    "placement": "Sprungtest starten",
+    "due": "Wiederholung fällig",
+    "locked": "Dafür fehlt dir noch eine Grundlage. Du kannst es dir trotzdem ansehen.",
+    "goal": "Heute: {goal}"
+  },
+  "goal": {
+    "title": "Was hast du heute vor?",
+    "text": "Such dir ein Ziel aus. Du kannst es jederzeit ändern.",
+    "repetition_only": "Nur wiederholen",
+    "one_unit": "Ein Modul",
+    "two_units": "Zwei Module",
+    "take": "Übernehmen"
+  },
+  "session": {
+    "endTitle": "Für heute geschafft",
+    "endText": "Das war genug für heute. Du kannst jetzt Schluss machen, oder trotzdem weitermachen.",
+    "more": "Weitermachen"
+  },
+  "check": {
+    "title": "Etappen-Check: {stage}",
+    "result": "So lief es",
+    "solved": "{solved} von {total} ohne Hilfe gelöst",
+    "good": "Das sitzt.",
+    "look": "Hier lohnt sich noch ein Blick.",
+    "toModule": "Zu „{module}“",
+    "back": "Zur Route",
+    "noTasksTitle": "Noch keine Aufgaben",
+    "noTasks": "Für diese Etappe gibt es noch keine Aufgaben. Sie kommen später.",
+    "startHere": "Hier fangen wir an: „{module}“"
+  },
+  "repetition": {
+    "doneTitle": "Geschafft",
+    "done": "Das war die Wiederholung. Die Route zeigt dir, wie es weitergeht.",
+    "noneTitle": "Gerade ist nichts fällig",
+    "none": "Es gibt im Moment nichts zu wiederholen."
+  },
+  "picker": {
+    "search": "Modul suchen",
+    "none": "Dazu gibt es kein Modul.",
+    "minutes": "etwa {n} Minuten",
+    "taken": "schon im Plan"
+  },
+  "hint": {
+    "because": "Vor „{module}“ solltest du „{before}“ gemacht haben. Dafür hast du noch keinen Stern.",
+    "noModule": "Für „{module}“ fehlt dir noch eine Grundlage, und dazu gibt es noch kein Modul.",
+    "insert": "Davor einfügen",
+    "keep": "So lassen"
+  },
+  "dayplan": {
+    "tight": "Bis dahin wird es knapp. Ein Vorschlag: Fang mit dem Sprungtest an und nimm zuerst, was du noch nicht so gut kannst.",
+    "free": "Frei",
+    "today": "Heute geplant: {n} Modul | Heute geplant: {n} Module",
+    "title": "Tagesplan"
+  },
+  "editor": {
+    "name": "Name des Plans",
+    "date": "Bis wann? (kann leer bleiben)",
+    "noDate": "Kein Datum",
+    "empty": "Füge Module aus der Bibliothek hinzu.",
+    "stage": "Etappe {n}",
+    "newStage": "Etappe {n}",
+    "addStage": "Etappe hinzufügen",
+    "removeStage": "Etappe entfernen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "remove": "Entfernen",
+    "unknown": "Dieses Modul gibt es nicht mehr.",
+    "duration": "Insgesamt etwa {n} Minuten"
+  },
+  "build": {
+    "title": "Plan bauen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "newPlanTitle": "Mein Plan",
+    "back": "Zu den Plänen",
+    "error": "Der Plan lässt sich so noch nicht speichern.",
+    "forClass": "Für meine Klasse",
+    "forClassHint": "Nur so kannst du den Plan weitergeben.",
+    "saveFirst": "Speichere den Plan, dann kannst du ihn weitergeben."
+  },
+  "placement": {
+    "title": "Sprungtest: {stage}",
+    "intro": "Zeig, was du schon kannst: {n} Fertigkeiten ohne Hilfe, etwa {minutes} Minuten. Was du schaffst, ist abgehakt. Klappt etwas nicht, hörst du dort auf, und es geht dort los. Es geht dabei nichts verloren.",
+    "begin": "Los",
+    "noTasks": "Für diese Etappe gibt es noch keinen Sprungtest."
+  },
+  "share": {
+    "send": "Weitergeben",
+    "title": "Plan weitergeben",
+    "text": "Wähle die Kontakte, die den Plan bekommen sollen. Sie sehen ihn erst, wenn sie ihn annehmen.",
+    "search": "Kontakt suchen",
+    "noContact": "Niemanden gefunden.",
+    "chosen": "Gewählt",
+    "contactsDenied": "Merlin darf deine Kontakte nicht lesen. Das kannst du in den Einstellungen der Vault ändern.",
+    "sendTo": "An {n} Kontakt senden | An {n} Kontakte senden",
+    "file": "Als Datei speichern",
+    "fileSaved": "Datei gespeichert",
+    "fileFailed": "Das Speichern hat nicht geklappt",
+    "sendFailed": "Das Senden hat nicht geklappt",
+    "resend": "Nochmal senden",
+    "status": {
+      "accepted": "Angekommen",
+      "declined": "Abgelehnt",
+      "notInstalled": "Merlin ist bei diesem Kontakt nicht installiert",
+      "unreachable": "Gerade nicht erreichbar, versuch es später noch einmal",
+      "expired": "Nicht angenommen",
+      "contact_unknown": "Diesen Kontakt gibt es nicht mehr",
+      "network_unavailable": "Gerade kein Netz",
+      "limit": "Das waren zu viele Einladungen auf einmal",
+      "failed": "Hat nicht geklappt"
+    }
+  },
+  "preview": {
+    "text": "Sieh dir den Plan an. Übernehmen kannst du ihn, wenn er dir gefällt.",
+    "version": "Version {n}",
+    "license": "Lizenz {license}",
+    "unknownModule": "Modul, das es in deiner Merlin-Version nicht gibt",
+    "missing": "Ein Modul davon hast du nicht. | {n} Module davon hast du nicht.",
+    "moduleLicense": "{module}: Lizenz {license}",
+    "take": "Übernehmen",
+    "decline": "Nicht übernehmen",
+    "close": "Schließen",
+    "older": "Du hast von diesem Plan schon Version {have}. Diese hier ist älter (Version {n}). Willst du sie trotzdem übernehmen?",
+    "confirm": "Ja, übernehmen",
+    "invalidTitle": "Mit dem Plan stimmt etwas nicht",
+    "invalid": {
+      "invalid": "Dieser Plan ist kaputt oder hält das Format nicht ein. Merlin übernimmt nichts davon.",
+      "newer_format": "Dieser Plan ist aus einer neueren Merlin-Version. Aktualisiere Merlin, dann klappt es.",
+      "too_large": "Dieser Plan ist zu groß."
+    },
+    "accepted": "Plan übernommen",
+    "failed": "Der Plan konnte nicht übernommen werden"
+  },
+  "skills": {
+    "title": "Dein Lernstand",
+    "intro": "Das kannst du schon. Die Sterne gelten in jedem Plan, es geht nichts verloren.",
+    "refresh": "Auffrischen",
+    "toRoute": "Zur Route"
+  }
+}

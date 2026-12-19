@@ -1,0 +1,301 @@
+{
+  "unit": {
+    "title": "Solving quadratic equations",
+    "intro": {
+      "lead": "A kicked ball flies in an arc, and that arc is a parabola. You find where the ball lands with an equation that has $x^2$ in it, a quadratic equation. Here you learn how to solve it and why the formula works.",
+      "hook": "Merlin takes a free kick from about {{distance}} m out. Where does the ball land, and where is it exactly {{height}} m high?",
+      "goal": {
+        "1": "You work out where a kicked ball lands and where it reaches a certain height.",
+        "2": "You solve equations like $x^2 = 25$ and $x^2 + 6x = 0$.",
+        "3": "You also solve equations like $x^2 - 4x - 5 = 0$ with a fixed formula.",
+        "4": "You explain where this formula comes from.",
+        "5": "Before you calculate, you see whether there are no, one or two solutions."
+      },
+      "prior": "You can rearrange equations, for example $x + 3 = 5$, and you know the standard parabola $y = x^2$."
+    },
+    "application": {
+      "question": "In basketball, the ball has to drop through the hoop from above, at a height of 3.05 m. If you put $y = 3.05$ into the equation of the path, you get two solutions. Which one belongs to the hoop, and how can you tell? The scene shows a free throw.",
+      "answer": "The ball passes through the height 3.05 m twice: on the way up and on the way down. For the free throw in the scene, that is about $x₁ = 0.7$ and $x₂ = 4.2$. The hoop is about 4.2 m away, and the ball has to drop into it from above. So the larger solution belongs to the hoop, and the smaller one is still on the way up."
+    },
+    "context": {
+      "wurf": {
+        "scenario": "Merlin takes a free kick, and the goal is about {{distance}} m away. The path of the ball is $y = {{path}}$. Here $x$ is the distance and $y$ is the height, both in metres.",
+        "assumptions": "The ball counts as a point, and there is no air resistance. The distance to the goal is assumed, because the rules give none for a free kick."
+      },
+      "beet": {
+        "scenario": "A rectangular flower bed is 2 m longer than it is wide, and its area is 35 m². We call the width in metres $x$."
+      }
+    },
+    "activation": {
+      "prompt": "Merlin's free kick flies along the path $y = {{path}}$. Here $x$ is the distance and $y$ is the height, both in metres. The ball lands when it is back on the ground. Which equation do you have to solve to find where it lands?",
+      "start": "At $x = 0$ the ball is still in front of the kick. That is where it takes off, so it has not landed yet.",
+      "peak": "That is the highest height of the ball, {{peak}} m. At that point it is in the air and does not land.",
+      "reveal": "On the ground the height is $y = 0$. So ${{path}} = 0$ must hold. That is a quadratic equation: an equation with $x^2$ in it. How you solve it depends on its form."
+    },
+    "theory": {
+      "ziel": "The ball lands when its height $y$ is 0. That gives the equation ${{path}} = 0$. The decimals are annoying. Multiply both sides by {{m}} and they disappear: that gives the equation above. We are looking for all numbers $x$ that fit. They are called solutions.",
+      "ausklammern": "Both parts of $-x^2 + {{s}}x$ contain an $x$. Write it in front of a bracket: that gives the equation above. A product is 0 when one of its parts is 0. So $x₁ = 0$ or $-x + {{s}} = 0$, which means $x₂ = {{s}}$. These are the kick and the landing. Together they are called the solution set: $L = {0; {{s}}}$.",
+      "rein-quadratisch": "Sometimes the part with $x$ is missing. Then you move the number to the other side: $x^2 = 16$. The square of a number is the number times itself. The square of 4 is 16, so $x₁ = 4$ is a solution. $x₂ = -4$ fits too, because $(-4)^2 = 16$. So $L = {-4; 4}$, always both.",
+      "erkunden": {
+        "text": "Behind a quadratic equation there is a parabola. For $x^2 - 6x + 5 = 0$ it is $y = x^2 - 6x + 5$. Where it crosses the x-axis, $y = 0$. That is exactly where the solutions are. The sliders shift the parabola: $d$ left and right, $e$ up and down.",
+        "challenge": "Set the sliders so that the parabola crosses the x-axis at $x = 1$ and $x = 5$. Its lowest point is then 4 units below the x-axis. The parabola is symmetric, and that helps you."
+      },
+      "quadrat-bauen": "Here you cannot factor anything out. The trick: turn $x^2 - 6x$ into a square. We know $(x - 3)^2 = x^2 - 6x + 9$. You are missing the 9. You add it and subtract it again right away. That changes nothing.",
+      "aufloesen": "$(x - 3)^2 - 9 + 5 = 0$ becomes $(x - 3)^2 = 4$. The square of 2 is 4, and so is the square of $-2$. So $x - 3 = 2$ or $x - 3 = -2$. That gives $x₁ = 5$ and $x₂ = 1$. This trick is called completing the square.",
+      "p-und-q": "All these equations look the same: first $x^2$, then a number times $x$, then a number on its own. We call the number in front of $x$ $p$ and the number on its own $q$. For $x^2 - 6x + 5 = 0$, $p = -6$ and $q = 5$. The sign belongs to the number.",
+      "p-q-formel": "With any $p$ and $q$ it works just like that. The 9 from before is $(p/2)^2$: half of $p$, squared. First you work out $D = (p/2)^2 - q$. Then $x₁ = -p/2 + √D$ and $x₂ = -p/2 - √D$. That is the p-q formula. For $p = -6$ and $q = 5$, $D = 4$, so $x₁ = 5$ and $x₂ = 1$. Just like before.",
+      "hoehe": "The ball is {{height}} m high when ${{path}} = {{height}}$. Multiply both sides by $-{{m}}$ and move everything to the left: that gives the equation above. Here $p = -{{s}}$ and $q = {{q}}$, so $D = {{d}}$. That gives $x₁ = {{x1}}$ and $x₂ = {{x2}}$. At {{x1}} m the ball rises through this height, at {{x2}} m it comes down through it: that is where the goal is.",
+      "diskriminante": "$D$ is under the root in the formula and is called the discriminant. For $D > 0$ there are two solutions, because $+√D$ and $-√D$ are different. For $D = 0$ there is exactly one: $x = -p/2$. For $D < 0$ there is none, because you cannot take the root of a negative number: $L = {}$.",
+      "merksatz": "Remember the p-q formula. The equation has the form $x^2 + px + q = 0$. First work out $D = (p/2)^2 - q$. For $D > 0$ there are two solutions: $x₁ = -p/2 + √D$ and $x₂ = -p/2 - √D$. For $D = 0$ there is one: $x = -p/2$. For $D < 0$ there is none: $L = {}$.",
+      "hoechster-punkt": "At the highest point, at $x = {{half}}$, the ball is {{peak}} m high. That belongs to ${{equation}}$ with $D = {{d}}$. That is exactly one solution, because the ball never gets higher. For {{tooHigh}} m, $D = {{dTooHigh}}$. Because $D < 0$, $L = {}$.",
+      "beet-beispiel": "The area is length times width. For the width $x$ the length is $x + 2$, so $x(x + 2) = 35$. Multiply out the bracket and move 35 to the left: that gives the equation above. With $p = 2$ and $q = -35$ we get $D = 36$. That gives $x₁ = 5$ and $x₂ = -7$. A width is never negative, so the bed is 5 m wide.",
+      "allgemein": "Without a context: this quadratic equation has at most two solutions. $D = (p/2)^2 - q$ shows how many. Both solutions lie the same distance left and right of $-p/2$.",
+      "grenze": "The p-q formula works when there is no number in front of $x^2$, as in $x^2 - 6x + 5 = 0$. If there is one, first divide the whole equation by it. There is also the abc formula for $ax^2 + bx + c = 0$, the quadratic formula (Mitternachtsformel in German). It gives the same solutions."
+    },
+    "example": {
+      "1": {
+        "text": "Task: solve $x^2 - 6x + 5 = 0$.",
+        "reason": "The equation has the form $x^2 + px + q = 0$. Here $p = -6$ and $q = 5$. The minus belongs to $p$."
+      },
+      "2": {
+        "text": "First $D$: $D = (-6/2)^2 - 5$",
+        "reason": "That is $D = (p/2)^2 - q$: first halve $p$, then square, then subtract $q$. You put in $p$ and $q$ with their signs."
+      },
+      "3": {
+        "text": "That gives $D = 4$",
+        "reason": "$D > 0$, so there are two solutions. The root of 4 is 2, because 2 times 2 is 4."
+      },
+      "4": {
+        "text": "Now the two solutions: $x₁ = 3 + √4$ and $x₂ = 3 - √4$",
+        "reason": "These are $-p/2 + √D$ and $-p/2 - √D$. Because $p = -6$, $-p/2 = 3$."
+      },
+      "5": {
+        "text": "Worked out: $x₁ = 5$ and $x₂ = 1$",
+        "reason": "The root is 2, so $3 + 2$ and $3 - 2$. Each sign gives one solution."
+      },
+      "6": {
+        "text": "All solutions together: $L = {1; 5}$",
+        "reason": "Both solutions belong in the solution set."
+      },
+      "7": {
+        "text": "Check for $x = 5$: $5^2 - 6 * 5 + 5 = 0$",
+        "reason": "Plugging in shows that the number really is a solution: $25 - 30 + 5 = 0$."
+      }
+    }
+  },
+  "task": {
+    "set": "The solution set is ${{set}}$.",
+    "read-pq": "From ${{equation}} = 0$ you read off $p = {{p}}$ and $q = {{q}}$.",
+    "rein": {
+      "hint": {
+        "1": "Move the number without $x$ to the other side. If there is a number in front of $x^2$, divide by it. Then $x^2$ stands alone on one side.",
+        "2": "Rearrange until it says $x^2 =$ a number. Then there are two numbers whose square is that number: a positive one and a negative one.",
+        "3": "The sample solution shows the lines: first $x^2$ alone, then the square root with both signs, then the solution set $L$."
+      },
+      "statement": "Solve the equation ${{equation}} = 0$ and give the solution set $L$: all solutions in curly brackets. Write the solution path line by line."
+    },
+    "ausklammern": {
+      "hint": {
+        "1": "Both parts of the equation contain an $x$. Write it in front of a bracket and put the rest in the bracket. Then on the left there is a product that should be 0.",
+        "2": "A product is 0 when one of its parts is 0. Set each part equal to 0 on its own and solve.",
+        "3": "The model solution shows the lines: factor out $x$, set each part equal to 0, write both solutions in $L$."
+      },
+      "statement": "Merlin kicks the ball. Its path is $y = {{path}}$ (x: distance in metres, y: height in metres). Where does the ball land? There the height is $y = 0$. Multiplied by {{m}} this gives ${{start}}$. Solve this equation and answer in a sentence.",
+      "correct": "The ball lands on the ground again after {{s}} m. The solution $x = 0$ is the kick."
+    },
+    "pq-formel": {
+      "hint": {
+        "1": "$p$ is the number in front of $x$, $q$ the number on its own, each with its sign. First work out $D = (p/2)^2 - q$.",
+        "2": "The sign of $D$ tells you how many solutions there are: none if $D < 0$, exactly one if $D = 0$, two if $D > 0$. The solutions are $x = -p/2 + √D$ and $x = -p/2 - √D$.",
+        "3": "The sample solution shows the lines: $p$ and $q$, then $D$, then the solutions and the solution set $L$."
+      },
+      "statement": "Solve the equation ${{equation}} = 0$ with the p-q formula and give the solution set $L$. You may use $p$, $q$ and $D$ as names.",
+      "none": "Because $D < 0$, there is no solution: $L = {}$."
+    },
+    "beet": {
+      "hint": {
+        "1": "Multiply out the bracket and move everything to one side, so that it says $x^2 + px + q = 0$. Then read off $p$ and $q$.",
+        "2": "Calculate $D = (p/2)^2 - q$ and then $x = -p/2 + √D$ and $x = -p/2 - √D$. A width cannot be negative: check each solution against the task.",
+        "3": "The sample solution shows the lines down to the solution set, then the check with the width that fits the task, and the answer sentence."
+      },
+      "statement": "A rectangular bed is {{k}} m longer than it is wide and has an area of {{area}} m². With the width $x$ in metres the length is $x + {{k}}$, and $x(x + {{k}}) = {{area}}$. How wide is the bed? Solve the equation and answer in a sentence.",
+      "correct": "The bed is {{w}} m wide. The solution $x = {{other}}$ is not possible as a width."
+    },
+    "pq-werte": {
+      "hint": {
+        "1": "The equation has the form $x^2 + px + q = 0$. $p$ is the number in front of $x$, $q$ the number at the end without $x$, each with its sign.",
+        "2": "You calculate $D$ with $D = (p/2)^2 - q$. Put in $p$ and $q$ with their signs, even if $q$ is negative.",
+        "3": "The sample solution shows the steps: first read off $p$ and $q$, then halve $p$, square it and subtract $q$."
+      },
+      "statement": "You are given ${{equation}} = 0$. Find $p$ and $q$ and then work out $D = (p/2)^2 - q$. $D$ is called the discriminant.",
+      "correct": "$p = {{p}}$, $q = {{q}}$ and $D = {{d}}$.",
+      "step": {
+        "2": "$p/2 = {{half}}$ and $(p/2)^2 = {{square}}$.",
+        "3": "$D = (p/2)^2 - q = {{square}} - {{q}} = {{d}}$."
+      }
+    },
+    "anzahl": {
+      "hint": {
+        "1": "The number of solutions depends on the sign of $D = (p/2)^2 - q$. Calculate $D$ first.",
+        "2": "For $D < 0$ there is no solution, for $D = 0$ exactly one and for $D > 0$ two. See which case fits your $D$.",
+        "3": "The sample solution works out $D$ and sorts it into one of the three cases."
+      },
+      "statement": "How many solutions does the equation ${{equation}} = 0$ have?",
+      "option": {
+        "keine": "No solution",
+        "eine": "Exactly one solution",
+        "zwei": "Two solutions"
+      },
+      "step": {
+        "2": "$D = (p/2)^2 - q = {{d}}$.",
+        "3": {
+          "none": "$D < 0$, so there is no solution.",
+          "one": "$D = 0$, so there is exactly one solution, $x = -p/2$.",
+          "two": "$D > 0$, so there are two solutions."
+        }
+      }
+    },
+    "warum": {
+      "hint": {
+        "1": "First work out $D = (p/2)^2 - q$. Look at the sign of the result.",
+        "2": "$D$ is under the root in the formula. Think about which numbers have a root: a square is never negative.",
+        "3": "The sample solution works out $D$ and says what a negative $D$ means for the square root, and so for the solutions."
+      },
+      "statement": "The equation ${{equation}} = 0$ has no solution. Which reason is right?",
+      "option": {
+        "richtig": "$D = {{d}}$ is less than zero, and you cannot take the square root of a negative number.",
+        "loesung-negativ": "$D = {{d}}$ is less than zero, so the solution is a negative number.",
+        "kein-faktor": "There is no number in front of $x^2$, so there is no solution.",
+        "q-positiv": "$q = {{q}}$ is positive, and then there is never a solution."
+      },
+      "step": {
+        "2": "$D = (p/2)^2 - q = {{d}}$ is less than zero.",
+        "3": "In the formula, $D$ is under the square root. You cannot take the square root of a negative number, so there is no solution."
+      }
+    }
+  },
+  "error": {
+    "pure": {
+      "vorzeichen-umstellen": {
+        "label": "Moved a number to the other side without changing its sign",
+        "hint": "Check the sign of the number you moved to the other side: you do the opposite on both sides, so $+$ becomes $-$ and $-$ becomes $+$."
+      },
+      "teilen-eine-seite": {
+        "label": "Divided only one side of the equation",
+        "hint": "Check whether you divided both sides: whatever you do on one side, you do on the other."
+      },
+      "fehlendes-plusminus": {
+        "label": "Took only one of the two solutions when taking the root",
+        "hint": "Check whether both signs appear: a positive and a negative number can have the same square, for 16 they are 4 and $-4$."
+      },
+      "wurzel-vergessen": {
+        "label": "Did not take the square root",
+        "hint": "Check the step from $x^2$ to $x$: to get rid of the square you take the root. The number on the right side does not stay the same."
+      }
+    },
+    "factor": {
+      "klammer-vorzeichen": {
+        "label": "Changed a sign in the bracket when factoring out",
+        "hint": "Check the bracket: multiply it out again. You must get the term you started with."
+      },
+      "durch-x-geteilt": {
+        "label": "Divided by x, which loses the solution 0",
+        "hint": "Check whether $x = 0$ is a solution. When you divide by $x$ it gets lost. Better write $x$ in front of a bracket: a product is 0 when one of its parts is 0."
+      },
+      "faktor-null-vorzeichen": {
+        "label": "Mixed up the sign when solving the equation from the bracket",
+        "hint": "Check the sign when rearranging: put your number into the equation from the bracket. It must give 0."
+      },
+      "loesungsmenge-eine": {
+        "label": "Wrote only one of the two solutions in the solution set",
+        "hint": "Check how many parts can be 0: each part gives a solution. Both belong in the solution set $L$."
+      }
+    },
+    "pq": {
+      "p-vorzeichen": {
+        "label": "Did not flip the sign of p in -p/2",
+        "hint": "Check the formula: in $x = -p/2 + √D$ there is a minus in front of $p/2$. If $p$ is negative, $-p/2$ becomes a positive number."
+      },
+      "wurzel-vergessen": {
+        "label": "Did not take the square root of D",
+        "hint": "Check whether you used $√D$ in the formula: first work out $D$, then take its square root."
+      },
+      "fehlendes-plusminus": {
+        "label": "Took only one of the two solutions from the formula",
+        "hint": "Check the formula: in front of the root there is a $+$ and a $-$. Each sign gives one solution."
+      },
+      "d-vorzeichen-q": {
+        "label": "Ignored the sign of q in D",
+        "hint": "Check the formula $D = (p/2)^2 - q$: there is a minus in front of $q$. If $q$ itself is negative, this becomes a plus."
+      },
+      "d-ohne-halbieren": {
+        "label": "Did not halve p for D",
+        "hint": "Check the first part of $D$: the formula has $(p/2)^2$, so first halve $p$, then square it."
+      },
+      "d-ohne-quadrat": {
+        "label": "Did not square half of p for D",
+        "hint": "Check whether you squared $p/2$: $D$ has $(p/2)^2$, not $p/2$."
+      },
+      "d-null-keine-loesung": {
+        "label": "Read D = 0 as “no solution” (D ≤ 0 instead of D < 0)",
+        "hint": "Check when there is no solution: only when $D < 0$. If $D = 0$, then $√D = 0$ and exactly one solution is left, $x = -p/2$."
+      },
+      "d-negativ-wurzel": {
+        "label": "Took the square root of the negative number D anyway",
+        "hint": "Check $D$: if $D$ is negative, there is no number whose square is $D$. The equation then has no solution, $L = {}$."
+      }
+    },
+    "beet": {
+      "klammer-ausmultiplizieren": {
+        "label": "Did not multiply out the bracket completely",
+        "hint": "Check the bracket: $x$ is multiplied by every part in the bracket, not only the first."
+      }
+    },
+    "box": {
+      "p-vorzeichen": {
+        "label": "Ignored the sign of p",
+        "hint": "Check $p$: it is the number in front of $x$ with its sign, in $x^2 - 6x + 5 = 0$ that is $-6$."
+      },
+      "q-vorzeichen": {
+        "label": "Ignored the sign of q",
+        "hint": "Check $q$: it is the number at the end without $x$ with its sign, in $x^2 - 6x + 5 = 0$ that is $5$."
+      }
+    },
+    "count": {
+      "d-negativ-eine": {
+        "label": "Assumed exactly one solution for D < 0",
+        "hint": "Check what $D < 0$ means: no number has a negative square, so there is no square root of $D$ either. Then there is no solution."
+      },
+      "d-negativ-wurzel": {
+        "label": "Ignored the sign of D",
+        "hint": "Check the sign of $D$: if $D$ is negative, there is no square root of $D$, and so no solution."
+      },
+      "d-null-zwei": {
+        "label": "Assumed two solutions for D = 0 because of the plus and minus",
+        "hint": "Check the two solutions $-p/2 + √D$ and $-p/2 - √D$: for $D = 0$, $√D = 0$, and both expressions give the same number."
+      },
+      "d-positiv-keine": {
+        "label": "Assumed no solution for D > 0",
+        "hint": "Check $D$ again: in $D = (p/2)^2 - q$ there is a minus in front of $q$. If $D$ is positive, the equation has two solutions."
+      },
+      "fehlendes-plusminus": {
+        "label": "Counted only one of the two solutions",
+        "hint": "Check the formula: in front of the root there are $+$ and $-$. If $D > 0$, the two signs give different solutions."
+      }
+    },
+    "reason": {
+      "d-negativ-loesung-negativ": {
+        "label": "Read D < 0 as a negative solution",
+        "hint": "Check what $D$ stands for: $D$ is under the square root. You cannot take the square root of a negative number, so there is no solution, not even a negative one."
+      },
+      "faktor-vor-x-quadrat": {
+        "label": "Took the missing number in front of $x^2$ as the reason",
+        "hint": "Check what is in front of $x^2$: if there is no number, it is 1, and the p-q formula works exactly then. The reason is in $D$."
+      },
+      "q-positiv-nie": {
+        "label": "Took a positive q as the reason",
+        "hint": "Check whether a positive $q$ always means no solution: for $x^2 - 6x + 5 = 0$, $q = 5$ and there are two solutions. What counts is the sign of $D$."
+      }
+    }
+  }
+}

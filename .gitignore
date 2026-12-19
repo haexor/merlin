@@ -5,3 +5,29 @@
 signal-*.jpg
 *_entpackt/
 material/
+
+# Schlüssel der Erweiterung: privater Schlüssel nie einchecken, öffentlicher gehört ins Repository
+private.key
+*.key
+!public.key
+
+# Erzeugtes und Zwischenspeicher
+node_modules/
+.nuxt/
+.output/
+dist
+coverage/
+.data/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.code-checks/__pycache__/
+.review-state/__pycache__/
+
+# Wissensgraph von graphify (erzeugte Ausgabe)
+graphify-out/
+
+# Persönliche und lokale Dateien von spaex
+.spaex/local/
+.spaex/composer.log

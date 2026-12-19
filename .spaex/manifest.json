@@ -23,7 +23,7 @@
       "source": "https://github.com/haexmas/atoms"
     }
   ],
-  "identity": "com.github.haex-space.merlin",
+  "identity": "space.haex.merlin",
   "spaex_min_version": ">=5.0.0",
   "spaex_version": "4"
 }

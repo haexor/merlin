@@ -1,0 +1,44 @@
+{
+  "symbols": [
+    {
+      "symbol": "merlin",
+      "origin": "own",
+      "file": "app/components/merlin/MerlinPuppet.vue",
+      "source": "Own drawing of the project: the puppet of Merlin from named SVG groups (first version, to be redrawn from a sketch).",
+      "author": "Merlin-Projekt",
+      "licence": "MIT",
+      "alt": { "de": "Merlin, ein freundlicher Zauberer mit spitzem Hut, Bart und Stab", "en": "Merlin, a friendly wizard with a pointed hat, a beard and a staff" },
+      "usedBy": ["throw"]
+    },
+    {
+      "symbol": "ball",
+      "origin": "own",
+      "file": "app/components/scene/ThrowScene.vue",
+      "source": "Own drawing of the project: a disc, drawn in the scene.",
+      "author": "Merlin-Projekt",
+      "licence": "MIT",
+      "alt": { "de": "Der Ball", "en": "The ball" },
+      "usedBy": ["throw"]
+    },
+    {
+      "symbol": "target",
+      "origin": "own",
+      "file": "app/components/scene/ThrowScene.vue",
+      "source": "Own drawing of the project: the ring of the basket and the goal, simple lines drawn in the scene.",
+      "author": "Merlin-Projekt",
+      "licence": "MIT",
+      "alt": { "de": "Das Ziel: der Korb mit dem Ring oder das Tor", "en": "The target: the basket with its ring, or the goal" },
+      "usedBy": ["throw"]
+    },
+    {
+      "symbol": "wall",
+      "origin": "own",
+      "file": "app/components/scene/ThrowScene.vue",
+      "source": "Own drawing of the project: a rounded rectangle, drawn in the scene.",
+      "author": "Merlin-Projekt",
+      "licence": "MIT",
+      "alt": { "de": "Die Mauer der Gegenspieler beim Freistoß", "en": "The wall of opponents at a free kick" },
+      "usedBy": ["throw"]
+    }
+  ]
+}

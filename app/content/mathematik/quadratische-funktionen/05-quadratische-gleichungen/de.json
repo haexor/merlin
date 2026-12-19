@@ -1,0 +1,301 @@
+{
+  "unit": {
+    "title": "Quadratische Gleichungen lösen",
+    "intro": {
+      "lead": "Ein geschossener Ball fliegt im Bogen, und dieser Bogen ist eine Parabel. Wo der Ball landet, findest du mit einer Gleichung, in der $x^2$ vorkommt, einer quadratischen Gleichung. Hier lernst du, wie du sie löst und warum die Formel stimmt.",
+      "hook": "Merlin schießt einen Freistoß aus etwa {{distance}} m Entfernung. Wo landet der Ball, und an welchen Stellen ist er genau {{height}} m hoch?",
+      "goal": {
+        "1": "Du rechnest aus, wo ein geschossener Ball landet und wo er eine bestimmte Höhe hat.",
+        "2": "Du löst Gleichungen wie $x^2 = 25$ und $x^2 + 6x = 0$.",
+        "3": "Du löst auch Gleichungen wie $x^2 - 4x - 5 = 0$ mit einer festen Lösungsformel.",
+        "4": "Du erklärst, woher diese Formel kommt.",
+        "5": "Du siehst vor dem Rechnen, ob es keine, eine oder zwei Lösungen gibt."
+      },
+      "prior": "Du kannst Gleichungen umformen, zum Beispiel $x + 3 = 5$, und du kennst die Normalparabel $y = x^2$."
+    },
+    "application": {
+      "question": "Beim Basketball muss der Ball von oben durch den Ring in 3,05 m Höhe. Setzt du $y = 3,05$ in die Gleichung der Wurfbahn ein, kommen zwei Lösungen heraus. Welche gehört zum Korb, und woran siehst du das? Die Szene zeigt einen Freiwurf.",
+      "answer": "Der Ball fliegt zweimal durch die Höhe 3,05 m: auf dem Weg nach oben und auf dem Weg nach unten. Beim Freiwurf der Szene sind das etwa $x₁ = 0,7$ und $x₂ = 4,2$. Der Ring ist etwa 4,2 m entfernt, und der Ball muss von oben hineinfallen. Also gehört die größere Lösung zum Korb, die kleinere liegt noch auf dem Weg nach oben."
+    },
+    "context": {
+      "wurf": {
+        "scenario": "Merlin schießt einen Freistoß, das Tor ist etwa {{distance}} m entfernt. Die Bahn des Balls ist $y = {{path}}$. Dabei ist $x$ der Weg und $y$ die Höhe, beides in Metern.",
+        "assumptions": "Der Ball zählt als Punkt, es gibt keinen Luftwiderstand. Der Abstand zum Tor ist angenommen, die Regeln geben für einen Freistoß keinen vor."
+      },
+      "beet": {
+        "scenario": "Ein rechteckiges Beet ist 2 m länger als breit und hat eine Fläche von 35 m². Die Breite in Metern nennen wir $x$."
+      }
+    },
+    "activation": {
+      "prompt": "Merlins Freistoß fliegt auf der Bahn $y = {{path}}$. Dabei ist $x$ der Weg und $y$ die Höhe, beides in Metern. Der Ball landet, wenn er wieder am Boden ist. Welche Gleichung musst du lösen, um zu finden, wo er landet?",
+      "start": "Bei $x = 0$ steht der Ball vor dem Schuss. Dort fliegt er los, gelandet ist er da noch nicht.",
+      "peak": "Das ist die höchste Höhe des Balls, {{peak}} m. Dort ist er in der Luft und landet nicht.",
+      "reveal": "Am Boden ist die Höhe $y = 0$. Also muss ${{path}} = 0$ gelten. Das ist eine quadratische Gleichung: eine Gleichung, in der $x^2$ vorkommt. Wie du sie löst, hängt von ihrer Form ab."
+    },
+    "theory": {
+      "ziel": "Der Ball landet, wenn seine Höhe $y$ gleich 0 ist. Das gibt die Gleichung ${{path}} = 0$. Die Kommazahlen stören. Mal {{m}} auf beiden Seiten fallen sie weg: Es entsteht die Gleichung oben. Gesucht sind alle Zahlen $x$, die passen. Sie heißen Lösungen.",
+      "ausklammern": "Beide Teile von $-x^2 + {{s}}x$ enthalten ein $x$. Schreib es vor eine Klammer: Das ergibt die Gleichung oben. Ein Mal-Ausdruck ist 0, wenn einer seiner Teile 0 ist. Also gilt $x₁ = 0$ oder $-x + {{s}} = 0$, das heißt $x₂ = {{s}}$. Das sind der Schuss und die Landung. Zusammen heißen sie Lösungsmenge: $L = {0; {{s}}}$.",
+      "rein-quadratisch": "Manchmal fehlt der Teil mit $x$. Dann bringst du die Zahl auf die andere Seite: $x^2 = 16$. Das Quadrat einer Zahl ist die Zahl mal sich selbst. Das Quadrat von 4 ist 16, also ist $x₁ = 4$ eine Lösung. Auch $x₂ = -4$ passt, denn $(-4)^2 = 16$. Es gilt $L = {-4; 4}$, immer beide.",
+      "erkunden": {
+        "text": "Hinter einer quadratischen Gleichung steckt eine Parabel. Zu $x^2 - 6x + 5 = 0$ gehört $y = x^2 - 6x + 5$. Wo sie die x-Achse schneidet, ist $y = 0$. Genau dort liegen die Lösungen. Die Regler verschieben die Parabel: $d$ nach links und rechts, $e$ nach oben und unten.",
+        "challenge": "Stell die Regler so ein, dass die Parabel die x-Achse bei $x = 1$ und $x = 5$ schneidet. Ihr tiefster Punkt liegt dabei 4 Einheiten unter der x-Achse. Die Parabel ist symmetrisch, das hilft dir."
+      },
+      "quadrat-bauen": "Hier kannst du nichts ausklammern. Der Trick: Mach aus $x^2 - 6x$ ein Quadrat. Es gilt $(x - 3)^2 = x^2 - 6x + 9$. Dir fehlt die 9. Du addierst sie und ziehst sie gleich wieder ab. Das ändert nichts.",
+      "aufloesen": "Aus $(x - 3)^2 - 9 + 5 = 0$ wird $(x - 3)^2 = 4$. Das Quadrat von 2 ist 4, das von $-2$ auch. Also gilt $x - 3 = 2$ oder $x - 3 = -2$. Das gibt $x₁ = 5$ und $x₂ = 1$. Diesen Trick nennt man quadratische Ergänzung.",
+      "p-und-q": "So sehen alle diese Gleichungen aus: erst $x^2$, dann eine Zahl mal $x$, dann eine Zahl allein. Die Zahl vor dem $x$ nennen wir $p$, die Zahl allein $q$. Bei $x^2 - 6x + 5 = 0$ ist $p = -6$ und $q = 5$. Das Vorzeichen gehört zur Zahl.",
+      "p-q-formel": "Mit jedem $p$ und $q$ läuft es wie eben. Die 9 von vorhin ist $(p/2)^2$: die Hälfte von $p$, quadriert. Du rechnest erst $D = (p/2)^2 - q$. Dann gilt $x₁ = -p/2 + √D$ und $x₂ = -p/2 - √D$. Das ist die p-q-Formel. Bei $p = -6$ und $q = 5$ ist $D = 4$, also $x₁ = 5$ und $x₂ = 1$. Wie eben.",
+      "hoehe": "Auf der Höhe {{height}} m ist der Ball, wenn gilt ${{path}} = {{height}}$. Beide Seiten mal $-{{m}}$ und alles nach links: Das gibt die Gleichung oben. Hier ist $p = -{{s}}$ und $q = {{q}}$, also $D = {{d}}$. Es folgt $x₁ = {{x1}}$ und $x₂ = {{x2}}$. Bei {{x1}} m steigt der Ball durch diese Höhe, bei {{x2}} m sinkt er hindurch: Dort ist das Tor.",
+      "diskriminante": "$D$ steht in der Formel unter der Wurzel und heißt Diskriminante. Bei $D > 0$ gibt es zwei Lösungen, denn $+√D$ und $-√D$ sind verschieden. Bei $D = 0$ gibt es genau eine: $x = -p/2$. Bei $D < 0$ gibt es keine, denn aus einer negativen Zahl lässt sich keine Wurzel ziehen: $L = {}$.",
+      "merksatz": "Merk dir die p-q-Formel. Die Gleichung hat die Form $x^2 + px + q = 0$. Du rechnest erst $D = (p/2)^2 - q$. Bei $D > 0$ gibt es zwei Lösungen: $x₁ = -p/2 + √D$ und $x₂ = -p/2 - √D$. Bei $D = 0$ gibt es eine: $x = -p/2$. Bei $D < 0$ gibt es keine: $L = {}$.",
+      "hoechster-punkt": "Im höchsten Punkt, bei $x = {{half}}$, ist der Ball {{peak}} m hoch. Dazu gehört ${{equation}}$ mit $D = {{d}}$. Das ist genau eine Lösung, denn höher kommt der Ball nie. Für {{tooHigh}} m ist $D = {{dTooHigh}}$. Wegen $D < 0$ ist $L = {}$.",
+      "beet-beispiel": "Die Fläche ist Länge mal Breite. Bei der Breite $x$ ist die Länge $x + 2$, also $x(x + 2) = 35$. Multiplizier die Klammer aus und bring 35 nach links: Das ergibt die Gleichung oben. Mit $p = 2$ und $q = -35$ ist $D = 36$. Es folgt $x₁ = 5$ und $x₂ = -7$. Eine Breite ist nie negativ, das Beet ist also 5 m breit.",
+      "allgemein": "Ohne Zusammenhang: Diese quadratische Gleichung hat höchstens zwei Lösungen. $D = (p/2)^2 - q$ zeigt, wie viele es sind. Beide Lösungen liegen gleich weit links und rechts von $-p/2$.",
+      "grenze": "Die p-q-Formel gilt, wenn vor $x^2$ keine Zahl steht, wie bei $x^2 - 6x + 5 = 0$. Steht dort eine Zahl, teilst du zuerst die ganze Gleichung durch sie. Es gibt auch die abc-Formel für $ax^2 + bx + c = 0$, die Mitternachtsformel. Sie liefert dieselben Lösungen."
+    },
+    "example": {
+      "1": {
+        "text": "Aufgabe: Löse $x^2 - 6x + 5 = 0$.",
+        "reason": "Die Gleichung hat die Form $x^2 + px + q = 0$. Hier ist $p = -6$ und $q = 5$. Das Minus gehört zu $p$."
+      },
+      "2": {
+        "text": "Zuerst $D$: $D = (-6/2)^2 - 5$",
+        "reason": "Das ist $D = (p/2)^2 - q$: erst $p$ halbieren, dann quadrieren, dann $q$ abziehen. $p$ und $q$ setzt du mit ihrem Vorzeichen ein."
+      },
+      "3": {
+        "text": "Das gibt $D = 4$",
+        "reason": "Es ist $D > 0$, also gibt es zwei Lösungen. Die Wurzel aus 4 ist 2, denn 2 mal 2 ist 4."
+      },
+      "4": {
+        "text": "Jetzt die beiden Lösungen: $x₁ = 3 + √4$ und $x₂ = 3 - √4$",
+        "reason": "Das sind $-p/2 + √D$ und $-p/2 - √D$. Wegen $p = -6$ ist $-p/2 = 3$."
+      },
+      "5": {
+        "text": "Ausgerechnet: $x₁ = 5$ und $x₂ = 1$",
+        "reason": "Die Wurzel ist 2, also $3 + 2$ und $3 - 2$. Jedes Vorzeichen gibt eine Lösung."
+      },
+      "6": {
+        "text": "Alle Lösungen zusammen: $L = {1; 5}$",
+        "reason": "Beide Lösungen gehören in die Lösungsmenge."
+      },
+      "7": {
+        "text": "Probe für $x = 5$: $5^2 - 6 * 5 + 5 = 0$",
+        "reason": "Das Einsetzen zeigt, dass die Zahl wirklich eine Lösung ist: $25 - 30 + 5 = 0$."
+      }
+    }
+  },
+  "task": {
+    "set": "Die Lösungsmenge ist ${{set}}$.",
+    "read-pq": "Aus ${{equation}} = 0$ liest man $p = {{p}}$ und $q = {{q}}$ ab.",
+    "rein": {
+      "hint": {
+        "1": "Bring die Zahl ohne $x$ auf die andere Seite. Steht vor $x^2$ eine Zahl, teile durch sie. So steht $x^2$ allein auf einer Seite.",
+        "2": "Forme um, bis $x^2 =$ eine Zahl dasteht. Dann gibt es zwei Zahlen, deren Quadrat diese Zahl ist: eine positive und eine negative.",
+        "3": "Die Musterlösung zeigt die Zeilen: erst $x^2$ allein, dann die Wurzel mit beiden Vorzeichen, dann die Lösungsmenge $L$."
+      },
+      "statement": "Löse die Gleichung ${{equation}} = 0$ und gib die Lösungsmenge $L$ an: alle Lösungen in geschweiften Klammern. Schreibe den Lösungsweg Zeile für Zeile auf."
+    },
+    "ausklammern": {
+      "hint": {
+        "1": "Beide Teile der Gleichung enthalten ein $x$. Schreib es vor eine Klammer, den Rest in die Klammer. Dann steht links ein Mal-Ausdruck, der 0 sein soll.",
+        "2": "Ein Mal-Ausdruck ist 0, wenn einer seiner Teile 0 ist. Setz jeden Teil einzeln gleich 0 und löse.",
+        "3": "Die Musterlösung zeigt die Zeilen: $x$ ausklammern, jeden Teil gleich 0 setzen, beide Lösungen in $L$ schreiben."
+      },
+      "statement": "Merlin schießt den Ball. Seine Bahn ist $y = {{path}}$ (x: Weg in Metern, y: Höhe in Metern). Wo landet der Ball? Dort ist die Höhe $y = 0$. Mit {{m}} multipliziert gilt ${{start}}$. Löse diese Gleichung und antworte mit einem Satz.",
+      "correct": "Der Ball landet nach {{s}} m wieder auf dem Boden. Die Lösung $x = 0$ ist der Schuss."
+    },
+    "pq-formel": {
+      "hint": {
+        "1": "$p$ ist die Zahl vor dem $x$, $q$ die Zahl allein, jeweils mit Vorzeichen. Rechne zuerst $D = (p/2)^2 - q$.",
+        "2": "Das Vorzeichen von $D$ sagt, wie viele Lösungen es gibt: bei $D < 0$ keine, bei $D = 0$ genau eine, bei $D > 0$ zwei. Die Lösungen sind $x = -p/2 + √D$ und $x = -p/2 - √D$.",
+        "3": "Die Musterlösung zeigt die Zeilen: $p$ und $q$, dann $D$, dann die Lösungen und die Lösungsmenge $L$."
+      },
+      "statement": "Löse die Gleichung ${{equation}} = 0$ mit der p-q-Formel und gib die Lösungsmenge $L$ an. Du darfst $p$, $q$ und $D$ als Namen benutzen.",
+      "none": "Wegen $D < 0$ gibt es keine Lösung: $L = {}$."
+    },
+    "beet": {
+      "hint": {
+        "1": "Multipliziere die Klammer aus und bring alles auf eine Seite, sodass $x^2 + px + q = 0$ dasteht. Dann lies $p$ und $q$ ab.",
+        "2": "Berechne $D = (p/2)^2 - q$ und danach $x = -p/2 + √D$ und $x = -p/2 - √D$. Eine Breite kann nicht negativ sein: Prüfe jede Lösung an der Aufgabe.",
+        "3": "Die Musterlösung zeigt die Zeilen bis zur Lösungsmenge, dann die Probe mit der Breite, die zur Aufgabe passt, und den Antwortsatz."
+      },
+      "statement": "Ein rechteckiges Beet ist {{k}} m länger als breit und hat eine Fläche von {{area}} m². Mit der Breite $x$ in Metern ist die Länge $x + {{k}}$, und es gilt $x(x + {{k}}) = {{area}}$. Wie breit ist das Beet? Löse die Gleichung und antworte mit einem Satz.",
+      "correct": "Das Beet ist {{w}} m breit. Die Lösung $x = {{other}}$ ist als Breite nicht möglich."
+    },
+    "pq-werte": {
+      "hint": {
+        "1": "Die Gleichung hat die Form $x^2 + px + q = 0$. $p$ ist die Zahl vor dem $x$, $q$ die Zahl hinten ohne $x$, jeweils mit Vorzeichen.",
+        "2": "$D$ berechnest du mit $D = (p/2)^2 - q$. Setze $p$ und $q$ mit ihrem Vorzeichen ein, auch wenn $q$ negativ ist.",
+        "3": "Die Musterlösung zeigt die Schritte: erst $p$ und $q$ ablesen, dann $p$ halbieren, quadrieren und $q$ abziehen."
+      },
+      "statement": "Gegeben ist ${{equation}} = 0$. Bestimme $p$ und $q$ und rechne dann $D = (p/2)^2 - q$ aus. $D$ heißt Diskriminante.",
+      "correct": "$p = {{p}}$, $q = {{q}}$ und $D = {{d}}$.",
+      "step": {
+        "2": "$p/2 = {{half}}$ und $(p/2)^2 = {{square}}$.",
+        "3": "$D = (p/2)^2 - q = {{square}} - {{q}} = {{d}}$."
+      }
+    },
+    "anzahl": {
+      "hint": {
+        "1": "Die Anzahl der Lösungen hängt vom Vorzeichen von $D = (p/2)^2 - q$ ab. Berechne zuerst $D$.",
+        "2": "Bei $D < 0$ gibt es keine Lösung, bei $D = 0$ genau eine und bei $D > 0$ zwei. Schau, welcher Fall zu deinem $D$ passt.",
+        "3": "Die Musterlösung rechnet $D$ aus und ordnet es einem der drei Fälle zu."
+      },
+      "statement": "Wie viele Lösungen hat die Gleichung ${{equation}} = 0$?",
+      "option": {
+        "keine": "Keine Lösung",
+        "eine": "Genau eine Lösung",
+        "zwei": "Zwei Lösungen"
+      },
+      "step": {
+        "2": "$D = (p/2)^2 - q = {{d}}$.",
+        "3": {
+          "none": "Es ist $D < 0$, also gibt es keine Lösung.",
+          "one": "Es ist $D = 0$, also gibt es genau eine Lösung, $x = -p/2$.",
+          "two": "Es ist $D > 0$, also gibt es zwei Lösungen."
+        }
+      }
+    },
+    "warum": {
+      "hint": {
+        "1": "Berechne zuerst $D = (p/2)^2 - q$. Schau dir das Vorzeichen des Ergebnisses an.",
+        "2": "$D$ steht in der Formel unter der Wurzel. Überleg, welche Zahlen eine Wurzel haben: Ein Quadrat ist nie negativ.",
+        "3": "Die Musterlösung rechnet $D$ aus und sagt, was ein negatives $D$ für die Wurzel und damit für die Lösungen heißt."
+      },
+      "statement": "Die Gleichung ${{equation}} = 0$ hat keine Lösung. Welche Begründung stimmt?",
+      "option": {
+        "richtig": "$D = {{d}}$ ist kleiner als null, und aus einer negativen Zahl lässt sich keine Wurzel ziehen.",
+        "loesung-negativ": "$D = {{d}}$ ist kleiner als null, also ist die Lösung eine negative Zahl.",
+        "kein-faktor": "Vor dem $x^2$ steht keine Zahl, deshalb gibt es keine Lösung.",
+        "q-positiv": "$q = {{q}}$ ist positiv, und dann gibt es nie eine Lösung."
+      },
+      "step": {
+        "2": "$D = (p/2)^2 - q = {{d}}$ ist kleiner als null.",
+        "3": "In der Formel steht $D$ unter der Wurzel. Aus einer negativen Zahl lässt sich keine Wurzel ziehen, also gibt es keine Lösung."
+      }
+    }
+  },
+  "error": {
+    "pure": {
+      "vorzeichen-umstellen": {
+        "label": "Eine Zahl beim Umstellen mit gleichem Vorzeichen auf die andere Seite gebracht",
+        "hint": "Prüfe das Vorzeichen der Zahl, die du auf die andere Seite gebracht hast: Dabei rechnest du auf beiden Seiten das Gegenteil, aus $+$ wird $-$ und aus $-$ wird $+$."
+      },
+      "teilen-eine-seite": {
+        "label": "Beim Teilen nur eine Seite der Gleichung geteilt",
+        "hint": "Prüfe, ob du beide Seiten geteilt hast: Was du auf der einen Seite rechnest, rechnest du auch auf der anderen."
+      },
+      "fehlendes-plusminus": {
+        "label": "Beim Wurzel ziehen nur eine der beiden Lösungen genommen",
+        "hint": "Prüfe, ob beide Vorzeichen vorkommen: Eine positive und eine negative Zahl können dasselbe Quadrat haben, bei 16 sind es 4 und $-4$."
+      },
+      "wurzel-vergessen": {
+        "label": "Die Wurzel nicht gezogen",
+        "hint": "Prüfe den Schritt von $x^2$ zu $x$: Um das Quadrat loszuwerden, ziehst du die Wurzel. Die Zahl auf der rechten Seite bleibt dabei nicht gleich."
+      }
+    },
+    "factor": {
+      "klammer-vorzeichen": {
+        "label": "Beim Ausklammern das Vorzeichen in der Klammer verändert",
+        "hint": "Prüfe die Klammer: Multipliziere sie wieder aus. Dabei muss wieder der Term herauskommen, mit dem du angefangen hast."
+      },
+      "durch-x-geteilt": {
+        "label": "Durch x geteilt, dabei geht die Lösung 0 verloren",
+        "hint": "Prüfe, ob $x = 0$ eine Lösung ist. Beim Teilen durch $x$ geht sie verloren. Schreib $x$ lieber vor eine Klammer: Ein Mal-Ausdruck ist 0, wenn einer seiner Teile 0 ist."
+      },
+      "faktor-null-vorzeichen": {
+        "label": "Beim Auflösen der Gleichung aus der Klammer das Vorzeichen vertauscht",
+        "hint": "Prüfe das Vorzeichen beim Umstellen: Setze deine Zahl in die Gleichung aus der Klammer ein. Es muss 0 herauskommen."
+      },
+      "loesungsmenge-eine": {
+        "label": "Nur eine der beiden Lösungen in die Lösungsmenge geschrieben",
+        "hint": "Prüfe, wie viele Teile 0 werden können: Jeder Teil liefert eine Lösung. Beide gehören in die Lösungsmenge $L$."
+      }
+    },
+    "pq": {
+      "p-vorzeichen": {
+        "label": "Bei -p/2 das Vorzeichen von p nicht umgedreht",
+        "hint": "Prüfe die Formel: In $x = -p/2 + √D$ steht vor $p/2$ ein Minus. Ist $p$ negativ, wird aus $-p/2$ eine positive Zahl."
+      },
+      "wurzel-vergessen": {
+        "label": "Die Wurzel aus D nicht gezogen",
+        "hint": "Prüfe, ob du in der Formel $√D$ benutzt hast: Erst $D$ ausrechnen, dann daraus die Wurzel ziehen."
+      },
+      "fehlendes-plusminus": {
+        "label": "Nur eine der beiden Lösungen aus der Formel genommen",
+        "hint": "Prüfe die Formel: Vor der Wurzel steht $+$ und $-$. Jedes Vorzeichen gibt eine Lösung."
+      },
+      "d-vorzeichen-q": {
+        "label": "Bei D das Vorzeichen von q nicht beachtet",
+        "hint": "Prüfe die Formel $D = (p/2)^2 - q$: Vor $q$ steht ein Minus. Ist $q$ selbst negativ, wird daraus ein Plus."
+      },
+      "d-ohne-halbieren": {
+        "label": "p für D nicht halbiert",
+        "hint": "Prüfe den ersten Teil von $D$: In der Formel steht $(p/2)^2$, also erst $p$ halbieren, dann quadrieren."
+      },
+      "d-ohne-quadrat": {
+        "label": "Die Hälfte von p für D nicht quadriert",
+        "hint": "Prüfe, ob du $p/2$ quadriert hast: In $D$ steht $(p/2)^2$, nicht $p/2$."
+      },
+      "d-null-keine-loesung": {
+        "label": "D = 0 als „keine Lösung“ gedeutet (D ≤ 0 statt D < 0)",
+        "hint": "Prüfe, wann es keine Lösung gibt: nur bei $D < 0$. Bei $D = 0$ ist $√D = 0$, und es bleibt genau eine Lösung, $x = -p/2$."
+      },
+      "d-negativ-wurzel": {
+        "label": "Aus der negativen Zahl D trotzdem die Wurzel gezogen",
+        "hint": "Prüfe $D$: Ist $D$ negativ, gibt es keine Zahl, deren Quadrat $D$ ist. Die Gleichung hat dann keine Lösung, $L = {}$."
+      }
+    },
+    "beet": {
+      "klammer-ausmultiplizieren": {
+        "label": "Die Klammer nicht vollständig ausmultipliziert",
+        "hint": "Prüfe die Klammer: $x$ wird mit jedem Teil in der Klammer multipliziert, nicht nur mit dem ersten."
+      }
+    },
+    "box": {
+      "p-vorzeichen": {
+        "label": "Das Vorzeichen von p nicht beachtet",
+        "hint": "Prüfe $p$: Es ist die Zahl vor dem $x$ mit ihrem Vorzeichen, in $x^2 - 6x + 5 = 0$ also $-6$."
+      },
+      "q-vorzeichen": {
+        "label": "Das Vorzeichen von q nicht beachtet",
+        "hint": "Prüfe $q$: Es ist die Zahl hinten ohne $x$ mit ihrem Vorzeichen, in $x^2 - 6x + 5 = 0$ also $5$."
+      }
+    },
+    "count": {
+      "d-negativ-eine": {
+        "label": "Bei D < 0 genau eine Lösung angenommen",
+        "hint": "Prüfe, was $D < 0$ heißt: Es gibt keine Zahl, deren Quadrat negativ ist, also auch keine Wurzel aus $D$. Dann gibt es keine Lösung."
+      },
+      "d-negativ-wurzel": {
+        "label": "Das Vorzeichen von D nicht beachtet",
+        "hint": "Prüfe das Vorzeichen von $D$: Ist $D$ negativ, gibt es keine Wurzel aus $D$ und damit keine Lösung."
+      },
+      "d-null-zwei": {
+        "label": "Bei D = 0 wegen des Plus und Minus zwei Lösungen angenommen",
+        "hint": "Prüfe die beiden Lösungen $-p/2 + √D$ und $-p/2 - √D$: Für $D = 0$ ist $√D = 0$, beide Ausdrücke ergeben dieselbe Zahl."
+      },
+      "d-positiv-keine": {
+        "label": "Bei D > 0 keine Lösung angenommen",
+        "hint": "Prüfe $D$ noch einmal: Vor $q$ steht in $D = (p/2)^2 - q$ ein Minus. Ist $D$ positiv, hat die Gleichung zwei Lösungen."
+      },
+      "fehlendes-plusminus": {
+        "label": "Nur eine der beiden Lösungen gezählt",
+        "hint": "Prüfe die Formel: Vor der Wurzel stehen $+$ und $-$. Ist $D > 0$, geben beide Vorzeichen verschiedene Lösungen."
+      }
+    },
+    "reason": {
+      "d-negativ-loesung-negativ": {
+        "label": "D < 0 als negative Lösung gedeutet",
+        "hint": "Prüfe, wofür $D$ steht: $D$ steht unter der Wurzel. Aus einer negativen Zahl lässt sich keine Wurzel ziehen, also gibt es keine Lösung, auch keine negative."
+      },
+      "faktor-vor-x-quadrat": {
+        "label": "Das Fehlen einer Zahl vor $x^2$ als Grund genommen",
+        "hint": "Prüfe, was vor $x^2$ steht: Steht dort keine Zahl, ist es die 1, und die p-q-Formel gilt gerade dann. Der Grund steckt in $D$."
+      },
+      "q-positiv-nie": {
+        "label": "Positives q als Grund genommen",
+        "hint": "Prüfe, ob ein positives $q$ immer keine Lösung bedeutet: Bei $x^2 - 6x + 5 = 0$ ist $q = 5$ und es gibt zwei Lösungen. Entscheidend ist das Vorzeichen von $D$."
+      }
+    }
+  }
+}

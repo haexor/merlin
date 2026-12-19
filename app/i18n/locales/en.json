@@ -1,0 +1,685 @@
+{
+  "app": {
+    "name": "Merlin"
+  },
+  "common": {
+    "back": "Back",
+    "continue": "Continue",
+    "loading": "Loading …"
+  },
+  "dev": {
+    "back": "To the overview",
+    "wasm": {
+      "title": "Probe: WebAssembly and 3D graphics",
+      "hint": "Open this page in the vault. Each line says whether it works there, and why not if it does not.",
+      "frame": "Inside a frame (the vault)",
+      "frameYes": "yes, there is a parent window",
+      "frameNo": "no: this is the plain browser, so the result says nothing about the vault",
+      "window": "WebAssembly in the window",
+      "worker": "Web Worker from a blob, with WebAssembly inside",
+      "noAnswer": "no answer within 4 s",
+      "workerFailed": "the worker failed to start",
+      "webgl2": "WebGL 2 (3D graphics)",
+      "webglNone": "no WebGL context: 3D graphics are not possible here",
+      "textureSize": "largest texture {size} px",
+      "antialiasOn": "antialiasing on",
+      "antialiasOff": "antialiasing off",
+      "webglDraw": "WebGL really draws",
+      "pixel": "pixel read back",
+      "webglRenderer": "Graphics card or software",
+      "rendererHidden": "the name is hidden",
+      "rendererSoftware": "software rendering, slow",
+      "webglFrames": "Frames per second (clearing only, no model)",
+      "framesPerSecond": "{frames} frames in one second",
+      "webglMany": "Several 3D surfaces at once",
+      "contextsAlive": "{alive} of {total} contexts alive"
+    },
+    "scenes": {
+      "title": "Scene gallery",
+      "hint": "For development only. Every scene and every pose of Merlin in light and dark, with motion on and off, at tablet and phone width. This page also runs without the vault.",
+      "scenes": "Scenes",
+      "poses": "Poses of Merlin",
+      "figure3d": "Merlin in 3D",
+      "figure3dHint": "The same figure as the flat one, with its own motion (blinking, breathing) when motion is allowed. Choose pose, face and time.",
+      "pose": "Pose",
+      "face": "Face",
+      "faceAuto": "as the pose",
+      "faces": {
+        "calm": "calm",
+        "happy": "happy",
+        "focus": "focused",
+        "thinking": "thinking"
+      },
+      "time": "Time in the pose: {seconds} s",
+      "flat": "The flat figure for comparison",
+      "companion": "Merlin as the companion (head and chest)",
+      "purpose": "Purpose from the contract",
+      "light": "Light",
+      "dark": "Dark",
+      "motionOn": "Motion on",
+      "motionOff": "Motion off",
+      "tablet": "Tablet",
+      "phone": "Phone",
+      "view": "View",
+      "figure": "Figure"
+    },
+    "units": {
+      "title": "Units without the vault",
+      "hint": "For development only. The intro, the thoughts with a scene and the application question of every unit, also the unreleased ones, as a student reads them. There are no tasks here.",
+      "steps": "Thoughts with a scene"
+    }
+  },
+  "errors": {
+    "vaultStart": "Merlin could not connect to the vault.",
+    "save": "This could not be saved."
+  },
+  "input": {
+    "problem": {
+      "empty": "An input is still missing here.",
+      "too-long": "The input is too long.",
+      "unexpected-character": "I cannot read one of the characters.",
+      "unbalanced-parenthesis": "A bracket is not opened or not closed.",
+      "missing-operand": "A number or a term is missing here.",
+      "missing-operator": "A sign is missing between two numbers.",
+      "unknown-variable": "This variable does not appear in the task.",
+      "bad-exponent": "The exponent cannot be read.",
+      "bad-index": "The index cannot be read.",
+      "multiple-equals": "There is more than one equals sign.",
+      "bad-set": "The set notation cannot be read.",
+      "bad-point": "The point notation cannot be read.",
+      "wrong-form": "This is not the kind of answer that was asked for.",
+      "number-unexpected-character": "Each box takes one number, for example -3 or 2.5. Write x and y each in its own box."
+    }
+  },
+  "answer": {
+    "choice": {
+      "label": "Choose an answer"
+    },
+    "term": {
+      "label": "Your term or equation",
+      "keys": "Helper keys",
+      "preview": "This is how I read your input:",
+      "key": {
+        "power": "Power",
+        "root": "Root",
+        "divide": "Divide",
+        "times": "Times"
+      }
+    },
+    "number": {
+      "format": "One box, one number: for example -3, 2.5 or 1/2."
+    }
+  },
+  "stars": {
+    "summary": "{count} stars reached",
+    "deepening": "Deepening",
+    "meaning": {
+      "1": "Star 1: recalled the unit without help",
+      "2": "Star 2: solved free tasks without help",
+      "3": "Star 3: still known after a few days",
+      "4": "Star 4: solved deepening tasks",
+      "5": "Star 5: solved more deepening tasks"
+    }
+  },
+  "lesson": {
+    "example": {
+      "label": "Worked example, line by line",
+      "because": "Why:",
+      "next": "Next line"
+    },
+    "task": {
+      "number": "Task {n} of {total}",
+      "check": "Check",
+      "handIn": "Hand in"
+    },
+    "activation": {
+      "thought": "I have thought about it",
+      "right": "Right!",
+      "wrong": "That does not quite fit."
+    },
+    "finish": "Finish",
+    "connecting": "Merlin is connecting to the vault …",
+    "minutes": "about {n} minutes",
+    "intro": {
+      "goals": "What you can do afterwards",
+      "prior": "What you should know already",
+      "course": "How it goes",
+      "start": "Let’s start",
+      "warmup": "To get started",
+      "about": "What is this about?",
+      "question": "The question",
+      "credits": "Picture credits",
+      "stepText": {
+        "goal": "what it is about and what you can do afterwards",
+        "connect": "a warm-up question, guessing is allowed",
+        "explore": "explained step by step, with pictures to try out",
+        "order": "the key rule, short and to the point",
+        "practice": "tasks, first with help, then alone, a short test at the end",
+        "think": "an open question to think further"
+      }
+    },
+    "done": {
+      "title": "What you have shown",
+      "again": "Go through it again"
+    },
+    "application": {
+      "title": "And now you",
+      "hint": "Something to think about. This question gives no stars.",
+      "show": "Show an example answer",
+      "hide": "Hide the example answer",
+      "answerLabel": "One possible answer"
+    },
+    "notFound": {
+      "title": "This unit does not exist",
+      "text": "It is not released yet, or the address is wrong."
+    },
+    "steps": {
+      "label": "Steps of the module"
+    },
+    "progress": {
+      "thought": "Thought {n} of {total}",
+      "line": "Line {n} of {total}"
+    },
+    "toRoute": "Back to the route",
+    "step": {
+      "goal": "Question and goal",
+      "connect": "Warm up",
+      "explore": "Explore",
+      "order": "Sort it out",
+      "practice": "Practise",
+      "think": "Think further"
+    }
+  },
+  "help": {
+    "title": "Help",
+    "rung": {
+      "1": "Hint",
+      "2": "Partial step",
+      "3": "Model solution"
+    },
+    "modelLocked": "The model solution comes after an attempt.",
+    "none": "There is no help here. Show what you can do on your own. You have two tries. If it does not work out, you see the solution afterwards.",
+    "giveUp": "Give up the task and see the model solution"
+  },
+  "feedback": {
+    "correct": {
+      "title": "Correct",
+      "text": "The answer fits."
+    },
+    "wrong": {
+      "title": "Not quite yet",
+      "boxes": "Check again: {boxes}.",
+      "kind": "This looks like this case: {label}.",
+      "generic": "Check the answer again, step by step."
+    },
+    "final": {
+      "wrong": "That was your last try. The model solution is below.",
+      "retry": "You have one more try. Improve your answer and check it again."
+    },
+    "input": {
+      "title": "I cannot read this yet",
+      "unreadable": "Check the input in the marked fields. It does not count as an answer yet.",
+      "unverifiable": "I cannot check this input with certainty. Please write it another way."
+    }
+  },
+  "explore": {
+    "chart": "Parabola with the vertex {vertex}",
+    "shift": {
+      "d": "d (the number in the bracket)",
+      "e": "e (the number at the end)"
+    },
+    "found": "Found it: $y = {term}$ has its vertex at {vertex}.",
+    "hint": {
+      "d": "the number in the bracket, moves left or right",
+      "e": "the number at the end, moves up or down"
+    },
+    "equation": "Equation: y = {term}"
+  },
+  "merlin": {
+    "alt": {
+      "calm": "Merlin, calm",
+      "happy": "Merlin is happy",
+      "thinking": "Merlin is thinking",
+      "helping": "Merlin is helping"
+    },
+    "say": {
+      "intro": "Hello! I am Merlin. Take a quiet look at what this is about.",
+      "activation": "Think first, then we check.",
+      "theory": "One thought after another.",
+      "workedExample": "Watch how it works, line by line.",
+      "guidedPractice": "Now you try, and I watch along.",
+      "freePractice": "Now on your own. I will hold back.",
+      "finalRecall": "Last round, without help.",
+      "finished": "The unit is through.",
+      "correct": "Abracadabra, that fits!",
+      "wrong": "Not quite yet. Have a look at the hint.",
+      "help": "Help comes rung by rung.",
+      "input": "I cannot read that yet. Look at the fields.",
+      "gaveUp": "That is part of it too. Look at the solution in peace.",
+      "done": "Done. Magical work."
+    }
+  },
+  "celebration": {
+    "star": {
+      "title": "Star {star} is here",
+      "text": "The star shows what was shown without help."
+    },
+    "unit": {
+      "title": "Unit done",
+      "text": "All six phases are through."
+    },
+    "skip": "Continue"
+  },
+  "index": {
+    "dev": {
+      "title": "To try out (development only)",
+      "scenes": "See the scenes: throw, Merlin, views",
+      "units": "See the units: intro, scenes and application question",
+      "wasm": "Check WebAssembly and 3D graphics in the vault"
+    }
+  },
+  "path": {
+    "tab": {
+      "label": "Task and solution",
+      "task": "Task",
+      "solution": "Solution",
+      "toSolution": "Write your path in the tab “Solution”. What you typed stays when you switch back and forth."
+    },
+    "header": {
+      "label": "The task"
+    },
+    "pages": {
+      "label": "Pages of the solution",
+      "list": "Pages",
+      "page": "Page {n}",
+      "of": "Page {n} of {total}",
+      "new": "New page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "paper": "Paper",
+      "grid": "Squared",
+      "ruled": "Ruled",
+      "lines": "{n} lines"
+    },
+    "line": {
+      "label": "Line {n}",
+      "note": "Step, e.g. | − 3",
+      "given": "Given",
+      "gap": "This line is missing",
+      "branch": {
+        "main": "Main path",
+        "change": "Change the branch of this line, now: {branch}",
+        "name": "Branch {name}"
+      },
+      "add": "Add a line",
+      "remove": "Remove the line"
+    },
+    "state": {
+      "valid": "Fits",
+      "firstFault": "This step does not fit the line before.",
+      "fault": "This step does not fit the line before either.",
+      "followUp": "Follows from the line before, which was not right.",
+      "unverifiable": "I cannot check this line for sure.",
+      "noteMismatch": "The step does not fit the next line.",
+      "kind": "This looks like this case: {label}."
+    },
+    "sentence": {
+      "label": "Answer sentence"
+    },
+    "evaluation": {
+      "title": "Your path, evaluated",
+      "outdated": "This is the evaluation of your last submission. You have changed something since; hand the path in again.",
+      "complete": "The path is complete and right.",
+      "parts": "Parts",
+      "part": {
+        "approach": "Setup",
+        "transformations": "Steps",
+        "result": "Result",
+        "solutionSet": "Solution set",
+        "check": "Check",
+        "answerSentence": "Answer sentence"
+      },
+      "status": {
+        "ok": "right",
+        "faulty": "a step does not fit",
+        "missing": "still missing",
+        "unchecked": "not checked"
+      }
+    },
+    "feedback": {
+      "firstFault": "The first line that does not fit is line {n}. It is marked.",
+      "unfinished": "There is no wrong step so far, but the path has not reached the solution set yet."
+    }
+  },
+  "scene": {
+    "throw": {
+      "title": "A throw becomes a parabola",
+      "summary": "Merlin throws or kicks a ball. The path grows as a parabola with a highest point and runs through the target.",
+      "view": {
+        "freethrow": "Basketball: free throw",
+        "freekick": "Football: free kick"
+      },
+      "param": {
+        "h0": "Height of release",
+        "peak": "Highest point",
+        "distance": "Distance",
+        "targetHeight": "Height of the target"
+      },
+      "step": {
+        "windup": "Merlin winds up",
+        "release": "The ball leaves",
+        "flight": "The path grows as a parabola",
+        "result": "The result"
+      },
+      "a11y": {
+        "windup": "Merlin winds up. The ball is still with him.",
+        "release": "The ball leaves the hand or the foot and follows a parabola from here.",
+        "flight": "The ball is flying. Its path so far is a part of the parabola.",
+        "result": "The path is drawn in full, the result is below the picture."
+      },
+      "angle": "Angle of release",
+      "speed": "Speed of release",
+      "more": "More numbers",
+      "fixed": "fixed",
+      "invalid": "With this highest point there is no path to the target. It has to be above the height of release and above the target.",
+      "model": "Simplified: no air resistance and no spin, with g = 9.81 m/s². The ball counts as a disc.",
+      "outcome": {
+        "hit": "Hit!",
+        "short": "Too short: the ball lands before the target.",
+        "long": "Too far: the ball flies past behind the target.",
+        "over": "Over: the ball flies above the target.",
+        "blocked": "Stuck: the ball hits the wall.",
+        "flying": "The ball is on its way."
+      },
+      "facts": {
+        "freethrow": "Measures from the FIBA rules 2024: ring 3.05 m high and 45 cm wide, free-throw line 4.225 m from the centre of the ring, ball of size 7. The height of release of 2.2 m is unchecked.",
+        "freekick": "Measures from the IFAB laws: goal 7.32 m wide and 2.44 m high, wall 9.15 m from the ball, ball with a circumference of 68 to 70 cm. The wall height of 1.8 m and the 20 m to the goal are unchecked; the ball is drawn larger than it is."
+      },
+      "metres": "{n} m",
+      "metresPerSecond": "{n} m/s",
+      "vertex": "Vertex S({x}; {y})",
+      "zeros": "Zeros x₁ ≈ {x1} and x₂ ≈ {x2}",
+      "parabola": "y = {a}·(x − {h})² + {k}"
+    },
+    "player": {
+      "label": "Controls of the scene",
+      "play": "Play",
+      "pause": "Pause",
+      "replay": "Again",
+      "stepPrev": "Step back",
+      "stepNext": "Step forward",
+      "time": "Time",
+      "unit": {
+        "s": "{t} s",
+        "year": "Year {t}",
+        "step": "Step {t}"
+      },
+      "still": "Motion is off. You see the result; use the slider to move the time yourself.",
+      "keys": "Keys: space plays or pauses, left and right arrow go one step, Home and End jump to the start and the end.",
+      "announce": "Step {n} of {total}: {text}",
+      "state": {
+        "playing": "Playing",
+        "paused": "Paused",
+        "start": "At the start",
+        "end": "At the end"
+      }
+    },
+    "puppet": {
+      "alt": {
+        "stands": "Merlin stands",
+        "throws": "Merlin throws",
+        "kicks": "Merlin kicks",
+        "points": "Merlin points",
+        "cheers": "Merlin cheers",
+        "thinks": "Merlin thinks"
+      }
+    },
+    "hollow": {
+      "title": {
+        "halfpipe": "Half pipe in the coordinate system",
+        "valley": "Valley in the coordinate system"
+      },
+      "description": {
+        "halfpipe": "The cross-section of a half pipe in the coordinate system, drawn as a parabola. Lowest points: {vertices}.",
+        "valley": "The cross-section of a valley in the coordinate system, drawn as a parabola, with a ball on the slope. Lowest point: {vertices}."
+      }
+    },
+    "arcs": {
+      "caption": {
+        "ball": "Thrown ball",
+        "jet": "Jet of water",
+        "halfpipe": "Half pipe"
+      },
+      "alt": {
+        "ball": "Photo of many snapshots of a ball flying in an arch. The drawn line is the parabola through the balls near the highest point.",
+        "jet": "Photo of a fountain at night whose jets of water fly in arches. The drawn line is the parabola through one of the jets.",
+        "halfpipe": "Photo of a half pipe seen from the front at an angle. The drawn line is the parabola that follows the cross-section of the hollow."
+      }
+    }
+  },
+  "layout": {
+    "aside": "Show stages"
+  },
+  "origin": {
+    "merlin": "From Merlin",
+    "contact": "From {name}",
+    "self": "Built by you",
+    "file": "Sender unknown"
+  },
+  "station": {
+    "kind": {
+      "module": "Module",
+      "detour": "Detour",
+      "repetition": "Repetition",
+      "check": "Stage check",
+      "placement": "Placement test",
+      "choice": "Choice"
+    },
+    "state": {
+      "open": "Open",
+      "current": "You are here",
+      "done": "Done",
+      "locked": "Locked",
+      "missing": "Coming soon"
+    },
+    "open": "Open",
+    "again": "Look again",
+    "openAnyway": "Look at it anyway",
+    "lockedBy": "You should do “{module}” first.",
+    "lockedNoModule": "You are missing a basis for this, and there is no module for it yet.",
+    "missing": "This module is not there yet.",
+    "repetition": "Quick repetition",
+    "check": "Stage check",
+    "checkSkills": "Show {n} skills without help",
+    "placement": "Placement test",
+    "choice": "Pick a part",
+    "placementInfo": "Show what you can already do: {n} skills, about {minutes} minutes"
+  },
+  "stage": {
+    "title": "Stages",
+    "comingSoon": "Coming soon",
+    "worked": "{worked} of {total} worked out",
+    "choose": "Pick a part",
+    "modules": "{n} modules",
+    "show": "Show",
+    "detours": "Detours, not a must",
+    "otherPart": "Another part: {title}"
+  },
+  "plans": {
+    "title": "Plans",
+    "intro": "Pick a plan. It shows you what is next.",
+    "merlin": "Plans from Merlin",
+    "mine": "Your plans",
+    "none": "You have no plan of your own yet.",
+    "archived": "Archived",
+    "archivedMark": "Archived",
+    "stages": "{n} stages",
+    "worked": "{worked} of {total} skills worked out",
+    "until": "until {date}",
+    "choose": "Choose",
+    "current": "Current plan",
+    "build": "Build a plan",
+    "edit": "Edit",
+    "archive": "Archive",
+    "import": "Take over from a file"
+  },
+  "route": {
+    "noPlanTitle": "No plan yet",
+    "noPlan": "Pick a plan first, then Merlin shows you the route.",
+    "toPlans": "Go to the plans",
+    "changePlan": "Change plan",
+    "finished": "You are through the whole plan. Well done!",
+    "dateOver": "The date of “{title}” is over. Do you want to archive the plan? Your progress stays.",
+    "archive": "Archive",
+    "notYet": "Not yet",
+    "dayPlan": "Daily plan",
+    "progress": "What you can do"
+  },
+  "today": {
+    "next": "Next up",
+    "finished": "All done",
+    "start": "Start",
+    "go": "Continue",
+    "repeat": "Repeat",
+    "check": "Start the check",
+    "choose": "Pick",
+    "placement": "Start the placement test",
+    "due": "Repetition due",
+    "locked": "You are missing a basis for this. You can still look at it.",
+    "goal": "Today: {goal}"
+  },
+  "goal": {
+    "title": "What do you plan for today?",
+    "text": "Pick a goal. You can change it at any time.",
+    "repetition_only": "Only repeat",
+    "one_unit": "One module",
+    "two_units": "Two modules",
+    "take": "Take it"
+  },
+  "session": {
+    "endTitle": "Done for today",
+    "endText": "That was enough for today. You can stop now, or go on anyway.",
+    "more": "Go on"
+  },
+  "check": {
+    "title": "Stage check: {stage}",
+    "result": "How it went",
+    "solved": "{solved} of {total} solved without help",
+    "good": "That sits.",
+    "look": "Worth another look.",
+    "toModule": "To “{module}”",
+    "back": "Back to the route",
+    "noTasksTitle": "No tasks yet",
+    "noTasks": "This stage has no tasks yet. They come later.",
+    "startHere": "This is where we start: “{module}”"
+  },
+  "repetition": {
+    "doneTitle": "Done",
+    "done": "That was the repetition. The route shows you how to go on.",
+    "noneTitle": "Nothing is due right now",
+    "none": "There is nothing to repeat at the moment."
+  },
+  "picker": {
+    "search": "Search for a module",
+    "none": "There is no module for that.",
+    "minutes": "about {n} minutes",
+    "taken": "already in the plan"
+  },
+  "hint": {
+    "because": "Before “{module}” you should have done “{before}”. You have no star for it yet.",
+    "noModule": "For “{module}” you are missing a basis, and there is no module for it yet.",
+    "insert": "Insert before",
+    "keep": "Leave it"
+  },
+  "dayplan": {
+    "tight": "Until then it gets tight. A suggestion: start with the placement test and take first what you do not know so well yet.",
+    "free": "Free",
+    "today": "Planned for today: {n} module | Planned for today: {n} modules",
+    "title": "Daily plan"
+  },
+  "editor": {
+    "name": "Name of the plan",
+    "date": "Until when? (can stay empty)",
+    "noDate": "No date",
+    "empty": "Add modules from the library.",
+    "stage": "Stage {n}",
+    "newStage": "Stage {n}",
+    "addStage": "Add a stage",
+    "removeStage": "Remove the stage",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "unknown": "This module no longer exists.",
+    "duration": "About {n} minutes in total"
+  },
+  "build": {
+    "title": "Build a plan",
+    "save": "Save",
+    "saved": "Saved",
+    "newPlanTitle": "My plan",
+    "back": "Back to the plans",
+    "error": "The plan cannot be saved like this yet.",
+    "forClass": "For my class",
+    "forClassHint": "Only then you can pass the plan on.",
+    "saveFirst": "Save the plan, then you can pass it on."
+  },
+  "placement": {
+    "title": "Placement test: {stage}",
+    "intro": "Show what you can already do: {n} skills without help, about {minutes} minutes. What you get right is ticked off. If something does not work, you stop there, and that is where you start. Nothing is lost.",
+    "begin": "Go",
+    "noTasks": "This stage has no placement test yet."
+  },
+  "share": {
+    "send": "Share",
+    "title": "Share the plan",
+    "text": "Choose the contacts who should get the plan. They only see it once they accept.",
+    "search": "Search for a contact",
+    "noContact": "Nobody found.",
+    "chosen": "Chosen",
+    "contactsDenied": "Merlin is not allowed to read your contacts. You can change that in the settings of the vault.",
+    "sendTo": "Send to {n} contact | Send to {n} contacts",
+    "file": "Save as file",
+    "fileSaved": "File saved",
+    "fileFailed": "Saving did not work",
+    "sendFailed": "Sending did not work",
+    "resend": "Send again",
+    "status": {
+      "accepted": "Arrived",
+      "declined": "Declined",
+      "notInstalled": "Merlin is not installed for this contact",
+      "unreachable": "Not reachable right now, try again later",
+      "expired": "Not accepted",
+      "contact_unknown": "This contact is gone",
+      "network_unavailable": "No network right now",
+      "limit": "That was too many invitations at once",
+      "failed": "Did not work"
+    }
+  },
+  "preview": {
+    "text": "Have a look at the plan. You can take it over if you like it.",
+    "version": "Version {n}",
+    "license": "License {license}",
+    "unknownModule": "Module that your version of Merlin does not have",
+    "missing": "You do not have one of its modules. | You do not have {n} of its modules.",
+    "moduleLicense": "{module}: license {license}",
+    "take": "Take over",
+    "decline": "Do not take over",
+    "close": "Close",
+    "older": "You already have version {have} of this plan. This one is older (version {n}). Do you want to take it over anyway?",
+    "confirm": "Yes, take over",
+    "invalidTitle": "Something is wrong with the plan",
+    "invalid": {
+      "invalid": "This plan is broken or does not keep the format. Merlin takes nothing from it.",
+      "newer_format": "This plan is from a newer version of Merlin. Update Merlin and it will work.",
+      "too_large": "This plan is too large."
+    },
+    "accepted": "Plan taken over",
+    "failed": "The plan could not be taken over"
+  },
+  "skills": {
+    "title": "What you can do",
+    "intro": "This is what you can already do. The stars count in every plan, nothing gets lost.",
+    "refresh": "Refresh",
+    "toRoute": "Back to the route"
+  }
+}

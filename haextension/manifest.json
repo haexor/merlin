@@ -1,0 +1,26 @@
+{
+  "publicKey": "e933103587a1b3db87b30dc2f1fa78daad203e5a1c054169be860e5f06acf186",
+  "signature": "",
+  "migrationsDir": "database/migrations",
+  "permissions": {
+    "database": [],
+    "filesystem": [],
+    "shell": [],
+    "http": [],
+    "peers": [{ "target": "*", "action": "connect" }],
+    "contacts": [{ "target": "*", "action": "read" }]
+  },
+  "singleInstance": true,
+  "displayMode": "auto",
+  "description": "Learning app for mathematics with worked steps, checked solution paths and stars",
+  "i18n": {
+    "de": {
+      "name": "Merlin",
+      "description": "Lernapp für Mathematik mit Lösungswegen, die Zeile für Zeile geprüft werden, und Sternen für nachgewiesenes Verstehen"
+    },
+    "en": {
+      "name": "Merlin",
+      "description": "Learning app for mathematics with solution paths checked line by line and stars for demonstrated understanding"
+    }
+  }
+}

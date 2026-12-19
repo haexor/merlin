@@ -1,0 +1,45 @@
+/*
+ * What Merlin adds to the tokens of haex-ui (DESIGN.md sections 2, 5 and 8): the role `star` and the
+ * widths at which a layout breaks. The values live here and nowhere else.
+ */
+
+/* `star`: gold, for stars that were reached. A fixed role, not changeable by the user, and not an
+   accent for anything else. Each value keeps at least 3:1 against the surfaces a star sits on
+   (background, card, muted) and stays apart from `warning` (measured in merlin.test.ts). */
+:root {
+  --star: oklch(0.6 0.12 85);
+}
+
+.dark {
+  --star: oklch(0.82 0.16 88);
+}
+
+@theme inline {
+  --color-star: var(--star);
+}
+
+/* The widths at which the layout `lesson` breaks. `split`: task and solution side by side.
+   `wide`: the picture beside them as well. Below `md` the compact view of haex-ui applies. */
+@theme {
+  --breakpoint-split: 56rem;
+  --breakpoint-wide: 80rem;
+}
+
+/* The paper of a solution path (DESIGN.md section 4, `SolutionPages`): squared or ruled, drawn with
+   gradients and nothing else, in the colour of the border of haex-ui, so it follows light and dark. */
+.paper-grid,
+.paper-ruled {
+  --paper-line: color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, var(--paper-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
+.paper-ruled {
+  background-image: linear-gradient(to bottom, transparent calc(2rem - 1px), var(--paper-line) 1px);
+  background-size: 100% 2rem;
+}
