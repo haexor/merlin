@@ -49,7 +49,7 @@ Kommt eine Einladung, während Merlin nicht geöffnet ist, gilt, was die Vault f
 
 ## 3. Datei
 
-- **Export** (nur Pläne mit `origin: "self"`, die als Klassenplan markiert sind): `client.filesystem.saveFileAsync` mit `<id>-v<version>.merlin-plan.json`.
+- **Export** (nur Pläne mit `origin: "self"` und `for_class`): `client.filesystem.saveFileAsync` mit `<id>-v<version>.merlin-plan.json`.
 - **Import**: `client.filesystem.openFileAsync`, dann wie in Abschnitt 2 ab Schritt 3, mit `origin: "file"` und der Herkunft „Absender unbekannt“.
 
 ## 4. Berechtigungen

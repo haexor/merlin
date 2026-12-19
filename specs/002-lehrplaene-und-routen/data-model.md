@@ -61,7 +61,7 @@ Das Format ist in [contracts/plan-format.md](contracts/plan-format.md) festgeleg
 | `date` | `YYYY-MM-DD`, optional | nur eigene Pläne (FR-017) |
 | `stages` | Liste von Stage | mindestens eine |
 
-**Stage (Etappe)**: `title`, `hours?` (Zeitrichtwert in Unterrichtsstunden), `modules` (Liste von Modul-Kennungen in Reihenfolge), `optional?` (Modul-Kennungen, die Abstecher sind), `choices?` (Wahlteile: Liste von Gruppen, je Gruppe Titel und Modul-Kennungen).
+**Stage (Etappe)**: `title`, `hours?` (Zeitrichtwert in Unterrichtsstunden), `modules` (Liste von Modul-Kennungen in Reihenfolge), `optional?` (Modul-Kennungen, die Abstecher sind), `choices?` (Wahlteile: Liste von Gruppen, je Gruppe Titel und Modul-Kennungen; nicht gewählte zählen nicht als Abstecher).
 
 Prüfregeln beim Laden oder Übernehmen (FR-042):
 
@@ -88,6 +88,7 @@ Prüfregeln beim Laden oder Übernehmen (FR-042):
 | `date` | Text `YYYY-MM-DD`, optional | |
 | `entries_json` | Text | `context` und `stages` nach dem Planformat |
 | `created_at`, `updated_at` | Zahl (ms) | `updated_at` bei jeder Änderung |
+| `for_class` | Wahrheitswert | „Für meine Klasse“; nur solche Pläne lassen sich weitergeben (FR-019, FR-044); nur bei `self` |
 | `archived_at` | Zahl, optional | gesetzt beim Archivieren (FR-023); nie gelöscht |
 
 Keine Spalte nennt einen Schüler. Eine neuere Version eines empfangenen Plans überschreibt die Zeile mit derselben `id` (FR-047). Eine ältere Version überschreibt nur nach Rückfrage.
@@ -97,6 +98,7 @@ Keine Spalte nennt einen Schüler. Eine neuere Version eines empfangenen Plans �
 | Spalte | Typ | Bedeutung |
 |---|---|---|
 | `current_plan_id` | Text, optional | der aktuelle Plan (FR-008); Merlin-Pläne mit ihrer Kennung |
+| `plan_choices_json` | Text, optional | gewählte Wahlteile: Plan-Kennung → Index der Etappe → Index des Wahlteils |
 
 `repetition_intervals_json` aus 001 wird jetzt benutzt (R6).
 
@@ -110,7 +112,7 @@ Schlüssel `<skill_id>:<star>`, gleich dem bisherigen `<area_id>:<star>` (R1).
 
 ### Migration
 
-`0001_plans.sql` legt `plans` an und fügt `settings.current_plan_id` hinzu. Bestehende Zeilen bleiben unberührt (FR-028).
+`0001_plans.sql` legt `plans` an und fügt `settings.current_plan_id` und `settings.plan_choices_json` hinzu. Bestehende Zeilen bleiben unberührt (FR-028).
 
 ## 3. Abgeleitet (nie gespeichert)
 

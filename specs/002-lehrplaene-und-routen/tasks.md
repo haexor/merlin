@@ -78,7 +78,7 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
   - Ein Kreis in den Fertigkeiten stoppt das Laden mit Dateiname und Kennungen.
   - Eine Einheit mit unbekannter `skillId` stoppt das Laden.
   - Weiter gilt: nur Aufgabentypen mit gültigem Hash, nur freigegebene Einheiten (SC-002 aus 001).
-- [ ] T007 [P] Test `app/content/modules.test.ts`: Jede freigegebene Einheit hat `kind` und genau einen `rule`-Schritt (SC-011). Die Dauer ist nur ein Richtwert und wird nicht begrenzt (FR-001). Jede Fertigkeit aus 001 hat genau ein Modul, und ihre Kennung ist die alte Kennung des Stoffgebiets (R1).
+- [ ] T007 [P] Test `app/content/modules.test.ts`: Jede freigegebene Einheit hat `kind` und genau einen `rule`-Schritt (SC-011). Die Dauer ist nur ein Richtwert und wird nicht begrenzt (FR-001). Jede Fertigkeit aus 001 hat genau ein Modul, und ihre Kennung ist die alte Kennung des Stoffgebiets (R1). Jedes freigegebene `procedure`-Modul hat ein gelöstes Beispiel und eine geführte Übung vor der freien Übung (FR-031).
 - [ ] T008 [P] Test `app/lib/stars/rules.test.ts` erweitern:
   - Phase `placement`: `requiredCorrect` Aufgabentypen einer Fertigkeit ohne Hilfe gelöst ergibt Stern 1 und Stern 2 mit demselben Beleg; misslungen ergibt keinen Stern, und vorhandene bleiben.
   - Stern 3: eine Wiederholung (Phase `repetition`), ohne Hilfe gelöst, frühestens `repetitionAfterDays` Tage nach dem Beleg für Stern 2.
@@ -88,8 +88,8 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
   - `refresh` ist wahr, solange die letzte Wiederholung misslungen ist;
   - Intervalle aus den Einstellungen überschreiben die Startwerte.
 - [ ] T010 [P] Tests `app/database/schemas/schema.test.ts` und `app/database/migrations/migration.test.ts`:
-  - Die Tabelle `plans` hat die Spalten aus data-model.md §2 („`origin` `self` | `contact` | `file`“, „`sender_name` nur bei `contact`“, `archived_at` optional, keine Spalte für einen Schüler).
-  - `settings.current_plan_id` ist optional.
+  - Die Tabelle `plans` hat die Spalten aus data-model.md §2 („`origin` `self` | `contact` | `file`“, „`sender_name` nur bei `contact`“, „`for_class` Wahrheitswert … nur bei `self`“, `archived_at` optional, keine Spalte für einen Schüler).
+  - `settings.current_plan_id` und `settings.plan_choices_json` sind optional.
   - Migration `0001` lässt bestehende Zeilen unberührt.
 - [ ] T011 [P] Test `app/lib/plan/storage.test.ts`:
   - Speichern, Lesen, Überschreiben mit höherer Version, `archive` setzt `archived_at`.
@@ -111,7 +111,8 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
   - `topic.ts` mit `skills` (Kennungen `normalparabel-verschieben` und `quadratische-gleichungen`, `requires` von „quadratische-gleichungen“ auf „normalparabel-verschieben“ nur, wenn der Inhalt es braucht, sonst leer);
   - Einheiten mit `skillId`, `kind` (Einheit 1 `concept`, Einheit 5 `procedure`), `version: 1`, `publisher: "merlin"`, `license: "CC-BY-SA-4.0"`;
   - Aufgabentypen mit `skillId`;
-  - in jeder Einheit den Theorie-Schritt, der die Regel ausspricht, mit `role: "rule"` markieren; gibt es keinen, einen Merksatz-Schritt in `de.json`/`en.json` ergänzen.
+  - in jeder Einheit den Theorie-Schritt, der die Regel ausspricht, mit `role: "rule"` markieren; gibt es keinen, einen Merksatz-Schritt in `de.json`/`en.json` ergänzen;
+  - Importe auf den alten Pfad `~/content/mathematik/sachsen/klasse-9/…` umstellen, mindestens in `app/lib/lesson/pathRun.test.ts`, `app/lib/lesson/submit.test.ts`, `app/lib/scene/framing.test.ts` und `app/lib/stars/recalls.test.ts`; `region`/`grade` aus den Testdaten von `app/content/index.test.ts` und `app/content/schema.test.ts` entfernen. Danach darf `grep -rn "sachsen/klasse-9" app tests scripts` nichts mehr finden.
   
   Danach `pnpm content:verify` laufen lassen. In `verified.json` dürfen sich nur die Hashes der Aufgabentypen ändern, deren `goalId` zu `skillId` wurde. Abhängig von T013.
 - [ ] T017 `app/content/index.ts`: lädt `./**/topic.ts`, `./**/unit.ts`, `./**/tasks.ts` und `./lehrplaene/*.ts` (Export `plan`). Es prüft `skillId`-Verweise, ruft `findCycle` auf und gibt `content.plans` aus. Abhängig von T013, T014, T015.
@@ -122,9 +123,9 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 - [ ] T020 [P] `app/lib/progress/vocabulary.ts`: `placement` in `ATTEMPT_PHASES`; `app/lib/progress/validators.ts` akzeptiert es.
 - [ ] T021 `app/lib/stars/rules.ts`: Regel für `placement` (Stern 1 und 2) und Stern 3 nach R6; `app/lib/stars/reconcile.ts` vergibt sie. Die Datei bleibt unter 500 Zeilen; Stern 3 bei Bedarf in `app/lib/stars/repetitionRule.ts`. Abhängig von T020.
 - [ ] T022 [P] `app/lib/schedule/repetition.ts` neu: `dueSkills`, `refreshSkills`, Startintervalle `[1, 3, 10, 28]` Tage, überschreibbar aus `settings.repetition_intervals_json`.
-- [ ] T023 `app/database/schemas/index.ts`: Tabelle `plans` nach data-model.md §2 und `settings.currentPlanId`. Dann `drizzle-kit generate` für `app/database/migrations/0001_plans.sql` mit Snapshot und Journal. Keine Fremdschlüssel, keine CHECK-Bedingungen (wie 001).
-- [ ] T024 `app/lib/plan/storage.ts` neu (`PlanStorage` mit `all`, `put`, `archive`; Vault-Umsetzung über drizzle) und `app/lib/progress/settings.ts` neu (Lesen und Schreiben der Zeile `me`: `currentPlanId`, `repetitionIntervals`, `defaultDailyGoal`). Abhängig von T023.
-- [ ] T025 `app/stores/plans.ts` neu: Merlin-Pläne aus `content.plans` und eigene/empfangene Pläne aus der Vault in einer Liste mit Herkunft; `current`, `select(id)`, `save`, `archive`. `app/composables/useLearningRecord.ts` verbindet den Store. Abhängig von T017, T024.
+- [ ] T023 `app/database/schemas/index.ts`: Tabelle `plans` nach data-model.md §2 (mit `forClass`) und `settings.currentPlanId`, `settings.planChoicesJson`. Dann `drizzle-kit generate` für `app/database/migrations/0001_plans.sql` mit Snapshot und Journal. Keine Fremdschlüssel, keine CHECK-Bedingungen (wie 001).
+- [ ] T024 `app/lib/plan/storage.ts` neu (`PlanStorage` mit `all`, `put`, `archive`; Vault-Umsetzung über drizzle) und `app/lib/progress/settings.ts` neu (Lesen und Schreiben der Zeile `me`: `currentPlanId`, `planChoices`, `repetitionIntervals`, `defaultDailyGoal`). Abhängig von T023.
+- [ ] T025 `app/stores/plans.ts` neu: Merlin-Pläne aus `content.plans` und eigene/empfangene Pläne aus der Vault in einer Liste mit Herkunft; `current`, `select(id)`, `save`, `archive`, `choose(planId, stage, choice)`. `app/composables/useLearningRecord.ts` verbindet den Store und lädt zusätzlich die `unit_runs` (über `app/lib/progress/unitRuns.ts`), damit die Route „begonnen“ kennt (data-model.md §3, `SkillProgress.started`). Abhängig von T017, T024.
 
 **Checkpoint**: Grundlage steht, die alte Übersicht läuft weiter, der Lernstand ist unverändert.
 
@@ -147,7 +148,7 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
   - Etappen-Check am Ende jeder Etappe mit Stationen (FR-013);
   - Etappe ohne Module ist „kommt noch“ und blockiert nicht;
   - Modul mit Nachfolger zeigt den Nachfolger, ein unbekanntes Modul ist `missing`;
-  - Wahlteil: die gewählte Gruppe in der Hauptlinie, die anderen als Abstecher;
+  - Wahlteil: vor der Wahl die Wahl als erste Station der Etappe; danach die gewählte Gruppe in der Hauptlinie, die anderen sichtbar unter der Etappe und nicht als Abstecher gezählt (FR-011);
   - `finished`, wenn alles erledigt ist.
 - [ ] T027 [P] [US1] Test `app/lib/check/compose.test.ts` (Modus `check`): gemischte Aufgaben über die Fertigkeiten einer Etappe, neue Varianten (nie ein gesehener Seed), Auswertung je Fertigkeit.
 - [ ] T028 [P] [US1] Test `app/lib/lesson/flow.test.ts` erweitern: `moduleStepOf(phase, step, unit)` bildet die sechs Phasen auf die sechs Schritte des Ablaufs ab (research.md R10). Bei `procedure` gehört das gelöste Beispiel zu „Erkunden“, bei `concept` zu „Üben“; der `rule`-Schritt ist „Ordnen“.
@@ -167,7 +168,7 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 - [ ] T033 [P] [US1] `app/components/merlin/RouteStation.vue`: Art und Zustand aus data-model.md §3 „Station“, `StarRating compact` der Fertigkeit, Grund bei `locked`, Aktion „trotzdem ansehen“ (`ShadcnButton` `secondary`).
 - [ ] T034 [US1] `app/components/merlin/RouteMap.vue`: senkrechte Linie der Stationen einer Etappe mit „Du bist hier“, Abstecher seitlich eingerückt. Bewegung nur über die Tokens aus `motion.css`. Abhängig von T033.
 - [ ] T035 [P] [US1] `app/components/merlin/StageList.vue`: Etappen mit Zahl der erarbeiteten Fertigkeiten (drei Sterne), „kommt noch“, Wahlteil zur Auswahl (`UiRadioGroupTile`).
-- [ ] T036 [P] [US1] `app/components/merlin/PlanCard.vue`: Titel, `OriginBadge`, Etappen-Zahl, Datum, Aktion „Wählen“.
+- [ ] T036 [P] [US1] `app/components/merlin/PlanCard.vue`: Titel, `OriginBadge`, Etappen-Zahl, Zahl der erarbeiteten Fertigkeiten (FR-025), Datum, Aktion „Wählen“.
 - [ ] T037 [P] [US1] `app/components/merlin/TodayCard.vue`: nächster Schritt als Hauptaktion, Tagesziel, fällige Wiederholung als `muted`-Badge; keine Zähler, keine Serien.
 - [ ] T038 [P] [US1] `app/components/merlin/DailyGoalPicker.vue` und `app/components/merlin/SessionEnd.vue` nach DESIGN.md (aus 001 geplant).
 - [ ] T039 [P] [US1] `app/layouts/default.vue`: Bereich `aside`.
@@ -215,7 +216,7 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 - [ ] T054 [P] [US2] `app/components/merlin/PrerequisiteHint.vue`: `ShadcnAlert` neutral, Grund, Aktionen „davor einfügen“ und „so lassen“.
 - [ ] T055 [P] [US2] `app/components/merlin/DayPlan.vue`: Liste der Tage mit Stationen; bei `tight` ein ruhiger `ShadcnAlert` mit dem Vorschlag.
 - [ ] T056 [US2] `app/components/merlin/PlanEditor.vue`: Name (`UiInput`), Datum (`ShadcnDatePicker`), Etappen mit Modulen (`ShadcnItem`, `UiButton` `move-up`/`move-down`/`delete`), `ModulePicker`, `PrerequisiteHint` je Warnung aus `missingPrerequisites`, Gesamtdauer. Merlin ändert den Plan nie selbst (FR-018). Abhängig von T053, T054.
-- [ ] T057 [US2] `app/pages/plans/build.vue` neu: neuer oder bestehender eigener Plan; Speichern mit `origin: "self"`; nach dem Speichern `DayPlan`, wenn ein Datum gesetzt ist.
+- [ ] T057 [US2] `app/pages/plans/build.vue` neu: neuer oder bestehender eigener Plan; Speichern mit `origin: "self"` und `forClass: false`; nach dem Speichern `DayPlan`, wenn ein Datum gesetzt ist.
 - [ ] T058 [US2] Route und `TodayCard` für Pläne mit Datum: heutiger Anteil aus `distribute`. Ist das Datum vorbei, fragt `app/pages/index.vue` einmal, ob archiviert werden soll (FR-023); `plans.archive`.
 - [ ] T059 [US2] Texte dieser Phase in `app/i18n/locales/de.json` und `en.json`.
 
@@ -264,9 +265,9 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 - [ ] T068 [US4] `DESIGN.md`: Zeilen für `PlanPreview` und `ContactPicker`.
 - [ ] T069 [US4] `app/lib/plan/share.ts` neu nach T064 und contracts/share.md (`sendPlan`, `receive`, `accept`, `exportFile`, `importFile`). Die Nutzlast ist fremde Eingabe. Fehler kommen als `PeerError` mit Text für den Toast.
 - [ ] T070 [P] [US4] `app/components/merlin/ContactPicker.vue`: `ShadcnCommand` über `contacts.searchAsync`, Mehrfachauswahl; ohne Kontaktberechtigung der Hinweis aus contracts/share.md §4.
-- [ ] T071 [P] [US4] `app/components/merlin/PlanPreview.vue`: Inhalt eines `UiDrawerModal`, Aktionen „Übernehmen“ und „Nicht übernehmen“.
+- [ ] T071 [P] [US4] `app/components/merlin/PlanPreview.vue`: Inhalt eines `UiDrawerModal`, Aktionen „Übernehmen“ und „Nicht übernehmen“. Weicht die Lizenz eines enthaltenen Moduls von der des Plans ab, nennt die Vorschau sie je Modul (FR-049).
 - [ ] T072 [US4] `app/plugins/planInbox.client.ts` neu: hört nach dem Start der Vault auf `peers:channel-opened` und zeigt `PlanPreview`. Eine Rückfrage zur Version erscheint vor dem Speichern.
-- [ ] T073 [US4] `app/pages/plans/build.vue`: Schalter „Für meine Klasse“, Aktion „Weitergeben“ mit `ContactPicker` und Status je Empfänger, „Als Datei speichern“. In `app/pages/plans/index.vue` „Aus Datei übernehmen“ (Herkunft „Absender unbekannt“).
+- [ ] T073 [US4] `app/pages/plans/build.vue`: Schalter „Für meine Klasse“ (setzt `forClass`; nur dann erscheinen „Weitergeben“ und „Als Datei speichern“, FR-019), Aktion „Weitergeben“ mit `ContactPicker` und Status je Empfänger, „Als Datei speichern“. In `app/pages/plans/index.vue` „Aus Datei übernehmen“ (Herkunft „Absender unbekannt“).
 - [ ] T074 [US4] Texte dieser Phase in `app/i18n/locales/de.json` und `en.json`.
 
 **Checkpoint**: Ein Klassenplan erreicht einen Kontakt mit bestätigtem Absender. Eine Datei kommt mit „Absender unbekannt“ an.
@@ -298,7 +299,7 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 ### Von Menschen
 
-- [ ] T084 Die Merksätze (`role: "rule"`) und den Sachsen-Plan lesen und freigeben; Lehrplanbezug (`curriculumRef`) gegen den amtlichen Lehrplan prüfen.
+- [ ] T084 Die Merksätze (`role: "rule"`) und den Sachsen-Plan lesen und freigeben, dabei auf Zierwerk ohne Bezug zur Sache achten (FR-033); Lehrplanbezug (`curriculumRef`) gegen den amtlichen Lehrplan prüfen.
 
 ---
 

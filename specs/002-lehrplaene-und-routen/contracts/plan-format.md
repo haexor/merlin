@@ -63,7 +63,7 @@ Ein Plan nennt Module nur über ihre Kennung und enthält nie Lerninhalt und nie
 | `stages[].hours` | nein | ganze Zahl ≥ 1 |
 | `stages[].modules` | ja, außer bei Etappen nur mit `choices` | Modul-Kennungen in Reihenfolge; leer heißt „kommt noch“ |
 | `stages[].optional` | nein | höchstens 2 Modul-Kennungen; Abstecher (FR-011) |
-| `stages[].choices` | nein | Wahlteile; der Schüler wählt eine Gruppe, die übrigen werden Abstecher |
+| `stages[].choices` | nein | Wahlteile; der Schüler wählt eine Gruppe; die übrigen bleiben unter der Etappe sichtbar und zählen nicht als Abstecher |
 
 ## 3. Prüfung
 
@@ -83,4 +83,4 @@ Ein Vertragstest baut einen Plan mit sechs Etappen, 60 Modulen mit Kennungen von
 
 ## 5. Kopf eigener und empfangener Pläne
 
-In der Vault-Tabelle stehen `id`, `version`, `title`, `license` und `date` als eigene Spalten. `entries_json` enthält nur `context` und `stages`. `toPlan(row)` und `toRow(plan, origin)` wandeln verlustfrei um; ein Test prüft den Rundweg.
+In der Vault-Tabelle stehen `id`, `version`, `title`, `license`, `date` und `for_class` als eigene Spalten. `entries_json` enthält nur `context` und `stages`. `toPlan(row)` und `toRow(plan, origin)` wandeln verlustfrei um; ein Test prüft den Rundweg.

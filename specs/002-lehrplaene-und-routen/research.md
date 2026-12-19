@@ -43,7 +43,8 @@ Externe Quellen, auf die sich der Plan stützt, sind auf feste Stände gepinnt:
   - Gesperrt: eine vorausgesetzte Fertigkeit hat keinen Stern und kein begonnenes Modul (`unit_runs` oder ein Versuch) (FR-015).
   - „Du bist hier“: die erste nicht erledigte Station der Hauptlinie in Planreihenfolge, eine gesperrte eingeschlossen.
   - Fällige Wiederholungen stehen als Wiederholungsstation vor der nächsten neuen Station (FR-012).
-  - Abstecher: höchstens zwei je Etappe, aus Wahlteilen und aus Modulen, die der Plan als `optional` markiert (FR-011).
+  - Abstecher: höchstens zwei je Etappe, nur aus Modulen, die der Plan als `optional` markiert (FR-011).
+  - Wahlteile: Vor der Wahl steht die Wahl als erste Station der Etappe; danach steht der gewählte Wahlteil in der Hauptlinie, die anderen bleiben unter der Etappe sichtbar und zählen nicht als Abstecher. Die Wahl steht für alle Pläne gleich in `settings.plan_choices_json` (Plan-Kennung → Etappe → gewählter Wahlteil).
   - Etappen-Check am Ende jeder Etappe mit mindestens einer Station (FR-013).
   - Sprungtest: angeboten, wenn eine Etappe mindestens zwei offene Stationen hat (FR-014).
 

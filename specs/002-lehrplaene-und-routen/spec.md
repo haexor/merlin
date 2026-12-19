@@ -24,9 +24,10 @@ Diese Spec baut auf `specs/001-quadratische-funktionen/spec.md` auf und ändert 
 - **FR-005 von 001 (Satz „Die Reihenfolge der Bearbeitung bleibt dem Schüler überlassen“)** und **FR-016 von 001 (Satz „Merlin schreibt keine Reihenfolge vor und kennt keine Termine“)** gelten nicht mehr. An ihre Stelle treten FR-010 bis FR-016 dieser Spec: Die Reihenfolge kommt aus dem gewählten Lehrplan; Abstecher, Sprungtest und „trotzdem ansehen“ bleiben als Auswege.
 - **Annahme „Themenorientiert statt terminorientiert“ von 001** gilt nicht mehr: Ein eigener Lehrplan darf ein Datum tragen (FR-020 bis FR-023).
 - **Sterne (FR-033/FR-034 von 001)** gelten weiter, werden aber je Fertigkeit geführt statt je Stoffgebiet (FR-024 bis FR-027).
+- **FR-019 und FR-020 von 001** (offline, Merlin sendet nichts an Dritte) gelten mit genau einer Ausnahme: der Weitergabe eines Klassenplans über haex-vault, die der Nutzer selbst auslöst (FR-044, FR-050, FR-051). Dafür bekommt Merlin die Berechtigungen der Vault für Kanäle und Kontakte.
 - **Einheit → Modul**: Was in 001 „Einheit“ heißt, heißt hier „Modul“. Die sechs Phasen aus 001 gehen in den Modul-Ablauf aus FR-030 über.
 
-Alle übrigen Anforderungen aus 001 gelten weiter, ausdrücklich FR-015 (zeitversetzte Wiederholung), FR-017 (Tagesziel), FR-018 (keine Streaks, Herzen, Ranglisten), FR-019 (offline), FR-020 (nur im Vault, keine personenbezogenen Daten), FR-032 (Abgleich ohne Verlust) und FR-039 bis FR-049 (Einstieg, Sprache, Verstehen).
+Alle übrigen Anforderungen aus 001 gelten weiter, ausdrücklich FR-015 (zeitversetzte Wiederholung), FR-017 (Tagesziel), FR-018 (keine Streaks, Herzen, Ranglisten), FR-019 (offline) und FR-020 (nur im Vault, keine personenbezogenen Daten), beide mit der Ausnahme oben, FR-032 (Abgleich ohne Verlust) und FR-039 bis FR-049 (Einstieg, Sprache, Verstehen).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -128,7 +129,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 - **Plan ohne offenen Schritt**: Sind alle Stationen erledigt, zeigt die Route „Plan geschafft“ und bietet Wiederholung und Vertiefung an, ohne neue Pflicht.
 - **Mehrere Pläne mit Datum**: Überschneiden sich zwei Pläne mit Datum, plant Merlin die Tage nach dem früheren Datum zuerst und sagt das.
 - **Datum ändert sich**: Verschiebt der Schüler das Datum, verteilt Merlin die verbleibenden Stationen neu; Erledigtes bleibt erledigt.
-- **Wahlteil**: Bei einer Etappe mit Wahlteilen (zum Beispiel Sachsen, Wahlbereich) wählt der Schüler einen; die anderen bleiben als Abstecher sichtbar.
+- **Wahlteil**: Bei einer Etappe mit Wahlteilen (zum Beispiel Sachsen, Wahlbereich) steht die Wahl als erste Station der Etappe, bis der Schüler einen Wahlteil gewählt hat. Danach steht der gewählte in der Hauptlinie; die anderen bleiben unter der Etappe sichtbar, lassen sich später wählen und zählen nicht als Abstecher.
 - **Lernstand aus Feature 001**: Nach dem Update ist jeder Versuch und jeder Lernstand aus 001 einer Fertigkeit zugeordnet; nichts geht verloren.
 - **Abgleich zwischen Geräten**: Wählt der Schüler auf zwei Geräten verschiedene Pläne oder baut er auf beiden denselben eigenen Plan um, führt der Abgleich beide zusammen, ohne Versuche zu verlieren (FR-032 aus 001); bei widersprüchlicher Reihenfolge gewinnt die zuletzt geänderte.
 - **Kontakt entfernt**: Entfernt der Schüler die Lehrkraft aus seinen Kontakten, bleibt ein schon übernommener Plan erhalten; neue Versionen von ihr kommen nicht mehr an.
@@ -140,7 +141,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 #### Bibliothek und Fertigkeiten
 
 - **FR-001**: Der Stoff MUSS in einer Bibliothek aus Modulen liegen. Ein Modul hat genau ein Lernziel und eine geschätzte Dauer (Richtwert 10 bis 15 Minuten; kürzere und längere sind erlaubt) und trägt kein Bundesland, keine Schulform und keine Klassenstufe.
-- **FR-002**: Jedes Modul MUSS angeben, welche Fertigkeiten es lehrt und welche es voraussetzt.
+- **FR-002**: Jedes Modul MUSS angeben, welche Fertigkeit es lehrt. Was es voraussetzt, folgt aus den „kommt vorher“-Beziehungen dieser Fertigkeit.
 - **FR-003**: Fertigkeiten MÜSSEN durch Beziehungen „kommt vorher“ verbunden sein. Diese Beziehungen DÜRFEN KEINEN Kreis bilden.
 - **FR-004**: Die vorhandenen Einheiten aus 001 MÜSSEN als Module in der Bibliothek stehen; jedes Lernziel aus 001 MUSS einer Fertigkeit entsprechen.
 - **FR-005**: Module MÜSSEN eine stabile Kennung behalten, wenn sie überarbeitet werden. Ein Modul, das ein anderes ablöst, MUSS seinen Vorgänger nennen.
@@ -155,7 +156,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 #### Route
 
 - **FR-010**: Merlin MUSS aus der Reihenfolge des aktuellen Plans eine Route berechnen: eine Hauptlinie aus Stationen je Etappe, die Markierung „Du bist hier“ und genau einen hervorgehobenen nächsten Schritt.
-- **FR-011**: Eine Route DARF je Etappe höchstens zwei optionale Abstecher enthalten. Abstecher zählen nicht zur Vollständigkeit der Etappe und erscheinen nie als Rückstand.
+- **FR-011**: Eine Route DARF je Etappe höchstens zwei optionale Abstecher enthalten. Abstecher zählen nicht zur Vollständigkeit der Etappe und erscheinen nie als Rückstand. Nicht gewählte Wahlteile sind keine Abstecher.
 - **FR-012**: Merlin MUSS fällige Wiederholungen (FR-015 aus 001) als Wiederholungsstationen auf der Route zeigen, vor dem nächsten neuen Modul.
 - **FR-013**: Am Ende jeder Etappe MUSS ein Etappen-Check stehen: gemischte Aufgaben über die Fertigkeiten der Etappe mit Auswertung je Fertigkeit.
 - **FR-014**: Merlin MUSS für jede Etappe mit mindestens zwei offenen Stationen einen Sprungtest anbieten. Eine Fertigkeit, deren Aufgaben im Sprungtest ohne Hilfe gelöst werden, bekommt zwei Sterne, ihre Station gilt als erledigt, und eine zeitversetzte Wiederholung wird eingeplant. Ein misslungener Sprungtest DARF KEINEN Stern abziehen.
@@ -166,7 +167,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 
 - **FR-017**: Der Schüler MUSS eigene Pläne bauen können: Name, optional ein Datum, Module aus der Bibliothek hinzufügen, entfernen, umordnen und in Etappen gruppieren. Die geschätzte Gesamtdauer MUSS dabei sichtbar sein.
 - **FR-018**: Beim Bauen MUSS Merlin jede Auswahl gegen den Fertigkeiten-Graphen prüfen. Fehlt eine Voraussetzung im Plan und hat sie im Lernstand weniger als zwei Sterne, MUSS Merlin warnen, den Grund nennen und „davor einfügen“ oder „so lassen“ anbieten. Merlin DARF den Plan nicht eigenmächtig ändern.
-- **FR-019**: Eigene Pläne des Schülers MÜSSEN die Herkunft „Selbst gebaut“ tragen und im Vault bleiben; Merlin bietet für sie keine Weitergabe an.
+- **FR-019**: Eigene Pläne des Schülers MÜSSEN die Herkunft „Selbst gebaut“ tragen und im Vault bleiben. Weitergeben lässt sich nur ein Plan, der als „Für meine Klasse“ markiert ist (FR-044).
 - **FR-020**: Trägt ein Plan ein Datum, MUSS Merlin Module, Wiederholungen und einen Check auf die Tage bis dahin verteilen. Die Menge je Tag DARF das Tagesziel des Schülers (FR-017 aus 001) nicht überschreiten, und der Check liegt vor dem Datum.
 - **FR-021**: Reicht die Zeit bis zum Datum nicht, MUSS Merlin das sagen und vorschlagen, mit dem Sprungtest zu beginnen und unsichere Fertigkeiten vorzuziehen. Merlin DARF dabei keinen Countdown, keine Warnfarben und keine Benachrichtigungen verwenden.
 - **FR-022**: Ändert der Schüler das Datum oder fallen Tage aus, MUSS Merlin die verbleibenden Stationen neu verteilen, ohne Erledigtes zurückzusetzen und ohne verpasste Tage als Rückstand anzuzeigen.
@@ -191,7 +192,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 #### Herkunft und Weitergabe
 
 - **FR-040**: Jeder Plan und jedes Modul MUSS seine Herkunft zeigen: **Von Merlin** (mit Merlin ausgeliefert), **Von [Name des Kontakts]** (über haex-vault von einem Kontakt erhalten), **Selbst gebaut** oder **Absender unbekannt** (aus einer Datei ohne Absender, den die Vault bestätigt).
-- **FR-041**: Pläne und Module MÜSSEN eine stabile Kennung, eine Version, einen Herausgeber und eine Lizenz tragen.
+- **FR-041**: Pläne und Module MÜSSEN eine stabile Kennung, eine Version und eine Lizenz tragen, Module zusätzlich ihren Herausgeber. Wer einen Plan herausgegeben hat, zeigt seine Herkunft (FR-040).
 - **FR-042**: Merlin MUSS einen Plan vor der Übernahme prüfen und ihn vollständig ablehnen, wenn er nicht lesbar ist oder einen Kreis in den „kommt vorher“-Beziehungen enthält, mit einem verständlichen Grund. Eine abgelehnte Übernahme DARF nichts verändern.
 - **FR-043**: Wer einen Plan geschickt hat, MUSS Merlin von haex-vault übernehmen. Merlin DARF KEINE eigenen Schlüssel, Signaturen, Konten oder Listen von Schulen führen.
 - **FR-044**: Eine Lehrkraft MUSS in Merlin einen Plan „Für meine Klasse“ bauen und über haex-vault an Kontakte weitergeben können. Der Plan DARF KEINE Angaben über Schüler enthalten. Es gibt in diesem Feature keinen Rückkanal von Schülern zur Lehrkraft.
@@ -246,7 +247,7 @@ Der Schüler hat den Sachsen-Plan und einen eigenen Klassenarbeitsplan. Ein Modu
 - **haex-vault kümmert sich um Identität und Weitergabe**: Jede Vault hat eine eigene Identität, Kontakte mit bestätigter Herkunft und Wege, Inhalte an Kontakte weiterzugeben. Welchen dieser Wege Merlin nutzt, legt der Plan fest. Lehrkraft und Schüler sind dort Kontakte; Merlin kennt keine Schulen als eigene Größe.
 - **Ein Lernender je Installation**: wie in 001. Eine Lehrkraft nutzt Merlin in ihrer eigenen Vault; einen Lehrkraftmodus mit Klassenliste oder Rückmeldungen von Schülern gibt es in diesem Feature nicht.
 - **Merlin-Inhalte kommen mit Updates**: Neue Pläne und Module von Merlin kommen mit Updates der Erweiterung über den Marktplatz von haex-vault. Ein eigenes Nachladen gibt es nicht.
-- **Eigene Pläne bleiben privat**: Pläne des Schülers werden nicht weitergegeben. Ein Teilen unter Schülern ist ein späteres Feature.
+- **Eigene Pläne bleiben privat**: Pläne des Schülers werden nicht weitergegeben, außer als Klassenplan einer Lehrkraft (FR-019). Ein Teilen unter Schülern ist ein späteres Feature.
 - **Lizenzen**: Merlin-Module stehen unter einer freien Lizenz, die die Weitergabe erlaubt. Welche genau und wie sich Lizenzen beim Zusammenstellen fremder Module verhalten (zum Beispiel bei „Weitergabe unter gleichen Bedingungen“), klärt der Plan.
 - **Zahlenwerte sind Startwerte**: höchstens zwei Abstecher je Etappe, Sprungtest ab zwei offenen Stationen, „erledigt“ ab zwei Sternen. Sie stammen aus der Recherche und aus 001 und sollen sich nach Erfahrung anpassen lassen.
 - **Reihenfolge der Umsetzung**: Story 1 hat Vorrang und soll als erstes nutzbar sein; die übrigen folgen in ihrer Reihenfolge.

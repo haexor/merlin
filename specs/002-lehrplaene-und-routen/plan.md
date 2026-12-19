@@ -37,7 +37,7 @@ Es kommen keine neuen Pakete hinzu.
 
 **Storage**:
 
-- Vault-Datenbank: Versuche und Sterne wie bisher, neu die Tabelle `plans` und die Spalte `settings.current_plan_id` (Migration `0001_plans.sql`);
+- Vault-Datenbank: Versuche und Sterne wie bisher, neu die Tabelle `plans` (mit `for_class`) und die Spalten `settings.current_plan_id` und `settings.plan_choices_json` (Migration `0001_plans.sql`);
 - Bibliothek und Merlin-Lehrpläne gebündelt im Repository.
 
 **Testing**: `vitest`, Tests in eigenen Dateien neben dem Code (Liste in [quickstart.md](quickstart.md) A). `peers` und `contacts` werden in Tests über einen Nachbau des SDK-Teils geprüft, wie die Vault-Speicher in 001.
