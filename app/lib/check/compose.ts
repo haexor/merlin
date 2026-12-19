@@ -14,12 +14,17 @@ export interface Source {
   readonly skillId: string;
   readonly freeTypeIds: readonly string[];
   readonly finalTypeIds: readonly string[];
+  /** How many tasks of the final recall must be solved without help to pass it. */
+  readonly finalRequired: number;
 }
 
 export const sourcesOf = (units: readonly Unit[]): Source[] =>
-  units.map((unit) => ({ unitId: unit.id, skillId: unit.skillId, freeTypeIds: unit.phases[4].taskTypeIds, finalTypeIds: unit.phases[5].taskTypeIds }));
+  units.map((unit) => ({ unitId: unit.id, skillId: unit.skillId, freeTypeIds: unit.phases[4].taskTypeIds, finalTypeIds: unit.phases[5].taskTypeIds, finalRequired: unit.phases[5].requiredCorrect }));
 
-export type ComposeMode = "check" | "repetition";
+export type ComposeMode = "check" | "repetition" | "placement";
+
+/** A minute or two for a task of the final recall: the estimate shown before a placement test begins. */
+const MINUTES_PER_TASK = 2;
 
 /** Tasks per skill in a stage check, and the size of a repetition (three to five tasks). */
 export const CHECK_TASKS_PER_SKILL = 2;
@@ -33,6 +38,8 @@ export interface CheckItem {
   readonly unitId: string;
   readonly taskTypeId: string;
   readonly seed: number;
+  /** Placement test only: how many tasks of the skill must be solved without help for it to pass. */
+  readonly required?: number;
 }
 
 export interface ComposeInput {
@@ -61,6 +68,34 @@ function newSeed(type: TaskType, from: number, taken: ReadonlySet<number>): numb
   return undefined;
 }
 
+/**
+ * The tasks of a placement test: for each skill, in the order given, all tasks of the final recall of
+ * the module that teaches it, one skill after the other, because the test ends at the first skill that
+ * cannot pass (`shouldStop`).
+ */
+function composePlacement(input: ComposeInput, seen: ReadonlyMap<string, ReadonlySet<number>>): CheckItem[] {
+  const items: CheckItem[] = [];
+  for (const skill of input.skills) {
+    const source = input.sources.find((candidate) => candidate.skillId === skill && candidate.finalTypeIds.some((id) => input.typeOf(id)));
+    if (!source) continue;
+    for (const typeId of source.finalTypeIds) {
+      const type = input.typeOf(typeId);
+      if (!type) continue;
+      const taken = new Set([...(seen.get(typeId) ?? []), ...items.filter((item) => item.taskTypeId === typeId).map((item) => item.seed)]);
+      const seed = newSeed(type, input.baseSeed + items.length, taken);
+      if (seed !== undefined) items.push({ key: `${items.length}:${typeId}:${seed}`, skillId: skill, unitId: source.unitId, taskTypeId: typeId, seed, required: source.finalRequired });
+    }
+  }
+  return items;
+}
+
+/** The estimated minutes of a placement test for these skills, before any task is made: for the route, which names it at the start of a stage. */
+export const placementMinutes = (sources: readonly Source[], skills: readonly string[]): number =>
+  skills.reduce((sum, skill) => sum + (sources.find((source) => source.skillId === skill)?.finalTypeIds.length ?? 0) * MINUTES_PER_TASK, 0);
+
+/** The estimated minutes of a composition, to say before it begins. */
+export const estimatedMinutes = (items: readonly CheckItem[]): number => items.length * MINUTES_PER_TASK;
+
 /** The tasks, one skill after the other in turns, so the skills are mixed. */
 export function compose(input: ComposeInput): CheckItem[] {
   const seen = new Map<string, Set<number>>();
@@ -69,6 +104,8 @@ export function compose(input: ComposeInput): CheckItem[] {
     if (seeds) seeds.add(attempt.taskSeed);
     else seen.set(attempt.taskTypeId, new Set([attempt.taskSeed]));
   }
+
+  if (input.mode === "placement") return composePlacement(input, seen);
 
   const perSkill = input.mode === "check" ? CHECK_TASKS_PER_SKILL : Math.max(1, Math.ceil(REPETITION_MIN_TASKS / Math.max(1, input.skills.length)));
   const limit = input.mode === "check" ? Number.POSITIVE_INFINITY : REPETITION_MAX_TASKS;
@@ -116,15 +153,39 @@ export interface SkillVerdict {
   readonly passed: boolean;
 }
 
-/** The result for each skill, in the order the skills first appear. A task counts when it was solved without help; a skill passes when all its tasks count. */
+/**
+ * The result for each skill that was asked, in the order the skills first appear. A task counts when it
+ * was solved without help. A skill passes when all its tasks count, or, in a placement test, as many as
+ * its final recall requires.
+ */
 export function evaluate(items: readonly CheckItem[], results: ReadonlyMap<string, ItemResult>): SkillVerdict[] {
-  const verdicts = new Map<string, { unitId: string; solved: number; total: number }>();
+  const verdicts = new Map<string, { unitId: string; solved: number; total: number; required: number; asked: boolean }>();
   for (const item of items) {
-    const entry = verdicts.get(item.skillId) ?? { unitId: item.unitId, solved: 0, total: 0 };
+    const entry = verdicts.get(item.skillId) ?? { unitId: item.unitId, solved: 0, total: 0, required: item.required ?? 0, asked: false };
     const result = results.get(item.key);
     entry.total += 1;
+    if (result) entry.asked = true;
     if (result?.solved && !result.helped) entry.solved += 1;
     verdicts.set(item.skillId, entry);
   }
-  return [...verdicts].map(([skillId, entry]) => ({ skillId, ...entry, passed: entry.solved === entry.total }));
+  return [...verdicts]
+    .filter(([, entry]) => entry.asked)
+    .map(([skillId, entry]) => ({ skillId, unitId: entry.unitId, solved: entry.solved, total: entry.total, passed: entry.solved >= (entry.required > 0 ? entry.required : entry.total) }));
+}
+
+/**
+ * A placement test ends at the first skill that cannot pass any more: more of its tasks were missed
+ * than the final recall allows. A check and a repetition never end early.
+ */
+export function shouldStop(items: readonly CheckItem[], results: ReadonlyMap<string, ItemResult>): boolean {
+  const bySkill = new Map<string, { total: number; required: number; missed: number }>();
+  for (const item of items) {
+    if (item.required === undefined) continue;
+    const entry = bySkill.get(item.skillId) ?? { total: 0, required: item.required, missed: 0 };
+    entry.total += 1;
+    const result = results.get(item.key);
+    if (result && !(result.solved && !result.helped)) entry.missed += 1;
+    bySkill.set(item.skillId, entry);
+  }
+  return [...bySkill.values()].some((entry) => entry.missed > entry.total - entry.required);
 }

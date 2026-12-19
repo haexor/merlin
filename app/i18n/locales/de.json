@@ -492,7 +492,8 @@
     "check": "Etappen-Check",
     "checkSkills": "{n} Fertigkeiten ohne Hilfe zeigen",
     "placement": "Sprungtest",
-    "choice": "Such dir einen Teil aus"
+    "choice": "Such dir einen Teil aus",
+    "placementInfo": "Zeig, was du schon kannst: {n} Fertigkeiten, etwa {minutes} Minuten"
   },
   "stage": {
     "title": "Etappen",
@@ -567,7 +568,8 @@
     "toModule": "Zu „{module}“",
     "back": "Zur Route",
     "noTasksTitle": "Noch keine Aufgaben",
-    "noTasks": "Für diese Etappe gibt es noch keine Aufgaben. Sie kommen später."
+    "noTasks": "Für diese Etappe gibt es noch keine Aufgaben. Sie kommen später.",
+    "startHere": "Hier fangen wir an: „{module}“"
   },
   "repetition": {
     "doneTitle": "Geschafft",
@@ -615,5 +617,11 @@
     "newPlanTitle": "Mein Plan",
     "back": "Zu den Plänen",
     "error": "Der Plan lässt sich so noch nicht speichern."
+  },
+  "placement": {
+    "title": "Sprungtest: {stage}",
+    "intro": "Zeig, was du schon kannst: {n} Fertigkeiten ohne Hilfe, etwa {minutes} Minuten. Was du schaffst, ist abgehakt. Klappt etwas nicht, hörst du dort auf, und es geht dort los. Es geht dabei nichts verloren.",
+    "begin": "Los",
+    "noTasks": "Für diese Etappe gibt es noch keinen Sprungtest."
   }
 }

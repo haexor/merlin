@@ -15,7 +15,7 @@ const { t } = useI18n();
 const round = useTaskRound(toRef(props, "items"), props.phase);
 
 const here = computed(() => round.current.value);
-const last = computed(() => round.index.value + 1 >= props.items.length);
+const last = computed(() => round.endsHere.value);
 const main = computed(() => {
   if (!round.taskDraft.value.finished) return { label: here.value?.type.answerForm === "path" ? t("lesson.task.handIn") : t("lesson.task.check"), act: round.submit };
   return { label: last.value ? t("lesson.finish") : t("common.continue"), act: next };

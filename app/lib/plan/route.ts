@@ -7,7 +7,8 @@
  * choice, a due repetition before the first module that is not done, and the stage check at the end.
  * "Du bist hier" is the first station of the main line that is not done; it may be locked, because
  * the student is free to open any station (FR-016). Detours and the groups not chosen are listed
- * beside the main line and never count for the stage (FR-011).
+ * beside the main line and never count for the stage (FR-011). A stage with two or more open modules
+ * starts with the placement test, which is an offer and not a step.
  */
 import { moduleIdsOf, type Plan, type Stage } from "~/content/curriculum";
 import type { Library } from "./graph";
@@ -125,6 +126,14 @@ export function route(plan: Plan, library: Library, progress: ReadonlyMap<string
     };
   }
 
+  /** A stage with two or more open modules offers the placement test first (FR-014); it is never "Du bist hier" and never in the way of `finished`. */
+  function withPlacement(stage: RouteStage): RouteStage {
+    const open = stage.stations.filter((entry) => entry.kind === "module" && entry.state !== "done" && entry.state !== "missing" && entry.skillId !== undefined);
+    if (open.length < 2) return stage;
+    const placement: Station = { id: `${stage.index}:placement`, kind: "placement", state: "open", skillIds: open.map((entry) => entry.skillId!) };
+    return { ...stage, stations: [placement, ...stage.stations] };
+  }
+
   // "Du bist hier": the first station of the main line, over all stages, that is not done. A missing module is skipped.
   let here: Station | null = null;
   let hereStage = -1;
@@ -138,17 +147,17 @@ export function route(plan: Plan, library: Library, progress: ReadonlyMap<string
   }
 
   const marked = stages.map((stage): RouteStage => {
-    if (stage.index !== hereStage || here === null) return stage;
+    if (stage.index !== hereStage || here === null) return withPlacement(stage);
     const at = stage.stations.indexOf(here);
     const current: Station = here.state === "open" ? { ...here, state: "current" } : here;
     const list = stage.stations.map((entry, position) => (position === at ? current : entry));
     // A due repetition goes before the station the student is at (FR-012).
-    return { ...stage, stations: dueHere.length > 0 ? [...list.slice(0, at), { id: `${stage.index}:repetition`, kind: "repetition", state: "open", skillIds: dueHere }, ...list.slice(at)] : list };
+    return withPlacement({ ...stage, stations: dueHere.length > 0 ? [...list.slice(0, at), { id: `${stage.index}:repetition`, kind: "repetition", state: "open", skillIds: dueHere }, ...list.slice(at)] : list });
   });
 
   const hereNow = here === null ? null : (marked[hereStage]!.stations.find((entry) => entry.id === here!.id) ?? null);
   const repetition = hereNow === null ? undefined : marked[hereStage]!.stations.find((entry) => entry.kind === "repetition");
-  const everything = marked.flatMap((stage) => stage.stations);
+  const everything = marked.flatMap((stage) => stage.stations.filter((entry) => entry.kind !== "placement"));
   return {
     stages: marked,
     here: hereNow,

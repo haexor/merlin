@@ -230,10 +230,10 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 **Prüfbar**: quickstart.md B5. Eine beherrschte Etappe ist in höchstens zehn Minuten abgehakt (SC-006).
 
-- [ ] T060 [P] [US3] Test `app/lib/check/compose.test.ts` erweitern (Modus `placement`): Fertigkeiten der offenen Stationen einer Etappe in Planreihenfolge, Aufgabentypen des Abschlussabrufs, Abbruch bei der ersten misslungenen Fertigkeit, geschätzte Dauer vorab.
-- [ ] T061 [US3] `app/lib/check/compose.ts`: Modus `placement`. `route.ts` bietet den Sprungtest an, wenn eine Etappe mindestens zwei offene Stationen hat (FR-014).
-- [ ] T062 [US3] `app/pages/placement/[stage].vue` neu (Layout `lesson`, Phase `placement`, ohne Hilfeleiter wie der Abschlussabruf); danach `CheckResult` mit „Hier fangen wir an“ bei der ersten offenen Fertigkeit; `reconcileStars` vergibt Stern 1 und 2.
-- [ ] T063 [US3] `RouteMap` zeigt den Sprungtest als Station am Anfang der Etappe mit Dauer und Zahl der abgedeckten Stationen; Texte in `de.json`/`en.json`.
+- [x] T060 [P] [US3] Test `app/lib/check/compose.test.ts` erweitern (Modus `placement`): Fertigkeiten der offenen Stationen einer Etappe in Planreihenfolge, Aufgabentypen des Abschlussabrufs, Abbruch bei der ersten misslungenen Fertigkeit, geschätzte Dauer vorab.
+- [x] T061 [US3] `app/lib/check/compose.ts`: Modus `placement`. `route.ts` bietet den Sprungtest an, wenn eine Etappe mindestens zwei offene Stationen hat (FR-014).
+- [x] T062 [US3] `app/pages/placement/[stage].vue` neu (Layout `lesson`, Phase `placement`, ohne Hilfeleiter wie der Abschlussabruf); danach `CheckResult` mit „Hier fangen wir an“ bei der ersten offenen Fertigkeit; `reconcileStars` vergibt Stern 1 und 2.
+- [x] T063 [US3] `RouteMap` zeigt den Sprungtest als Station am Anfang der Etappe mit Dauer und Zahl der abgedeckten Stationen; Texte in `de.json`/`en.json`.
 
 **Checkpoint**: Sprungtest hakt ab und nimmt nie einen Stern weg.
 

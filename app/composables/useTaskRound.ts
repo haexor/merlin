@@ -4,13 +4,13 @@
  * is, what they typed and what happens at handing in, and writes one attempt per answer in the phase
  * of the round. The rules are the ones of a unit (`app/lib/lesson`); a round has no help ladder, as
  * the final recall of a unit has none: the model solution shows after two tries or on giving up.
- * Nothing of a round is saved before it is finished: a task that was answered is an attempt, and the
+ * A placement test ends at the first skill that cannot pass any more. Nothing of a round is saved before it is finished: a task that was answered is an attempt, and the
  * rest can simply be begun again with new variants.
  */
 import { toast } from "vue-sonner";
 import { computed, ref, type Ref } from "vue";
 import type { Task, TaskType } from "~/content/schema";
-import type { CheckItem, ItemResult } from "~/lib/check/compose";
+import { shouldStop, type CheckItem, type ItemResult } from "~/lib/check/compose";
 import type { TaskDraft } from "~/lib/lesson/draft";
 import { FRESH_TASK, giveUp } from "~/lib/lesson/flow";
 import { initialPathDraft, type PathDraft } from "~/lib/lesson/pathDraft";
@@ -157,10 +157,13 @@ export function useTaskRound(items: Ref<readonly CheckItem[]>, phase: Extract<At
     await write((context) => attemptRow(here.task, answer, undefined, context), taskDraft.value.progress, true);
   }
 
+  /** Whether the round ends after this task: it was the last, or a placement test cannot go on. */
+  const endsHere = computed(() => index.value + 1 >= items.value.length || (phase === "placement" && shouldStop(items.value, results.value)));
+
   function advance(): void {
     judgement.value = null;
     pathResult.value = null;
-    index.value += 1;
+    index.value = endsHere.value ? items.value.length : index.value + 1;
   }
 
   /** After the round: award the stars the attempts now prove, for the skills that were asked. Only ever awards. */
@@ -177,5 +180,5 @@ export function useTaskRound(items: Ref<readonly CheckItem[]>, phase: Extract<At
     }
   }
 
-  return { settleStars, index, current, taskDraft, practice, judgement, errorLabel, results, finished, setAnswer, setPath, submit, giveUpTask, advance };
+  return { settleStars, endsHere, index, current, taskDraft, practice, judgement, errorLabel, results, finished, setAnswer, setPath, submit, giveUpTask, advance };
 }

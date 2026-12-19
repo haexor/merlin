@@ -441,6 +441,13 @@ describe("the building blocks of the route", () => {
     expect(source("CheckResult")).not.toMatch(/%|percent|grade/i);
   });
 
+  it("RouteStation names the placement test with the number of skills and the minutes, and CheckResult says where to start after it", () => {
+    expect(source("RouteStation")).toContain("station.placementInfo");
+    expect(source("RouteStation")).toContain("placementMinutes");
+    expect(source("CheckResult")).toContain("check.startHere");
+    expect(source("CheckResult")).toContain("startTitle");
+  });
+
   it("RoundPractice shows one task at a time in TaskPractice without a help ladder, and hands the result to its page", () => {
     expect(uses("RoundPractice", "TaskPractice")).toBe(true);
     expect(source("RoundPractice")).toContain('kind="finalRecall"');

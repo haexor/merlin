@@ -8,6 +8,7 @@
 <script setup lang="ts">
 import { BookOpen, Check, ListChecks, Lock, MapPin, Repeat, Signpost, Split, Zap } from "@lucide/vue";
 import { computed } from "vue";
+import { placementMinutes, sourcesOf } from "~/lib/check/compose";
 import type { Station } from "~/lib/plan/route";
 import { useProgressStore } from "~/stores/progress";
 
@@ -48,6 +49,7 @@ const note = computed(() => {
   }
   if (station.kind === "repetition") return skillTitles(station.skillIds);
   if (station.kind === "check") return t("station.checkSkills", { n: station.skillIds?.length ?? 0 });
+  if (station.kind === "placement") return t("station.placementInfo", { n: station.skillIds?.length ?? 0, minutes: placementMinutes(sourcesOf(content.value.units), station.skillIds ?? []) });
   return "";
 });
 const stars = computed(() => (props.station.skillId ? progress.display(props.station.skillId) : undefined));

@@ -54,7 +54,7 @@ describe("route", () => {
   });
 
   it("does not lock a station whose prerequisite was begun or has a star", () => {
-    expect(route(planOf(stage("A", ["m1", "m2"])), library, progress({ s1: known(0, { started: true }) }), [], {}).stages[0]!.stations[1]!.state).toBe("open");
+    expect(route(planOf(stage("A", ["m1", "m2"])), library, progress({ s1: known(0, { started: true }) }), [], {}).stages[0]!.stations[2]!.state).toBe("open");
     expect(route(planOf(stage("A", ["m2"])), library, progress({ s1: known(1) }), [], {}).stages[0]!.stations[0]!.state).toBe("current");
   });
 
@@ -98,8 +98,8 @@ describe("route", () => {
 
   it("shows the successor of a replaced module in its place and a module the library does not know as missing", () => {
     const result = route(planOf(stage("A", ["m1-old", "gone", "m3"])), library, progress({}), [], {});
-    expect(states(stationsOf(result))).toEqual(["module:m1b:current", "module:gone:missing", "module:m3:open", "check:-:open"]);
-    expect(stationsOf(result)[1]!.skillId).toBeUndefined();
+    expect(states(stationsOf(result))).toEqual(["placement:-:open", "module:m1b:current", "module:gone:missing", "module:m3:open", "check:-:open"]);
+    expect(stationsOf(result)[2]!.skillId).toBeUndefined();
     expect(route(planOf(stage("A", ["gone", "m3"])), library, progress({}), [], {}).here?.moduleId).toBe("m3");
   });
 
@@ -111,7 +111,7 @@ describe("route", () => {
     expect(before.stages[0]!.groups.map((group) => [group.title, group.chosen])).toEqual([["Eins", false], ["Zwei", false]]);
 
     const after = route(plan, library, progress({}), [], { 0: 1 });
-    expect(states(stationsOf(after))).toEqual(["module:m3:current", "module:m4:open", "check:-:open"]);
+    expect(states(stationsOf(after))).toEqual(["placement:-:open", "module:m3:current", "module:m4:open", "check:-:open"]);
     expect(after.stages[0]!.groups.map((group) => [group.title, group.chosen, group.stations.length])).toEqual([["Eins", false, 1], ["Zwei", true, 2]]);
     expect(after.stages[0]!.detours).toEqual([]);
   });
@@ -136,5 +136,24 @@ describe("route", () => {
   it("counts the skills of a stage that are worked out at three stars", () => {
     const result = route(planOf(stage("A", ["m1", "m3", "m4"])), library, progress({ s1: known(3), s3: known(2) }), [], {});
     expect(result.stages[0]).toMatchObject({ skills: 3, worked: 1, done: false });
+  });
+
+  it("offers the placement test at the start of a stage with two or more open modules, for those skills in the order of the plan", () => {
+    const result = route(planOf(stage("A", ["m1", "m3", "m4"])), library, progress({ s3: known(2) }), [], {});
+    expect(stationsOf(result)[0]).toMatchObject({ kind: "placement", state: "open", skillIds: ["s1", "s4"] });
+    expect(stationsOf(result)[0]!.id).toBe("0:placement");
+  });
+
+  it("offers no placement test for a stage with fewer than two open modules", () => {
+    expect(route(planOf(stage("A", ["m1", "m3"])), library, progress({ s1: known(2) }), [], {}).stages[0]!.stations.some((entry) => entry.kind === "placement")).toBe(false);
+    expect(route(planOf(stage("A", ["m1"], { optional: ["m3", "m4"] })), library, progress({}), [], {}).stages[0]!.stations.some((entry) => entry.kind === "placement")).toBe(false);
+  });
+
+  it("never makes the placement test the place you are at or the next step, and never holds back finished", () => {
+    const result = route(planOf(stage("A", ["m1", "m3"])), library, progress({}), [], {});
+    expect(result.here?.moduleId).toBe("m1");
+    expect(result.next?.moduleId).toBe("m1");
+    const done = route(planOf(stage("A", ["m1", "m3"])), library, progress({ s1: known(3, { checked: true }), s3: known(3, { checked: true }) }), [], {});
+    expect(done.finished).toBe(true);
   });
 });

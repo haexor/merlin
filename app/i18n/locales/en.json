@@ -492,7 +492,8 @@
     "check": "Stage check",
     "checkSkills": "Show {n} skills without help",
     "placement": "Placement test",
-    "choice": "Pick a part"
+    "choice": "Pick a part",
+    "placementInfo": "Show what you can already do: {n} skills, about {minutes} minutes"
   },
   "stage": {
     "title": "Stages",
@@ -567,7 +568,8 @@
     "toModule": "To “{module}”",
     "back": "Back to the route",
     "noTasksTitle": "No tasks yet",
-    "noTasks": "This stage has no tasks yet. They come later."
+    "noTasks": "This stage has no tasks yet. They come later.",
+    "startHere": "This is where we start: “{module}”"
   },
   "repetition": {
     "doneTitle": "Done",
@@ -615,5 +617,11 @@
     "newPlanTitle": "My plan",
     "back": "Back to the plans",
     "error": "The plan cannot be saved like this yet."
+  },
+  "placement": {
+    "title": "Placement test: {stage}",
+    "intro": "Show what you can already do: {n} skills without help, about {minutes} minutes. What you get right is ticked off. If something does not work, you stop there, and that is where you start. Nothing is lost.",
+    "begin": "Go",
+    "noTasks": "This stage has no placement test yet."
   }
 }
