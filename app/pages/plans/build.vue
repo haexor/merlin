@@ -70,6 +70,7 @@ watch(
   () => record.ready.value,
   (ready) => {
     if (!ready || draft.value) return;
+    forClass.value = editing.value?.forClass ?? false;
     draft.value = editing.value
       ? structuredClone(editing.value.plan)
       : newPlan({ id: `eigener-plan-${crypto.randomUUID().slice(0, 8)}`, title: t("build.newPlanTitle"), stageTitle: t("editor.newStage", { n: 1 }) });

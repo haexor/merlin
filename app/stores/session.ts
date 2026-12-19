@@ -4,7 +4,7 @@
  */
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
-import { beginSession, reachGoal as writeGoalReached, type SessionStorage } from "~/lib/progress/sessions";
+import { beginSession, changeGoal as writeGoal, reachGoal as writeGoalReached, type SessionStorage } from "~/lib/progress/sessions";
 import type { SessionRow } from "~/lib/progress/validators";
 import type { DailyGoal } from "~/lib/progress/vocabulary";
 
@@ -25,10 +25,15 @@ export const useSessionStore = defineStore("session", () => {
     current.value = await beginSession(storage, { id: start.id, day: start.day, goal: start.goal, startedAt: start.now, goalReachedAt: null });
   }
 
+  async function changeGoal(storage: SessionStorage, goal: DailyGoal): Promise<void> {
+    if (!current.value) throw new Error("there is no session whose goal could be changed");
+    current.value = await writeGoal(storage, current.value, goal);
+  }
+
   async function reachGoal(storage: SessionStorage, now: number): Promise<void> {
     if (!current.value) throw new Error("there is no session whose goal could be reached");
     current.value = await writeGoalReached(storage, current.value, now);
   }
 
-  return { current, goalReached, begin, reachGoal };
+  return { current, goalReached, begin, changeGoal, reachGoal };
 });
