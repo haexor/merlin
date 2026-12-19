@@ -99,6 +99,10 @@ describe("what each building block is made of", () => {
     expect(source("TaskPractice")).not.toContain("right-id");
   });
 
+  it("TaskPractice says why the final recall has no help, instead of showing nothing", () => {
+    expect(source("TaskPractice")).toContain('data-testid="no-help"');
+  });
+
   it("the closing screen of a unit leads on: to the overview, or through the unit once more", () => {
     expect(source("UnitRunner")).toContain('data-testid="to-overview"');
     expect(source("UnitRunner")).toContain('data-testid="again"');

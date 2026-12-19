@@ -199,6 +199,7 @@
       "3": "Model solution"
     },
     "modelLocked": "The model solution comes after an attempt.",
+    "none": "There is no help here. Show what you can do on your own. If it does not work out, you see the solution afterwards.",
     "giveUp": "Give up the task and see the model solution"
   },
   "feedback": {

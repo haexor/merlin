@@ -155,5 +155,6 @@ const wrongChoice = computed(() => (props.judgement?.status === "wrong" ? text.v
       <HintLadder :hints="hints" :model-steps="modelSteps" :level="progress.helpLevel" :next="ladder.next" :model-locked="ladder.locked" :disabled="finished && progress.helpLevel < 3" @ask="emit('help', $event)" />
       <ShadcnButton v-if="!finished" type="button" variant="secondary" size="sm" class="self-start" @click="emit('giveUp')">{{ t("help.giveUp") }}</ShadcnButton>
     </template>
+    <p v-else class="text-sm text-muted-foreground" data-testid="no-help">{{ t("help.none") }}</p>
   </div>
 </template>

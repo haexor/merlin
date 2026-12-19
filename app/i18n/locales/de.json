@@ -199,6 +199,7 @@
       "3": "Musterlösung"
     },
     "modelLocked": "Die Musterlösung gibt es nach einem Versuch.",
+    "none": "Hier gibt es keine Hilfen. Zeig, was du allein kannst. Klappt es nicht, siehst du danach die Lösung.",
     "giveUp": "Aufgabe aufgeben und Musterlösung ansehen"
   },
   "feedback": {
