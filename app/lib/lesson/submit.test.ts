@@ -133,7 +133,7 @@ describe("errorLabelOf: the words for a named error", () => {
     const task = generate(vertexType, 1);
     expect(errorLabelOf(vertexType, task, "vorzeichen-klammer")).toMatch(/Klammer/);
     const choiceTask = generate(choiceType, 1);
-    expect(errorLabelOf(choiceType, choiceTask, "vorzeichen-e")).toMatch(/Ende/);
+    expect(errorLabelOf(choiceType, choiceTask, "vorzeichen-e")).toMatch(/hinten/);
   });
 
   it("gives nothing for no name or an unknown one", async () => {

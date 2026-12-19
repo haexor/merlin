@@ -106,42 +106,42 @@
       "statement": "You are given the parabola $y = {{term}}$. Where is its vertex $S(x | y)$?",
       "fieldX": "x-coordinate",
       "fieldY": "y-coordinate",
-      "hint1": "The bracket becomes zero at exactly one place. That is where the lowest point of the parabola is.",
-      "hint2": "For which x is the bracket zero? That is the x-coordinate. The number at the end gives the y-coordinate.",
-      "hint3": "The model solution shows the steps: first set the bracket to zero, then read off the value there."
+      "hint1": "The vertex is the lowest point. It is where the square is 0, because a square is never smaller than 0.",
+      "hint2": "Find the x where the bracket gives 0. That is the x-coordinate. The number at the end is the y-coordinate.",
+      "hint3": "The model solution shows the steps: first set the bracket equal to 0, then read off the y-value there."
     },
     "step": {
       "noBracket": "There is no number in the bracket, so the parabola is not shifted sideways: $x = 0$.",
       "bracketZero": "The bracket is zero when $x {{sign}} {{size}} = 0$, so at $x = {{h}}$.",
       "noEnd": "There is no number at the end, so $y = 0$.",
-      "endLeft": "There only the number at the end is left: $y = {{k}}$.",
+      "endLeft": "Only the number at the end is left there: $y = {{k}}$.",
       "vertex": "The vertex is ${{vertex}}$."
     },
     "richtung": {
       "statement": "The parabola $y = {{term}}$ comes from the standard parabola $y = x^2$ by a shift. Which one is it?",
       "option": "{{h}} {{horizontal}} and {{k}} {{vertical}}",
-      "hint1": "The number in the bracket shifts sideways, the number at the end shifts up or down.",
-      "hint2": "For which x is the bracket zero? Is this x to the left or to the right of 0?",
-      "hint3": "The vertex shows the shift: it is at $S(-d | e)$, the standard parabola has $S(0 | 0)$. The model solution shows the steps.",
+      "hint1": "The number in the bracket shifts the parabola left or right. The number at the end shifts it up or down.",
+      "hint2": "Find the x where the bracket gives 0. The vertex is there. Check whether this x is left or right of 0.",
+      "hint3": "The vertex shows the shift. For $y = (x + d)^2 + e$ it is at $S(-d | e)$, for the standard parabola at $S(0 | 0)$. The model solution shows the steps.",
       "model": "The vertex ${{vertex}}$ is {{h}} {{horizontal}} and {{k}} {{vertical}} from $S(0 | 0)$."
     },
     "funktionsterm": {
       "statement": "The standard parabola $y = x^2$ is shifted {{h}} units {{horizontal}} and {{k}} units {{vertical}}. What is the equation of the shifted parabola?",
-      "hint1": "The sideways shift goes in the bracket, the shift up or down goes after the bracket.",
-      "hint2": "After the shift the vertex is $S(-d | e)$. So which number must go in the bracket for the bracket to be zero there?",
-      "hint3": "The model solution shows the steps: first the new vertex, then the term in the form $y = (x + d)^2 + e$.",
+      "hint1": "The shift left or right goes into the bracket, the shift up or down goes behind the bracket.",
+      "hint2": "After the shift the vertex is at $S(-d | e)$. The bracket must be 0 exactly at the x of the vertex. For that you need the number with the other sign.",
+      "hint3": "The model solution shows the steps: first the new vertex, then the equation in the form $y = (x + d)^2 + e$.",
       "model1": "The vertex moves to ${{vertex}}$.",
       "model2": "The bracket must become zero at $x = {{h}}$: $x {{sign}} {{size}}$.",
       "model3": "The number at the end is {{k}}. The equation is $y = {{term}}$."
     },
     "begruendung": {
       "statement": "Where is the vertex of the parabola $y = {{term}}$ in the x-direction, and why? Choose the reason that is right.",
-      "hint1": "Ask yourself when the bracket is zero. There the square is smallest.",
-      "hint2": "The bracket is zero when x is the opposite of the number in the bracket. A square is never smaller than zero.",
-      "hint3": "The model solution shows the thinking: first the place where the bracket is zero, then the reason why the lowest point is there.",
+      "hint1": "The lowest point is where the bracket is 0. There the square is smallest.",
+      "hint2": "The bracket is 0 when x is the number with the other sign: for $x + 4$ it is $x = -4$. A square is never smaller than 0.",
+      "hint3": "The model solution shows the thinking: first the place where the bracket is 0, then the reason why the lowest point is there.",
       "richtig": "At $x = {{h}}$: the bracket is zero there, and a square is never smaller than zero.",
       "vorzeichen": "At $x = {{minusH}}$: the number in the bracket gives the x-coordinate directly.",
-      "zahl-am-ende": "At $x = {{h}}$: the number at the end, ${{k}}$, shifts the parabola sideways.",
+      "zahl-am-ende": "At $x = {{h}}$: The number at the end, ${{k}}$, shifts the parabola sideways.",
       "quadrat-groesst": "At $x = {{h}}$: the bracket is zero there, and there the square is largest.",
       "model2": "A square is never smaller than zero. So the lowest point is where the bracket is zero."
     }
@@ -150,7 +150,7 @@
     "vertex": {
       "vorzeichen-klammer": {
         "label": "Did not flip the sign of the number in the bracket",
-        "hint": "Check the x-coordinate: the bracket is zero when x is the opposite of the number in the bracket."
+        "hint": "Check the x-coordinate: the bracket is 0 when x is the number with the other sign. For $x + 4$ that is $x = -4$."
       },
       "vorzeichen-e": {
         "label": "Flipped the sign of the number at the end",
@@ -162,21 +162,21 @@
       },
       "vorzeichen-beide": {
         "label": "Flipped both signs",
-        "hint": "Check both coordinates one at a time: only the number in the bracket flips its sign, the number at the end does not."
+        "hint": "Check each coordinate on its own: only the number in the bracket gets the other sign, the number at the end does not."
       }
     },
     "direction": {
       "horizontal": {
         "label": "Did not flip the sign of the number in the bracket",
-        "hint": "Check the direction, left or right: the bracket is zero when x is the opposite of the number in the bracket."
+        "hint": "Check whether it goes left or right: the bracket is 0 when x is the number with the other sign."
       },
       "vertical": {
         "label": "Flipped the sign of the number at the end",
-        "hint": "Check the direction, up or down: the number at the end gives the shift up or down with its own sign."
+        "hint": "Check whether it goes up or down: the number at the end shifts with its sign, plus is up, minus is down."
       },
       "both": {
         "label": "Flipped both directions",
-        "hint": "Check both directions one at a time: only the number in the bracket flips its sign, the number at the end does not."
+        "hint": "Check each direction on its own: only the number in the bracket gets the other sign, the number at the end does not."
       }
     },
     "term": {
@@ -190,7 +190,7 @@
       },
       "vorzeichen-beide": {
         "label": "Flipped both signs",
-        "hint": "Check both signs one at a time: the number in the bracket flips its sign, the number at the end does not."
+        "hint": "Check each sign on its own: the number in the bracket gets the other sign, the number at the end does not."
       },
       "oneShift": {
         "label": "Wrote down only one of the two shifts",
@@ -208,7 +208,7 @@
     "reason": {
       "vorzeichen": {
         "label": "Took the number in the bracket as the x-coordinate",
-        "hint": "Check when the bracket is zero: not at the number that stands in the bracket, but at its opposite."
+        "hint": "Check when the bracket is 0: not at the number that stands in the bracket, but at the number with the other sign."
       },
       "zahl-am-ende": {
         "label": "Thought the number at the end shifts sideways",
@@ -216,7 +216,7 @@
       },
       "quadrat-groesst": {
         "label": "Thought the square is largest there",
-        "hint": "Check how a square behaves: it is never smaller than zero, and zero is its smallest value."
+        "hint": "Check how a square behaves: it is never smaller than 0, and 0 is its smallest value."
       }
     }
   }

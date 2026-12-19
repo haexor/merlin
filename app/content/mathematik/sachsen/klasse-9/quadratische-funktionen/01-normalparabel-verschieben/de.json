@@ -55,7 +55,7 @@
       "text": "Diese Parabel hat ihren Scheitelpunkt bei $S(-3 | 1)$, also 3 Einheiten links. In der Klammer steht aber ein Plus. Das passt zusammen: Der tiefste Punkt liegt dort, wo die Klammer 0 ist. Ein Quadrat ist nie kleiner als 0. $x + 3$ ist 0, wenn $x = -3$ ist. Die Zahl in der Klammer heißt $d$, hier ist $d = 3$. Der Scheitelpunkt liegt bei $x = -3$, also bei $-d$."
     },
     "pruefen": {
-      "text": "So prüfst du, ob $S(-3 | 1)$ stimmt: Setz $x = -3$ in die Gleichung ein und rechne $(-3 + 3)^2 + 1 = 1$. Die Klammer ist 0, übrig bleibt die 1 am Ende. Bei $x = -3$ ist also $y = 1$. Mach diese Probe, wenn du beim Vorzeichen unsicher bist."
+      "text": "So prüfst du, ob $S(-3 | 1)$ stimmt: Setz $x = -3$ in die Gleichung ein und rechne $(-3 + 3)^2 + 1 = 1$. Die Klammer ist 0, übrig bleibt die 1 hinten. Bei $x = -3$ ist also $y = 1$. Mach diese Probe, wenn du beim Vorzeichen unsicher bist."
     },
     "merksatz": {
       "text": "Merk dir die Scheitelpunktform: Das ist die Normalparabel, verschoben. $d$ und $e$ sind Zahlen, die du aus der Gleichung abliest. Der Scheitelpunkt ist $S(-d | e)$. Seine x-Koordinate ist das Gegenteil von $d$, seine y-Koordinate ist $e$. Beispiel: $y = (x + 3)^2 + 1$ hat $d = 3$ und $e = 1$, also $S(-3 | 1)$."
@@ -106,42 +106,42 @@
       "statement": "Gegeben ist die Parabel $y = {{term}}$. Wo liegt ihr Scheitelpunkt $S(x | y)$?",
       "fieldX": "x-Koordinate",
       "fieldY": "y-Koordinate",
-      "hint1": "Die Klammer wird null an genau einer Stelle. Dort liegt der tiefste Punkt der Parabel.",
-      "hint2": "Für welches x ist die Klammer null? Das ist die x-Koordinate. Die Zahl am Ende gibt die y-Koordinate an.",
-      "hint3": "Die Musterlösung zeigt die Schritte: erst die Klammer null setzen, dann den Wert dort ablesen."
+      "hint1": "Der Scheitelpunkt ist der tiefste Punkt. Er liegt dort, wo das Quadrat 0 ist, denn ein Quadrat ist nie kleiner als 0.",
+      "hint2": "Such das x, bei dem die Klammer 0 ergibt. Das ist die x-Koordinate. Die Zahl hinten ist die y-Koordinate.",
+      "hint3": "Die Musterlösung zeigt die Schritte: erst die Klammer gleich 0 setzen, dann den y-Wert dort ablesen."
     },
     "step": {
       "noBracket": "In der Klammer steht keine Zahl, die Parabel ist nicht zur Seite verschoben: $x = 0$.",
       "bracketZero": "Die Klammer ist null bei $x {{sign}} {{size}} = 0$, also bei $x = {{h}}$.",
       "noEnd": "Hinten steht keine Zahl, also ist $y = 0$.",
-      "endLeft": "Dort bleibt nur die Zahl am Ende übrig: $y = {{k}}$.",
+      "endLeft": "Dort bleibt nur die Zahl hinten übrig: $y = {{k}}$.",
       "vertex": "Der Scheitelpunkt ist ${{vertex}}$."
     },
     "richtung": {
       "statement": "Die Parabel $y = {{term}}$ entsteht aus der Normalparabel $y = x^2$ durch eine Verschiebung. Welche ist es?",
       "option": "{{h}} nach {{horizontal}} und {{k}} nach {{vertical}}",
-      "hint1": "Die Zahl in der Klammer verschiebt zur Seite, die Zahl am Ende nach oben oder unten.",
-      "hint2": "Für welches x ist die Klammer null? Liegt dieses x links oder rechts von 0?",
-      "hint3": "Der Scheitelpunkt zeigt die Verschiebung: Er liegt bei $S(-d | e)$, die Normalparabel hat $S(0 | 0)$. Die Musterlösung zeigt die Schritte.",
+      "hint1": "Die Zahl in der Klammer schiebt die Parabel nach links oder rechts. Die Zahl hinten schiebt sie nach oben oder unten.",
+      "hint2": "Such das x, bei dem die Klammer 0 ergibt. Dort liegt der Scheitelpunkt. Schau, ob dieses x links oder rechts von 0 liegt.",
+      "hint3": "Der Scheitelpunkt zeigt die Verschiebung. Bei $y = (x + d)^2 + e$ liegt er bei $S(-d | e)$, bei der Normalparabel bei $S(0 | 0)$. Die Musterlösung zeigt die Schritte.",
       "model": "Der Scheitelpunkt ${{vertex}}$ liegt {{h}} {{horizontal}} und {{k}} {{vertical}} von $S(0 | 0)$."
     },
     "funktionsterm": {
       "statement": "Die Normalparabel $y = x^2$ wird {{h}} Einheiten nach {{horizontal}} und {{k}} Einheiten nach {{vertical}} verschoben. Wie lautet die Gleichung der verschobenen Parabel?",
-      "hint1": "Die Verschiebung zur Seite gehört in die Klammer, die nach oben oder unten hinter die Klammer.",
-      "hint2": "Der Scheitelpunkt ist nach der Verschiebung $S(-d | e)$. Welche Zahl muss also in die Klammer, damit die Klammer dort null wird?",
-      "hint3": "Die Musterlösung zeigt die Schritte: erst den neuen Scheitelpunkt, dann den Term in der Form $y = (x + d)^2 + e$.",
+      "hint1": "Die Verschiebung nach links oder rechts kommt in die Klammer, die nach oben oder unten hinter die Klammer.",
+      "hint2": "Nach der Verschiebung liegt der Scheitelpunkt bei $S(-d | e)$. Die Klammer muss genau beim x des Scheitelpunkts 0 sein. Dafür brauchst du die Zahl mit dem anderen Vorzeichen.",
+      "hint3": "Die Musterlösung zeigt die Schritte: erst den neuen Scheitelpunkt, dann die Gleichung in der Form $y = (x + d)^2 + e$.",
       "model1": "Der Scheitelpunkt wandert nach ${{vertex}}$.",
       "model2": "Die Klammer muss bei $x = {{h}}$ null werden: $x {{sign}} {{size}}$.",
-      "model3": "Die Zahl am Ende ist {{k}}. Die Gleichung ist $y = {{term}}$."
+      "model3": "Die Zahl hinten ist {{k}}. Die Gleichung ist $y = {{term}}$."
     },
     "begruendung": {
       "statement": "Wo liegt der Scheitelpunkt der Parabel $y = {{term}}$ in x-Richtung, und warum? Wähle die Begründung, die stimmt.",
-      "hint1": "Frag dich, wann die Klammer null wird. Dort ist das Quadrat am kleinsten.",
-      "hint2": "Die Klammer ist null, wenn x die Gegenzahl der Zahl in der Klammer ist. Ein Quadrat ist nie kleiner als null.",
-      "hint3": "Die Musterlösung zeigt die Überlegung: erst die Stelle, an der die Klammer null ist, dann der Grund, warum dort der tiefste Punkt liegt.",
+      "hint1": "Der tiefste Punkt liegt dort, wo die Klammer 0 ist. Dort ist das Quadrat am kleinsten.",
+      "hint2": "Die Klammer ist 0, wenn x die Zahl mit dem anderen Vorzeichen ist: Bei $x + 4$ ist es $x = -4$. Ein Quadrat ist nie kleiner als 0.",
+      "hint3": "Die Musterlösung zeigt die Überlegung: erst die Stelle, an der die Klammer 0 ist, dann der Grund, warum dort der tiefste Punkt liegt.",
       "richtig": "Bei $x = {{h}}$: Die Klammer ist dort null, und ein Quadrat ist nie kleiner als null.",
       "vorzeichen": "Bei $x = {{minusH}}$: Die Zahl in der Klammer gibt die x-Koordinate direkt an.",
-      "zahl-am-ende": "Bei $x = {{h}}$: Die Zahl am Ende, ${{k}}$, schiebt die Parabel zur Seite.",
+      "zahl-am-ende": "Bei $x = {{h}}$: Die Zahl hinten, ${{k}}$, schiebt die Parabel zur Seite.",
       "quadrat-groesst": "Bei $x = {{h}}$: Die Klammer ist dort null, und dort ist das Quadrat am größten.",
       "model2": "Ein Quadrat ist nie kleiner als null. Dort, wo die Klammer null ist, liegt also der tiefste Punkt."
     }
@@ -150,11 +150,11 @@
     "vertex": {
       "vorzeichen-klammer": {
         "label": "Vorzeichen der Zahl in der Klammer nicht umgedreht",
-        "hint": "Prüfe die x-Koordinate: Die Klammer ist null, wenn x die Gegenzahl der Zahl in der Klammer ist."
+        "hint": "Prüfe die x-Koordinate: Die Klammer ist 0, wenn x die Zahl mit dem anderen Vorzeichen ist. Bei $x + 4$ ist das $x = -4$."
       },
       "vorzeichen-e": {
-        "label": "Vorzeichen der Zahl am Ende umgedreht",
-        "hint": "Prüfe die y-Koordinate: Die Zahl am Ende steht mit ihrem Vorzeichen für y."
+        "label": "Vorzeichen der Zahl hinten umgedreht",
+        "hint": "Prüfe die y-Koordinate: Sie ist die Zahl hinten, mit ihrem Vorzeichen. Bei $-1$ ist $y = -1$."
       },
       "vertauscht": {
         "label": "x- und y-Koordinate vertauscht",
@@ -162,21 +162,21 @@
       },
       "vorzeichen-beide": {
         "label": "Beide Vorzeichen umgedreht",
-        "hint": "Prüfe beide Koordinaten einzeln: Nur die Zahl in der Klammer dreht ihr Vorzeichen, die Zahl am Ende nicht."
+        "hint": "Prüfe beide Koordinaten einzeln: Nur die Zahl in der Klammer bekommt das andere Vorzeichen, die Zahl hinten nicht."
       }
     },
     "direction": {
       "horizontal": {
         "label": "Vorzeichen der Zahl in der Klammer nicht umgedreht",
-        "hint": "Prüfe die Richtung nach links oder rechts: Die Klammer ist null, wenn x die Gegenzahl der Zahl in der Klammer ist."
+        "hint": "Prüfe, ob es nach links oder rechts geht: Die Klammer ist 0, wenn x die Zahl mit dem anderen Vorzeichen ist."
       },
       "vertical": {
-        "label": "Vorzeichen der Zahl am Ende umgedreht",
-        "hint": "Prüfe die Richtung nach oben oder unten: Die Zahl am Ende gibt die Verschiebung nach oben oder unten mit ihrem Vorzeichen an."
+        "label": "Vorzeichen der Zahl hinten umgedreht",
+        "hint": "Prüfe, ob es nach oben oder unten geht: Die Zahl hinten schiebt mit ihrem Vorzeichen, Plus nach oben, Minus nach unten."
       },
       "both": {
         "label": "Beide Richtungen umgedreht",
-        "hint": "Prüfe beide Richtungen einzeln: Nur die Zahl in der Klammer dreht ihr Vorzeichen, die Zahl am Ende nicht."
+        "hint": "Prüfe beide Richtungen einzeln: Nur die Zahl in der Klammer bekommt das andere Vorzeichen, die Zahl hinten nicht."
       }
     },
     "term": {
@@ -185,38 +185,38 @@
         "hint": "Prüfe die Klammer: Bei einer Verschiebung nach links steht ein Plus in der Klammer, nach rechts ein Minus."
       },
       "vorzeichen-e": {
-        "label": "Vorzeichen der Zahl am Ende umgedreht",
-        "hint": "Prüfe die Zahl am Ende: Nach oben ist sie positiv, nach unten negativ."
+        "label": "Vorzeichen der Zahl hinten umgedreht",
+        "hint": "Prüfe die Zahl hinten: Nach oben ist sie positiv, nach unten negativ."
       },
       "vorzeichen-beide": {
         "label": "Beide Vorzeichen umgedreht",
-        "hint": "Prüfe beide Vorzeichen einzeln: Die Zahl in der Klammer dreht ihr Vorzeichen, die Zahl am Ende nicht."
+        "hint": "Prüfe beide Vorzeichen einzeln: Die Zahl in der Klammer bekommt das andere Vorzeichen, die Zahl hinten nicht."
       },
       "oneShift": {
         "label": "Nur eine der beiden Verschiebungen aufgeschrieben",
-        "hint": "Prüfe, ob beide Verschiebungen im Term vorkommen: die zur Seite in der Klammer, die nach oben oder unten am Ende."
+        "hint": "Prüfe, ob beide Verschiebungen vorkommen: die zur Seite in der Klammer, die nach oben oder unten hinten."
       },
       "bothInBracket": {
         "label": "Beide Zahlen in die Klammer geschrieben",
         "hint": "Prüfe, wohin die Zahl für oben oder unten gehört: Sie steht hinter der Klammer, nicht in ihr."
       },
       "zahlen-vertauscht": {
-        "label": "Zahl in der Klammer und Zahl am Ende vertauscht",
+        "label": "Zahl in der Klammer und Zahl hinten vertauscht",
         "hint": "Prüfe, welche Zahl wohin gehört: In die Klammer kommt die Verschiebung zur Seite, hinter die Klammer die nach oben oder unten."
       }
     },
     "reason": {
       "vorzeichen": {
         "label": "Zahl in der Klammer als x-Koordinate übernommen",
-        "hint": "Prüfe, wann die Klammer null ist: Nicht bei der Zahl, die in der Klammer steht, sondern bei ihrer Gegenzahl."
+        "hint": "Prüfe, wann die Klammer 0 ist: Nicht bei der Zahl, die in der Klammer steht, sondern bei der Zahl mit dem anderen Vorzeichen."
       },
       "zahl-am-ende": {
-        "label": "Zahl am Ende für die Verschiebung zur Seite gehalten",
-        "hint": "Prüfe, wofür die Zahl am Ende steht: Sie schiebt nach oben oder unten, nicht zur Seite."
+        "label": "Zahl hinten für die Verschiebung zur Seite gehalten",
+        "hint": "Prüfe, wofür die Zahl hinten steht: Sie schiebt nach oben oder unten, nicht zur Seite."
       },
       "quadrat-groesst": {
         "label": "Quadrat dort für am größten gehalten",
-        "hint": "Prüfe, wie ein Quadrat sich verhält: Es ist nie kleiner als null, und null ist sein kleinster Wert."
+        "hint": "Prüfe, wie ein Quadrat sich verhält: Es ist nie kleiner als 0, und 0 ist sein kleinster Wert."
       }
     }
   }
