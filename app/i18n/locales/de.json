@@ -303,7 +303,7 @@
     },
     "line": {
       "label": "Zeile {n}",
-      "note": "Umformung, z. B. | − 3",
+      "note": "Umformung, freiwillig: z. B. | − 3",
       "given": "Vorgegeben",
       "gap": "Hier fehlt die Zeile",
       "branch": {
@@ -312,6 +312,7 @@
         "name": "Zweig {name}"
       },
       "add": "Zeile hinzufügen",
+      "noteHint": "Im Feld rechts kannst du aufschreiben, was du von dieser Zeile zur nächsten gerechnet hast, zum Beispiel | − 3 oder | √. Merlin vergleicht es mit der nächsten Zeile und sagt dir, wenn es nicht passt. Du kannst es auch leer lassen.",
       "several": "Hat die Gleichung zwei Lösungen? Schreib jede in eine eigene Zeile, {first} und {second}, oder beide zusammen als {both}.",
       "remove": "Zeile entfernen"
     },
