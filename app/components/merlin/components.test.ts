@@ -98,7 +98,9 @@ describe("what each building block is made of", () => {
     expect(uses("WarmUp", "MathText")).toBe(true);
     expect(source("WarmUp")).toContain("warmup-feedback");
     expect(source("WarmUp")).toContain(":right-id=");
-    expect(source("TaskPractice")).not.toContain("right-id");
+    // A practice task marks a choice as right only when it was the student's own and judged correct; a wrong one never shows the right option.
+    expect(source("TaskPractice")).toContain('props.judgement?.status === "correct" ? text.value');
+    expect(source("TaskPractice")).not.toContain("correctId");
   });
 
   it("TaskPractice says why the final recall has no help, instead of showing nothing", () => {

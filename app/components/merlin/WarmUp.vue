@@ -6,6 +6,7 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
+import { Check } from "@lucide/vue";
 import type { Unit } from "~/content/schema";
 
 type Activation = Extract<Unit["phases"][0], { kind: "activation" }>;
@@ -34,8 +35,11 @@ const wrongId = computed(() => (props.checked && !right.value ? props.picked : u
       @update:model-value="emit('update:picked', $event)"
       @submit="picked !== '' && !checked ? emit('check') : undefined"
     />
-    <div v-if="checked" class="flex flex-col gap-2 rounded-md bg-muted p-4 text-base leading-relaxed" data-testid="warmup-feedback">
-      <p v-if="choice" class="font-medium">{{ right ? t("lesson.activation.right") : t("lesson.activation.wrong") }}</p>
+    <div v-if="checked" :class="['flex flex-col gap-2 rounded-md p-4 text-base leading-relaxed', choice && right ? 'border-2 border-success bg-success/10' : 'bg-muted']" data-testid="warmup-feedback" :data-right="choice && right ? 'true' : undefined">
+      <p v-if="choice" class="flex items-center gap-2 font-medium">
+        <Check v-if="right" class="size-5 text-success" aria-hidden="true" />
+        {{ right ? t("lesson.activation.right") : t("lesson.activation.wrong") }}
+      </p>
       <p v-if="why"><MathText :text="why" /></p>
       <p v-if="phase.reveal"><MathText :text="phase.reveal" /></p>
     </div>

@@ -3,6 +3,9 @@
   gives them. Arrow keys and focus come from the radio group of haex-ui.
 -->
 <script setup lang="ts">
+// The marks after checking win over the plain chosen look: a right tile is green with a tick, never blue.
+import { Check } from "@lucide/vue";
+
 defineProps<{
   options: readonly { readonly id: string; readonly text: string }[];
   modelValue: string;
@@ -25,10 +28,13 @@ const { t } = useI18n();
       :disabled="disabled"
       :class="[
         'flex items-center gap-3 rounded-lg border bg-card p-3 text-left data-[state=checked]:border-primary data-[state=checked]:bg-primary/10',
-        wrongId === option.id ? 'border-tertiary' : rightId === option.id ? 'border-success bg-success/10' : 'border-border',
+        wrongId === option.id ? 'border-tertiary data-[state=checked]:border-tertiary data-[state=checked]:bg-tertiary/10' : rightId === option.id ? 'border-2 border-success bg-success/15 data-[state=checked]:border-success data-[state=checked]:bg-success/15' : 'border-border',
       ]"
+      :data-mark="wrongId === option.id ? 'wrong' : rightId === option.id ? 'right' : undefined"
     >
       <MathText :text="option.text" />
+      <Check v-if="rightId === option.id" class="ml-auto size-5 shrink-0 text-success" aria-hidden="true" />
+      <span v-if="rightId === option.id" class="sr-only">{{ t("answer.choice.right") }}</span>
     </UiRadioGroupTile>
   </ShadcnRadioGroup>
 </template>
