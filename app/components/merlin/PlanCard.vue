@@ -10,20 +10,22 @@ import type { PlanEntry } from "~/stores/plans";
 const props = defineProps<{ entry: PlanEntry; current: boolean; worked: number; skills: number }>();
 const emit = defineEmits<{ choose: [planId: string]; edit: [planId: string]; archive: [planId: string] }>();
 const { t, locale } = useI18n();
+const content = useContent();
 
 const archived = computed(() => props.entry.archivedAt !== null);
 /** A plan the student built can be changed and archived; plans of Merlin and received ones are only chosen. */
 const own = computed(() => props.entry.origin === "self" && !archived.value);
-const date = computed(() => (props.entry.plan.date ? new Date(`${props.entry.plan.date}T12:00:00`).toLocaleDateString(locale.value, { dateStyle: "long" }) : null));
+const plan = computed(() => (props.entry.origin === "merlin" ? content.value.plans.find((candidate) => candidate.id === props.entry.plan.id) ?? props.entry.plan : props.entry.plan));
+const date = computed(() => (plan.value.date ? new Date(`${plan.value.date}T12:00:00`).toLocaleDateString(locale.value, { dateStyle: "long" }) : null));
 </script>
 
 <template>
   <ShadcnCard :data-testid="`plan-${entry.plan.id}`">
     <ShadcnCardHeader>
-      <ShadcnCardTitle>{{ entry.plan.title }}</ShadcnCardTitle>
+      <ShadcnCardTitle>{{ plan.title }}</ShadcnCardTitle>
       <ShadcnCardDescription class="flex flex-wrap items-center gap-2">
         <OriginBadge :origin="entry.origin" :sender-name="entry.senderName" />
-        <span>{{ t("plans.stages", { n: entry.plan.stages.length }) }}</span>
+        <span>{{ t("plans.stages", { n: plan.stages.length }) }}</span>
         <span v-if="skills > 0">{{ t("plans.worked", { worked, total: skills }) }}</span>
         <span v-if="date">{{ t("plans.until", { date }) }}</span>
       </ShadcnCardDescription>
