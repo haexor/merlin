@@ -516,14 +516,21 @@
     "worked": "{worked} von {total} Fertigkeiten erarbeitet",
     "until": "bis {date}",
     "choose": "Wählen",
-    "current": "Aktueller Plan"
+    "current": "Aktueller Plan",
+    "build": "Plan bauen",
+    "edit": "Bearbeiten",
+    "archive": "Archivieren"
   },
   "route": {
     "noPlanTitle": "Noch kein Plan",
     "noPlan": "Such dir erst einen Plan aus, dann zeigt Merlin dir die Route.",
     "toPlans": "Zur Planwahl",
     "changePlan": "Plan wechseln",
-    "finished": "Du bist durch den ganzen Plan. Stark!"
+    "finished": "Du bist durch den ganzen Plan. Stark!",
+    "dateOver": "Das Datum von „{title}“ ist vorbei. Willst du den Plan archivieren? Dein Lernstand bleibt.",
+    "archive": "Archivieren",
+    "notYet": "Noch nicht",
+    "dayPlan": "Tagesplan"
   },
   "today": {
     "next": "Als Nächstes",
@@ -567,5 +574,46 @@
     "done": "Das war die Wiederholung. Die Route zeigt dir, wie es weitergeht.",
     "noneTitle": "Gerade ist nichts fällig",
     "none": "Es gibt im Moment nichts zu wiederholen."
+  },
+  "picker": {
+    "search": "Modul suchen",
+    "none": "Dazu gibt es kein Modul.",
+    "minutes": "etwa {n} Minuten",
+    "taken": "schon im Plan"
+  },
+  "hint": {
+    "because": "Vor „{module}“ solltest du „{before}“ gemacht haben. Dafür hast du noch keinen Stern.",
+    "noModule": "Für „{module}“ fehlt dir noch eine Grundlage, und dazu gibt es noch kein Modul.",
+    "insert": "Davor einfügen",
+    "keep": "So lassen"
+  },
+  "dayplan": {
+    "tight": "Bis dahin wird es knapp. Ein Vorschlag: Fang mit dem Sprungtest an und nimm zuerst, was du noch nicht so gut kannst.",
+    "free": "Frei",
+    "today": "Heute geplant: {n} Modul | Heute geplant: {n} Module",
+    "title": "Tagesplan"
+  },
+  "editor": {
+    "name": "Name des Plans",
+    "date": "Bis wann? (kann leer bleiben)",
+    "noDate": "Kein Datum",
+    "empty": "Füge Module aus der Bibliothek hinzu.",
+    "stage": "Etappe {n}",
+    "newStage": "Etappe {n}",
+    "addStage": "Etappe hinzufügen",
+    "removeStage": "Etappe entfernen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "remove": "Entfernen",
+    "unknown": "Dieses Modul gibt es nicht mehr.",
+    "duration": "Insgesamt etwa {n} Minuten"
+  },
+  "build": {
+    "title": "Plan bauen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "newPlanTitle": "Mein Plan",
+    "back": "Zu den Plänen",
+    "error": "Der Plan lässt sich so noch nicht speichern."
   }
 }

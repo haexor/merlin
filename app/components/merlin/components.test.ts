@@ -22,6 +22,7 @@ const COMPONENTS = [
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "MerlinFigure", "Celebration", "TaskPractice", "UnitRunner",
   "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion", "WarmUp",
   "OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice",
+  "ModulePicker", "PrerequisiteHint", "DayPlan", "PlanEditor",
 ] as const;
 
 const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
@@ -351,7 +352,7 @@ function staticKeys(name: string): string[] {
 const lookup = (messages: unknown, key: string): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
 
 describe("the building blocks of the route", () => {
-  const ROUTE = ["OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice"] as const;
+  const ROUTE = ["OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice", "ModulePicker", "PrerequisiteHint", "DayPlan", "PlanEditor"] as const;
 
   for (const name of ROUTE) {
     it(`${name} finds all its plain texts in German and English`, () => {
@@ -446,6 +447,39 @@ describe("the building blocks of the route", () => {
     expect(source("RoundPractice")).toContain('<slot name="result"');
     expect(source("RoundPractice")).toContain("settleStars");
     expect(source("RoundPractice")).toContain("emit(\"finished\"");
+  });
+
+  it("PlanEditor adds, removes and moves modules with the icon buttons of haex-ui, has stages, and shows the total duration", () => {
+    for (const tag of ["UiInput", "ShadcnDatePicker", "ModulePicker", "PrerequisiteHint", "UiButtonMoveUp", "UiButtonMoveDown", "UiButtonDelete", "ShadcnItem"]) expect(uses("PlanEditor", tag), tag).toBe(true);
+    const text = source("PlanEditor");
+    for (const name of ["addModule", "removeModule", "moveModule", "addStage", "insertBefore", "missingPrerequisites"]) expect(text, name).toContain(name);
+    expect(text).toContain("editor.duration");
+    expect(text).toContain("editor.empty");
+    expect(text).toContain("update:modelValue");
+  });
+
+  it("ModulePicker searches the library with ShadcnCommand and shows the duration and the origin of each module", () => {
+    expect(uses("ModulePicker", "ShadcnCommand")).toBe(true);
+    expect(uses("ModulePicker", "OriginBadge")).toBe(true);
+    expect(source("ModulePicker")).toContain("estimatedMinutes");
+    expect(source("ModulePicker")).toContain("emit('add'");
+  });
+
+  it("PrerequisiteHint is a neutral alert with 'davor einfügen' only when a module teaches the skill, and 'so lassen'", () => {
+    expect(uses("PrerequisiteHint", "ShadcnAlert")).toBe(true);
+    const text = source("PrerequisiteHint");
+    expect(text).toContain("emit('insert'");
+    expect(text).toContain("emit('keep'");
+    expect(text).toMatch(/v-if="[^"]*teachingTitle/);
+    expect(text).not.toMatch(/variant="warning"|destructive/);
+  });
+
+  it("DayPlan lists the days without a countdown or a warning colour, and says 'knapp' calmly with the proposal", () => {
+    const text = source("DayPlan");
+    expect(uses("DayPlan", "ShadcnAlert")).toBe(true);
+    expect(text).toContain("dayplan.tight");
+    expect(text).not.toMatch(/variant="warning"|destructive|text-warning|bg-warning/);
+    expect(parse(text).descriptor.template?.content ?? "").not.toMatch(/daysLeft|countdown|remaining|noch \d/i);
   });
 
   it("LessonSteps has the words of the six steps, and UnitRunner maps the steps onto the phases it keeps", () => {

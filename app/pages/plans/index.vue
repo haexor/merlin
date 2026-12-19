@@ -1,7 +1,7 @@
 <!--
   The choice of plans (DESIGN.md section 4, `PlanCard`): the plans of Merlin first, then the student's
   own and the received ones, the archived ones folded away below. "Wählen" makes a plan the current one
-  and leads to the route. Nothing here deletes a plan.
+  and leads to the route; a plan of the student's own can be edited or archived. Nothing here deletes a plan.
 -->
 <script setup lang="ts">
 import { computed } from "vue";
@@ -20,6 +20,8 @@ async function choose(planId: string): Promise<void> {
   await plans.select(planId);
   await push("/");
 }
+const edit = (planId: string) => push({ path: "/plans/build", query: { id: planId } });
+const archive = (planId: string): Promise<void> => plans.archive(planId, Date.now());
 </script>
 
 <template>
@@ -38,7 +40,8 @@ async function choose(planId: string): Promise<void> {
       <section class="flex flex-col gap-3" data-testid="plans-own">
         <h2 class="text-base font-semibold">{{ t("plans.mine") }}</h2>
         <p v-if="own.length === 0" class="text-sm text-muted-foreground">{{ t("plans.none") }}</p>
-        <PlanCard v-for="entry in own" :key="entry.plan.id" :entry="entry" :current="plans.current?.plan.id === entry.plan.id" v-bind="summaryOf(entry.plan)" @choose="choose" />
+        <ShadcnButton as-child variant="secondary" class="self-start" data-testid="plan-build"><NuxtLink to="/plans/build">{{ t("plans.build") }}</NuxtLink></ShadcnButton>
+        <PlanCard v-for="entry in own" :key="entry.plan.id" :entry="entry" :current="plans.current?.plan.id === entry.plan.id" v-bind="summaryOf(entry.plan)" @choose="choose" @edit="edit" @archive="archive" />
       </section>
       <ShadcnCollapsible v-if="plans.archived.length > 0" data-testid="plans-archived">
         <ShadcnCollapsibleTrigger as-child><ShadcnButton type="button" variant="ghost" size="sm">{{ t("plans.archived") }}</ShadcnButton></ShadcnCollapsibleTrigger>

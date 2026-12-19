@@ -8,10 +8,12 @@ import { computed } from "vue";
 import type { PlanEntry } from "~/stores/plans";
 
 const props = defineProps<{ entry: PlanEntry; current: boolean; worked: number; skills: number }>();
-const emit = defineEmits<{ choose: [planId: string] }>();
+const emit = defineEmits<{ choose: [planId: string]; edit: [planId: string]; archive: [planId: string] }>();
 const { t, locale } = useI18n();
 
 const archived = computed(() => props.entry.archivedAt !== null);
+/** A plan the student built can be changed and archived; plans of Merlin and received ones are only chosen. */
+const own = computed(() => props.entry.origin === "self" && !archived.value);
 const date = computed(() => (props.entry.plan.date ? new Date(`${props.entry.plan.date}T12:00:00`).toLocaleDateString(locale.value, { dateStyle: "long" }) : null));
 </script>
 
@@ -26,11 +28,13 @@ const date = computed(() => (props.entry.plan.date ? new Date(`${props.entry.pla
         <span v-if="date">{{ t("plans.until", { date }) }}</span>
       </ShadcnCardDescription>
     </ShadcnCardHeader>
-    <ShadcnCardFooter>
+    <ShadcnCardFooter class="flex flex-wrap gap-2">
       <ShadcnButton v-if="!archived" type="button" :disabled="current" :variant="current ? 'secondary' : 'default'" data-testid="plan-choose" @click="emit('choose', entry.plan.id)">
         {{ current ? t("plans.current") : t("plans.choose") }}
       </ShadcnButton>
       <ShadcnBadge v-else variant="outline">{{ t("plans.archivedMark") }}</ShadcnBadge>
+      <ShadcnButton v-if="own" type="button" variant="ghost" size="sm" data-testid="plan-edit" @click="emit('edit', entry.plan.id)">{{ t("plans.edit") }}</ShadcnButton>
+      <ShadcnButton v-if="own" type="button" variant="ghost" size="sm" data-testid="plan-archive" @click="emit('archive', entry.plan.id)">{{ t("plans.archive") }}</ShadcnButton>
     </ShadcnCardFooter>
   </ShadcnCard>
 </template>

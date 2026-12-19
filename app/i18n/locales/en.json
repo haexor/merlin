@@ -516,14 +516,21 @@
     "worked": "{worked} of {total} skills worked out",
     "until": "until {date}",
     "choose": "Choose",
-    "current": "Current plan"
+    "current": "Current plan",
+    "build": "Build a plan",
+    "edit": "Edit",
+    "archive": "Archive"
   },
   "route": {
     "noPlanTitle": "No plan yet",
     "noPlan": "Pick a plan first, then Merlin shows you the route.",
     "toPlans": "Go to the plans",
     "changePlan": "Change plan",
-    "finished": "You are through the whole plan. Well done!"
+    "finished": "You are through the whole plan. Well done!",
+    "dateOver": "The date of “{title}” is over. Do you want to archive the plan? Your progress stays.",
+    "archive": "Archive",
+    "notYet": "Not yet",
+    "dayPlan": "Daily plan"
   },
   "today": {
     "next": "Next up",
@@ -567,5 +574,46 @@
     "done": "That was the repetition. The route shows you how to go on.",
     "noneTitle": "Nothing is due right now",
     "none": "There is nothing to repeat at the moment."
+  },
+  "picker": {
+    "search": "Search for a module",
+    "none": "There is no module for that.",
+    "minutes": "about {n} minutes",
+    "taken": "already in the plan"
+  },
+  "hint": {
+    "because": "Before “{module}” you should have done “{before}”. You have no star for it yet.",
+    "noModule": "For “{module}” you are missing a basis, and there is no module for it yet.",
+    "insert": "Insert before",
+    "keep": "Leave it"
+  },
+  "dayplan": {
+    "tight": "Until then it gets tight. A suggestion: start with the placement test and take first what you do not know so well yet.",
+    "free": "Free",
+    "today": "Planned for today: {n} module | Planned for today: {n} modules",
+    "title": "Daily plan"
+  },
+  "editor": {
+    "name": "Name of the plan",
+    "date": "Until when? (can stay empty)",
+    "noDate": "No date",
+    "empty": "Add modules from the library.",
+    "stage": "Stage {n}",
+    "newStage": "Stage {n}",
+    "addStage": "Add a stage",
+    "removeStage": "Remove the stage",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "unknown": "This module no longer exists.",
+    "duration": "About {n} minutes in total"
+  },
+  "build": {
+    "title": "Build a plan",
+    "save": "Save",
+    "saved": "Saved",
+    "newPlanTitle": "My plan",
+    "back": "Back to the plans",
+    "error": "The plan cannot be saved like this yet."
   }
 }

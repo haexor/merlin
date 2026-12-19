@@ -8,7 +8,16 @@ import { computed } from "vue";
 import type { Station } from "~/lib/plan/route";
 import type { DailyGoal } from "~/lib/progress/vocabulary";
 
-const props = defineProps<{ next: Station | null; finished: boolean; goal: DailyGoal; dueRepetition: boolean; /** The title of the module or stage the next step is about. */ subject?: string }>();
+const props = defineProps<{
+  next: Station | null;
+  finished: boolean;
+  goal: DailyGoal;
+  dueRepetition: boolean;
+  /** The title of the module or stage the next step is about. */
+  subject?: string;
+  /** For a plan with a date: how many new modules the day plan has for today. */
+  plannedModules?: number;
+}>();
 const emit = defineEmits<{ start: [station: Station]; goal: [] }>();
 const { t } = useI18n();
 
@@ -37,6 +46,7 @@ const label = computed(() => {
         <span v-if="subject && !finished">{{ subject }}</span>
         <ShadcnBadge v-if="dueRepetition" variant="secondary" data-testid="due-badge">{{ t("today.due") }}</ShadcnBadge>
       </ShadcnCardDescription>
+      <p v-if="plannedModules !== undefined && !finished" class="text-sm text-muted-foreground" data-testid="today-planned">{{ t("dayplan.today", { n: plannedModules }, plannedModules) }}</p>
     </ShadcnCardHeader>
     <ShadcnCardContent v-if="locked" class="text-sm text-muted-foreground" data-testid="today-locked">{{ t("today.locked") }}</ShadcnCardContent>
     <ShadcnCardFooter class="flex flex-wrap items-center justify-between gap-2">

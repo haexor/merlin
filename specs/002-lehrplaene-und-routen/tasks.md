@@ -200,25 +200,25 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 ### Tests
 
-- [ ] T049 [P] [US2] Test `app/lib/plan/schedule.test.ts`:
+- [x] T049 [P] [US2] Test `app/lib/plan/schedule.test.ts`:
   - `distribute(plan, route, dailyGoal, due, today, date)` verteilt offene Stationen in Planreihenfolge auf die Tage von heute bis zum Tag vor dem Datum;
   - je Tag höchstens so viele neue Module, wie das Tagesziel erlaubt (`one_unit` 1, `two_units` 2, `repetition_only` 0), dazu fällige Wiederholungen;
   - Check am letzten Tag vor dem Datum;
   - bei zu wenig Tagen `tight: true` und eine Reihenfolge, die mit dem Sprungtest beginnt und Fertigkeiten mit weniger Sternen vorzieht (FR-021);
   - neues Datum oder verpasste Tage verteilen ab heute neu, ohne Erledigtes zurückzusetzen (FR-022) (SC-012).
-- [ ] T050 [P] [US2] Test `app/components/merlin/components.test.ts` erweitern für `PlanEditor` (Hinzufügen, Entfernen, Umordnen mit `move-up`/`move-down`, Etappen anlegen, Gesamtdauer sichtbar), `ModulePicker`, `PrerequisiteHint` („davor einfügen“ fügt das lehrende Modul davor ein, „so lassen“ ändert nichts), `DayPlan` (kein Countdown, keine Warnfarbe).
+- [x] T050 [P] [US2] Test `app/components/merlin/components.test.ts` erweitern für `PlanEditor` (Hinzufügen, Entfernen, Umordnen mit `move-up`/`move-down`, Etappen anlegen, Gesamtdauer sichtbar), `ModulePicker`, `PrerequisiteHint` („davor einfügen“ fügt das lehrende Modul davor ein, „so lassen“ ändert nichts), `DayPlan` (kein Countdown, keine Warnfarbe).
 
 ### Umsetzung
 
-- [ ] T051 [US2] `DESIGN.md`: Zeilen für `PlanEditor`, `ModulePicker`, `PrerequisiteHint`, `DayPlan`; `TodayCard` Variante „mit Datum“ ausführen.
-- [ ] T052 [US2] `app/lib/plan/schedule.ts` neu nach T049.
-- [ ] T053 [P] [US2] `app/components/merlin/ModulePicker.vue`: `ShadcnCommand` über die Bibliothek mit Titel, Dauer, `OriginBadge`.
-- [ ] T054 [P] [US2] `app/components/merlin/PrerequisiteHint.vue`: `ShadcnAlert` neutral, Grund, Aktionen „davor einfügen“ und „so lassen“.
-- [ ] T055 [P] [US2] `app/components/merlin/DayPlan.vue`: Liste der Tage mit Stationen; bei `tight` ein ruhiger `ShadcnAlert` mit dem Vorschlag.
-- [ ] T056 [US2] `app/components/merlin/PlanEditor.vue`: Name (`UiInput`), Datum (`ShadcnDatePicker`), Etappen mit Modulen (`ShadcnItem`, `UiButton` `move-up`/`move-down`/`delete`), `ModulePicker`, `PrerequisiteHint` je Warnung aus `missingPrerequisites`, Gesamtdauer. Merlin ändert den Plan nie selbst (FR-018). Abhängig von T053, T054.
-- [ ] T057 [US2] `app/pages/plans/build.vue` neu: neuer oder bestehender eigener Plan; Speichern mit `origin: "self"` und `forClass: false`; nach dem Speichern `DayPlan`, wenn ein Datum gesetzt ist.
-- [ ] T058 [US2] Route und `TodayCard` für Pläne mit Datum: heutiger Anteil aus `distribute`. Ist das Datum vorbei, fragt `app/pages/index.vue` einmal, ob archiviert werden soll (FR-023); `plans.archive`.
-- [ ] T059 [US2] Texte dieser Phase in `app/i18n/locales/de.json` und `en.json`.
+- [x] T051 [US2] `DESIGN.md`: Zeilen für `PlanEditor`, `ModulePicker`, `PrerequisiteHint`, `DayPlan`; `TodayCard` Variante „mit Datum“ ausführen.
+- [x] T052 [US2] `app/lib/plan/schedule.ts` neu nach T049.
+- [x] T053 [P] [US2] `app/components/merlin/ModulePicker.vue`: `ShadcnCommand` über die Bibliothek mit Titel, Dauer, `OriginBadge`.
+- [x] T054 [P] [US2] `app/components/merlin/PrerequisiteHint.vue`: `ShadcnAlert` neutral, Grund, Aktionen „davor einfügen“ und „so lassen“.
+- [x] T055 [P] [US2] `app/components/merlin/DayPlan.vue`: Liste der Tage mit Stationen; bei `tight` ein ruhiger `ShadcnAlert` mit dem Vorschlag.
+- [x] T056 [US2] `app/components/merlin/PlanEditor.vue`: Name (`UiInput`), Datum (`ShadcnDatePicker`), Etappen mit Modulen (`ShadcnItem`, `UiButton` `move-up`/`move-down`/`delete`), `ModulePicker`, `PrerequisiteHint` je Warnung aus `missingPrerequisites`, Gesamtdauer. Merlin ändert den Plan nie selbst (FR-018). Abhängig von T053, T054.
+- [x] T057 [US2] `app/pages/plans/build.vue` neu: neuer oder bestehender eigener Plan; Speichern mit `origin: "self"` und `forClass: false`; nach dem Speichern `DayPlan`, wenn ein Datum gesetzt ist.
+- [x] T058 [US2] Route und `TodayCard` für Pläne mit Datum: heutiger Anteil aus `distribute`. Ist das Datum vorbei, fragt `app/pages/index.vue` einmal, ob archiviert werden soll (FR-023); `plans.archive`.
+- [x] T059 [US2] Texte dieser Phase in `app/i18n/locales/de.json` und `en.json`.
 
 **Checkpoint**: Eigene Pläne mit Datum laufen als Route; der Lernstand ist mit dem Sachsen-Plan geteilt.
 
