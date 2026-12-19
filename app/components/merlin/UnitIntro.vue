@@ -6,7 +6,7 @@
 -->
 <script setup lang="ts">
 import { computed } from "vue";
-import { PHASE_KINDS } from "~/lib/lesson/flow";
+import { MODULE_STEPS } from "~/lib/lesson/flow";
 import { creditLine, photosOfFigure } from "~/lib/scene/photos";
 import type { Unit } from "~/content/schema";
 
@@ -56,9 +56,9 @@ const credits = computed(() => [...photosOfFigure(props.unit.intro.figure), ...p
     <section class="flex flex-col gap-2" data-testid="unit-course">
       <h2 class="text-base font-semibold">{{ t("lesson.intro.course") }}</h2>
       <ol class="flex flex-col gap-1 text-base leading-relaxed">
-        <li v-for="(kind, index) in PHASE_KINDS" :key="kind" class="flex gap-3">
+        <li v-for="(step, index) in MODULE_STEPS" :key="step" class="flex gap-3">
           <span class="w-5 shrink-0 text-right text-muted-foreground">{{ index + 1 }}</span>
-          <span><span class="font-medium">{{ t(`lesson.phase.${kind}`) }}</span><span class="text-muted-foreground"> – {{ t(`lesson.intro.steps.${kind}`) }}</span></span>
+          <span><span class="font-medium">{{ t(`lesson.step.${step}`) }}</span><span class="text-muted-foreground"> – {{ t(`lesson.intro.stepText.${step}`) }}</span></span>
         </li>
       </ol>
     </section>

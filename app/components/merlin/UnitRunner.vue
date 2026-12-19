@@ -1,6 +1,6 @@
 <!--
   A unit from the first phase to the last, in the layout `lesson` (DESIGN.md sections 4 and 5,
-  `UnitRunner`). The way back to the overview and the six phases to choose from are in the header of
+  `UnitRunner`). The way back to the route and the six steps of the module to choose from are in the header of
   the vault window (`useWindowHeader`); where the host has none, a slim bar of the page shows the same.
   There is no permanent header with Merlin: he greets at the start and cheers at the end. The main
   area holds the thought or the task, the footer the one main action. All rules are in app/lib/lesson
@@ -15,7 +15,7 @@ import { ArrowLeft } from "@lucide/vue";
 import { computed, ref } from "vue";
 import { figureOfStep, sceneOfStep } from "~/content/sceneRefs";
 import type { Skill, Unit } from "~/content/schema";
-import { PHASE_KINDS } from "~/lib/lesson/flow";
+import { MODULE_STEPS, moduleStepOf } from "~/lib/lesson/flow";
 import { lessonHeader } from "~/lib/lesson/header";
 import type { RecallRequirement } from "~/lib/stars/rules";
 import type { Star } from "~/lib/progress/vocabulary";
@@ -37,11 +37,11 @@ const atIntro = computed(() => run.kind.value === "activation" && step.value ===
 const { push } = useRouter();
 
 // The way back and the phases belong in the header of the vault window; the page draws them only without one.
-const phaseIndex = computed(() => (run.kind.value === "finished" ? null : run.position.value.phase));
+const stepIndex = computed(() => (run.kind.value === "finished" ? null : MODULE_STEPS.indexOf(moduleStepOf(run.position.value.phase, step.value, props.unit))));
 const header = computed(() =>
-  lessonHeader({ overview: t("lesson.overview"), title: props.unit.title, phasesLabel: t("lesson.steps.label"), phases: PHASE_KINDS.map((kind) => t(`lesson.phase.${kind}`)) }, phaseIndex.value),
+  lessonHeader({ overview: t("lesson.toRoute"), title: props.unit.title, stepsLabel: t("lesson.steps.label"), steps: MODULE_STEPS.map((name) => t(`lesson.step.${name}`)) }, stepIndex.value),
 );
-const { inPage } = useWindowHeader(header, (action) => (action.kind === "overview" ? void push("/") : void run.goToPhase(action.index)));
+const { inPage } = useWindowHeader(header, (action) => (action.kind === "overview" ? void push("/") : void run.goToStep(MODULE_STEPS[action.index]!)));
 
 const theoryStep = computed(() => (phase.value?.kind === "theory" ? phase.value.steps[step.value] : undefined));
 /** The situation is told once, at the first thought of a context, and not again at every thought after it. */
@@ -91,9 +91,9 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
   <NuxtLayout name="lesson" :centered="theoryStep !== undefined">
     <template v-if="inPage" #toolbar>
       <ShadcnButton as-child variant="ghost" size="sm">
-        <NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("lesson.overview") }}</NuxtLink>
+        <NuxtLink to="/"><ArrowLeft class="size-4" aria-hidden="true" />{{ t("lesson.toRoute") }}</NuxtLink>
       </ShadcnButton>
-      <LessonSteps v-if="phaseIndex !== null" :current="phaseIndex" @select="run.goToPhase($event)" />
+      <LessonSteps v-if="stepIndex !== null" :current="stepIndex" @select="run.goToStep(MODULE_STEPS[$event]!)" />
     </template>
 
     <div v-if="!run.loaded.value" class="flex flex-col gap-3" data-testid="connecting">
@@ -154,7 +154,7 @@ const main = computed<{ label: string; act: () => void; disabled?: boolean }>(()
       <ShadcnButton v-if="run.loaded.value && run.kind.value !== 'finished'" type="button" :disabled="main.disabled" @click="main.act()">{{ main.label }}</ShadcnButton>
       <div v-else-if="run.loaded.value" class="flex gap-2">
         <ShadcnButton type="button" variant="secondary" data-testid="again" @click="run.goToPhase(0)">{{ t("lesson.done.again") }}</ShadcnButton>
-        <ShadcnButton as-child data-testid="to-overview"><NuxtLink to="/">{{ t("lesson.overview") }}</NuxtLink></ShadcnButton>
+        <ShadcnButton as-child data-testid="to-overview"><NuxtLink to="/">{{ t("lesson.toRoute") }}</NuxtLink></ShadcnButton>
       </div>
     </template>
   </NuxtLayout>

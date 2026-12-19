@@ -1,7 +1,7 @@
 /**
  * The plans in the app: the curricula of Merlin, which come with the app, and the plans of the student
  * from the vault (built by themselves, received from a contact, read from a file), in one list with
- * their origin. Also the current plan and the groups chosen in the plans, which are kept in the
+ * their origin. Also the current plan, the groups chosen in the plans and the default goal of the day, which are kept in the
  * settings. The storages come from outside (`connect`), so the store is the same over the vault and over
  * memory in tests. There is no action that deletes a plan: a plan is archived (FR-023).
  */
@@ -9,6 +9,7 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { toPlan, toRow, type Plan, type RowInfo } from "~/content/curriculum";
 import { archivePlan, listPlans, savePlan, type PlanRow, type PlanStorage } from "~/lib/plan/storage";
+import type { DailyGoal } from "~/lib/progress/vocabulary";
 import { readSettings, writeSettings, type PlanChoices, type Settings, type SettingsStorage } from "~/lib/progress/settings";
 
 export interface PlanStorages {
@@ -102,5 +103,11 @@ export const usePlansStore = defineStore("plans", () => {
     await reload();
   }
 
-  return { merlin, entries, active, archived, current, settings, isLoaded, connect, reload, select, save, archive, choose, choicesOf };
+  /** The goal of the day that new sessions start with; the student can change it at any time. */
+  async function setDailyGoal(goal: DailyGoal): Promise<void> {
+    await writeSettings(connected().settings, { defaultDailyGoal: goal });
+    await reload();
+  }
+
+  return { setDailyGoal, merlin, entries, active, archived, current, settings, isLoaded, connect, reload, select, save, archive, choose, choicesOf };
 });

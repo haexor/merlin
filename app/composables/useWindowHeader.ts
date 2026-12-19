@@ -42,7 +42,7 @@ export function useWindowHeader(description: Ref<HeaderDescription>, onAction: (
     void nuxtApp.$haexVault?.client.header.set({}).catch(() => undefined);
   });
 
-  /** Whether the page has to draw the way back and the phases itself. */
+  /** Whether the page has to draw the way back and the steps itself. */
   const inPage = computed(() => applied.value === false);
   return { applied, inPage };
 }

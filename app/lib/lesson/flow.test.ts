@@ -2,12 +2,16 @@ import { describe, expect, it } from "vitest";
 import { parseUnit, type Unit } from "~/content/schema";
 import {
   FRESH_TASK,
+  MODULE_STEPS,
   PHASE_KINDS,
   START,
   attemptPhaseOf,
+  firstPositionOf,
   giveUp,
   helpAllowed,
   modelSolutionVisible,
+  moduleStepOf,
+  moduleStepStates,
   next,
   nextHelpLevel,
   previous,
@@ -173,5 +177,54 @@ describe("phaseStates: what the phase bar shows", () => {
   it("marks every phase done when the unit is finished", async () => {
     const { phaseStates } = await import("./flow");
     expect(phaseStates(6)).toEqual(["done", "done", "done", "done", "done", "done"]);
+  });
+});
+
+describe("the six steps of a module (R10)", () => {
+  const procedure: Unit = { ...unit, kind: "procedure" };
+
+  it("names the six steps in the order of the course", () => {
+    expect(MODULE_STEPS).toEqual(["goal", "connect", "explore", "order", "practice", "think"]);
+  });
+
+  it("maps the places of a concept module: the example belongs to practising, the rule step to ordering", () => {
+    expect(walk().map((position) => moduleStepOf(position.phase, position.step, unit))).toEqual([
+      "goal", "connect",
+      "explore", "explore", "order",
+      "practice", "practice",
+      "practice", "practice",
+      "practice", "practice",
+      "practice", "practice", "practice",
+    ]);
+  });
+
+  it("maps the worked example of a procedure module to exploring, where it is shown first", () => {
+    expect(moduleStepOf(2, 0, procedure)).toBe("explore");
+    expect(moduleStepOf(2, 1, procedure)).toBe("explore");
+    expect(moduleStepOf(3, 0, procedure)).toBe("practice");
+  });
+
+  it("is thinking further on the closing screen, where the open application question is", () => {
+    expect(moduleStepOf(6, 0, unit)).toBe("think");
+  });
+
+  it("starts a step at its first place", () => {
+    expect(firstPositionOf(unit, "goal")).toEqual({ phase: 0, step: 0 });
+    expect(firstPositionOf(unit, "connect")).toEqual({ phase: 0, step: 1 });
+    expect(firstPositionOf(unit, "explore")).toEqual({ phase: 1, step: 0 });
+    expect(firstPositionOf(unit, "order")).toEqual({ phase: 1, step: 2 });
+    expect(firstPositionOf(unit, "practice")).toEqual({ phase: 2, step: 0 });
+    expect(firstPositionOf(procedure, "practice")).toEqual({ phase: 3, step: 0 });
+    expect(firstPositionOf(unit, "think")).toEqual({ phase: 6, step: 0 });
+    for (const step of MODULE_STEPS) {
+      const at = firstPositionOf(unit, step);
+      expect(moduleStepOf(at.phase, at.step, unit)).toBe(step);
+    }
+  });
+
+  it("shows the steps before the current one as done, like the phase bar did", () => {
+    expect(moduleStepStates(0)).toEqual(["current", "upcoming", "upcoming", "upcoming", "upcoming", "upcoming"]);
+    expect(moduleStepStates(4)).toEqual(["done", "done", "done", "done", "current", "upcoming"]);
+    expect(moduleStepStates(null)).toEqual(["done", "done", "done", "done", "done", "done"]);
   });
 });

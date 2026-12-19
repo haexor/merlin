@@ -119,3 +119,58 @@ export type PhaseState = "done" | "current" | "upcoming";
 /** What the phase bar shows for each of the six phases when the student is in phase `current` (6 or more: the unit is finished). */
 export const phaseStates = (current: number): PhaseState[] =>
   PHASE_KINDS.map((_kind, index): PhaseState => (index < current ? "done" : index === current ? "current" : "upcoming"));
+
+// ---------------------------------------------------------------- the six steps of a module
+
+/** The course of a module as the student sees it (research.md R10): a view on the six phases, which stay as they are in the record. */
+export const MODULE_STEPS = ["goal", "connect", "explore", "order", "practice", "think"] as const;
+export type ModuleStep = (typeof MODULE_STEPS)[number];
+
+/** The index of the theory step that states the rule, which is "Ordnen". */
+const ruleStepIndex = (unit: Unit): number => {
+  const theory = unit.phases[1];
+  return theory.kind === "theory" ? theory.steps.findIndex((step) => step.role === "rule") : -1;
+};
+
+/**
+ * The step of the course a place belongs to. The intro is "Frage und Ziel", the warm-up "Anknüpfen", the
+ * thoughts of the theory "Erkunden" except the rule, which is "Ordnen". The worked example is
+ * "Erkunden" for a procedure (it is shown first) and "Üben" for a concept. A phase beyond the last is the
+ * closing screen with the open question: "Weiterdenken".
+ */
+export function moduleStepOf(phase: number, step: number, unit: Unit): ModuleStep {
+  const content = unit.phases[phase];
+  if (!content) return "think";
+  switch (content.kind) {
+    case "activation":
+      return step === 0 ? "goal" : "connect";
+    case "theory":
+      return step === ruleStepIndex(unit) ? "order" : "explore";
+    case "workedExample":
+      return unit.kind === "procedure" ? "explore" : "practice";
+    default:
+      return "practice";
+  }
+}
+
+/** The first place of a step: where choosing the step in the row of steps goes. */
+export function firstPositionOf(unit: Unit, step: ModuleStep): Position {
+  switch (step) {
+    case "goal":
+      return { phase: 0, step: 0 };
+    case "connect":
+      return { phase: 0, step: 1 };
+    case "explore":
+      return { phase: 1, step: 0 };
+    case "order":
+      return { phase: 1, step: Math.max(0, ruleStepIndex(unit)) };
+    case "practice":
+      return { phase: unit.kind === "procedure" ? 3 : 2, step: 0 };
+    default:
+      return { phase: unit.phases.length, step: 0 };
+  }
+}
+
+/** What the row of steps shows when the student is in step `current` (`null`: the unit is finished). */
+export const moduleStepStates = (current: number | null): PhaseState[] =>
+  MODULE_STEPS.map((_step, index): PhaseState => (current === null || index < current ? "done" : index === current ? "current" : "upcoming"));

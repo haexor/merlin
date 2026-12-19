@@ -66,3 +66,29 @@ describe("layout lesson (DESIGN.md section 5)", () => {
     expect(html).not.toMatch(/#[0-9a-f]{3,8}\b|oklch\(|rgb\(/i);
   });
 });
+
+describe("layout default with the region aside (DESIGN.md section 5)", () => {
+  const html = template("default");
+
+  it("has an optional region aside, which only takes room when a page fills it", () => {
+    expect(html).toContain('<slot name="aside"');
+    expect(html).toMatch(/\$slots\.aside/);
+    expect(html).toContain("<aside");
+  });
+
+  it("puts the aside next to the content from wide, and below that folded in above the content", () => {
+    expect(html).toMatch(/wide:grid/);
+    expect(html).toMatch(/wide:hidden/);
+    expect(html).toMatch(/hidden[^"']*wide:block|wide:block[^"']*hidden/);
+    expect(html).toContain("ShadcnCollapsible");
+  });
+
+  it("keeps the page as it was without an aside: still one column with a maximum width", () => {
+    expect(html).toMatch(/max-w-3xl/);
+    expect(html).toMatch(/overflow-y-auto/);
+  });
+
+  it("holds no number of its own for a width", () => {
+    expect(html).not.toMatch(/\[\d+(\.\d+)?(px|rem|em|vh|vw)\]/);
+  });
+});

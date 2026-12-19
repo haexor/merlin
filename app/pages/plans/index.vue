@@ -1,0 +1,51 @@
+<!--
+  The choice of plans (DESIGN.md section 4, `PlanCard`): the plans of Merlin first, then the student's
+  own and the received ones, the archived ones folded away below. "Wählen" makes a plan the current one
+  and leads to the route. Nothing here deletes a plan.
+-->
+<script setup lang="ts">
+import { computed } from "vue";
+import { usePlansStore } from "~/stores/plans";
+
+const { t } = useI18n();
+const { push } = useRouter();
+const record = useLearningRecord();
+const plans = usePlansStore();
+const { summaryOf } = usePlanRoute();
+
+const own = computed(() => plans.active.filter((entry) => entry.origin !== "merlin"));
+const ofMerlin = computed(() => plans.active.filter((entry) => entry.origin === "merlin"));
+
+async function choose(planId: string): Promise<void> {
+  await plans.select(planId);
+  await push("/");
+}
+</script>
+
+<template>
+  <div class="flex flex-col gap-4">
+    <h1 class="text-xl font-semibold">{{ t("plans.title") }}</h1>
+    <p class="text-sm text-muted-foreground">{{ t("plans.intro") }}</p>
+    <div v-if="!record.ready.value" class="flex flex-col gap-3" data-testid="connecting">
+      <p class="text-sm text-muted-foreground">{{ t("lesson.connecting") }}</p>
+      <ShadcnSkeleton class="h-24 w-full" />
+    </div>
+    <template v-else>
+      <section class="flex flex-col gap-3" data-testid="plans-merlin">
+        <h2 class="text-base font-semibold">{{ t("plans.merlin") }}</h2>
+        <PlanCard v-for="entry in ofMerlin" :key="entry.plan.id" :entry="entry" :current="plans.current?.plan.id === entry.plan.id" v-bind="summaryOf(entry.plan)" @choose="choose" />
+      </section>
+      <section class="flex flex-col gap-3" data-testid="plans-own">
+        <h2 class="text-base font-semibold">{{ t("plans.mine") }}</h2>
+        <p v-if="own.length === 0" class="text-sm text-muted-foreground">{{ t("plans.none") }}</p>
+        <PlanCard v-for="entry in own" :key="entry.plan.id" :entry="entry" :current="plans.current?.plan.id === entry.plan.id" v-bind="summaryOf(entry.plan)" @choose="choose" />
+      </section>
+      <ShadcnCollapsible v-if="plans.archived.length > 0" data-testid="plans-archived">
+        <ShadcnCollapsibleTrigger as-child><ShadcnButton type="button" variant="ghost" size="sm">{{ t("plans.archived") }}</ShadcnButton></ShadcnCollapsibleTrigger>
+        <ShadcnCollapsibleContent class="mt-3 flex flex-col gap-3">
+          <PlanCard v-for="entry in plans.archived" :key="entry.plan.id" :entry="entry" :current="false" v-bind="summaryOf(entry.plan)" @choose="choose" />
+        </ShadcnCollapsibleContent>
+      </ShadcnCollapsible>
+    </template>
+  </div>
+</template>

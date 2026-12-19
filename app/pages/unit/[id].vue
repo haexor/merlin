@@ -26,7 +26,7 @@ const recalls = computed(() => (skill.value ? recallsOf(content.value.allUnits, 
       <ShadcnCardHeader><ShadcnCardTitle>{{ t("lesson.notFound.title") }}</ShadcnCardTitle></ShadcnCardHeader>
       <ShadcnCardContent>
         <p class="mb-3 text-sm text-muted-foreground">{{ t("lesson.notFound.text") }}</p>
-        <ShadcnButton as-child><NuxtLink to="/">{{ t("lesson.overview") }}</NuxtLink></ShadcnButton>
+        <ShadcnButton as-child><NuxtLink to="/">{{ t("lesson.toRoute") }}</NuxtLink></ShadcnButton>
       </ShadcnCardContent>
     </ShadcnCard>
   </NuxtLayout>

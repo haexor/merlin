@@ -11,7 +11,7 @@ import { computed, ref, watch } from "vue";
 import type { Skill, Task, TaskType, Unit } from "~/content/schema";
 import type { AttemptRow } from "~/lib/progress/validators";
 import { emptyDraft, parseDraft, seedOf, serializeDraft, taskKey, withTask, type RunDraft, type TaskDraft } from "~/lib/lesson/draft";
-import { FRESH_TASK, attemptPhaseOf, giveUp, next, previous, requestHelp, START, type PhaseKind, type Position } from "~/lib/lesson/flow";
+import { FRESH_TASK, attemptPhaseOf, firstPositionOf, giveUp, next, previous, requestHelp, START, type ModuleStep, type PhaseKind, type Position } from "~/lib/lesson/flow";
 import { initialPathDraft, type PathDraft } from "~/lib/lesson/pathDraft";
 import { asJudgement, handIn, modelStepsOf, pathAnswerOf, practiceOf } from "~/lib/lesson/pathRun";
 import type { PathResult } from "~/lib/lesson/pathView";
@@ -283,6 +283,29 @@ export function useUnitRun(unit: Unit, skill: Skill, recalls: readonly RecallReq
     await persist();
   }
 
+  /**
+   * Go to the first place of a step of the module (the row of six steps). The steps are a view on the
+   * phases (R10), so this is `goToPhase` for the place the step begins at; "Weiterdenken" is the closing
+   * screen, which finishes the run, so what was done counts, and stays where it is once it is finished.
+   */
+  async function goToStep(step: ModuleStep): Promise<void> {
+    const target = firstPositionOf(unit, step);
+    if (target.phase >= unit.phases.length) {
+      if (!finished.value) await complete();
+      return;
+    }
+    if (finished.value) {
+      draft.value = emptyDraft(freshSeed());
+      finished.value = false;
+      newStars.value = [];
+    }
+    judgement.value = null;
+    pathResult.value = null;
+    position.value = target;
+    event.value = "start";
+    await persist();
+  }
+
   /** Is there a step before this one? Not on the first step, and not on the closing screen. */
   const canGoBack = computed(() => !finished.value && previous(unit, position.value) !== null);
 
@@ -301,5 +324,5 @@ export function useUnitRun(unit: Unit, skill: Skill, recalls: readonly RecallReq
     }
   });
 
-  return { loaded, position, phase, kind, current, taskDraft, practice, judgement, errorLabel, finished, newStars, event, mood, setAnswer, setPath, submit, askHelp, giveUpTask, advance, back, goToPhase, canGoBack };
+  return { loaded, position, phase, kind, current, taskDraft, practice, judgement, errorLabel, finished, newStars, event, mood, setAnswer, setPath, submit, askHelp, giveUpTask, advance, back, goToPhase, goToStep, canGoBack };
 }

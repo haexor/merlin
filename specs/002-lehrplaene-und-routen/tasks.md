@@ -139,7 +139,7 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 ### Tests
 
-- [ ] T026 [P] [US1] Test `app/lib/plan/route.test.ts`:
+- [x] T026 [P] [US1] Test `app/lib/plan/route.test.ts`:
   - „Du bist hier“ ist die erste nicht erledigte Station der Hauptlinie;
   - erledigt ab zwei Sternen (FR-027);
   - gesperrt mit Grund, wenn eine Voraussetzung weder begonnen noch besternt ist (FR-015);
@@ -150,43 +150,43 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
   - Modul mit Nachfolger zeigt den Nachfolger, ein unbekanntes Modul ist `missing`;
   - Wahlteil: vor der Wahl die Wahl als erste Station der Etappe; danach die gewählte Gruppe in der Hauptlinie, die anderen sichtbar unter der Etappe und nicht als Abstecher gezählt (FR-011);
   - `finished`, wenn alles erledigt ist.
-- [ ] T027 [P] [US1] Test `app/lib/check/compose.test.ts` (Modus `check`): gemischte Aufgaben über die Fertigkeiten einer Etappe, neue Varianten (nie ein gesehener Seed), Auswertung je Fertigkeit.
-- [ ] T028 [P] [US1] Test `app/lib/lesson/flow.test.ts` erweitern: `moduleStepOf(phase, step, unit)` bildet die sechs Phasen auf die sechs Schritte des Ablaufs ab (research.md R10). Bei `procedure` gehört das gelöste Beispiel zu „Erkunden“, bei `concept` zu „Üben“; der `rule`-Schritt ist „Ordnen“.
-- [ ] T029 [P] [US1] Test `app/components/merlin/components.test.ts` erweitern für `OriginBadge`, `RouteStation` (jede Art und jeder Zustand mit Text, nie nur Farbe; gesperrt zeigt den Grund und „trotzdem ansehen“), `RouteMap`, `StageList`, `PlanCard`, `TodayCard`, `CheckResult`, `DailyGoalPicker`, `SessionEnd`, `LessonSteps` (neue Namen).
-- [ ] T030 [P] [US1] Test `app/layouts/layouts.test.ts` erweitern: `default` mit Bereich `aside` (neben dem Inhalt ab der Breite `wide`, darunter einklappbar über dem Inhalt) und ohne `aside` unverändert.
+- [x] T027 [P] [US1] Test `app/lib/check/compose.test.ts` (Modus `check`): gemischte Aufgaben über die Fertigkeiten einer Etappe, neue Varianten (nie ein gesehener Seed), Auswertung je Fertigkeit.
+- [x] T028 [P] [US1] Test `app/lib/lesson/flow.test.ts` erweitern: `moduleStepOf(phase, step, unit)` bildet die sechs Phasen auf die sechs Schritte des Ablaufs ab (research.md R10). Bei `procedure` gehört das gelöste Beispiel zu „Erkunden“, bei `concept` zu „Üben“; der `rule`-Schritt ist „Ordnen“.
+- [x] T029 [P] [US1] Test `app/components/merlin/components.test.ts` erweitern für `OriginBadge`, `RouteStation` (jede Art und jeder Zustand mit Text, nie nur Farbe; gesperrt zeigt den Grund und „trotzdem ansehen“), `RouteMap`, `StageList`, `PlanCard`, `TodayCard`, `CheckResult`, `DailyGoalPicker`, `SessionEnd`, `LessonSteps` (neue Namen).
+- [x] T030 [P] [US1] Test `app/layouts/layouts.test.ts` erweitern: `default` mit Bereich `aside` (neben dem Inhalt ab der Breite `wide`, darunter einklappbar über dem Inhalt) und ohne `aside` unverändert.
 
 ### Umsetzung
 
-- [ ] T031 [US1] `DESIGN.md` ergänzen, bevor ein Baustein gebaut wird:
+- [x] T031 [US1] `DESIGN.md` ergänzen, bevor ein Baustein gebaut wird:
   - Zeilen für `OriginBadge`, `RouteMap`, `RouteStation`, `StageList`, `PlanCard`, `CheckResult`;
   - geänderte Zeilen `LessonSteps`, `TodayCard` (Kopf der Route, Variante „mit Datum“), Layout `default` mit `aside`;
   - `AreaCard` und `UnitCard` als ersetzt;
   - „Stand“ oben nachführen.
   
   Wortlaut aus plan.md „UI Building Blocks“.
-- [ ] T032 [P] [US1] `app/components/merlin/OriginBadge.vue`: `ShadcnBadge` je Herkunft (`merlin`, `contact` mit Name, `self`, `file` → „Absender unbekannt“).
-- [ ] T033 [P] [US1] `app/components/merlin/RouteStation.vue`: Art und Zustand aus data-model.md §3 „Station“, `StarRating compact` der Fertigkeit, Grund bei `locked`, Aktion „trotzdem ansehen“ (`ShadcnButton` `secondary`).
-- [ ] T034 [US1] `app/components/merlin/RouteMap.vue`: senkrechte Linie der Stationen einer Etappe mit „Du bist hier“, Abstecher seitlich eingerückt. Bewegung nur über die Tokens aus `motion.css`. Abhängig von T033.
-- [ ] T035 [P] [US1] `app/components/merlin/StageList.vue`: Etappen mit Zahl der erarbeiteten Fertigkeiten (drei Sterne), „kommt noch“, Wahlteil zur Auswahl (`UiRadioGroupTile`).
-- [ ] T036 [P] [US1] `app/components/merlin/PlanCard.vue`: Titel, `OriginBadge`, Etappen-Zahl, Zahl der erarbeiteten Fertigkeiten (FR-025), Datum, Aktion „Wählen“.
-- [ ] T037 [P] [US1] `app/components/merlin/TodayCard.vue`: nächster Schritt als Hauptaktion, Tagesziel, fällige Wiederholung als `muted`-Badge; keine Zähler, keine Serien.
-- [ ] T038 [P] [US1] `app/components/merlin/DailyGoalPicker.vue` und `app/components/merlin/SessionEnd.vue` nach DESIGN.md (aus 001 geplant).
-- [ ] T039 [P] [US1] `app/layouts/default.vue`: Bereich `aside`.
-- [ ] T040 [US1] `app/lib/lesson/flow.ts`: `MODULE_STEPS` und `moduleStepOf`; `app/components/merlin/LessonSteps.vue` und `app/lib/lesson/header.ts` zeigen die sechs Ablaufschritte. Wählen springt zur ersten Phase des Schritts. Abhängig von T028.
-- [ ] T041 [US1] `app/lib/plan/route.ts` neu nach T026: `route(plan, content, progress, due, choices, today)` liefert `{ stages, here, next, finished }`. Abhängig von T015, T022.
-- [ ] T042 [US1] `app/lib/check/compose.ts` neu, Modus `check` nach T027. `app/components/merlin/CheckResult.vue`: Ergebnis je Fertigkeit mit `StarRating compact`, Verweis auf das passende Modul, neues „Du bist hier“.
-- [ ] T043 [US1] `app/pages/plans/index.vue` neu (Planwahl, Layout `default`): Merlin-Pläne zuerst, dann eigene und empfangene, archivierte eingeklappt; „Wählen“ setzt `currentPlanId` und führt zur Route.
-- [ ] T044 [US1] `app/pages/index.vue` neu als Route:
+- [x] T032 [P] [US1] `app/components/merlin/OriginBadge.vue`: `ShadcnBadge` je Herkunft (`merlin`, `contact` mit Name, `self`, `file` → „Absender unbekannt“).
+- [x] T033 [P] [US1] `app/components/merlin/RouteStation.vue`: Art und Zustand aus data-model.md §3 „Station“, `StarRating compact` der Fertigkeit, Grund bei `locked`, Aktion „trotzdem ansehen“ (`ShadcnButton` `secondary`).
+- [x] T034 [US1] `app/components/merlin/RouteMap.vue`: senkrechte Linie der Stationen einer Etappe mit „Du bist hier“, Abstecher seitlich eingerückt. Bewegung nur über die Tokens aus `motion.css`. Abhängig von T033.
+- [x] T035 [P] [US1] `app/components/merlin/StageList.vue`: Etappen mit Zahl der erarbeiteten Fertigkeiten (drei Sterne), „kommt noch“, Wahlteil zur Auswahl (`UiRadioGroupTile`).
+- [x] T036 [P] [US1] `app/components/merlin/PlanCard.vue`: Titel, `OriginBadge`, Etappen-Zahl, Zahl der erarbeiteten Fertigkeiten (FR-025), Datum, Aktion „Wählen“.
+- [x] T037 [P] [US1] `app/components/merlin/TodayCard.vue`: nächster Schritt als Hauptaktion, Tagesziel, fällige Wiederholung als `muted`-Badge; keine Zähler, keine Serien.
+- [x] T038 [P] [US1] `app/components/merlin/DailyGoalPicker.vue` und `app/components/merlin/SessionEnd.vue` nach DESIGN.md (aus 001 geplant).
+- [x] T039 [P] [US1] `app/layouts/default.vue`: Bereich `aside`.
+- [x] T040 [US1] `app/lib/lesson/flow.ts`: `MODULE_STEPS` und `moduleStepOf`; `app/components/merlin/LessonSteps.vue` und `app/lib/lesson/header.ts` zeigen die sechs Ablaufschritte. Wählen springt zur ersten Phase des Schritts. Abhängig von T028.
+- [x] T041 [US1] `app/lib/plan/route.ts` neu nach T026: `route(plan, content, progress, due, choices, today)` liefert `{ stages, here, next, finished }`. Abhängig von T015, T022.
+- [x] T042 [US1] `app/lib/check/compose.ts` neu, Modus `check` nach T027. `app/components/merlin/CheckResult.vue`: Ergebnis je Fertigkeit mit `StarRating compact`, Verweis auf das passende Modul, neues „Du bist hier“.
+- [x] T043 [US1] `app/pages/plans/index.vue` neu (Planwahl, Layout `default`): Merlin-Pläne zuerst, dann eigene und empfangene, archivierte eingeklappt; „Wählen“ setzt `currentPlanId` und führt zur Route.
+- [x] T044 [US1] `app/pages/index.vue` neu als Route:
   - Ist kein Plan gewählt, führt die Seite zur Planwahl.
   - Sonst `TodayCard`, `RouteMap` der aktuellen Etappe, `StageList` im Bereich `aside`, Wechsel des Plans.
   - `DailyGoalPicker` zu Beginn der Sitzung; `SessionEnd`, wenn das Tagesziel erreicht ist (über `app/stores/session.ts`).
   - Die Entwicklungs-Links bleiben.
   
   `UnitCard.vue` entfernen, wenn nichts es mehr nutzt.
-- [ ] T045 [US1] `app/pages/unit/[id].vue` und `app/composables/useUnitRun.ts`: „Zur Übersicht“ heißt „Zur Route“ und führt nach dem Abschluss zur Route zurück (FR-016). Eine gesperrte Station öffnet das Modul nach „trotzdem ansehen“.
-- [ ] T046 [P] [US1] `app/pages/check/[stage].vue` neu (Layout `lesson`, `TaskPractice` in Phase `check`, danach `CheckResult`).
-- [ ] T047 [P] [US1] `app/pages/repetition.vue` neu (Layout `lesson`): drei bis fünf fällige Aufgaben neuer Varianten in Phase `repetition` (FR-015 aus 001), danach zurück zur Route; Sterne über `reconcileStars`.
-- [ ] T048 [US1] Texte für alle Bausteine und Seiten dieser Phase in `app/i18n/locales/de.json` und `en.json`, in Schülerwörtern (DESIGN.md Abschnitt 11).
+- [x] T045 [US1] `app/pages/unit/[id].vue` und `app/composables/useUnitRun.ts`: „Zur Übersicht“ heißt „Zur Route“ und führt nach dem Abschluss zur Route zurück (FR-016). Eine gesperrte Station öffnet das Modul nach „trotzdem ansehen“.
+- [x] T046 [P] [US1] `app/pages/check/[stage].vue` neu (Layout `lesson`, `TaskPractice` in Phase `check`, danach `CheckResult`).
+- [x] T047 [P] [US1] `app/pages/repetition.vue` neu (Layout `lesson`): drei bis fünf fällige Aufgaben neuer Varianten in Phase `repetition` (FR-015 aus 001), danach zurück zur Route; Sterne über `reconcileStars`.
+- [x] T048 [US1] Texte für alle Bausteine und Seiten dieser Phase in `app/i18n/locales/de.json` und `en.json`, in Schülerwörtern (DESIGN.md Abschnitt 11).
 
 **Checkpoint**: MVP. Route und Planwahl funktionieren mit dem Sachsen-Plan, offline.
 

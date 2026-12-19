@@ -122,15 +122,6 @@
     }
   },
   "lesson": {
-    "phase": {
-      "activation": "Einstimmen",
-      "theory": "Erklärung",
-      "workedExample": "Beispiel",
-      "guidedPractice": "Üben mit Hilfe",
-      "freePractice": "Allein üben",
-      "finalRecall": "Abschlussrunde",
-      "finished": "Fertig"
-    },
     "example": {
       "label": "Gelöstes Beispiel, Zeile für Zeile",
       "because": "Warum:",
@@ -148,7 +139,6 @@
     },
     "finish": "Abschließen",
     "connecting": "Merlin verbindet sich mit dem Vault …",
-    "overview": "Zur Übersicht",
     "minutes": "etwa {n} Minuten",
     "intro": {
       "goals": "Das kannst du danach",
@@ -158,15 +148,15 @@
       "warmup": "Zum Einstimmen",
       "about": "Worum geht es?",
       "question": "Die Frage dazu",
-      "steps": {
-        "activation": "eine Frage zum Einstimmen, Raten ist erlaubt",
-        "theory": "Schritt für Schritt erklärt, mit Bildern zum Ausprobieren",
-        "workedExample": "eine Aufgabe, Zeile für Zeile vorgerechnet",
-        "guidedPractice": "du rechnest selbst, Hilfen sind da",
-        "freePractice": "Aufgaben ohne Hilfe",
-        "finalRecall": "zum Schluss ein kurzer Test ohne Hilfe"
-      },
-      "credits": "Bildnachweis"
+      "credits": "Bildnachweis",
+      "stepText": {
+        "goal": "worum es geht und was du danach kannst",
+        "connect": "eine Frage zum Einstimmen, Raten ist erlaubt",
+        "explore": "Schritt für Schritt erklärt, mit Bildern zum Ausprobieren",
+        "order": "der Merksatz, kurz und auf den Punkt",
+        "practice": "Aufgaben, erst mit Hilfe, dann allein, zum Schluss ein kurzer Test",
+        "think": "eine offene Frage zum Weiterdenken"
+      }
     },
     "done": {
       "title": "Das hast du gezeigt",
@@ -184,11 +174,20 @@
       "text": "Sie ist noch nicht freigegeben, oder die Adresse stimmt nicht."
     },
     "steps": {
-      "label": "Schritte der Einheit"
+      "label": "Schritte des Moduls"
     },
     "progress": {
       "thought": "Gedanke {n} von {total}",
       "line": "Zeile {n} von {total}"
+    },
+    "toRoute": "Zur Route",
+    "step": {
+      "goal": "Frage und Ziel",
+      "connect": "Anknüpfen",
+      "explore": "Erkunden",
+      "order": "Ordnen",
+      "practice": "Üben",
+      "think": "Weiterdenken"
     }
   },
   "help": {
@@ -277,13 +276,7 @@
       "scenes": "Szenen ansehen: Wurf, Merlin, Ansichten",
       "units": "Einheiten ansehen: Einstieg, Szenen und Anwendungsfrage",
       "wasm": "WebAssembly und 3D-Grafik im Vault prüfen"
-    },
-    "title": "Einheiten",
-    "none": "Noch keine Einheit freigegeben.",
-    "minutes": "etwa {minutes} Minuten",
-    "waiting": "Weitere Einheiten (noch nicht dran)",
-    "preview": "Vorschau",
-    "open": "Öffnen"
+    }
   },
   "path": {
     "tab": {
@@ -463,5 +456,116 @@
         "halfpipe": "Foto einer Half Pipe von schräg vorn. Die eingezeichnete Linie ist die Parabel, die dem Querschnitt der Mulde folgt."
       }
     }
+  },
+  "layout": {
+    "aside": "Etappen anzeigen"
+  },
+  "origin": {
+    "merlin": "Von Merlin",
+    "contact": "Von {name}",
+    "self": "Selbst gebaut",
+    "file": "Absender unbekannt"
+  },
+  "station": {
+    "kind": {
+      "module": "Modul",
+      "detour": "Abstecher",
+      "repetition": "Wiederholung",
+      "check": "Etappen-Check",
+      "placement": "Sprungtest",
+      "choice": "Wahl"
+    },
+    "state": {
+      "open": "Offen",
+      "current": "Du bist hier",
+      "done": "Erledigt",
+      "locked": "Gesperrt",
+      "missing": "Kommt noch"
+    },
+    "open": "Öffnen",
+    "again": "Nochmal ansehen",
+    "openAnyway": "Trotzdem ansehen",
+    "lockedBy": "Dafür solltest du erst „{module}“ gemacht haben.",
+    "lockedNoModule": "Dafür fehlt dir noch eine Grundlage, und dazu gibt es noch kein Modul.",
+    "missing": "Dieses Modul gibt es noch nicht.",
+    "repetition": "Kurz wiederholen",
+    "check": "Etappen-Check",
+    "checkSkills": "{n} Fertigkeiten ohne Hilfe zeigen",
+    "placement": "Sprungtest",
+    "choice": "Such dir einen Teil aus"
+  },
+  "stage": {
+    "title": "Etappen",
+    "comingSoon": "Kommt noch",
+    "worked": "{worked} von {total} erarbeitet",
+    "choose": "Such dir einen Teil aus",
+    "modules": "{n} Module",
+    "show": "Anzeigen",
+    "detours": "Abstecher, kein Muss",
+    "otherPart": "Anderer Teil: {title}"
+  },
+  "plans": {
+    "title": "Pläne",
+    "intro": "Such dir einen Plan aus. Er zeigt dir, was als Nächstes dran ist.",
+    "merlin": "Pläne von Merlin",
+    "mine": "Deine Pläne",
+    "none": "Du hast noch keinen eigenen Plan.",
+    "archived": "Archiviert",
+    "archivedMark": "Archiviert",
+    "stages": "{n} Etappen",
+    "worked": "{worked} von {total} Fertigkeiten erarbeitet",
+    "until": "bis {date}",
+    "choose": "Wählen",
+    "current": "Aktueller Plan"
+  },
+  "route": {
+    "noPlanTitle": "Noch kein Plan",
+    "noPlan": "Such dir erst einen Plan aus, dann zeigt Merlin dir die Route.",
+    "toPlans": "Zur Planwahl",
+    "changePlan": "Plan wechseln",
+    "finished": "Du bist durch den ganzen Plan. Stark!"
+  },
+  "today": {
+    "next": "Als Nächstes",
+    "finished": "Alles geschafft",
+    "start": "Starten",
+    "go": "Weitermachen",
+    "repeat": "Wiederholen",
+    "check": "Check starten",
+    "choose": "Auswählen",
+    "placement": "Sprungtest starten",
+    "due": "Wiederholung fällig",
+    "locked": "Dafür fehlt dir noch eine Grundlage. Du kannst es dir trotzdem ansehen.",
+    "goal": "Heute: {goal}"
+  },
+  "goal": {
+    "title": "Was hast du heute vor?",
+    "text": "Such dir ein Ziel aus. Du kannst es jederzeit ändern.",
+    "repetition_only": "Nur wiederholen",
+    "one_unit": "Ein Modul",
+    "two_units": "Zwei Module",
+    "take": "Übernehmen"
+  },
+  "session": {
+    "endTitle": "Für heute geschafft",
+    "endText": "Das war genug für heute. Du kannst jetzt Schluss machen, oder trotzdem weitermachen.",
+    "more": "Weitermachen"
+  },
+  "check": {
+    "title": "Etappen-Check: {stage}",
+    "result": "So lief es",
+    "solved": "{solved} von {total} ohne Hilfe gelöst",
+    "good": "Das sitzt.",
+    "look": "Hier lohnt sich noch ein Blick.",
+    "toModule": "Zu „{module}“",
+    "back": "Zur Route",
+    "noTasksTitle": "Noch keine Aufgaben",
+    "noTasks": "Für diese Etappe gibt es noch keine Aufgaben. Sie kommen später."
+  },
+  "repetition": {
+    "doneTitle": "Geschafft",
+    "done": "Das war die Wiederholung. Die Route zeigt dir, wie es weitergeht.",
+    "noneTitle": "Gerade ist nichts fällig",
+    "none": "Es gibt im Moment nichts zu wiederholen."
   }
 }

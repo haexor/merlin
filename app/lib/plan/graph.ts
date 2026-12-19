@@ -16,7 +16,7 @@ export interface SkillNode {
 /** The skills and the modules that teach them: all a check of a plan needs of the library. */
 export interface Library {
   readonly skills: readonly SkillNode[];
-  readonly units: readonly { readonly id: string; readonly skillId: string }[];
+  readonly units: readonly { readonly id: string; readonly skillId: string; /** The module this one replaces (FR-005). */ readonly replaces?: string }[];
 }
 
 /** From this many stars on a prerequisite counts as known (FR-027). */

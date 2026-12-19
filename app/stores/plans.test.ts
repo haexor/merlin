@@ -78,4 +78,12 @@ describe("plans store", () => {
     expect(byId.klasse).toMatchObject({ origin: "self", forClass: true, senderName: null });
     expect(byId["von-frau-x"]).toMatchObject({ origin: "contact", forClass: false, senderName: "Frau X" });
   });
+
+  it("keeps the default goal of the day in the settings", async () => {
+    const { store, settings } = await connected();
+    expect(store.settings.defaultDailyGoal).toBe("one_unit");
+    await store.setDailyGoal("two_units");
+    expect(store.settings.defaultDailyGoal).toBe("two_units");
+    expect(settings.row?.defaultDailyGoal).toBe("two_units");
+  });
 });

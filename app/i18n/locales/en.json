@@ -122,15 +122,6 @@
     }
   },
   "lesson": {
-    "phase": {
-      "activation": "Warm-up",
-      "theory": "Explanation",
-      "workedExample": "Example",
-      "guidedPractice": "Practice with help",
-      "freePractice": "Practice alone",
-      "finalRecall": "Final round",
-      "finished": "Finished"
-    },
     "example": {
       "label": "Worked example, line by line",
       "because": "Why:",
@@ -148,7 +139,6 @@
     },
     "finish": "Finish",
     "connecting": "Merlin is connecting to the vault …",
-    "overview": "Back to the overview",
     "minutes": "about {n} minutes",
     "intro": {
       "goals": "What you can do afterwards",
@@ -158,15 +148,15 @@
       "warmup": "To get started",
       "about": "What is this about?",
       "question": "The question",
-      "steps": {
-        "activation": "a question to get started, guessing is fine",
-        "theory": "explained step by step, with pictures to try out",
-        "workedExample": "one task, worked out line by line",
-        "guidedPractice": "you work it out yourself, help is there",
-        "freePractice": "tasks without help",
-        "finalRecall": "a short test without help at the end"
-      },
-      "credits": "Picture credits"
+      "credits": "Picture credits",
+      "stepText": {
+        "goal": "what it is about and what you can do afterwards",
+        "connect": "a warm-up question, guessing is allowed",
+        "explore": "explained step by step, with pictures to try out",
+        "order": "the key rule, short and to the point",
+        "practice": "tasks, first with help, then alone, a short test at the end",
+        "think": "an open question to think further"
+      }
     },
     "done": {
       "title": "What you have shown",
@@ -184,11 +174,20 @@
       "text": "It is not released yet, or the address is wrong."
     },
     "steps": {
-      "label": "Steps of the unit"
+      "label": "Steps of the module"
     },
     "progress": {
       "thought": "Thought {n} of {total}",
       "line": "Line {n} of {total}"
+    },
+    "toRoute": "Back to the route",
+    "step": {
+      "goal": "Question and goal",
+      "connect": "Warm up",
+      "explore": "Explore",
+      "order": "Sort it out",
+      "practice": "Practise",
+      "think": "Think further"
     }
   },
   "help": {
@@ -277,13 +276,7 @@
       "scenes": "See the scenes: throw, Merlin, views",
       "units": "See the units: intro, scenes and application question",
       "wasm": "Check WebAssembly and 3D graphics in the vault"
-    },
-    "title": "Units",
-    "none": "No unit is released yet.",
-    "minutes": "about {minutes} minutes",
-    "waiting": "More units (not up yet)",
-    "preview": "Preview",
-    "open": "Open"
+    }
   },
   "path": {
     "tab": {
@@ -463,5 +456,116 @@
         "halfpipe": "Photo of a half pipe seen from the front at an angle. The drawn line is the parabola that follows the cross-section of the hollow."
       }
     }
+  },
+  "layout": {
+    "aside": "Show stages"
+  },
+  "origin": {
+    "merlin": "From Merlin",
+    "contact": "From {name}",
+    "self": "Built by you",
+    "file": "Sender unknown"
+  },
+  "station": {
+    "kind": {
+      "module": "Module",
+      "detour": "Detour",
+      "repetition": "Repetition",
+      "check": "Stage check",
+      "placement": "Placement test",
+      "choice": "Choice"
+    },
+    "state": {
+      "open": "Open",
+      "current": "You are here",
+      "done": "Done",
+      "locked": "Locked",
+      "missing": "Coming soon"
+    },
+    "open": "Open",
+    "again": "Look again",
+    "openAnyway": "Look at it anyway",
+    "lockedBy": "You should do “{module}” first.",
+    "lockedNoModule": "You are missing a basis for this, and there is no module for it yet.",
+    "missing": "This module is not there yet.",
+    "repetition": "Quick repetition",
+    "check": "Stage check",
+    "checkSkills": "Show {n} skills without help",
+    "placement": "Placement test",
+    "choice": "Pick a part"
+  },
+  "stage": {
+    "title": "Stages",
+    "comingSoon": "Coming soon",
+    "worked": "{worked} of {total} worked out",
+    "choose": "Pick a part",
+    "modules": "{n} modules",
+    "show": "Show",
+    "detours": "Detours, not a must",
+    "otherPart": "Another part: {title}"
+  },
+  "plans": {
+    "title": "Plans",
+    "intro": "Pick a plan. It shows you what is next.",
+    "merlin": "Plans from Merlin",
+    "mine": "Your plans",
+    "none": "You have no plan of your own yet.",
+    "archived": "Archived",
+    "archivedMark": "Archived",
+    "stages": "{n} stages",
+    "worked": "{worked} of {total} skills worked out",
+    "until": "until {date}",
+    "choose": "Choose",
+    "current": "Current plan"
+  },
+  "route": {
+    "noPlanTitle": "No plan yet",
+    "noPlan": "Pick a plan first, then Merlin shows you the route.",
+    "toPlans": "Go to the plans",
+    "changePlan": "Change plan",
+    "finished": "You are through the whole plan. Well done!"
+  },
+  "today": {
+    "next": "Next up",
+    "finished": "All done",
+    "start": "Start",
+    "go": "Continue",
+    "repeat": "Repeat",
+    "check": "Start the check",
+    "choose": "Pick",
+    "placement": "Start the placement test",
+    "due": "Repetition due",
+    "locked": "You are missing a basis for this. You can still look at it.",
+    "goal": "Today: {goal}"
+  },
+  "goal": {
+    "title": "What do you plan for today?",
+    "text": "Pick a goal. You can change it at any time.",
+    "repetition_only": "Only repeat",
+    "one_unit": "One module",
+    "two_units": "Two modules",
+    "take": "Take it"
+  },
+  "session": {
+    "endTitle": "Done for today",
+    "endText": "That was enough for today. You can stop now, or go on anyway.",
+    "more": "Go on"
+  },
+  "check": {
+    "title": "Stage check: {stage}",
+    "result": "How it went",
+    "solved": "{solved} of {total} solved without help",
+    "good": "That sits.",
+    "look": "Worth another look.",
+    "toModule": "To “{module}”",
+    "back": "Back to the route",
+    "noTasksTitle": "No tasks yet",
+    "noTasks": "This stage has no tasks yet. They come later."
+  },
+  "repetition": {
+    "doneTitle": "Done",
+    "done": "That was the repetition. The route shows you how to go on.",
+    "noneTitle": "Nothing is due right now",
+    "none": "There is nothing to repeat at the moment."
   }
 }

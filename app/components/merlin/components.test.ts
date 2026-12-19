@@ -5,7 +5,7 @@ import { parse, type SFCTemplateBlock } from "vue/compiler-sfc";
 import { describe, expect, it } from "vitest";
 import de from "~/i18n/locales/de.json";
 import en from "~/i18n/locales/en.json";
-import { PHASE_KINDS } from "~/lib/lesson/flow";
+import { MODULE_STEPS } from "~/lib/lesson/flow";
 
 /**
  * Structure tests of the building blocks of the lesson (DESIGN.md section 4). There is no browser
@@ -21,6 +21,7 @@ const COMPONENTS = [
   "MathText", "NumberAnswer", "ChoiceAnswer", "TermAnswer", "StarRating", "LessonSteps", "TheoryStep",
   "ParabolaExplorer", "HintLadder", "FeedbackNote", "MerlinCompanion", "MerlinFigure", "Celebration", "TaskPractice", "UnitRunner",
   "TaskHeader", "TaskSolutionTabs", "SolutionLine", "SolutionPath", "SolutionPages", "UnitIntro", "ApplicationQuestion", "WarmUp",
+  "OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice",
 ] as const;
 
 const source = (name: string): string => readFileSync(join(here, `${name}.vue`), "utf8");
@@ -131,11 +132,11 @@ describe("what each building block is made of", () => {
     expect(text).toMatch(/text-muted-foreground|text-muted/);
   });
 
-  it("LessonSteps is a row of buttons, one for each phase, that marks the phase the student is in and lets any be chosen", () => {
+  it("LessonSteps is a row of buttons, one for each of the six steps of a module, that marks the step the student is in and lets any be chosen", () => {
     expect(uses("LessonSteps", "ShadcnButton")).toBe(true);
     const text = source("LessonSteps");
-    expect(text).toContain("phaseStates");
-    expect(text).toContain("PHASE_KINDS");
+    expect(text).toContain("moduleStepStates");
+    expect(text).toContain("MODULE_STEPS");
     expect(text).toContain("aria-current");
     expect(text).toContain("emit('select'");
   });
@@ -200,7 +201,7 @@ describe("what each building block is made of", () => {
   it("UnitIntro greets the student with the reason, the goals, what to know before and the course", () => {
     for (const field of ["unit.title", "unit.intro.lead", "unit.intro.hook", "unit.intro.goals", "unit.intro.prior", "unit.estimatedMinutes"]) expect(source("UnitIntro"), field).toContain(field);
     expect(uses("UnitIntro", "MathText")).toBe(true);
-    for (const key of ["lesson.intro.about", "lesson.intro.question", "lesson.intro.goals", "lesson.intro.prior", "lesson.intro.course", "lesson.intro.start", ...PHASE_KINDS.map((kind) => `lesson.intro.steps.${kind}`)]) {
+    for (const key of ["lesson.intro.about", "lesson.intro.question", "lesson.intro.goals", "lesson.intro.prior", "lesson.intro.course", "lesson.intro.start", ...MODULE_STEPS.map((step) => `lesson.intro.stepText.${step}`), ...MODULE_STEPS.map((step) => `lesson.step.${step}`)]) {
       const lookup = (messages: unknown): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
       expect(lookup(de), `de ${key}`).toEqual(expect.any(String));
       expect(lookup(en), `en ${key}`).toEqual(expect.any(String));
@@ -241,7 +242,7 @@ describe("what each building block is made of", () => {
     expect(uses("UnitRunner", "UnitIntro")).toBe(true);
     const text = source("UnitRunner");
     expect(text).toContain("#toolbar");
-    expect(text.indexOf("lesson.overview")).toBeLessThan(text.indexOf("#footer"));
+    expect(text.indexOf("lesson.toRoute")).toBeLessThan(text.indexOf("#footer"));
   });
 
   it("UnitRunner offers a way back in the footer, hidden where there is no step before", () => {
@@ -338,5 +339,118 @@ describe("texts of the lesson", () => {
     }
     expect(missing).toEqual([]);
     expect(keysOf(en as Tree).sort()).toEqual(keysOf(de as Tree).sort());
+  });
+});
+
+// ---------------------------------------------------------------- the route (feature 002)
+
+/** The texts a component asks for by a plain key, `t("a.b")`; keys built from a variable are checked by the tests of the component. */
+function staticKeys(name: string): string[] {
+  return [...source(name).matchAll(/\bt\(\s*["']([\w.]+)["']/g)].map((match) => match[1] as string);
+}
+const lookup = (messages: unknown, key: string): unknown => key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], messages);
+
+describe("the building blocks of the route", () => {
+  const ROUTE = ["OriginBadge", "RouteStation", "RouteMap", "StageList", "PlanCard", "TodayCard", "DailyGoalPicker", "SessionEnd", "CheckResult", "RoundPractice"] as const;
+
+  for (const name of ROUTE) {
+    it(`${name} finds all its plain texts in German and English`, () => {
+      for (const key of staticKeys(name)) {
+        expect(lookup(de, key), `de ${key}`).toEqual(expect.any(String));
+        expect(lookup(en, key), `en ${key}`).toEqual(expect.any(String));
+      }
+    });
+
+    it(`${name} shows no counter, streak or pressure`, () => {
+      expect(parse(source(name)).descriptor.template?.content ?? "").not.toMatch(/streak|serie|countdown|timer|rank|leaderboard/i);
+      expect(source(name)).not.toMatch(/setInterval|setTimeout/);
+    });
+  }
+
+  it("OriginBadge is a ShadcnBadge with a text for each origin, so the origin is never only a colour", () => {
+    expect(uses("OriginBadge", "ShadcnBadge")).toBe(true);
+    for (const origin of ["merlin", "self", "file"]) {
+      expect(lookup(de, `origin.${origin}`), origin).toEqual(expect.any(String));
+      expect(lookup(en, `origin.${origin}`), origin).toEqual(expect.any(String));
+    }
+    expect(lookup(de, "origin.contact")).toContain("{name}");
+    expect(lookup(de, "origin.file")).toBe("Absender unbekannt");
+  });
+
+  it("RouteStation has a word for every kind and every state, shows the reason of a locked one and lets it be opened anyway", () => {
+    for (const kind of ["module", "detour", "repetition", "check", "placement", "choice"]) expect(lookup(de, `station.kind.${kind}`), kind).toEqual(expect.any(String));
+    for (const state of ["open", "current", "done", "locked", "missing"]) {
+      expect(lookup(de, `station.state.${state}`), state).toEqual(expect.any(String));
+      expect(lookup(en, `station.state.${state}`), state).toEqual(expect.any(String));
+    }
+    const text = source("RouteStation");
+    expect(text).toContain("station.openAnyway");
+    expect(text).toContain("station.lockedBy");
+    expect(text).toContain("aria-current");
+    expect(uses("RouteStation", "StarRating")).toBe(true);
+    expect(uses("RouteStation", "ShadcnItem")).toBe(true);
+    expect(text).toMatch(/size-4|size-5/);
+  });
+
+  it("RouteMap draws the stations of a stage as a list, says 'kommt noch' for an empty stage, and moves only with the tokens of motion.css", () => {
+    expect(uses("RouteMap", "RouteStation")).toBe(true);
+    expect(source("RouteMap")).toContain("stage.comingSoon");
+    expect(source("RouteMap")).toMatch(/var\(--motion-duration-/);
+  });
+
+  it("StageList shows the worked-out skills of each stage and a choice as radio tiles, without bars", () => {
+    expect(uses("StageList", "UiRadioGroupTile")).toBe(true);
+    expect(uses("StageList", "ShadcnItem")).toBe(true);
+    expect(source("StageList")).toContain("stage.worked");
+    expect(uses("StageList", "UiProgress")).toBe(false);
+    expect(source("StageList")).toContain("emit('choose'");
+  });
+
+  it("PlanCard shows the origin, the stages and the worked-out skills, and offers 'Wählen'", () => {
+    expect(uses("PlanCard", "OriginBadge")).toBe(true);
+    expect(uses("PlanCard", "ShadcnCard")).toBe(true);
+    for (const key of ["plans.stages", "plans.worked", "plans.choose", "plans.current"]) expect(source("PlanCard")).toContain(key);
+  });
+
+  it("TodayCard has the next step as its one main action, a due repetition as a quiet badge, and a second action only for a locked step", () => {
+    const text = source("TodayCard");
+    expect(uses("TodayCard", "ShadcnCard")).toBe(true);
+    expect(text).toContain('variant="secondary"');
+    expect(text).toContain("today.due");
+    expect(text).toMatch(/emit\('start'/);
+    expect(text).not.toMatch(/destructive|variant="outline"/);
+  });
+
+  it("DailyGoalPicker offers the three goals in a drawer or dialog with the default taken in one action", () => {
+    expect(uses("DailyGoalPicker", "UiDrawerModal")).toBe(true);
+    expect(uses("DailyGoalPicker", "UiRadioGroupTile")).toBe(true);
+    expect(source("DailyGoalPicker")).toContain("DAILY_GOALS");
+    expect(source("DailyGoalPicker")).toContain("goal.take");
+  });
+
+  it("SessionEnd is a quiet card, not a modal, with a second action to go on", () => {
+    expect(uses("SessionEnd", "ShadcnCard")).toBe(true);
+    expect(source("SessionEnd")).not.toMatch(/Dialog|Drawer|Modal/);
+    expect(source("SessionEnd")).toContain("emit('more'");
+  });
+
+  it("CheckResult shows the stars and the solved tasks for each skill and points to a module, never a mark or a percentage", () => {
+    expect(uses("CheckResult", "StarRating")).toBe(true);
+    expect(source("CheckResult")).toContain("check.toModule");
+    expect(source("CheckResult")).not.toMatch(/%|percent|grade/i);
+  });
+
+  it("RoundPractice shows one task at a time in TaskPractice without a help ladder, and hands the result to its page", () => {
+    expect(uses("RoundPractice", "TaskPractice")).toBe(true);
+    expect(source("RoundPractice")).toContain('kind="finalRecall"');
+    expect(source("RoundPractice")).toContain('<slot name="result"');
+    expect(source("RoundPractice")).toContain("settleStars");
+    expect(source("RoundPractice")).toContain("emit(\"finished\"");
+  });
+
+  it("LessonSteps has the words of the six steps, and UnitRunner maps the steps onto the phases it keeps", () => {
+    for (const step of MODULE_STEPS) expect(lookup(de, `lesson.step.${step}`), step).toEqual(expect.any(String));
+    expect(source("UnitRunner")).toContain("moduleStepOf");
+    expect(source("UnitRunner")).toContain("goToStep");
   });
 });
