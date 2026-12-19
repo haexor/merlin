@@ -85,7 +85,11 @@ const going = ref(false);
 watch(
   () => record.ready.value,
   async (ready) => {
-    if (!ready || session.current) return;
+    if (!ready) return;
+    if (session.current) {
+      goal.value = session.current.goal;
+      return;
+    }
     goal.value = plans.settings.defaultDailyGoal;
     try {
       const id = crypto.randomUUID();
@@ -106,6 +110,7 @@ const reached = computed(() => !going.value && current.value !== null && goalRea
 async function takeGoal(next: DailyGoal): Promise<void> {
   goal.value = next;
   choosingGoal.value = false;
+  if (session.current) await session.changeGoal(vaultSessions(record.database()), next);
   await plans.setDailyGoal(next);
 }
 </script>

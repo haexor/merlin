@@ -41,6 +41,9 @@ export function vaultSessions(orm: VaultDatabase): SessionStorage {
     insert: async (row) => {
       await orm.insert(schema.sessions).values(row);
     },
+    setGoal: async (id, goal) => {
+      await orm.update(schema.sessions).set({ goal }).where(eq(schema.sessions.id, id));
+    },
     setGoalReachedIfEmpty: async (id, at) => {
       await orm
         .update(schema.sessions)

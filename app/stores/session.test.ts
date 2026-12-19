@@ -12,6 +12,10 @@ function memory(): SessionStorage & { rows: SessionRow[] } {
     insert: async (row) => {
       rows.push({ ...row });
     },
+    setGoal: async (id, goal) => {
+      const row = rows.find((candidate) => candidate.id === id);
+      if (row) row.goal = goal;
+    },
     setGoalReachedIfEmpty: async (id, at) => {
       const row = rows.find((candidate) => candidate.id === id);
       if (row && row.goalReachedAt === null) row.goalReachedAt = at;
