@@ -28,7 +28,11 @@ export function usePlanRoute() {
     const stars = new Map([...skills.value].map(([skill, own]) => [skill, own.stars]));
     return dueSkills(stars, progress.attempts, plans.settings.repetitionIntervals ?? DEFAULT_INTERVALS, today);
   });
-  const current = computed(() => plans.current);
+  const current = computed(() => {
+    const entry = plans.current;
+    if (entry?.origin !== "merlin") return entry;
+    return { ...entry, plan: content.value.plans.find((candidate) => candidate.id === entry.plan.id) ?? entry.plan };
+  });
   const route = computed(() => (current.value ? routeOf(current.value.plan, library.value, skills.value, due.value, plans.choicesOf(current.value.plan.id)) : null));
 
   /** The title of a skill or a module, for texts that name them. */
