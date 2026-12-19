@@ -185,7 +185,7 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 ### Tests
 
 - [ ] T076 [P] [US3] Test `app/content/coverage.test.ts`: jedes der sieben Stoffgebiete aus FR-005 hat mindestens eine Einheit mit allen sechs Phasen, jede freigegebene Einheit besteht das Freigabe-Tor (SC-003, SC-002), keine Einheit setzt eine Reihenfolge voraus.
-- [ ] T077 [P] [US3] Test `app/lib/schedule/suggest.test.ts`: Vorschlag der nächsten Einheit (schwächstes Gebiet oder fällige Wiederholung, FR-016); der Vorschlag ist nur ein Vorschlag, jede Einheit bleibt wählbar.
+- [ ] T077 [P] [US3] Test `app/lib/schedule/suggest.test.ts`: Vorschlag der nächsten Einheit (schwächstes Gebiet oder fällige Wiederholung, FR-016); der Vorschlag ist nur ein Vorschlag, jede Einheit bleibt wählbar. **Ersetzt durch 002 (research.md R11).**
 
 ### Inhalte (je Einheit eine Aufgabe, parallel möglich)
 
@@ -198,10 +198,10 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Logik und Oberfläche
 
-- [ ] T084 [P] [US3] `app/lib/schedule/suggest.ts` (Vorschlag der nächsten Einheit; keine Reihenfolgepflicht, keine Termine). Abhängig von T077.
-- [ ] T085 [P] [US3] `app/components/merlin/AreaCard.vue`: Titel, `StarRating compact`, Zahl der Einheiten, eine Aktion zum Starten oder Weitermachen; „Auffrischen“ als neutrales `muted`-Badge; Variante „Ergebnis“ für den Themen-Check (Anteil ohne Hilfe, Verweis auf die passende Einheit, SC-007); Liste der Einheiten eines Gebiets mit `UiEntityTile`.
-- [ ] T086 [US3] Seite `app/pages/index.vue` (Layout `default`, Übersicht aller Stoffgebiete mit Sternen, leer-Zustand mit einem Satz, Skeleton beim Laden) und `app/pages/area/[id].vue` (Einheiten eines Gebiets). Abhängig von T084, T085.
-- [ ] T087 [US3] Quickstart-Szenario B3 durchgehen: eine Einheit außer der ersten wählen und abschließen, die Übersicht zeigt danach den Stand des Gebiets als Sterne, nicht als Prozent.
+- [ ] T084 [P] [US3] `app/lib/schedule/suggest.ts` (Vorschlag der nächsten Einheit; keine Reihenfolgepflicht, keine Termine). Abhängig von T077. **Ersetzt durch 002 (research.md R11).**
+- [ ] T085 [P] [US3] `app/components/merlin/AreaCard.vue`: Titel, `StarRating compact`, Zahl der Einheiten, eine Aktion zum Starten oder Weitermachen; „Auffrischen“ als neutrales `muted`-Badge; Variante „Ergebnis“ für den Themen-Check (Anteil ohne Hilfe, Verweis auf die passende Einheit, SC-007); Liste der Einheiten eines Gebiets mit `UiEntityTile`. **Ersetzt durch 002 (research.md R11).**
+- [ ] T086 [US3] Seite `app/pages/index.vue` (Layout `default`, Übersicht aller Stoffgebiete mit Sternen, leer-Zustand mit einem Satz, Skeleton beim Laden) und `app/pages/area/[id].vue` (Einheiten eines Gebiets). Abhängig von T084, T085. **Ersetzt durch 002 (research.md R11).**
+- [ ] T087 [US3] Quickstart-Szenario B3 durchgehen: eine Einheit außer der ersten wählen und abschließen, die Übersicht zeigt danach den Stand des Gebiets als Sterne, nicht als Prozent. **Ersetzt durch 002 (research.md R11).**
 - [ ] T088 [US3] **Vertiefung ★4 und ★5 (darf in das zweite Release):** Aufgabentypen mit `kind: "deepening"` je Gebiet (Transfer in neuen Kontext, Fehlersuche in einem fremden Lösungsweg, Rückwärtsaufgaben, Verknüpfung von Gebieten), deterministisch nachrechenbar, ohne Freitext (FR-034); Sternregeln ★4 und ★5 in `app/lib/stars/rules.ts` mit Test; Gruppe „Vertiefung“ in `StarRating` freigeschaltet erst ab drei Sternen. Entfällt für das erste Release, wenn die Inhalte nicht fertig sind; dann zeigt die Oberfläche die Gruppe nicht an (Spec Assumptions).
 - [ ] T089 [US3] **Inhaltsfreigabe:** Ein Erwachsener sieht die Erklärungen der **übrigen** Einheiten (Gebiete 2, 3, 4, 6, 7) durch und setzt `released: true` je Einheit per Commit (Spec Assumptions: Inhaltsfreigabe). Die Einheiten für Gebiet 1 und 5 geben die eigenen Freigabeaufgaben am Ende von US1 und US2 frei.
 
@@ -217,14 +217,14 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Tests
 
-- [ ] T090 [P] [US4] Test `app/lib/check/compose.test.ts`: die Runde mischt Aufgaben aus mehreren Stoffgebieten, ein Teil ist ohne Rechenhilfsmittel lösbar (`aids: "none"`, FR-013), der Schüler kann Gebiete wählen, nicht bearbeitete Gebiete sind zulässig (Standortbestimmung), gleicher Startwert gleiche Runde.
-- [ ] T091 [P] [US4] Test `app/lib/check/evaluate.test.ts`: Anteil der ohne Hilfe gelösten Aufgaben je Gebiet, die zwei bis drei schwächsten Gebiete, Verweis auf eine passende Einheit (SC-007).
+- [ ] T090 [P] [US4] Test `app/lib/check/compose.test.ts`: die Runde mischt Aufgaben aus mehreren Stoffgebieten, ein Teil ist ohne Rechenhilfsmittel lösbar (`aids: "none"`, FR-013), der Schüler kann Gebiete wählen, nicht bearbeitete Gebiete sind zulässig (Standortbestimmung), gleicher Startwert gleiche Runde. **Ersetzt durch 002 (research.md R11).**
+- [ ] T091 [P] [US4] Test `app/lib/check/evaluate.test.ts`: Anteil der ohne Hilfe gelösten Aufgaben je Gebiet, die zwei bis drei schwächsten Gebiete, Verweis auf eine passende Einheit (SC-007). **Ersetzt durch 002 (research.md R11).**
 
 ### Umsetzung
 
-- [ ] T092 [P] [US4] `app/lib/check/compose.ts` (Auswahl und Mischung über `generate`, Ablauf ohne Hilfen, FR-012) und `app/lib/check/evaluate.ts` (Auswertung). Abhängig von T090, T091.
-- [ ] T093 [US4] Seite `app/pages/check.vue` im Layout `lesson`: Gebietsauswahl, Leerzustand „dient dann als Standortbestimmung“, Runde mit denselben Bausteinen wie die Einheiten (Lösungswege mit `TaskSolutionTabs`, Rückmeldung erst nach „Abgeben“), Auswertung mit `AreaCard` Variante „Ergebnis“; die Versuche tragen `phase = check`. Abhängig von T092, T069, T085.
-- [ ] T094 [US4] Quickstart-Szenario B4 durchgehen: ein bis drei schwächste Gebiete in unter einer Minute erkennbar, von dort startet eine passende Einheit (SC-007).
+- [ ] T092 [P] [US4] `app/lib/check/compose.ts` (Auswahl und Mischung über `generate`, Ablauf ohne Hilfen, FR-012) und `app/lib/check/evaluate.ts` (Auswertung). Abhängig von T090, T091. **Ersetzt durch 002 (research.md R11).**
+- [ ] T093 [US4] Seite `app/pages/check.vue` im Layout `lesson`: Gebietsauswahl, Leerzustand „dient dann als Standortbestimmung“, Runde mit denselben Bausteinen wie die Einheiten (Lösungswege mit `TaskSolutionTabs`, Rückmeldung erst nach „Abgeben“), Auswertung mit `AreaCard` Variante „Ergebnis“; die Versuche tragen `phase = check`. Abhängig von T092, T069, T085. **Ersetzt durch 002 (research.md R11).**
+- [ ] T094 [US4] Quickstart-Szenario B4 durchgehen: ein bis drei schwächste Gebiete in unter einer Minute erkennbar, von dort startet eine passende Einheit (SC-007). **Ersetzt durch 002 (research.md R11).**
 
 ---
 
@@ -236,21 +236,21 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Tests
 
-- [ ] T095 [P] [US5] Test `app/lib/schedule/repetition.test.ts` mit fester Uhr: am Folgetag (anderes Kalenderdatum in Ortszeit, nicht 24 Stunden) ist der Aufgabentyp einer abgeschlossenen Einheit fällig (SC-008); Fehler führen zu früherer, sichere Lösungen zu späterer Wiederholung; die Abstände kommen aus einer Datei und aus `settings`, nicht aus dem Code der Logik (FR-015, research.md R9).
-- [ ] T096 [P] [US5] Test `app/lib/schedule/variants.test.ts`: die Wiederholung wählt einen Startwert, der für den Typ noch nicht vorkam, und liefert nie die schon gesehene Aufgabe (FR-015).
-- [ ] T097 [P] [US5] Test `app/lib/schedule/session.test.ts`: Tagesziel `repetition_only`, `one_unit`, `two_units`; Voreinstellung Wiederholung (falls fällig) plus eine Einheit; bei erreichtem Ziel erscheint „Für heute fertig“ und nichts wird blockiert (FR-017, SC-015); Standardwert in `settings`: `one_unit`; sind weniger als drei Aufgaben fällig, besteht die Wiederholung aus den fälligen (auch null), ohne mit alten Aufgaben aufzufüllen; keine Benachrichtigung von Merlin aus (FR-018).
-- [ ] T098 [P] [US5] Test `app/lib/stars/rules.test.ts` ergänzen: ★3 durch eine zeitversetzte Wiederholung nach mindestens einem Tag ohne Hilfe bestanden (FR-033).
+- [ ] T095 [P] [US5] Test `app/lib/schedule/repetition.test.ts` mit fester Uhr: am Folgetag (anderes Kalenderdatum in Ortszeit, nicht 24 Stunden) ist der Aufgabentyp einer abgeschlossenen Einheit fällig (SC-008); Fehler führen zu früherer, sichere Lösungen zu späterer Wiederholung; die Abstände kommen aus einer Datei und aus `settings`, nicht aus dem Code der Logik (FR-015, research.md R9). **Ersetzt durch 002 (research.md R11).**
+- [ ] T096 [P] [US5] Test `app/lib/schedule/variants.test.ts`: die Wiederholung wählt einen Startwert, der für den Typ noch nicht vorkam, und liefert nie die schon gesehene Aufgabe (FR-015). **Ersetzt durch 002 (research.md R11).**
+- [ ] T097 [P] [US5] Test `app/lib/schedule/session.test.ts`: Tagesziel `repetition_only`, `one_unit`, `two_units`; Voreinstellung Wiederholung (falls fällig) plus eine Einheit; bei erreichtem Ziel erscheint „Für heute fertig“ und nichts wird blockiert (FR-017, SC-015); Standardwert in `settings`: `one_unit`; sind weniger als drei Aufgaben fällig, besteht die Wiederholung aus den fälligen (auch null), ohne mit alten Aufgaben aufzufüllen; keine Benachrichtigung von Merlin aus (FR-018). **Ersetzt durch 002 (research.md R11).**
+- [ ] T098 [P] [US5] Test `app/lib/stars/rules.test.ts` ergänzen: ★3 durch eine zeitversetzte Wiederholung nach mindestens einem Tag ohne Hilfe bestanden (FR-033). **Ersetzt durch 002 (research.md R11).**
 
 ### Umsetzung
 
-- [ ] T099 [P] [US5] `app/lib/schedule/intervals.ts` (Startwerte: Folgetag, 3 bis 4 Tage, 1 bis 2 Wochen, etwa 4 Wochen als Parameter-Datei) und `app/lib/schedule/repetition.ts` (reine Funktion `(Versuche, heute) → fällige Aufgabentypen`). Abhängig von T095.
-- [ ] T100 [P] [US5] `app/lib/schedule/variants.ts` (noch nicht gesehene Startwerte) und `app/lib/schedule/session.ts` (Tagesziel, erreicht oder nicht). Abhängig von T096, T097.
-- [ ] T101 [P] [US5] Sternregel ★3 in `app/lib/stars/rules.ts` ergänzen. Abhängig von T098.
-- [ ] T102 [US5] `app/lib/progress/sessions.ts` (Sitzungen schreiben, `goal_reached_at` einmal) mit Test `app/lib/progress/sessions.test.ts`; `app/lib/progress/settings.ts` (eine Zeile `me`) mit Test.
-- [ ] T103 [P] [US5] `app/components/merlin/DailyGoalPicker.vue` (`UiDrawerModal`, drei Auswahlen in `UiRadioGroupTile`, Voreinstellung vorgewählt und mit einer Aktion übernehmbar), `app/components/merlin/SessionEnd.vue` (ruhige Karte im Fluss, kein Modal, Weitermachen bleibt möglich, keine Zähler, Serien oder Druck), `app/components/merlin/TodayCard.vue` (Tagesziel und fällige Wiederholung auf der Übersicht).
+- [ ] T099 [P] [US5] `app/lib/schedule/intervals.ts` (Startwerte: Folgetag, 3 bis 4 Tage, 1 bis 2 Wochen, etwa 4 Wochen als Parameter-Datei) und `app/lib/schedule/repetition.ts` (reine Funktion `(Versuche, heute) → fällige Aufgabentypen`). Abhängig von T095. **Ersetzt durch 002 (research.md R11).**
+- [ ] T100 [P] [US5] `app/lib/schedule/variants.ts` (noch nicht gesehene Startwerte) und `app/lib/schedule/session.ts` (Tagesziel, erreicht oder nicht). Abhängig von T096, T097. **Ersetzt durch 002 (research.md R11).**
+- [ ] T101 [P] [US5] Sternregel ★3 in `app/lib/stars/rules.ts` ergänzen. Abhängig von T098. **Ersetzt durch 002 (research.md R11).**
+- [ ] T102 [US5] `app/lib/progress/sessions.ts` (Sitzungen schreiben, `goal_reached_at` einmal) mit Test `app/lib/progress/sessions.test.ts`; `app/lib/progress/settings.ts` (eine Zeile `me`) mit Test. **Ersetzt durch 002 (research.md R11).**
+- [ ] T103 [P] [US5] `app/components/merlin/DailyGoalPicker.vue` (`UiDrawerModal`, drei Auswahlen in `UiRadioGroupTile`, Voreinstellung vorgewählt und mit einer Aktion übernehmbar), `app/components/merlin/SessionEnd.vue` (ruhige Karte im Fluss, kein Modal, Weitermachen bleibt möglich, keine Zähler, Serien oder Druck), `app/components/merlin/TodayCard.vue` (Tagesziel und fällige Wiederholung auf der Übersicht). **Ersetzt durch 002 (research.md R11).**
 - [ ] T104 [P] [US5] `app/components/merlin/SettingsPanel.vue` (Animationen ein/aus über `ShadcnSwitch`, Voreinstellung des Tagesziels, Wiederholungsabstände anpassbar, FR-015, FR-036) und Seite `app/pages/settings.vue`.
-- [ ] T105 [US5] Einbindung: `app/pages/index.vue` zeigt `TodayCard`; eine Sitzung beginnt mit drei bis fünf fälligen Aufgaben (`phase = repetition`); `app/stores/session.ts` hält das Tagesziel; `SessionEnd` erscheint beim Erreichen. Abhängig von T099 bis T104.
-- [ ] T106 [US5] Quickstart-Szenarien B5 und B6 durchgehen (Einheit abschließen, am nächsten Tag beginnt die Sitzung mit fälligen Aufgaben als neue Varianten; „Für heute fertig“ als ruhige Karte, ohne Zusatzschritt weiterarbeiten).
+- [ ] T105 [US5] Einbindung: `app/pages/index.vue` zeigt `TodayCard`; eine Sitzung beginnt mit drei bis fünf fälligen Aufgaben (`phase = repetition`); `app/stores/session.ts` hält das Tagesziel; `SessionEnd` erscheint beim Erreichen. Abhängig von T099 bis T104. **Ersetzt durch 002 (research.md R11).**
+- [ ] T106 [US5] Quickstart-Szenarien B5 und B6 durchgehen (Einheit abschließen, am nächsten Tag beginnt die Sitzung mit fälligen Aufgaben als neue Varianten; „Für heute fertig“ als ruhige Karte, ohne Zusatzschritt weiterarbeiten). **Ersetzt durch 002 (research.md R11).**
 
 ---
 
@@ -343,19 +343,19 @@ description: "Aufgabenliste für Feature 001: Merlin, Fundament und Thema „Qua
 
 ### Tests
 
-- [ ] T142 [P] [LIB] Test `app/content/schema.test.ts` und `app/content/curriculum.test.ts`: `Topic` hat keine `region` und keine `grade` mehr; `Curriculum` hat `id`, `title`, `region`, `schoolType`, `grade`, `entries` (Verweise auf `areaId` oder `unitId` mit `order`) und `curriculumRef?`; ein Verweis auf ein nicht vorhandenes Stoffgebiet oder eine nicht vorhandene Einheit stoppt das Laden mit dem Namen der Datei; ein Stoffgebiet darf in mehreren Lehrplänen vorkommen.
-- [ ] T143 [P] [LIB] Test `app/content/index.test.ts`: Der Lader findet Themen unter `app/content/<fach>/<thema>/` (Bibliothek) und Lehrpläne unter `app/content/lehrplaene/`; nur Aufgabentypen mit gültigem Hash und nur freigegebene Einheiten werden angeboten wie bisher (SC-002); Pfadwechsel allein ändert keinen Hash.
-- [ ] T144 [P] [LIB] Test `app/lib/progress/vaultStorage.test.ts` und `app/lib/stars/stars.test.ts`: Der Lernstand eines Schülers vor der Umstellung (Versuche, Sterne, Sitzungen) wird nach der Umstellung unverändert gelesen und angezeigt; die Schlüssel `<area>:<star>`, `goalId` und Aufgabentyp-Kennungen ändern sich nicht.
+- [ ] T142 [P] [LIB] Test `app/content/schema.test.ts` und `app/content/curriculum.test.ts`: `Topic` hat keine `region` und keine `grade` mehr; `Curriculum` hat `id`, `title`, `region`, `schoolType`, `grade`, `entries` (Verweise auf `areaId` oder `unitId` mit `order`) und `curriculumRef?`; ein Verweis auf ein nicht vorhandenes Stoffgebiet oder eine nicht vorhandene Einheit stoppt das Laden mit dem Namen der Datei; ein Stoffgebiet darf in mehreren Lehrplänen vorkommen. **Ersetzt durch 002 (research.md R11).**
+- [ ] T143 [P] [LIB] Test `app/content/index.test.ts`: Der Lader findet Themen unter `app/content/<fach>/<thema>/` (Bibliothek) und Lehrpläne unter `app/content/lehrplaene/`; nur Aufgabentypen mit gültigem Hash und nur freigegebene Einheiten werden angeboten wie bisher (SC-002); Pfadwechsel allein ändert keinen Hash. **Ersetzt durch 002 (research.md R11).**
+- [ ] T144 [P] [LIB] Test `app/lib/progress/vaultStorage.test.ts` und `app/lib/stars/stars.test.ts`: Der Lernstand eines Schülers vor der Umstellung (Versuche, Sterne, Sitzungen) wird nach der Umstellung unverändert gelesen und angezeigt; die Schlüssel `<area>:<star>`, `goalId` und Aufgabentyp-Kennungen ändern sich nicht. **Ersetzt durch 002 (research.md R11).**
 
 ### Umsetzung
 
-- [ ] T145 [LIB] Entwurf: `specs/001-quadratische-funktionen/contracts/curriculum-format.md` (Felder, Verweise, Beispiel „Sachsen, Gymnasium, Klasse 9“, Lehrplanbezug als Metadatum mit Prüfstatus), `data-model.md` (Abschnitt Thema ohne Region und Klassenstufe, neuer Abschnitt Lehrplan), `contracts/content-format.md` (Ordnerstruktur der Bibliothek). Abhängig von T142 bis T144.
-- [ ] T146 [LIB] Umsetzung: `app/content/schema.ts` (`Topic` ohne `region` und `grade`, neues `Curriculum`), `app/content/index.ts` (Bibliothek und Lehrpläne laden), Dateien von `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/` nach `app/content/mathematik/quadratische-funktionen/` verschieben (`git mv`, kleine Commits), neue Datei `app/content/lehrplaene/sachsen-gymnasium-klasse-9.ts`; `scripts/verify.ts` und `scripts/content-verify.ts` anpassen; `content:verify` ausführen und prüfen, dass `verified.json` bis auf die Pfade unverändert ist. Abhängig von T145.
-- [ ] T147 [LIB] Übersicht und Stores lesen den Lehrplan statt `Topic.region` und `Topic.grade` (`app/pages/index.vue` und die Stellen, die `topic.grade` benutzen); gibt es nur einen Lehrplan, wählt die Übersicht ihn ohne Auswahlfeld; Spec-Annahmen und DESIGN.md nachführen. Abhängig von T146.
+- [ ] T145 [LIB] Entwurf: `specs/001-quadratische-funktionen/contracts/curriculum-format.md` (Felder, Verweise, Beispiel „Sachsen, Gymnasium, Klasse 9“, Lehrplanbezug als Metadatum mit Prüfstatus), `data-model.md` (Abschnitt Thema ohne Region und Klassenstufe, neuer Abschnitt Lehrplan), `contracts/content-format.md` (Ordnerstruktur der Bibliothek). Abhängig von T142 bis T144. **Ersetzt durch 002 (research.md R11).**
+- [ ] T146 [LIB] Umsetzung: `app/content/schema.ts` (`Topic` ohne `region` und `grade`, neues `Curriculum`), `app/content/index.ts` (Bibliothek und Lehrpläne laden), Dateien von `app/content/mathematik/sachsen/klasse-9/quadratische-funktionen/` nach `app/content/mathematik/quadratische-funktionen/` verschieben (`git mv`, kleine Commits), neue Datei `app/content/lehrplaene/sachsen-gymnasium-klasse-9.ts`; `scripts/verify.ts` und `scripts/content-verify.ts` anpassen; `content:verify` ausführen und prüfen, dass `verified.json` bis auf die Pfade unverändert ist. Abhängig von T145. **Ersetzt durch 002 (research.md R11).**
+- [ ] T147 [LIB] Übersicht und Stores lesen den Lehrplan statt `Topic.region` und `Topic.grade` (`app/pages/index.vue` und die Stellen, die `topic.grade` benutzen); gibt es nur einen Lehrplan, wählt die Übersicht ihn ohne Auswahlfeld; Spec-Annahmen und DESIGN.md nachführen. Abhängig von T146. **Ersetzt durch 002 (research.md R11).**
 
 ### Von Menschen
 
-- [ ] T148 [LIB] Entscheidung, wie ein Lehrplan benannt und gefunden wird (Bundesland und Klassenstufe als Auswahl, Schulform, „eigener Lehrplan“ als späterer Schritt), und wo der verifizierte Lehrplanbezug (`curriculumRef`) herkommt; danach eigene Features: Lehrpläne je Bundesland, eigene Lehrpläne, Thema „Lineare Funktionen“ (Klasse 8, Aufgaben neu geschrieben).
+- [ ] T148 [LIB] Entscheidung, wie ein Lehrplan benannt und gefunden wird (Bundesland und Klassenstufe als Auswahl, Schulform, „eigener Lehrplan“ als späterer Schritt), und wo der verifizierte Lehrplanbezug (`curriculumRef`) herkommt; danach eigene Features: Lehrpläne je Bundesland, eigene Lehrpläne, Thema „Lineare Funktionen“ (Klasse 8, Aufgaben neu geschrieben). **Ersetzt durch 002 (research.md R11).**
 
 **Checkpoint**: Die Bibliothek enthält das Thema ohne Region und Klassenstufe, der Lehrplan „Sachsen, Gymnasium, Klasse 9“ trägt die Zuordnung, die Übersicht und der Lernstand sind unverändert. `pnpm check`, `content:verify` und `pnpm build` sind grün.
 

@@ -42,8 +42,8 @@ description: "Aufgabenliste für Feature 002: Lehrpläne und Routen"
 
 **Ziel**: 001 und 002 abgrenzen, bevor Code entsteht.
 
-- [ ] T001 In `specs/001-quadratische-funktionen/tasks.md` die offenen Aufgaben der Phasen 5 (nur Übersicht, Gebietsseite, `AreaCard`, `TodayCard`, `suggest.ts`; nicht die Inhaltsaufgaben für weitere Einheiten), 6, 7 und 11 mit dem Zusatz „ersetzt durch 002 (research.md R11)“ markieren, ohne sie abzuhaken. In `specs/001-quadratische-funktionen/spec.md` unter Assumptions einen Satz ergänzen, dass FR-005 (letzter Satz) und FR-016 sowie die Annahme „Themenorientiert statt terminorientiert“ durch Spec 002 abgelöst sind.
-- [ ] T002 [P] In `docs/nachfolgearbeiten.md` zwei Punkte ergänzen. Erstens: Weitergabe über die Datenfreigaben von haex-vault (Spec 028) statt Kanälen, sobald 028 gebaut ist. Zweitens: eigene Module von Lehrkräften (Spec 002, FR-045).
+- [x] T001 In `specs/001-quadratische-funktionen/tasks.md` die offenen Aufgaben der Phasen 5 (nur Übersicht, Gebietsseite, `AreaCard`, `TodayCard`, `suggest.ts`; nicht die Inhaltsaufgaben für weitere Einheiten), 6, 7 und 11 mit dem Zusatz „ersetzt durch 002 (research.md R11)“ markieren, ohne sie abzuhaken. In `specs/001-quadratische-funktionen/spec.md` unter Assumptions einen Satz ergänzen, dass FR-005 (letzter Satz) und FR-016 sowie die Annahme „Themenorientiert statt terminorientiert“ durch Spec 002 abgelöst sind.
+- [x] T002 [P] In `docs/nachfolgearbeiten.md` zwei Punkte ergänzen. Erstens: Weitergabe über die Datenfreigaben von haex-vault (Spec 028) statt Kanälen, sobald 028 gebaut ist. Zweitens: eigene Module von Lehrkräften (Spec 002, FR-045).
 
 ---
 
