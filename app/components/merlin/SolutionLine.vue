@@ -62,8 +62,8 @@ const nextBranch = (): void => {
       </div>
       <TermAnswer v-else :model-value="line.text" :variables="variables" form="line" compact :label="label" :disabled="disabled" :problem="problem" @update:model-value="emit('update:line', { text: $event })" @submit="emit('enter')" />
 
-      <p v-if="locked" class="self-center text-sm text-muted-foreground md:w-48"><MathText v-if="note" :text="note" /></p>
-      <UiInput v-else :model-value="line.note" :label="t('path.line.note')" :disabled="disabled" autocomplete="off" class="md:w-48" @update:model-value="emit('update:line', { note: String($event ?? '') })" />
+      <p v-if="locked" class="self-center text-sm text-muted-foreground md:w-64"><MathText v-if="note" :text="note" /></p>
+      <UiInput v-else :model-value="line.note" :label="t('path.line.note')" :disabled="disabled" autocomplete="off" class="md:w-64" @update:model-value="emit('update:line', { note: String($event ?? '') })" />
     </div>
 
     <div class="flex flex-wrap items-center gap-2 text-xs" :class="{ 'min-h-8': !locked }">

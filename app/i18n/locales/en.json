@@ -303,7 +303,7 @@
     },
     "line": {
       "label": "Line {n}",
-      "note": "Step, e.g. | − 3",
+      "note": "Step, optional: e.g. | − 3",
       "given": "Given",
       "gap": "This line is missing",
       "branch": {
@@ -312,6 +312,7 @@
         "name": "Branch {name}"
       },
       "add": "Add a line",
+      "noteHint": "In the field on the right you can write what you did to get from this line to the next, for example | − 3 or | √. Merlin compares it with the next line and tells you if it does not fit. You can also leave it empty.",
       "several": "Does the equation have two solutions? Write each on a line of its own, {first} and {second}, or both together as {both}.",
       "remove": "Remove the line"
     },
