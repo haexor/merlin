@@ -1,20 +1,6 @@
 {
   "schema_version": "1.0",
   "extensions": {
-    "reuse": {
-      "version": "0.1.0",
-      "source": "local",
-      "manifest_hash": "sha256:ff57bca2874825ed7267d700956087491649729a28a16c3af9da22eb2cba2a45",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "claude": [
-          "speckit.reuse.plan"
-        ]
-      },
-      "registered_skills": [],
-      "installed_at": "2026-12-16T11:14:05.907861+00:00"
-    },
     "design": {
       "version": "0.1.0",
       "source": "local",
@@ -25,10 +11,33 @@
         "claude": [
           "speckit.design.init",
           "speckit.design.plan"
+        ],
+        "codex": [
+          "speckit.design.init",
+          "speckit.design.plan"
         ]
       },
       "registered_skills": [],
       "installed_at": "2026-12-16T11:14:06.225767+00:00"
+    },
+    "reuse": {
+      "version": "0.2.2",
+      "source": "local",
+      "manifest_hash": "sha256:c212153a01dc97e810697b2b71e4180dc3b98d6cd566d4dc450678f06963f0d4",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.reuse.plan",
+          "speckit.reuse.tasks"
+        ],
+        "codex": [
+          "speckit.reuse.plan",
+          "speckit.reuse.tasks"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-25T18:47:39.630112+00:00"
     }
   }
 }
